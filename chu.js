@@ -22,10 +22,19 @@
     "NÉ!": "DODGE!", "NHẢY!": "JUMP!", "CÀO!": "CLAW!", "CHƯỞNG!": "PALM!", "NÉM SEN!": "THROW!", "BỔ XUỐNG!": "DIVE!", "ĐÁNH THỨC": "AWAKEN", "NỞ SEN": "BLOOM", "GIẢI PHONG": "UNSEAL", "NHỊP 1": "BEAT 1", "NHỊP 2": "BEAT 2", "NHỊP 3": "BEAT 3", "CÀO": "CLAW", "SONG TRẢO": "TWIN CLAWS", "LĂN XOÁY": "SPIN ROLL", "BỔ NHÀO": "POUNCE", "ĐÁP SEN": "LAND", "KẾT LIỄU": "FINISH",
     // gợi ý
     "Kéo vòng tròn bên trái để chạy": "Drag the circle on the left to run", "Chạm J ba lần để cào thành chuỗi": "Tap J three times for a claw combo", "Chạm L khi vùng đỏ sắp đầy để né chuẩn": "Tap L just before the red zone fills", "Giữ K rồi thả để tung chưởng sen": "Hold K, then let go for a Lotus Palm", "W A S D để chạy, phím cách để nhảy": "W A S D to run, Space to jump", "Bấm J ba lần để cào thành chuỗi": "Press J three times for a claw combo", "Bấm L khi vùng đỏ sắp đầy để né chuẩn": "Press L just before the red zone fills",
-    "Bấm đúng nút khi vòng tròn khép vừa khít": "Hit the button as the ring closes on it"
+    "Bấm đúng nút khi vòng tròn khép vừa khít": "Hit the button as the ring closes on it",
+    "Bấm U để tung tuyệt chiêu": "Press U to unleash your ultimate", "Chạm nút sao để tung tuyệt chiêu": "Tap the star to unleash your ultimate", "Bấm J đúng lúc đòn giáng xuống để phản đòn": "Press J just as the blow lands to parry", "Chạm J đúng lúc đòn giáng xuống để phản đòn": "Tap J just as the blow lands to parry",
+    "Tay cầm: cần trái chạy, A nhảy, X cào, Y ném sen, B né, RT tuyệt chiêu.": "Gamepad: left stick runs, A jumps, X claws, Y throws, B dodges, RT ultimate.",
+    // đòn mới
+    "NÉ CHUẨN! CÀO NGAY!": "PERFECT DODGE! CLAW NOW!", "PHẢN ĐÒN!": "PARRY!", "TRẢM NGUYỆT!": "MOON SLASH!", "TUYỆT CHIÊU SẴN SÀNG!": "ULTIMATE READY!", "SEN HỒI MÁU ĐÃ NỞ": "A HEALING LOTUS BLOOMS", "GIÁP UYÊN HOÁ CUỒNG": "ABYSS SHELL GOES BERSERK", "ĐĂNG LONG HOÁ CUỒNG": "THE DRAGON GOES BERSERK", "VẠN LIÊN TINH TRẢM": "STARFALL LOTUS",
+    "Tuyệt chiêu": "Ultimate", "tuyệt chiêu": "ultimate", "Phản đòn": "Parries", "Mảnh sao": "Star shards",
+    // cài đặt, nâng cấp
+    "Cài đặt": "Settings", "Xong": "Done", "Hình ảnh": "Graphics", "Tự động": "Auto", "Thấp": "Low", "Vừa": "Medium", "Cao": "High", "Nhạc": "Music", "Hiệu ứng âm thanh": "Sound effects", "Tắt": "Off", "Nhỏ": "Quiet", "To": "Loud", "Rung màn hình": "Screen shake", "Nhẹ": "Light", "Đủ": "Full",
+    "Nâng cấp": "Upgrades", "Tối đa": "Maxed", "Đánh thắng để nhận mảnh sao. Nâng cấp có tác dụng trong mọi trận 3D.": "Win fights to earn star shards. Upgrades work in every 3D fight.",
+    "Tim Sen": "Lotus Heart", "Thêm máu tối đa": "More maximum health", "Vuốt Trăng": "Moon Claws", "Cào đau hơn": "Claws hit harder", "Chưởng Sao": "Star Palm", "Sen và chưởng mạnh hơn": "Stronger throws and palms", "Nộ Sen": "Lotus Fury", "Tuyệt chiêu đầy nhanh hơn": "Ultimate charges faster", "Bước Nước": "Water Step", "Né liên tiếp nhanh hơn": "Dodge again sooner", "Sương Lành": "Healing Dew", "Sen hồi thêm máu": "Healing lotuses restore more"
   };
   const CO_DAU = /[À-ỹĐđ]/, api = { lang: "en", thieu: new Set(),
     t(s) { if (typeof s !== "string") return s; if (api.lang === "vi") return s === "Nút tạm dừng" ? "Tạm dừng" : s; const r = EN[s]; if (r !== undefined) return r; if (CO_DAU.test(s)) api.thieu.add(s); return s; },
-    so: n => n.toLocaleString(api.lang === "vi" ? "vi-VN" : "en-US"), chuoi: n => api.lang === "vi" ? `chuỗi x${n}` : `streak x${n}`, mat: n => api.lang === "vi" ? `mất ${n} máu` : `${n} health lost`, tai: p => api.lang === "vi" ? `Đang tải ${p}%` : `Loading ${p}%`, EN };
+    so: n => n.toLocaleString(api.lang === "vi" ? "vi-VN" : "en-US"), chuoi: n => api.lang === "vi" ? `chuỗi x${n}` : `streak x${n}`, sao: n => api.lang === "vi" ? `${api.so(n)} mảnh sao` : `${api.so(n)} star shards`, nhanSao: n => api.lang === "vi" ? `Nhận ${n} mảnh sao` : `${n} star shards earned`, mat: n => api.lang === "vi" ? `mất ${n} máu` : `${n} health lost`, tai: p => api.lang === "vi" ? `Đang tải ${p}%` : `Loading ${p}%`, EN };
   if (typeof module !== "undefined") module.exports = api; else root.HChu = api;
 })(typeof self !== "undefined" ? self : this);

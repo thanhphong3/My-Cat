@@ -9,17 +9,30 @@ A 3D action game that runs in the browser. You play Ink Lotus, a black cat spiri
 - **Auto-run**: the cat moves by itself. Hit J, K, L as each ring closes.
 - **Free roam**: run, jump, dodge and claw anywhere on the lake.
 
-English by default, with Vietnamese in the menu. Works with keyboard, mouse or touch.
+English by default, with Vietnamese in the menu. Works with keyboard, mouse, touch or gamepad.
 
-| Key | Free roam |
-|---|---|
-| W A S D / arrows | Run |
-| Space | Jump |
-| J / left click | Claw |
-| K / right click | Throw lotus, hold to charge |
-| L / Shift | Dodge |
-| Q / E | Turn the camera |
-| Esc / P | Pause |
+| Action | Keyboard, mouse | Gamepad |
+|---|---|---|
+| Run | W A S D / arrows | Left stick |
+| Jump | Space | A |
+| Claw | J / left click | X |
+| Throw lotus, hold to charge | K / right click | Y / LT |
+| Dodge | L / Shift | B / RB |
+| Ultimate, when the gauge is full | U / R | RT |
+| Turn the camera | Q / E | Right stick |
+| Pause | Esc / P | Start |
+
+## Fighting (free roam)
+
+- **Parry**: claw just as a claw slam, sweep or dragon charge lands. You take no damage and the boss staggers sooner.
+- **Moon slash**: dodge at the last moment, then claw straight away.
+- **Ultimate**: hits, parries and close dodges fill the ring around your portrait.
+- **Healing lotus**: blooms when the boss changes phase and after every other stagger. Walk onto it.
+- **Phase 3**: a storm breaks. The crab spins low beams you must jump and calls down meteors. The dragon sends fire tornadoes and falling lanterns.
+
+Winning earns star shards. Spend them in **Upgrades** on the menu: health, claws, palm, ultimate charge, dodge and healing.
+
+**Settings** (the sliders button) has graphics quality, music, sound effects and screen shake. Graphics are on Auto and drop by themselves on slower devices.
 
 ## Run it locally
 
@@ -28,14 +41,22 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 ## Files
 
 - `game.js`: menu, HUD, sound, input
-- `sim.js`, `tudo.js`: fight rules, no DOM
-- `canh3d.js`: real-time 3D scene
+- `sim.js`, `tudo.js`, `nangcap.js`: fight and upgrade rules, no DOM
+- `canh3d.js`: real-time 3D scene, bosses, effects and camera
+- `canhvat.js`: scenery and weather
+- `hau3d.js`: post-processing (bloom, moon rays, depth of field, colour)
 - `chu.js`: English and Vietnamese text
 - `data/`: film frames, models and sound
-- `thu_*.js`: rule tests, for example `node thu_tudo.js 8`
+- `thu_*.js`: rule tests, for example `node thu_tudo.js 8` or `node thu_tudo.js 8 rong` for one boss
 
 ---
 
 ## Tiếng Việt
 
 Game hành động 3D chạy trên trình duyệt. Bạn điều khiển mèo Mặc Liên đấu cua đá Giáp Uyên và rồng đèn lồng Đăng Long. Có hai chế độ: **Tự chạy** (bấm J, K, L theo nhịp) và **Tự do** (tự di chuyển). Đổi ngôn ngữ ngay ở menu.
+
+- **Phản đòn**: cào đúng lúc đòn của boss chạm tới.
+- **Trảm nguyệt**: né sát giờ rồi cào ngay.
+- **Tuyệt chiêu**: đầy vòng nộ quanh chân dung thì bấm U (tay cầm: RT).
+- **Sen hồi máu**: nở khi boss đổi giai đoạn và sau mỗi hai lần boss choáng, chạy tới để nhặt.
+- **Mảnh sao**: nhận sau mỗi trận, dùng để nâng cấp ở menu.
