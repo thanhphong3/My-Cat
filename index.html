@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Star Seed</title>
+<meta name="claude:search" content="3D action game in the browser, in English with a Vietnamese option. You play Ink Lotus, a black cat spirit on a moonlit lotus lake, against two bosses: the stone crab Abyss Shell and the Lantern Dragon. Two modes: auto-run, where the cat moves by itself and you hit J, K, L as rings close (quick time events), and free roam, where you run, jump, dodge and claw. Three difficulty levels, ranks S to C.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800;900&family=Dela+Gothic+One&display=swap">
+<style>
+:root{color-scheme:dark;--muc:#0b0e1c;--ngoc:#3ff0c8;--sanho:#ff7a6b;--kim:#ffcf6a;--kem:#fff1d6;--ho:#123a56;--tim:#e254e8;--chu:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;--to:"Dela Gothic One","Be Vietnam Pro","Segoe UI Black",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;background:var(--muc);color:var(--kem);font:600 16px/1.5 var(--chu);overflow:hidden;overscroll-behavior:none}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#san{position:relative;width:min(100vw,177.78vh);width:min(100vw,177.78dvh);aspect-ratio:16/9;overflow:hidden;background:var(--ho);touch-action:none;flex:none}
+#san canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#phim{object-fit:cover}
+body.td #san,body.nen3 #san{width:100vw;height:100vh;height:100dvh;aspect-ratio:auto}
+#can{position:fixed;z-index:2;display:none;left:max(14px,env(safe-area-inset-left));bottom:14px;width:128px;height:128px;border-radius:50%;background:#0b0e1c80;border:3px solid #fff1d666;touch-action:none;place-items:center}
+#can i{width:56px;height:56px;border-radius:50%;background:var(--kem);opacity:.85;pointer-events:none}
+body.cham.td.choi.tay #can{display:grid}
+#pad .pN{display:none}
+button{font:800 16px/1.2 var(--chu);color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,label:focus-within{outline:3px solid var(--kem);outline-offset:3px}
+.lop{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,2.2vmin,18px);padding:clamp(14px,4vmin,48px)}
+h1{margin:0;font:400 clamp(34px,8vmin,110px)/1.1 var(--to)}
+h2{margin:0;font-weight:900;font-size:clamp(26px,6vmin,56px);line-height:1.08}
+p{margin:0;max-width:34em}
+#hop h2{font:400 clamp(24px,5.4vmin,54px)/1.12 var(--to)}
+.phu{font-size:clamp(14px,2.7vmin,21px);line-height:1.4}
+.hang{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.chinh{min-height:52px;padding:0 30px;border-radius:99px;background:var(--ngoc);color:var(--muc);font-size:clamp(17px,2.8vmin,22px)}
+.chinh:hover{background:var(--kem)}.chinh:disabled{background:#28566a;color:#bfe0e0;cursor:progress}
+.nhe{min-height:44px;padding:0 20px;border-radius:99px;background:#23314fcc}.nhe:hover{background:#34507a}
+kbd{display:inline-grid;place-items:center;min-width:1.9em;height:1.9em;border-radius:50%;font:900 14px var(--chu);color:var(--muc);background:var(--ngoc)}
+kbd.w{border-radius:9px;padding:0 .6em;background:var(--kem);font-size:12px}kbd.k{background:var(--kim)}kbd.l{background:var(--sanho)}
+#hop{align-items:center;text-align:center;background:#0b0e1cb8}
+#hop:not(.trai) .hang{justify-content:center}
+#hop.trai{align-items:flex-start;text-align:start;background:linear-gradient(90deg,#0b0e1cee 0,#0b0e1cb0 45%,#0b0e1c00 80%)}
+#hop dl{display:grid;grid-template-columns:auto auto;gap:2px 22px;margin:0;font-size:clamp(14px,2.6vmin,20px)}
+#hop dd{margin:0;text-align:end;font-weight:900;color:var(--kim);font-variant-numeric:tabular-nums}
+#hop .hoa{width:clamp(72px,19vmin,170px);height:auto}
+#hop .hang{gap:14px 20px;padding-inline:8px;margin-top:6px}#hop .xien{padding:0 clamp(20px,3.4vmin,34px)}
+#hop .chinh{font:400 clamp(17px,2.9vmin,26px)/1.1 var(--to);color:#06251f;background:none}#hop .chinh::before{background:linear-gradient(172deg,#7dffe0 0 47%,var(--ngoc) 47%);box-shadow:0 5px 0 #0d6a58}#hop .chinh:hover::before{background:var(--kem);box-shadow:0 5px 0 #a98a52}#hop .nhe{background:none}.xien.chinh,.xien.nhe,.xien{border-radius:8px}
+/* menu */
+#mo{--qc:var(--tim);display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,47fr) minmax(0,53fr);grid-template-areas:"ten ten" "chon thu" "phim phim";gap:clamp(6px,2vmin,20px) clamp(16px,4vw,64px);padding:clamp(12px,3.6vmin,40px) clamp(18px,4vw,64px);background:linear-gradient(90deg,#0b0e1cf5 0,#0b0e1cd0 34%,#0b0e1c00 60%),linear-gradient(0deg,#0b0e1ce0 0,#0b0e1c00 42%)}
+#mo[data-q=rong]{--qc:var(--sanho)}
+.ten{grid-area:ten;display:flex;align-items:center;gap:clamp(8px,1.6vmin,18px)}.ten svg{width:clamp(44px,10vmin,104px);height:auto;flex:none}
+#chon{grid-area:chon;align-self:center;display:grid;gap:clamp(5px,1.1vmin,10px)}
+.nhan{font-size:clamp(14px,2.1vmin,18px);color:#b9c6e4;margin-top:clamp(2px,1.2vmin,12px)}
+.xien{position:relative;isolation:isolate}
+.xien::before{content:"";position:absolute;inset:0;z-index:-1;transform:skewX(-9deg);border-radius:7px;background:#141a33e6;box-shadow:inset 0 0 0 2px #35426b;transition:background .15s,box-shadow .15s}
+.xien:hover::before{box-shadow:inset 0 0 0 2px var(--kem)}
+.xien[aria-pressed=true]{color:var(--muc)}.xien[aria-pressed=true]::before{background:var(--kem);box-shadow:inset 0 3px 0 #fff,0 5px 0 #b08d5a}
+.xien:disabled,#quai button:disabled{opacity:.4;cursor:not-allowed}
+#che{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.6vmin,18px);padding-inline:8px}
+#che button{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:2px clamp(8px,1.4vmin,14px);padding:clamp(8px,2.7vmin,26px) clamp(12px,2.2vmin,24px);text-align:start}
+#che svg{width:clamp(40px,8.4vmin,76px);grid-row:span 2;height:auto}#che b{font:400 clamp(15px,min(2.9vmin,1.75vw),32px)/1.15 var(--to);align-self:end;white-space:nowrap}#che small{font:600 clamp(13px,2.08vmin,21px)/1.35 var(--chu);align-self:start;color:#c4cfe8}#che [aria-pressed=true] small{color:#3a3550}
+#kho{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vmin,18px);padding-inline:8px}
+#kho button{min-height:clamp(44px,7.4vmin,68px);display:flex;align-items:center;justify-content:center;gap:8px;font-size:clamp(15px,2.2vmin,19px)}
+.nu{display:inline-flex;gap:1px}.nu i{width:9px;height:14px;border-radius:50% 50% 50% 50%/72% 72% 28% 28%;background:var(--sanho)}
+.ra{display:flex;align-items:center;gap:clamp(12px,2.4vmin,26px);margin-top:clamp(4px,1.8vmin,18px);padding-inline:8px}
+#vao{flex:1 1 0;min-height:clamp(50px,11vmin,104px);font:400 clamp(20px,4vmin,36px)/1.1 var(--to);color:#06251f}
+#vao::before{background:linear-gradient(172deg,#7dffe0 0 47%,var(--ngoc) 47%);box-shadow:0 6px 0 #0d6a58}#vao:hover::before{background:linear-gradient(172deg,#fff 0 47%,var(--kem) 47%);box-shadow:0 6px 0 #a98a52}#vao:active{transform:translateY(4px)}
+#vao:disabled{color:#d5ecec;font-size:clamp(17px,2.8vmin,24px);cursor:progress}#vao:disabled::before{background:#28566a;box-shadow:none}
+.ky{display:flex;align-items:center;gap:8px;font-size:clamp(13px,1.9vmin,16px);line-height:1.25;color:#c4cfe8}.ky .hoa{width:clamp(44px,8.4vmin,74px);height:auto;display:block}.ky b{display:block}.ky b.co{font-size:clamp(17px,3vmin,26px);font-weight:900;color:var(--kim);font-variant-numeric:tabular-nums}
+label.o{display:flex;align-items:center;gap:9px;min-height:40px;cursor:pointer;font-size:clamp(14px,2vmin,17px);padding-inline:8px;width:fit-content}label.o input{width:20px;height:20px;accent-color:var(--ngoc);margin:0}
+#thu{grid-area:thu;align-self:end;max-width:100%;justify-self:end;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:6px clamp(14px,2.4vmin,28px);text-align:end}
+#thu .nhan{grid-column:2;justify-self:center;margin:0}#tenquai{font:400 clamp(24px,min(5.4vmin,3.1vw),60px)/1.12 var(--to);white-space:nowrap}#phuquai{font-weight:800;font-size:clamp(14px,2.3vmin,20px);color:color-mix(in srgb,var(--qc) 62%,#fff)}#ta{font-size:clamp(14px,2.1vmin,18px);line-height:1.4;max-width:24em;margin-inline-start:auto;margin-top:4px}
+#quai{display:flex;gap:12px}#quai button{width:clamp(64px,14vmin,124px);aspect-ratio:1;border-radius:50% 50% 50% 14%;overflow:hidden;box-shadow:0 0 0 3px #35426b;background:var(--ho);transition:transform .15s,box-shadow .15s;filter:saturate(.7) brightness(.8)}
+#quai button[aria-pressed=true]{box-shadow:0 0 0 4px var(--muc),0 0 0 8px var(--qc);filter:none}#quai button:hover{filter:none}#quai img{width:100%;height:100%;object-fit:cover;display:block}
+#huongdan{grid-area:phim;display:flex;flex-wrap:wrap;gap:4px 22px;font-size:clamp(13px,1.9vmin,16px);max-width:none;min-height:1.9em;align-items:center}#huongdan span{display:inline-flex;align-items:center;gap:7px}#loi3d{color:var(--kim);font-size:15px}
+#ngu{position:fixed;z-index:3;top:12px;right:122px;display:flex;gap:4px;font-size:15px}#ngu button{min-height:44px;padding:0 14px;font-size:15px}
+body:not(.choi) #goc{top:12px;right:12px;bottom:auto;left:auto}
+#goc{position:fixed;z-index:3;bottom:8px;left:8px;display:flex;gap:6px}
+#goc button{width:44px;height:44px;border-radius:50%;background:#0b0e1c99;display:grid;place-items:center}
+#goc svg{width:20px;height:20px;fill:none;stroke:var(--kem);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#pad{position:relative;z-index:1;display:none;gap:clamp(10px,4vw,26px);justify-content:center;touch-action:none}
+#pad button{width:clamp(84px,27vw,130px);aspect-ratio:1;touch-action:none}
+#pad svg{width:100%;height:100%;display:block;pointer-events:none;transition:transform .06s}
+#pad button.an svg{transform:scale(.88)}#pad button.goi svg{animation:goi .5s infinite alternate}
+#pad button:not(.goi){opacity:.62}
+@keyframes goi{to{transform:scale(1.08)}}
+body.cham.choi #pad{display:flex}
+body.cham.td.tay #pad{display:grid;grid-template-columns:repeat(2,auto);gap:4px}body.cham.td.tay #pad .pN{display:block}body.cham.td.tay #pad .pJ{order:4}body.cham.td.tay #pad .pK{order:2}body.cham.td.tay #pad .pL{order:3}body.cham.td.tay #pad .pN{order:1}body.td.tay #pad button:not(.goi){opacity:.92}
+@media(orientation:portrait){body.cham.choi{justify-content:space-evenly}#goc{bottom:auto;top:8px;left:auto;right:8px}#hop{position:fixed;z-index:2}
+ body.choi:not(.td) #san{width:min(100vw,75vh);aspect-ratio:5/4}
+ body.cham.td.choi{justify-content:flex-start}body.cham.td.choi #goc{top:172px}body.cham.td.choi #san{height:calc(100vh - 210px);height:calc(100dvh - 210px)}
+ body.cham.td.choi #pad{position:fixed;right:12px;bottom:12px}body.cham.td.choi:not(.tay) #pad{left:12px;bottom:40px}body.cham.td.tay #pad button{width:91px}#can{width:150px;height:150px;bottom:28px}
+ body:not(.choi) #san{width:100vw;height:100vh;height:100dvh;aspect-ratio:auto}
+ #mo{grid-template:auto minmax(0,1fr) auto auto auto/minmax(0,1fr);grid-template-areas:"ten" "." "thu" "chon" "phim";gap:10px;padding:64px 16px max(14px,env(safe-area-inset-bottom));background:linear-gradient(0deg,#0b0e1cfa 0,#0b0e1ceb 54%,#0b0e1c00 78%),linear-gradient(180deg,#0b0e1cb0,#0b0e1c00 22%)}
+ #thu{justify-self:stretch;grid-template-columns:auto minmax(0,1fr);text-align:start}#quai{order:-1}#thu .nhan{display:none}#ta{margin-inline-start:0}#quai button{width:66px}#ngu{right:auto;left:12px}#che small{grid-column:1/-1}#che svg{grid-row:auto}#che b{align-self:center}
+ #hop.trai{background:linear-gradient(0deg,#0b0e1cf5 0,#0b0e1cc8 55%,#0b0e1c00 90%);justify-content:flex-end;padding-bottom:36px}
+ h1{font-size:clamp(34px,11vw,70px)}.phu{font-size:16px}#hop dl{font-size:16px}}
+@media(orientation:landscape){body.cham #pad{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:10px;gap:6px}body.cham #pad button{width:clamp(66px,20vmin,104px)}body.cham.choi #goc{right:auto;left:8px}body.cham.td.choi #goc{bottom:auto;top:max(92px,17vh)}body.cham.td.tay #pad button{width:clamp(64px,21vmin,96px)}}
+@media(max-height:430px) and (orientation:landscape){#hop{gap:5px;padding:8px 18px}h1{font-size:30px}.phu{font-size:13px}.chinh{min-height:44px}#mo{gap:4px 22px;padding:10px 20px}.nhan,#ta,#huongdan{display:none}.ten svg{width:40px}#chon{gap:7px}label.o{min-height:30px}}
+@media(max-height:700px) and (orientation:portrait){#ta,#chon .nhan{display:none}#che small{display:none}}
+@media(max-aspect-ratio:8/5) and (orientation:landscape){#che small{grid-column:1/-1}#che svg{grid-row:auto;width:clamp(34px,5vw,60px)}#che b{align-self:center}#che button{padding-inline:clamp(12px,1.8vw,22px)}#mo{column-gap:20px}}
+@media(max-width:790px) and (orientation:landscape) and (min-height:431px){#mo{grid-template-columns:minmax(0,54fr) minmax(0,46fr);padding-inline:18px}h1{font-size:34px}.nu,#ta{display:none}#che b{font-size:13.5px}#che svg{width:28px}#che button{padding-inline:12px 6px;column-gap:7px}#tenquai{font-size:18px}#phuquai{font-size:13px}#quai button{width:64px}#kho,#che{gap:8px}.ky .hoa{width:44px}}
+@media(max-width:359px){.nu{display:none}#che svg{width:28px}#che button{padding-inline:12px 4px;gap:2px 6px}#che b{font-size:13px}#tenquai{font-size:16px}#quai button{width:54px}#ngu button{padding:0 9px;font-size:14px}#ngu{left:10px}}
+@media(prefers-reduced-motion:reduce){#pad button.goi svg{animation:none}}
+</style>
+</head>
+<body>
+<main id="san">
+  <canvas id="phim" width="1280" height="720" role="img" data-ia="Trận đấu giữa mèo Mặc Liên và Giáp Uyên trên hồ sen ban đêm" aria-label="The cat Ink Lotus fighting Abyss Shell on a lotus lake at night"></canvas>
+  <canvas id="ba" hidden role="img" data-ia="Trận đấu 3D trên hồ sen ban đêm" aria-label="3D fight on a lotus lake at night"></canvas>
+  <canvas id="hud" aria-hidden="true"></canvas>
+  <section class="lop" id="mo" data-q="cua">
+    <div class="ten"><svg viewBox="-60 -60 120 120" aria-hidden="true"><g stroke="#0b0e1c" stroke-width="3"><g fill="#ff7a6b"><path id="ca" d="M0 34C-30 22-52-2-54-24C-34-20-12 0 0 34Z"/><path d="M0 34C30 22 52-2 54-24C34-20 12 0 0 34Z"/></g><g fill="#ffb3a0"><path d="M0 36C-24 18-36-14-30-42C-14-30 0 2 0 36Z"/><path d="M0 36C24 18 36-14 30-42C14-30 0 2 0 36Z"/></g><path fill="#fff1d6" d="M0 38C-16 20-18-26 0-54C18-26 16 20 0 38Z"/><path fill="#ffcf6a" d="M0-22L6-6L22 0L6 6L0 22L-6 6L-22 0L-6-6Z"/></g><path d="M-46 46Q0 34 46 46" fill="none" stroke="#3ff0c8" stroke-width="5" stroke-linecap="round"/></svg><h1 data-i="Hạt Sao">Star Seed</h1></div>
+    <div id="chon">
+      <p class="nhan" id="n1" data-i="Chế độ">Mode</p>
+      <div id="che" role="group" aria-labelledby="n1">
+        <button class="xien" data-c="tu" aria-pressed="false"><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="45" fill="none" stroke="#ff7a6b" stroke-width="5" stroke-dasharray="212 71" transform="rotate(-90)"/><g fill="#1f8f7b" stroke="#0b0e1c" stroke-width="2.5" id="hoaj"><path d="M0-12C13-20 11-29 0-36C-11-29-13-20 0-12Z"/><path transform="rotate(60)" d="M0-12C13-20 11-29 0-36C-11-29-13-20 0-12Z"/><path transform="rotate(120)" d="M0-12C13-20 11-29 0-36C-11-29-13-20 0-12Z"/><path transform="rotate(180)" d="M0-12C13-20 11-29 0-36C-11-29-13-20 0-12Z"/><path transform="rotate(240)" d="M0-12C13-20 11-29 0-36C-11-29-13-20 0-12Z"/><path transform="rotate(300)" d="M0-12C13-20 11-29 0-36C-11-29-13-20 0-12Z"/></g><circle r="18" fill="#0b0e1c" stroke="#3ff0c8" stroke-width="3"/><path d="M4-9V4a5.5 5.5 0 0 1-11 0" fill="none" stroke="#fff1d6" stroke-width="4.5" stroke-linecap="round"/></svg><b data-i="Tự chạy">Auto-run</b><small data-i="Mèo tự di chuyển. Bạn bấm đúng nút khi vòng tròn khép lại.">The cat moves for you. Hit each button as its ring closes.</small></button>
+        <button class="xien" data-c="do" aria-pressed="true"><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="31" fill="#0b0e1c"/><g fill="#5a9be6" stroke="#0b0e1c" stroke-width="2.5"><path d="M0-49L13-32H-13Z"/><path transform="rotate(90)" d="M0-49L13-32H-13Z"/><path transform="rotate(180)" d="M0-49L13-32H-13Z"/><path transform="rotate(270)" d="M0-49L13-32H-13Z"/></g><g fill="#fff1d6"><ellipse cy="9" rx="13" ry="10.5"/><circle cx="-15" cy="-4" r="5.4"/><circle cx="-5.5" cy="-12" r="5.6"/><circle cx="5.5" cy="-12" r="5.6"/><circle cx="15" cy="-4" r="5.4"/></g></svg><b data-i="Tự do">Free roam</b><small data-i="Bạn tự chạy, nhảy, né và cào khắp mặt hồ.">You run, jump, dodge and claw anywhere on the lake.</small></button>
+      </div>
+      <p class="nhan" id="n2" data-i="Độ khó">Difficulty</p>
+      <div id="kho" role="group" aria-labelledby="n2"><button class="xien" data-l="de" aria-pressed="false"><span class="nu" aria-hidden="true"><i></i></span><span data-i="Dễ">Easy</span></button><button class="xien" data-l="thuong" aria-pressed="true"><span class="nu" aria-hidden="true"><i></i><i></i></span><span data-i="Thường">Normal</span></button><button class="xien" data-l="kho" aria-pressed="false"><span class="nu" aria-hidden="true"><i></i><i></i><i></i></span><span data-i="Khó">Hard</span></button></div>
+      <div class="ra"><button class="xien" id="vao" disabled>Loading</button><div class="ky"><span id="hangcao"></span><span><span data-i="Kỷ lục">Best</span><b id="diemcao"></b></span></div></div>
+      <label class="o" id="qua"><input type="checkbox" id="xemno"><span data-i="Xem cảnh hạt sao nở trước">Watch the star seed bloom first</span></label>
+      <p id="loi3d" hidden data-i="Máy này chưa mở được cảnh 3D, nên chỉ chơi được trận tự chạy với Giáp Uyên.">3D could not start on this device, so only the auto-run fight with Abyss Shell is available.</p>
+    </div>
+    <div id="thu">
+      <p class="nhan" id="n3" data-i="Đối thủ">Opponent</p>
+      <div aria-live="polite"><p id="tenquai">Abyss Shell</p><p id="phuquai"></p><p id="ta"></p></div>
+      <div id="quai" role="group" aria-labelledby="n3"><button data-q="cua" aria-pressed="true" data-ia="Giáp Uyên" aria-label="Abyss Shell"><img src="img/cua.webp" alt=""></button><button data-q="rong" aria-pressed="false" data-ia="Đăng Long" aria-label="Lantern Dragon"><img src="img/rong.webp" alt=""></button></div>
+    </div>
+    <p id="huongdan"></p>
+    <div id="ngu" role="group" data-ia="Ngôn ngữ" aria-label="Language"><button class="xien" data-n="en" lang="en" aria-pressed="true">English</button><button class="xien" data-n="vi" lang="vi" aria-pressed="false">Tiếng Việt</button></div>
+  </section>
+  <section class="lop" id="hop" hidden aria-live="polite"></section>
+</main>
+<div id="goc"><button id="tieng" aria-label="Mute"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="song" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button><button id="dung" data-ia="Nút tạm dừng" aria-label="Pause" hidden><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button><button id="full" data-ia="Toàn màn hình" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+<div id="can" data-ia="Cần di chuyển" aria-label="Movement stick"><i></i></div>
+<div id="pad"></div>
+<script src="chu.js"></script>
+<script src="sim.js"></script>
+<script src="tudo.js"></script>
+<script src="canh3d.js"></script>
+<script src="data/timeline.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
