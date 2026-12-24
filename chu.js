@@ -25,6 +25,10 @@
     "Bấm đúng nút khi vòng tròn khép vừa khít": "Hit the button as the ring closes on it",
     "Bấm U để tung tuyệt chiêu": "Press U to unleash your ultimate", "Chạm nút sao để tung tuyệt chiêu": "Tap the star to unleash your ultimate", "Bấm J đúng lúc đòn giáng xuống để phản đòn": "Press J just as the blow lands to parry", "Chạm J đúng lúc đòn giáng xuống để phản đòn": "Tap J just as the blow lands to parry",
     "Tay cầm: cần trái chạy, A nhảy, X cào, Y ném sen, B né, RT tuyệt chiêu.": "Gamepad: left stick runs, A jumps, X claws, Y throws, B dodges, RT ultimate.",
+    // tự chạy: trận đấu dàn cảnh
+    "Hộ vệ hồ sen": "Keeper of the lotus lake", "GIAO CHIẾN!": "FIGHT!", "Giai đoạn 2": "Phase 2", "Giai đoạn 3": "Phase 3", "Giáp Uyên nổi giận": "Abyss Shell is furious", "Đăng Long nổi giận": "Lantern Dragon is furious", "Giáp Uyên hoá cuồng": "Abyss Shell goes berserk", "Đăng Long hoá cuồng": "Lantern Dragon goes berserk", "Sen vàng thức tỉnh": "Golden Lotus awakens", "Sức mạnh của Mặc Liên trỗi dậy": "A new power rises within", "Giáp Uyên ngủ yên": "Abyss Shell sleeps again",
+    "đòn": "hits", "Đòn liên hoàn dài nhất": "Longest combo",
+    "XÔNG LÊN!": "RUSH IN!", "HẤT TUNG!": "LAUNCH!", "NỆN XUỐNG!": "SLAM DOWN!", "GẠT!": "DEFLECT!", "LÁCH!": "SLIP!", "ĐẤM THẲNG!": "STRAIGHT PUNCH!", "BẬT LÊN!": "LEAP!", "CHÉM ĐÔI!": "CUT THROUGH!", "XOÁY!": "SPIN!", "LAO XUỐNG!": "DIVE!", "THỨC TỈNH": "AWAKEN",
     // đòn mới
     "NÉ CHUẨN! CÀO NGAY!": "PERFECT DODGE! CLAW NOW!", "PHẢN ĐÒN!": "PARRY!", "TRẢM NGUYỆT!": "MOON SLASH!", "TUYỆT CHIÊU SẴN SÀNG!": "ULTIMATE READY!", "SEN HỒI MÁU ĐÃ NỞ": "A HEALING LOTUS BLOOMS", "GIÁP UYÊN HOÁ CUỒNG": "ABYSS SHELL GOES BERSERK", "ĐĂNG LONG HOÁ CUỒNG": "THE DRAGON GOES BERSERK", "VẠN LIÊN TINH TRẢM": "STARFALL LOTUS",
     "Tuyệt chiêu": "Ultimate", "tuyệt chiêu": "ultimate", "Phản đòn": "Parries", "Mảnh sao": "Star shards",

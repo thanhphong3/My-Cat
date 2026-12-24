@@ -21,19 +21,25 @@ root.HHau = function (THREE, R) {
   const tia = mk({ t: { value: null }, uM: { value: V3() } }, `uniform sampler2D t;uniform vec3 uM;void main(){vec2 d=(uM.xy-vU)*.055,p=vU+d*fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);vec3 c=vec3(0.);float w=1.;for(int i=0;i<16;i++){vec3 s=texture2D(t,p).rgb;c+=min(s,vec3(1.5))*w*smoothstep(.55,.0,distance(p,uM.xy));p+=d;w*=.93;}gl_FragColor=vec4(c*.075*uM.z,1.);}`);
 
   /* ---- ghép cuối */
-  const U = { tS: { value: null }, tB: { value: null }, tT: { value: null }, uPx: { value: V2() }, uAs: { value: 1.78 }, uT: { value: 0 }, uBl: { value: .9 }, uXoa: { value: 0 }, uTr: { value: 10 }, uQua: { value: 0 }, uSac: { value: 0 }, uToi: { value: 0 }, uDau: { value: 0 }, uHat: { value: .022 }, uVi: { value: .34 }, uBao: { value: 1.08 }, uTp: { value: 1.06 }, uBt: { value: V3(1, 1, 1) }, uBs: { value: V3(1, 1, 1) }, uSo: { value: [V4(), V4(), V4(), V4()] } };
-  const cuoi = mk(U, `uniform sampler2D tS,tB,tT;uniform vec2 uPx;uniform float uAs,uT,uBl,uXoa,uTr,uQua,uSac,uToi,uDau,uHat,uVi,uBao,uTp;uniform vec3 uBt,uBs;uniform vec4 uSo[4];
+  const U = { tS: { value: null }, tB: { value: null }, tT: { value: null }, uPx: { value: V2() }, uAs: { value: 1.78 }, uT: { value: 0 }, uBl: { value: .9 }, uXoa: { value: 0 }, uTr: { value: 10 }, uQua: { value: 0 }, uSac: { value: 0 }, uToi: { value: 0 }, uDau: { value: 0 }, uHat: { value: .022 }, uVi: { value: .34 }, uBao: { value: 1.08 }, uTp: { value: 1.06 }, uBt: { value: V3(1, 1, 1) }, uBs: { value: V3(1, 1, 1) }, uSo: { value: [V4(), V4(), V4(), V4()] }, uNen: { value: 0 }, uVach: { value: V2() }, uMan: { value: 0 }, uVien: { value: 0 } };
+  const cuoi = mk(U, `uniform sampler2D tS,tB,tT;uniform vec2 uPx;uniform float uAs,uT,uBl,uXoa,uTr,uQua,uSac,uToi,uDau,uHat,uVi,uBao,uTp,uNen,uMan,uVien;uniform vec2 uVach;uniform vec3 uBt,uBs;uniform vec4 uSo[4];
     float hs(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
     void main(){ vec2 uv=vU; for(int i=0;i<4;i++){vec4 s=uSo[i];if(s.w>.001){vec2 d=(uv-s.xy)*vec2(uAs,1.);float l=length(d)+1e-4,b=.05+s.z*.16,w=smoothstep(b,0.,abs(l-s.z));uv-=d/l*w*s.w/vec2(uAs,1.);}}
-      vec2 c=uv-.5; float r2=dot(c,c); vec4 s0=texture2D(tS,uv); vec3 col=s0.rgb;
-      if(uXoa>.01){ float k=clamp(abs(s0.a-uTr)/max(s0.a,.5)*1.5-.12,0.,1.)*uXoa; vec3 a=col;float w=1.; if(k>.02){ for(int i=1;i<22;i++){float f=float(i),q=sqrt(f/22.)*11.*k,t=f*2.39996+hs(gl_FragCoord.xy)*.8;vec4 s=texture2D(tS,uv+vec2(cos(t),sin(t))*q*uPx);float ks=clamp(abs(s.a-uTr)/max(s.a,.5)*1.5-.12,0.,1.),m=s.a>s0.a-.4?1.:smoothstep(0.,.5,ks);m*=1.+min(dot(s.rgb,vec3(.33)),2.)*.9;a+=s.rgb*m;w+=m;} col=a/w; } }
+      vec2 c=uv-.5; float r2=dot(c,c); vec4 s0=texture2D(tS,uv); vec3 col=s0.rgb,dm=vec3(1.); float mo=0.;      // dm: phần đã làm tối, mo: độ mờ; tách màu ở rìa phải theo đúng hai thứ này
+      if(uXoa>.01){ float k=clamp(abs(s0.a-uTr)/max(s0.a,.5)*1.5-.12,0.,1.)*uXoa; mo=min(1.,k*3.); vec3 a=col;float w=1.; if(k>.02){ for(int i=1;i<22;i++){float f=float(i),q=sqrt(f/22.)*11.*k,t=f*2.39996+hs(gl_FragCoord.xy)*.8;vec4 s=texture2D(tS,uv+vec2(cos(t),sin(t))*q*uPx);float ks=clamp(abs(s.a-uTr)/max(s.a,.5)*1.5-.12,0.,1.),m=s.a>s0.a-.4?1.:smoothstep(0.,.5,ks);m*=1.+min(dot(s.rgb,vec3(.33)),2.)*.9;a+=s.rgb*m;w+=m;} col=a/w; } }
+      // cảnh tự chạy: viền nét quanh vật ở gần, nền xa tối bớt để nhân vật nổi rõ
+      float xa=smoothstep(uTr*1.35,uTr*2.4,s0.a); if(uVien>.01){float q=1.35;float g=min(min(texture2D(tS,uv+vec2(q,0.)*uPx).a,texture2D(tS,uv-vec2(q,0.)*uPx).a),min(texture2D(tS,uv+vec2(0.,q)*uPx).a,texture2D(tS,uv-vec2(0.,q)*uPx).a));float net=smoothstep(.10,.30,(s0.a-g)/max(g,.1))*smoothstep(uTr*1.8,uTr*1.2,g)*uVien;dm*=1.-net*(1.-smoothstep(.6,1.4,max(col.r,max(col.g,col.b))));}
+      if(uNen>.01)dm*=mix(vec3(1.),vec3(.34,.38,.50),uNen*xa); col*=dm;
       if(uQua>.002){ vec3 a=col;float j=hs(gl_FragCoord.xy+uT); for(int i=1;i<9;i++)a+=texture2D(tS,uv-c*uQua*(float(i)+j-.5)/8.).rgb; col=mix(col,a/9.,smoothstep(.02,.16,r2)); }
-      float ca=uSac*r2; if(ca>.0004){col.r=mix(col.r,texture2D(tS,uv-c*ca).r,.85);col.b=mix(col.b,texture2D(tS,uv+c*ca).b,.85);}
+      float ca=uSac*r2; if(ca>.0002){float w=.85*smoothstep(.0002,.0012,ca)*(1.-mo);col.r=mix(col.r,texture2D(tS,uv-c*ca).r*dm.r,w);col.b=mix(col.b,texture2D(tS,uv+c*ca).b*dm.b,w);}
       vec3 bl=texture2D(tB,uv).rgb; if(uToi>.001){float y=dot(col,vec3(.3,.59,.11));vec3 n=mix(vec3(y),col,.35)*vec3(.20,.24,.42);col=mix(col,mix(n,col*1.05,smoothstep(.62,1.1,max(col.r,max(col.g,col.b)))),uToi);}
       col+=bl*uBl+texture2D(tT,uv).rgb*(1.-uToi*.7);
       float m=max(col.r,max(col.g,col.b)); if(m>.78){float n=.78+.22*(1.-exp(-(m-.78)/.42));col*=n/m;col=mix(col,vec3(n),smoothstep(1.2,5.,m)*.75);}
       float y=dot(col,vec3(.299,.587,.114)); col=mix(vec3(y),col,uBao); col*=mix(uBt,uBs,smoothstep(.05,.75,y)); col=clamp(col,0.,1.); col=mix(col,col*col*(3.-2.*col),uTp-1.);
-      float v=smoothstep(.18,.95,length(c*vec2(1.,.92))*1.28); col*=1.-uVi*v; if(uDau>.001){float e=smoothstep(.26,.78,length(c*vec2(1.05,1.))*1.15);col=mix(col,vec3(.62,.03,.06)*(.4+y),e*uDau);}
+      float v=smoothstep(.18,.95,length(c*vec2(1.,.92))*1.28); col*=1.-uVi*v;
+      if(uVach.x>.01){float n,e;if(uVach.y<.5){float a=atan(c.y,c.x*uAs)*28.;n=hs(vec2(floor(a),floor(uT*22.)));e=smoothstep(.30,.62,length(c*vec2(1.1,1.)))*smoothstep(.5,.1,abs(fract(a)-.5));}else{float a=uv.y*64.,i=floor(a);n=hs(vec2(i,3.));float l=fract(uv.x*.55+uT*(2.2+1.6*hs(vec2(i,9.)))+hs(vec2(i,5.)));e=smoothstep(.16,.44,abs(c.y+.02))*smoothstep(.5,.1,abs(fract(a)-.5))*smoothstep(0.,.35,l)*smoothstep(.55,.35,l);n=n*.5+.5*step(.55,n);}col+=vec3(.80,.94,1.)*step(.72,n)*e*uVach.x*.42*mix(.12,1.,xa);}
+      if(uMan>.5){vec2 q=c*vec2(uAs,1.);float an=atan(q.y,q.x)*19.,l=smoothstep(.70,.86,hs(vec2(floor(an),3.)))*smoothstep(.5,.1,abs(fract(an)-.5))*smoothstep(.22,.62,length(q));vec3 to=vec3(.015,.02,.05),sg=vec3(1.,.98,.92);col=mix(mix(to,sg,smoothstep(.66,.74,y)),mix(sg*.90,to,l*.9),xa);}
+      if(uDau>.001){float e=smoothstep(.26,.78,length(c*vec2(1.05,1.))*1.15);col=mix(col,vec3(.62,.03,.06)*(.4+y),e*uDau);}
       col+=(hs(gl_FragCoord.xy+fract(uT)*91.7)-.5)*(uHat+1./255.); gl_FragColor=vec4(col,1.); }`);
   const den = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); den.needsUpdate = true;
 

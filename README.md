@@ -6,7 +6,7 @@ A 3D action game that runs in the browser. You play Ink Lotus, a black cat spiri
 
 ## Modes
 
-- **Auto-run**: the cat moves by itself. Hit J, K, L as each ring closes.
+- **Auto-run**: a choreographed duel. The cat moves by itself; hit J, K, L as each ring closes.
 - **Free roam**: run, jump, dodge and claw anywhere on the lake.
 
 English by default, with Vietnamese in the menu. Works with keyboard, mouse, touch or gamepad.
@@ -21,6 +21,17 @@ English by default, with Vietnamese in the menu. Works with keyboard, mouse, tou
 | Ultimate, when the gauge is full | U / R | RT |
 | Turn the camera | Q / E | Right stick |
 | Pause | Esc / P | Start |
+
+## Auto-run
+
+The fight is a chain of staged exchanges, six per boss, plus a scene for each new phase and a finale. Each beat asks for one button. Hit it and the combo plays out; miss it and the boss lands its own move.
+
+Camera rules that keep it readable:
+
+- The cat is always on the left and the boss on the right.
+- No camera cut while a ring is closing. Cuts land on impacts.
+- Time slows down for the ring and the health bars fade for the big hits.
+- On an upright phone the camera swings behind the cat so both fighters stay in view.
 
 ## Fighting (free roam)
 
@@ -42,6 +53,8 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 
 - `game.js`: menu, HUD, sound, input
 - `sim.js`, `tudo.js`, `nangcap.js`: fight and upgrade rules, no DOM
+- `kich.js`: auto-run script: exchanges, beats, timing and damage, no DOM
+- `dienanh.js`: auto-run staging: poses, camera and effects for every beat
 - `canh3d.js`: real-time 3D scene, bosses, effects and camera
 - `canhvat.js`: scenery and weather
 - `hau3d.js`: post-processing (bloom, moon rays, depth of field, colour)
@@ -53,7 +66,7 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 
 ## Tiếng Việt
 
-Game hành động 3D chạy trên trình duyệt. Bạn điều khiển mèo Mặc Liên đấu cua đá Giáp Uyên và rồng đèn lồng Đăng Long. Có hai chế độ: **Tự chạy** (bấm J, K, L theo nhịp) và **Tự do** (tự di chuyển). Đổi ngôn ngữ ngay ở menu.
+Game hành động 3D chạy trên trình duyệt. Bạn điều khiển mèo Mặc Liên đấu cua đá Giáp Uyên và rồng đèn lồng Đăng Long. Có hai chế độ: **Tự chạy** (trận đấu dàn dựng như phim, bấm J, K, L theo nhịp) và **Tự do** (tự di chuyển). Đổi ngôn ngữ ngay ở menu.
 
 - **Phản đòn**: cào đúng lúc đòn của boss chạm tới.
 - **Trảm nguyệt**: né sát giờ rồi cào ngay.
