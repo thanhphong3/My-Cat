@@ -26,12 +26,14 @@ English by default, with Vietnamese in the menu. Works with keyboard, mouse, tou
 
 The fight is a chain of staged exchanges, six per boss, plus a scene for each new phase and a finale. Each beat asks for one button. Hit it and the combo plays out; miss it and the boss lands its own move.
 
-Camera rules that keep it readable:
+The camera is a real one inside the 3D scene, not a side view:
 
-- The cat is always on the left and the boss on the right.
-- No camera cut while a ring is closing. Cuts land on impacts.
-- Time slows down for the ring and the health bars fade for the big hits.
-- On an upright phone the camera swings behind the cat so both fighters stay in view.
+- Low, wide shots over the cat's shoulder, so the boss towers over it.
+- It orbits the pair during combos and slow motion, chases launches into the sky and drops with every slam.
+- It swoops from one shot to the next. Hard cuts only land on impacts, never while a ring is closing.
+- Heavy hits kick the camera, and only the scenery blurs with speed. The fighters stay sharp.
+- Both fighters stay in view while a ring is closing, on a wide screen or an upright phone.
+- With reduced motion on, the blur is off and the kicks are much smaller.
 
 ## Fighting (free roam)
 
