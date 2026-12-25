@@ -42,7 +42,8 @@
     constructor(hat, mo = 0) { this.hat = hat >>> 0; this.mo = mo; this.tang = 1; this.phuc = {}; this.xong = 0; this.dau = rng(tron(this.hat, "dau"))() < .5 ? 0 : 1; }
     /** ảnh chụp tầng hiện tại để đưa cho Arena */
     get tran() { return { tang: this.tang, trum: this.trum, so: this.so, nguyen: this.nguyen, phuc: { ...this.phuc }, so_: (id, n) => theo(id).so[n - 1] }; }
-    get quai() { return (this.tang + this.dau) % 2 ? "cua" : "rong"; }
+    /** Nguyệt Ảnh làm trùm ở tầng 5, 15, 25… và từ tầng 8 thì cứ năm tầng lại ghé một lần; các tầng khác là cua và rồng luân phiên */
+    get quai() { const f = this.tang; return f % 10 === 5 || (f > 5 && f % 5 === 3) ? "anh" : (f + this.dau) % 2 ? "cua" : "rong"; }
     /** cứ năm tầng gặp một trùm: to máu hơn, có hồi kết dàn cảnh, thưởng gấp đôi */
     get trum() { return this.tang % 5 === 0; }
     get nguyen() {

@@ -4,6 +4,7 @@
   const tuDo = r => r.thang && !r.tu, DS = [
     { id: "cua", ten: "Đáy hồ yên giấc", ta: "Thắng Giáp Uyên", sao: 60, dat: r => r.thang && (r.quai === "cua" || r.lien) },
     { id: "rong", ten: "Thắp lại đèn lồng", ta: "Thắng Đăng Long", sao: 60, dat: r => r.thang && r.quai === "rong" },
+    { id: "anh", ten: "Làm hoà với bóng", ta: "Thắng Nguyệt Ảnh", sao: 80, dat: r => r.thang && r.quai === "anh" },
     { id: "tu", ten: "Vai chính đêm nay", ta: "Thắng một trận Tự chạy", sao: 60, dat: r => r.thang && r.tu },
     { id: "lien", ten: "Một đêm hai trận", ta: "Thắng Liên chiến", sao: 200, dat: r => r.thang && r.lien },
     { id: "kho", ten: "Gan mèo", ta: "Thắng ở độ khó Khó", sao: 150, dat: r => r.thang && r.muc === "kho" },
@@ -14,6 +15,8 @@
     { id: "ne", ten: "Nhẹ như sương", ta: "Né chuẩn 6 lần trong một trận Tự do", sao: 100, dat: r => tuDo(r) && r.dem.nechuan >= 6 },
     { id: "chuoi", ten: "Vuốt không nghỉ", ta: "Liên hoàn 50 đòn trong một trận Tự do", sao: 120, dat: r => tuDo(r) && r.best >= 50 },
     { id: "den", ten: "Đèn này của bạn", ta: "Đánh trả 4 đèn lửa trong một trận Tự do", sao: 80, dat: r => tuDo(r) && r.dem.phan >= 4 },
+    { id: "luoi", ten: "Bóng bàn dưới trăng", ta: "Cào qua cào lại một lưỡi trăng 3 lượt rồi thắng", sao: 100, dat: r => !!r.dem && (r.dem.tra || 0) >= 3 },
+    { id: "thu", ten: "Phá vầng trăng đỏ", ta: "Phá thế thủ của Nguyệt Ảnh 2 lần trong một trận", sao: 80, dat: r => !!r.dem && (r.dem.thu || 0) >= 2 },
     { id: "nhanh", ten: "Nhanh hơn trăng lặn", ta: "Thắng trận Tự do dưới 90 giây", sao: 150, dat: r => tuDo(r) && !r.lien && r.t < 90 },
     { id: "mai", ten: "Mài vuốt", ta: "Nâng một kỹ năng lên tối đa", sao: 100, dat: r => Object.values(r.cap || {}).some(v => v >= 3) },
     { id: "sss", ten: "Sen thần giáng thế", ta: "Đạt phong độ SSS trong trận Tự do", sao: 120, dat: r => !!r.dem && !r.tu && r.dem.pd >= 6 },
