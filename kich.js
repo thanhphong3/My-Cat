@@ -32,7 +32,7 @@
   const KETHOI = { id: "ket", nhip: [nhip("hold", "K", "", 2.8, 0, .7, [], { lai: true, tru: 8, truot: 1.5 }), nhip("mash", "L", "", .9, 0, 1.0, [[.1, 1, 2]], { lai: true, tru: 10, truot: 1.5 }), J("KẾT LIỄU!", .7, 1.1, 5.4, [[.3, 1, 2], [2.0, 1, 2]], { lai: true, tru: 8, truot: 1.4 })] };
   const DIEM = { perfect: [1000, 1.12], great: [700, 1], good: [400, .86] }, CHU = { perfect: "HOÀN HẢO!", great: "TUYỆT!", good: "ĐƯỢC!" };
 
-  /** Tên biến Q, key, mode, lead, age, wait, u, pos, push, held, taps0 trùng với Sim và Ket để dùng chung phần vẽ nút. */
+  /** Tên biến Q, key, mode, lead, age, wait, u, pos, push, held, taps0 trùng với Sim để dùng chung phần vẽ nút. */
   class Kich {
     constructor(A) { this.A = A; this.L = A.QL; this.count = { perfect: 0, great: 0, good: 0, miss: 0 }; this.streak = 0; this.n = 0; this.hoi = null; this.j = 0; this.gd = "nghi"; this.t = 0; this.T = 0; this.nhanh = 1; this.dung = 0; this.da = []; this.truoc = ""; this.ma = 0; this.thuc = false; this.tong = 0; this.clear(); }
     clear() { this.age = 0; this.wait = 0; this.held = false; this.push = false; this.u = 0; this.pos = .5; this.taps0 = 0; this.lead = 1; this.k = null; }
@@ -76,7 +76,7 @@
       A.chuoi++; A.chuoiT = 9; A.best = Math.max(A.best, A.chuoi); A.dem.don++; this.dung = [0, .07, .12][nang]; A.emit("don", { nang, n: A.chuoi, tong: this.tong });
     }
     dau() {
-      const A = this.A, m = A.m, q = this.nh; if (!q.tru) return; const v = Math.round(q.tru * A.L.dmg); m.hp = Math.max(0, m.hp - v); A.dem.bidanh++; A.chuoi = 0; this.tong = 0; this.dung = .08; A.themNo(4); A.emit("dau", { dmg: v, src: this.hoi.id }); if (m.hp <= 0) { A.mode = "over"; A.mt = 0; A.emit("over"); }
+      const A = this.A, m = A.m, q = this.nh; if (!q.tru) return; const v = Math.round(q.tru * A.L.dmg); m.hp = Math.max(A.tdo ? 1 : 0, m.hp - v); if (!A.tdo) A.dem.bidanh++; A.chuoi = 0; this.tong = 0; this.dung = .08; A.themNo(4); A.emit("dau", { dmg: v, src: this.hoi.id }); if (m.hp <= 0) { A.mode = "over"; A.mt = 0; A.emit("over"); }
     }
 
     step(dt) {
@@ -102,7 +102,7 @@
     }
     /** mèo đứng dậy sau khi thua */
     dong() { this.clear(); this.gd = "nghi"; this.nhanh = 1; this.dung = 0; this.muonNo = false; this.tong = 0; if (this.hoi && this.hoi.id === "ket") this.da = []; }
-    get rank() { const c = this.count, n = c.perfect + c.great + c.good; if (this.A.dem.hoisinh) return "C"; return c.miss === 0 && c.perfect >= .6 * n ? "S" : c.miss <= 2 ? "A" : c.miss <= 5 ? "B" : "C"; }
+    get rank() { const c = this.count, n = c.perfect + c.great + c.good; const x = c.miss / this.A.he; if (this.A.dem.hoisinh) return "C"; return x === 0 && c.perfect >= .6 * n ? "S" : x <= 2 ? "A" : x <= 5 ? "B" : "C"; }
   }
   const api = { Kich, HOI, PHA, KETHOI, VAO }; if (typeof module !== "undefined") module.exports = api; else root.HKich = api;
 })(typeof self !== "undefined" ? self : this);
