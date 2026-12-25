@@ -74,10 +74,28 @@
     ],
   };
   const PHA = [null, null, { id: "pha2", nhip: [{ vao: 4.4 }] }, { id: "pha3", nhip: [{ vao: 3.6 }, nhip("hold", "K", "THỨC TỈNH", .9, 0, 2.6, [], { tru: 0, tiep: true, truot: 1.4 })] }];
-  // hồi kết: tụ lực, đấu chưởng, nhát cuối; trượt thì làm lại nhịp đó
-  const KETHOI = { id: "ket", nhip: [nhip("hold", "K", "", 2.8, 0, .7, [], { lai: true, tru: 8, truot: 1.5 }), nhip("mash", "L", "", .9, 0, 1.0, [[.1, 1, 2]], { lai: true, tru: 10, truot: 1.5 }), J("KẾT LIỄU!", .7, 1.1, 5.4, [[.3, 1, 2], [2.0, 1, 2]], { lai: true, tru: 8, truot: 1.4 })] };
-  // sáu đối thủ sau: nhát cuối là cả một màn riêng của từng con, dài hơn: ba đòn dồn, một đòn quyết định, một khoảng lặng rồi mới nổ
-  const KETHOI6 = { id: "ket", nhip: [KETHOI.nhip[0], KETHOI.nhip[1], { ...KETHOI.nhip[2], T: 9.2, don: [[.3, 1, 2], [.95, 1, 1], [1.4, 1, 1], [1.85, 1, 1], [2.6, 1, 2], [4.7, 1, 2]] }] }, ketCua = quai => quai === "cua" || quai === "rong" ? KETHOI : KETHOI6;
+  /* hồi kết: mỗi đối thủ một kiểu dứt điểm và một chuỗi nút riêng; trượt thì làm lại đúng nhịp đó. Phần nhìn của Giáp Uyên ở dienanh.js, bảy con còn lại ở dienket.js.
+     Nhịp cuối kéo dài hơn tám giây: đòn quyết định, chuyện xảy ra với boss, rồi cảnh khép lại. */
+  const CK = (key, label, vao, lead, T, don = [], o = {}) => nhip("tap", key, label, vao, lead, T, don, { lai: true, tru: 8, truot: 1.4, ...o }), TICH = (vao, T, don = []) => nhip("hold", "K", "", vao, 0, T, don, { lai: true, tru: 8, truot: 1.5 }), DON = (key, day, vao, T, don) => nhip("mash", key, "", vao, 0, T, don, { lai: true, tru: 10, truot: 1.5, day }), CHAM = { cham: [[0, .14, .5]] };
+  const KET = {
+    // đấu chưởng tay đôi
+    cua: [TICH(2.8, .7), { ...DON("L", "ĐẨY LÙI!", .9, 1.0, [[.1, 1, 2]]), tia: true }, CK("J", "KẾT LIỄU!", .7, 1.1, 5.4, [[.3, 1, 2], [2.0, 1, 2]])],
+    // cưỡi rồng: nhảy lên lưng, bám cho chắc, cào dọc sống lưng, nện đầu xuống hồ
+    rong: [CK("L", "NHẢY LÊN LƯNG!", 2.6, 1.0, 1.3), DON("J", "BÁM CHẮC!", .9, .8, [[.1, 1, 1]]), CK("J", "CÀO DỌC LƯNG!", .7, .9, 2.3, [...mua(.25, 7, .2, .4), [1.9, 2, 2]]), CK("K", "NỆN XUỐNG!", .9, 1.0, 8.4, [[.3, 2, 2], [1.25, 3, 2], [3.3, 1, 2]], CHAM)],
+    // đấu tay đôi: gạt, lách, gạt, rồi đúng một nhát trong im lặng
+    anh: [CK("J", "GẠT!", 2.0, .85, .75, [[.04, 1, 1]]), CK("L", "LÁCH!", .25, .75, .75), CK("J", "GẠT!", .25, .75, .95, [[.04, 1, 2]]), CK("J", "NHẤT TRẢM!", 2.0, 1.5, 8.4, [[.16, 3, 2], [2.7, 1, 2]])],
+    // ném sen vào miệng cho phồng lên, đấm bụng, đá bay như quả bóng xì hơi
+    coc: [TICH(2.4, .5), CK("K", "NÉM VÀO MIỆNG!", .5, .9, 1.7, [[.55, 1, 1], [1.1, 1, 1]]), DON("J", "PHỒNG NỮA!", .7, .8, [[.1, 2, 2]]), CK("J", "ĐÁ BAY!", .8, 1.0, 8.4, [[.12, 3, 2], [3.3, 1, 2]], CHAM)],
+    // rượt trên mặt nước, đá hất lên trời, bật qua hai cột cổng, sút qua Vũ Môn
+    ly: [CK("L", "NHẢY!", 2.4, 1.0, 1.1, [], { cham: [[.1, .5, .5]] }), CK("J", "ĐÁ HẤT!", .5, .9, 1.3, [[.1, 2, 2]]), CK("L", "BẬT CỘT!", .5, .9, 1.3), CK("J", "SÚT!", .5, 1.0, 8.4, [[.16, 3, 2], [.75, 2, 2], [2.9, 1, 2]], CHAM)],
+    // đấu trống: năm tiếng theo đúng một nhịp, rồi một tiếng thật to
+    roi: [CK("J", "TÙNG!", 2.2, .85, .42, [[.03, 1, 1]]), ...[["L", "CẮC!"], ["J", "TÙNG!"], ["L", "CẮC!"], ["J", "TÙNG!"]].map(([k, c]) => CK(k, c, .12, .64, .42, [[.03, 1, 1]])), CK("K", "HỒI TRỐNG CUỐI!", .4, 1.0, 8.4, [[.3, 3, 2], [3.5, 1, 2]], { cham: [[0, .26, .5]] })],
+    // cướp gươm: nhảy lên lưỡi gươm đang bay, bắt lấy, dồn sáng, chém đôi mặt hồ
+    rua: [CK("L", "NHẢY LÊN GƯƠM!", 2.4, 1.0, 1.5, [], { cham: [[.05, .4, .5]] }), CK("J", "BẮT GƯƠM!", .3, .9, 1.2, [[.1, 1, 1]]), TICH(.8, .6), CK("J", "CHÉM ĐÔI MẶT HỒ!", .7, 1.0, 8.6, [[.34, 4, 2], [3.6, 1, 2]], { cham: [[0, .3, .5]] })],
+    // đạp đèn lồng mà lên, cuốn thành lốc, rồi khoan từ mặt trăng xuống
+    buom: [CK("L", "BẬT LÊN!", 2.3, 1.0, .9), CK("J", "ĐẠP ĐÈN!", .2, .8, .9, [[.45, 1, 1]]), CK("J", "ĐẠP ĐÈN!", .15, .75, .9, [[.45, 1, 1]]), DON("L", "CUỐN LÊN!", .7, .8, [[.1, 2, 2]]), CK("K", "XUYÊN TÂM!", .8, 1.0, 8.4, [[.3, 3, 2], [2.6, 1, 2]], CHAM)],
+  };
+  const KETHOI = Object.fromEntries(Object.entries(KET).map(([q, n]) => [q, { id: "ket", nhip: n }])), ketCua = quai => KETHOI[quai], NANG = n => n.don.reduce((x, d) => x + d[1], 0);
   const DIEM = { perfect: [1000, 1.12], great: [700, 1], good: [400, .86] }, CHU = { perfect: "HOÀN HẢO!", great: "TUYỆT!", good: "ĐƯỢC!" };
 
   /** Tên biến Q, key, mode, lead, age, wait, u, pos, push, held, taps0 trùng với Sim để dùng chung phần vẽ nút. */
@@ -85,6 +103,8 @@
     constructor(A) { this.A = A; this.L = A.QL; this.count = { perfect: 0, great: 0, good: 0, miss: 0 }; this.streak = 0; this.n = 0; this.hoi = null; this.j = 0; this.gd = "nghi"; this.t = 0; this.T = 0; this.nhanh = 1; this.dung = 0; this.da = []; this.truoc = ""; this.ma = 0; this.thuc = false; this.tong = 0; this.clear(); }
     clear() { this.age = 0; this.wait = 0; this.held = false; this.push = false; this.u = 0; this.pos = .5; this.taps0 = 0; this.lead = 1; this.k = null; }
     get nh() { return this.hoi && this.hoi.nhip[this.j]; } get mode() { return this.gd === "qte" ? "qte" : "dien"; } get Q() { return this.gd === "qte" ? this.nh : null; } get key() { return this.gd === "qte" ? this.k : null; }
+    /** đang ở nhịp cuối của hồi kết */
+    get cuoi() { return !!this.hoi && this.hoi.id === "ket" && this.j === this.hoi.nhip.length - 1; }
     get toBeat() { return this.wait > 0 ? -this.wait : this.lead - this.age; }
     /** vòng tròn đã khép bao nhiêu phần */
     get a() { return this.gd !== "qte" ? 1 : this.nh.type === "tap" ? clamp(this.age / this.lead) : this.nh.type === "hold" ? this.u : clamp(this.pos); }
@@ -119,7 +139,7 @@
     /** một cú đánh trúng boss */
     danh([, w, nang]) {
       const A = this.A, b = A.b, h = this.hoi, q = this.nh, san = b.max * (b.pha < 3 ? MOC[b.pha] - .03 : KIET);      // không cho máu tụt quá một giai đoạn
-      if (h.id === "ket") b.hp = this.j === 1 ? b.max * .1 : this.t >= q.don[q.don.length - 1][0] ? 0 : b.max * .06;
+      if (h.id === "ket") { const S = h.nhip.reduce((x, n) => x + NANG(n), 0), da = h.nhip.slice(0, this.j).reduce((x, n) => x + NANG(n), 0) + q.don.reduce((x, d) => x + (d[0] <= this.t ? d[1] : 0), 0); b.hp = this.cuoi && this.t >= q.don[q.don.length - 1][0] ? 0 : b.max * KIET * Math.max(.08, 1 - da / S); }
       else { const S = h.nhip.reduce((s, n) => s + n.don.reduce((x, d) => x + d[1], 0), 0), dm = Math.round(A.mauGoc * h.mau * w / S * DIEM[this.grade][1] * (1 + (q.key === "K" ? .1 * A.nc.chuong : .06 * A.nc.vuot)) * (this.thuc ? 1.06 : 1)); b.hp = Math.max(san, b.hp - dm); this.tong += dm; A.score += dm * 4; }
       A.chuoi++; A.chuoiT = 9; A.best = Math.max(A.best, A.chuoi); A.dem.don++; this.dung = [0, .07, .12][nang]; A.emit("don", { nang, n: A.chuoi, tong: this.tong });
     }
@@ -152,5 +172,5 @@
     dong() { this.clear(); this.gd = "nghi"; this.nhanh = 1; this.dung = 0; this.muonNo = false; this.tong = 0; if (this.hoi && this.hoi.id === "ket") this.da = []; }
     get rank() { const c = this.count, n = c.perfect + c.great + c.good; const x = c.miss / this.A.he; if (this.A.dem.hoisinh) return "C"; return x === 0 && c.perfect >= .6 * n ? "S" : x <= 2 ? "A" : x <= 5 ? "B" : "C"; }
   }
-  const api = { Kich, HOI, PHA, KETHOI, KETHOI6, ketCua, VAO }; if (typeof module !== "undefined") module.exports = api; else root.HKich = api;
+  const api = { Kich, HOI, PHA, KETHOI, ketCua, VAO }; if (typeof module !== "undefined") module.exports = api; else root.HKich = api;
 })(typeof self !== "undefined" ? self : this);

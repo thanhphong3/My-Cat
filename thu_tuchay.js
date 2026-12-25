@@ -1,5 +1,5 @@
 // node thu_tuchay.js [số trận] [đối thủ] : người chơi giả lập bấm nhịp trong chế độ tự chạy (kịch bản điện ảnh) với cả tám đối thủ (hoặc chỉ một, để chạy song song)
-const T = require("./tudo.js"), { HOI } = require("./kich.js"), { LEVELS } = require("./sim.js"); let seed = 7; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647, N = () => Math.sqrt(-2 * Math.log(R() + 1e-9)) * Math.cos(6.283 * R());
+const T = require("./tudo.js"), { HOI, ketCua } = require("./kich.js"), { LEVELS } = require("./sim.js"); let seed = 7; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647, N = () => Math.sqrt(-2 * Math.log(R() + 1e-9)) * Math.cos(6.283 * R());
 function play(quai, lv, bot, revive = true) {
   const log = {}, dem = (k, n = 1) => log[k] = (log[k] || 0) + n, A = new T.Arena(quai, lv, LEVELS[lv], (n, d) => dem(n === "hoi" ? "h_" + d : n), R, true), dt = 1 / 60; let capU = 0, cap = {}; let t = 0, bad = 0, st = {}, last = null, im = 0, imMax = 0, ended = "", hp = A.b.hp;
   while (t < 500) {
@@ -21,7 +21,18 @@ for (const quai of CHI ? [CHI] : Object.keys(HOI)) {
     }
     ok(play(quai, lv, null, false).ended === "thua", "khong bam gi ma khong thua " + quai + lv);
   }
-  for (const k of ["don", "tuhit", "tumiss", "dau", "pha", "thuctinh", "tuyet", "tuyetxong", "over", "win", "tap", "danger", ...HOI[quai].map(h => "h_" + h.id), "h_pha2", "h_pha3", "h_ket"]) ok(all[k] > 0, quai + " chua thay " + k);
+  for (const k of ["don", "tuhit", "tumiss", "dau", "pha", "thuctinh", "tuyet", "tuyetxong", "over", "win", ...(ketCua(quai).nhip.some(n => n.type === "mash") ? ["tap", "danger"] : []), ...HOI[quai].map(h => "h_" + h.id), "h_pha2", "h_pha3", "h_ket"]) ok(all[k] > 0, quai + " chua thay " + k);
+}
+{ // hồi kết: mỗi đối thủ một chuỗi nút riêng, máu chỉ giảm và chỉ cạn ở đòn sau cùng, trượt thì làm lại đúng nhịp đó
+  const Q = Object.keys(HOI), chuoi = Q.map(q => ketCua(q).nhip.map(n => n.type + n.key).join(" ")); ok(new Set(chuoi).size === Q.length, "hai doi thu trung chuoi ket: " + chuoi.join(" | "));
+  for (const quai of Q) {
+    const A = new T.Arena(quai, "thuong", LEVELS.thuong, () => {}, R, true), k = A.tu, dt = 1 / 60; while (A.mode === "vao") A.step(dt); A.m.hp = A.m.max; A.b.pha = 3; A.b.hp = A.b.max * .2; k.dat("ket", 0); let hp = A.b.hp, t = 0, truot = -1, lai = true, som = false, tang = false, L = 0;
+    while (A.mode !== "win" && t < 90) {
+      const q = k.Q, j = k.j, cu = k.gd; if (q) { if (truot < j) { truot = j; k.miss("thu"); L++; } else if (q.type === "tap") { if (k.toBeat <= .02) A.press(k.key); } else if (q.type === "hold") A.press("K"); else if (Math.floor(t * 60) % 6 === 0) A.press(k.key); }
+      A.m.hp = A.m.max; A.step(dt); t += dt; if (cu === "truot" && k.gd === "mo" && k.j !== j) lai = false; if (A.b.hp > hp + .01) tang = true; if (A.b.hp <= 0 && A.mode !== "win" && !(k.cuoi && k.t >= k.nh.don[k.nh.don.length - 1][0] - .02)) som = true; hp = A.b.hp;
+    }
+    ok(A.mode === "win" && A.b.hp <= 0, "hoi ket khong xong " + quai + " t " + t.toFixed(1)); ok(L === ketCua(quai).nhip.length, "chua thu truot du nhip " + quai + " " + L); ok(lai, "truot ma khong lam lai dung nhip " + quai); ok(!tang, "mau tang trong hoi ket " + quai); ok(!som, "mau can truoc don cuoi " + quai);
+  }
 }
 { // bấm trong lúc mở màn thì bỏ qua đoạn mở màn
   const A = new T.Arena("cua", "thuong", LEVELS.thuong, () => {}, R, true); for (let i = 0; i < 70; i++) A.step(1 / 60); A.press("J"); for (let i = 0; i < 60; i++) A.step(1 / 60); ok(A.mode === "danh", "bam de bo qua mo man"); }

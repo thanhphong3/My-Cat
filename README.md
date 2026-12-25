@@ -43,7 +43,20 @@ The camera is a real one inside the 3D scene, not a side view:
 
 The camera sits low behind one shoulder and leaves room on the side you run to. It moves in while you charge or land a close dodge, lifts when the lake fills with danger, and cuts briefly to a closer angle on parries, staggers and phase changes. The cat stays in frame except during the short phase-change shot, and you cannot be hit while that plays.
 
-When the boss is down to its last fifth of health, the fight ends in the same staged finale as auto-run: hold, mash, strike. Moonshade and each lake spirit have a finale of their own: three blows that turn their own trick against them, a quiet beat, a lotus blast, then the two of them sitting side by side on the calm lake.
+When the boss is down to its last fifth of health, the fight ends in the same staged finale as auto-run. Every boss is finished in its own way, with its own run of buttons:
+
+| Boss | How the cat finishes it |
+|---|---|
+| Abyss Shell | Charge up, win a beam struggle, strike |
+| Lantern Dragon | Jump on its back, hang on, rake down the spine, slam its head into the lake |
+| Moonshade | Parry, slip, parry, then one single cut in silence |
+| Thunder Toad | Feed it a lotus bomb, punch the swollen belly, punt it like a leaking balloon |
+| Goldscale | Race it across the water, kick it up, wall-jump the gate, shoot it through |
+| Teu the Puppet | Five drumbeats in rhythm, then one huge drumroll that launches him |
+| Swordkeeper | Ride its flying sword, grab it, raise a blade of light and split the lake |
+| Duskwing | Climb by kicking lanterns, spin up a whirlwind, drill down from the moon |
+
+Miss a beat in the finale and only that beat repeats. Afterwards Abyss Shell sinks into the lake, and every other boss calms down and makes peace with the cat.
 
 - **Parry**: claw just as a claw slam, sweep or dragon charge lands. You take no damage and the boss staggers sooner.
 - **Moon slash**: dodge at the last moment, then claw straight away.
@@ -119,6 +132,7 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 - `kich.js`: auto-run script: exchanges, beats, timing and damage, no DOM
 - `dienanh.js`: auto-run staging: poses, camera and effects for every beat, also used by the free roam finale
 - `dienhoi.js`: the same staging for Moonshade and the five lake spirits
+- `dienket.js`: a separate finale for every boss except Abyss Shell, whose finale is in `dienanh.js`
 - `canh3d.js`: real-time 3D scene, bosses, effects and camera
 - `phep3d.js`: blessing effects, style aura, knockout scene and blessing screen in 3D
 - `anh3d.js`: Moonshade's poses, clones, effects and camera shots
@@ -138,7 +152,7 @@ Game hành động 3D chạy trên trình duyệt. Bạn điều khiển mèo M�
 
 Cả hai chế độ đều có đủ tám đối thủ và **Liên chiến** (đánh Giáp Uyên rồi Đăng Long liền nhau, mang theo máu, nộ và điểm). Riêng Tự do có thêm Đêm Vô Tận.
 
-Trận nào cũng khép lại bằng một hồi kết dàn dựng. Nguyệt Ảnh và năm đối thủ hội hồ sen có hồi kết riêng: ba đòn lấy chính tuyệt kỹ của chúng đánh lại, một nhịp lặng, đoá sen nổ tung, rồi hai bên ngồi cạnh nhau trên mặt hồ yên. Ở Đêm Vô Tận, chỉ tầng trùm mới có hồi kết; các tầng khác hạ gục nhanh để giữ nhịp.
+Trận nào cũng khép lại bằng một hồi kết dàn dựng. Mỗi đối thủ bị dứt điểm một kiểu, với chuỗi nút riêng: Giáp Uyên đấu chưởng; Đăng Long bị cưỡi lên lưng, cào dọc sống lưng rồi nện đầu xuống hồ; Nguyệt Ảnh đấu tay đôi và thua đúng một nhát trong im lặng; Cóc Tía nuốt bom sen, phồng lên rồi bị đá bay như bóng xì hơi; Kim Lý bị rượt trên mặt nước, đá hất lên và sút qua Vũ Môn; Chú Tễu đấu trống năm tiếng rồi bị hồi trống cuối hất tung lên trời; Kim Quy bị cướp gươm và gươm sáng chém đôi mặt hồ; Dạ Điệp bị đạp đèn đuổi theo, cuốn vào lốc rồi khoan xuyên từ mặt trăng xuống. Trượt nhịp nào thì chỉ làm lại nhịp đó. Đánh xong, Giáp Uyên chìm xuống hồ, còn những con khác đều dịu lại và làm hoà với mèo. Ở Đêm Vô Tận, chỉ tầng trùm mới có hồi kết; các tầng khác hạ gục nhanh để giữ nhịp.
 
 **Nguyệt Ảnh** nhỏ và nhanh như bạn. Cào trả lưỡi trăng, nó có thể đánh trả lại, càng qua lại càng nhanh và đau. Khi vầng trăng đỏ dựng lên thì đừng cào, giữ K rồi thả để tung chưởng phá thế thủ. Lúc nó choáng, đòn mạnh tung nó lên không để cào tiếp.
 

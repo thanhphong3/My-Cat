@@ -9,7 +9,7 @@ function play(quai, lv, bot, { limit = 420, revive = true } = {}) {
   }
   return { ended, t, bad, log, src, hp: A.m.hp, dem: A.dem, rank: A.rank, score: A.score };
 }
-function ketBot(k, bot, st, dt) { const q = k.Q; if (!q) return; if (q.type === "tap") { if (k.age < .03) st.e = N() * bot.sd; if (k.age > bot.react && k.toBeat <= st.e) k.press(q.key); } else if (q.type === "hold") { if (k.age > bot.react && !k.held) k.press("K"); } else if ((st.c -= dt) <= 0) { k.press("L"); st.c = 1 / bot.tps; } }
+function ketBot(k, bot, st, dt) { const q = k.Q; if (!q) return; if (q.type === "tap") { if (k.age < .03) st.e = N() * bot.sd; if (k.age > bot.react && k.toBeat <= st.e) k.press(q.key); } else if (q.type === "hold") { if (k.age > bot.react && !k.held) k.press("K"); } else if ((st.c -= dt) <= 0) { k.press(q.key); st.c = 1 / bot.tps; } }
 // tay nghề: skill = khả năng nhận ra và né đòn; react = phản xạ
 const human = (skill, react, tps, sd) => ({ react, tps, sd, ket: true, act(A, st, dt) {
   const m = A.m, b = A.b; if (A.mode !== "danh") return { x: 0, y: 0 }; st.c -= dt; let mx = 0, my = 0; st.cap = st.cap || 1 + Math.floor(R() * 3); if (A.capNo >= st.cap && R() < dt * 2 * skill) { A.press("U"); st.cap = 0; }
