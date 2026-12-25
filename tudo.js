@@ -21,7 +21,7 @@
      Cấp cao lời hơn cộng dồn cấp thấp (8%, 17%, 29% máu) để bõ công để dành. Cấp 3: nhay, bo là lúc bật lên trời và lúc lao xuống */
   const NAC = 100, TUYET = [null, { T: 2.9, h0: .95, n: 10, buoc: .09, no: 2.0, dmg: .0045, cuoi: .035, cho: 1 }, { T: 3.6, h0: 1.05, n: 9, buoc: .125, no: 2.8, dmg: .01, cuoi: .08, cho: 1.5 }, { T: 6.7, h0: 2.75, n: 12, buoc: .09, no: 4.55, dmg: .01, cuoi: .17, cho: 2.4, nhay: 1.05, bo: 4 }];
   class Arena {
-    constructor(quai, level, qteLevel, emit = () => {}, rnd = Math.random, auto = false, nc = {}, dem = null) { this.dvt = dem; this.ph = dem ? dem.phuc : {}; this.D = HOI.DS[quai] || null; /* luật riêng của năm con trong hoi.js */ this.kiet = dem && !dem.trum ? 0 : KIET; this.nc = { mau: 0, vuot: 0, chuong: 0, no: 0, ne: 0, loc: 0, ...nc }; this.emit = emit; this.rnd = rnd; this.start(quai, level, qteLevel); this.tu = auto ? new Kich(this) : null; }
+    constructor(quai, level, qteLevel, emit = () => {}, rnd = Math.random, auto = false, nc = {}, dem = null, o = {}) { this.o = o; this.tap = o.tap || null;      /* tap: Phòng tập { don, pha, toc }, mèo không gục, boss không kiệt sức */ this.dvt = dem; this.ph = dem ? dem.phuc : {}; this.D = HOI.DS[quai] || null; /* luật riêng của năm con trong hoi.js */ this.kiet = dem && !dem.trum || this.tap ? 0 : KIET; this.nc = { mau: 0, vuot: 0, chuong: 0, no: 0, ne: 0, loc: 0, ...nc }; this.emit = emit; this.rnd = rnd; this.start(quai, level, qteLevel); this.tu = auto ? new Kich(this) : null; }
     start(quai, level, qteLevel) {
       this.quai = quai; this.levelId = level; this.L = MUC[level]; if (this.dvt) { const L = this.L, s = this.dvt.so; this.L = { ...L, dmg: L.dmg * s.dmg, nhip: L.nhip * s.nhip, mau: L.mau * s.mau, nghi: L.nghi * s.nghi }; } this.dau = (QUAI[quai].dau || {})[level] || 1; if (QUAI[quai].voi) this.L = { ...this.L, nghi: this.L.nghi * QUAI[quai].voi }; this.QL = qteLevel; this.t = 0; this.mode = "vao"; this.mt = 0; this.score = 0; this.chuoi = 0; this.chuoiT = 0; this.best = 0; this.stop = 0; this.slow = 0; this.h = []; this.p = []; this.hoa = []; this.buf = null; this.tc = null; this.tdo = false; this.tat = false; this.he = 1; this.pd = 0; this.pdT = 0; this.gan = []; this.hen = []; this.trungN = 0; this.saoT = 3;
       this.dem = { bidanh: 0, nechuan: 0, don: 0, phan: 0, choang: 0, hoisinh: 0, phandon: 0, tuyet: 0, tuyet3: 0, luot: 0, bo: 0, pd: 0 }; this.id = 0; const mau = 100 + 12 * this.nc.mau;
@@ -100,16 +100,16 @@
     get nguongThe() { return 100 * (QUAI[this.quai].ben || 1) * (1 + LI * this.b.soCh); }
     /** sau mỗi đòn: kiệt sức, choáng hay chuyển giai đoạn */
     kiemTra() {
-      const b = this.b; if (this.tu) return; if (b.hp <= b.max * this.kiet) { this.finish(); return; }
+      const b = this.b; if (this.tu) return; if (this.tap) b.hp = Math.max(b.hp, b.max * .3); else if (b.hp <= b.max * this.kiet) { this.finish(); return; }
       if (b.the >= this.nguongThe && b.st !== "choang" && b.st !== "bay") { b.the = 0; b.soCh++; this.dem.choang++; this.set("choang", 3.6); b.ket = false; this.h = this.h.filter(h => h.k === "vong" && !h.by); this.emit("choang"); if (this.dem.choang % 2) this.moHoa(); }
-      else if (b.pha < 3 && b.hp < b.max * MOC[b.pha] && b.st !== "choang" && b.st !== "bay") { b.pha++; b.ket = false; this.h = this.h.filter(h => !h.by); this.set("gam", b.pha === 3 ? 1.9 : 1.6); this.m.iv = Math.max(this.m.iv, 1.5); this.emit("pha", b.pha); this.moHoa(); }
+      else if (!this.tap && b.pha < 3 && b.hp < b.max * MOC[b.pha] && b.st !== "choang" && b.st !== "bay") { b.pha++; b.ket = false; this.h = this.h.filter(h => !h.by); this.set("gam", b.pha === 3 ? 1.9 : 1.6); this.m.iv = Math.max(this.m.iv, 1.5); this.emit("pha", b.pha); this.moHoa(); }
     }
     hurtCat(dmg, x, y, src) {
       const m = this.m; if (this.mode !== "danh") return false;
       if (PHAN[src] && this.dangPhan) { this.phanDon(x, y, src); return true; }
       if (m.iv > 0) { if (m.neT < .24 && !m.chuan) { m.chuan = true; m.neL = -1; this.slow = 1.0; this.dem.nechuan++; m.phanNe = 1.4; m.sen = Math.min(100, m.sen + 22); this.themNo(12); this.score += 500; this.phongDo("nechuan"); const bg = this.phuc("bang"); if (bg) { this.b.bang = bg; this.emit("bang", bg); } this.emit("nechuan"); } return false; }
       if (m.giap && this.ph.giap) { m.giap = false; m.giapT = this.phuc("giap"); m.iv = .9; this.stop = .08; this.emit("giapvo"); return true; }
-      dmg = Math.round(dmg * this.L.dmg * this.dau); m.hp = Math.max(0, m.hp - dmg); this.dem.bidanh++; this.chuoi = 0; this.pd = Math.max(0, this.pd - 1.6); this.gan = []; const d = hyp(m.x - x, m.y - y) || 1; m.vx = (m.x - x) / d * 11; m.vy = (m.y - y) / d * 11; m.vz = 6; m.z = Math.max(m.z, .02); m.st = "dau"; m.t = 0; m.d = .5; m.iv = 1.15; m.nap = false; m.giu = 0; m.phanNe = 0; this.themNo(5); this.stop = .08; this.emit("dau", { dmg, src });
+      dmg = Math.round(dmg * this.L.dmg * this.dau); m.hp = Math.max(this.tap ? 1 : 0, m.hp - dmg); this.dem.bidanh++; this.chuoi = 0; this.pd = Math.max(0, this.pd - 1.6); this.gan = []; const d = hyp(m.x - x, m.y - y) || 1; m.vx = (m.x - x) / d * 11; m.vy = (m.y - y) / d * 11; m.vz = 6; m.z = Math.max(m.z, .02); m.st = "dau"; m.t = 0; m.d = .5; m.iv = 1.15; m.nap = false; m.giu = 0; m.phanNe = 0; this.themNo(5); this.stop = .08; this.emit("dau", { dmg, src });
       if (m.hp <= 0) { this.hen = []; this.pd = 0; this.mode = "over"; this.mt = 0; this.emit("over"); } return true;
     }
     /** nhát cào đầu tiên của một chuỗi, vừa vung ra: đang có thể phản đòn. Bấm loạn thì các nhát sau không phản được. */
@@ -159,8 +159,10 @@
     hoiKet() { const m = this.m; this.tdo = true; this.tu = new Kich(this); this.mode = "danh"; this.mt = 0; Object.assign(m, { st: "di", t: 0, vx: 0, vy: 0, vz: 0, z: 0, iv: 0, tgt: null }); this.bong = []; if (this.D) HOI.xoa(this); this.tu.vao(ketCua(this.quai)); this.emit("ket"); }
     set(st, T = 0) { const b = this.b; b.st = st; b.t = 0; b.T = T; b.s = 1; b.n = 0; b.fired = false; if (this.D) HOI.doi(this, st); this.emit("quai", st); }
 
+    /** Phòng tập: máu, sen và nộ tự đầy lại, boss giữ đúng giai đoạn và đòn đã chọn */
+    stepTap(dt) { const m = this.m, b = this.b; b.pha = this.tap.pha || 1; if (m.iv <= 0) m.hp = Math.min(m.max, m.hp + 14 * dt); m.sen = Math.min(100, m.sen + 16 * dt); if (m.no < 300) this.themNo(14 * dt); if (this.chuoiT <= 0) b.hp = Math.min(b.max, b.hp + b.max * .4 * dt); if (this.tap.don === "yen" && b.st === "nghi") b.t = 0; }
     step(dt, inp = { x: 0, y: 0 }) {
-      if (this.mode === "over" || this.mode === "win" || this.mode === "cho") return; this.t += dt; this.mt += dt;
+      if (this.mode === "over" || this.mode === "win" || this.mode === "cho") return; if (this.tap) { dt *= this.tap.toc || 1; if (this.mode === "danh") this.stepTap(dt); } this.t += dt; this.mt += dt;
       if (this.mode === "tuyet") { this.stepTuyet(dt); return; }
       if (this.tu) { if (this.mode === "vao") { if (this.mt > VAO) { this.mode = "danh"; this.emit("vaotran"); } } else { this.tu.step(dt); if ((this.chuoiT -= dt) <= 0) this.chuoi = 0; } return; }
       if (this.stop > 0) { this.stop -= dt; dt *= .06; }
@@ -265,7 +267,7 @@
       }
       for (const p of this.p) if (p.phan) this.h = this.h.filter(h => h.den !== p.id || h.no); this.p = this.p.filter(p => p.L === undefined || p.t < p.L);
     }
-    pick(list) { let s = 0; const L = list.filter(([n, w]) => w > 0 && (n !== this.b.last || list.length < 2)); for (const [, w] of L) s += w; let r = this.rnd() * s; for (const [n, w] of L) if ((r -= w) <= 0) return this.b.last = n; return this.b.last = L[0][0]; }
+    pick(list) { const t = this.tap; if (t && t.don && t.don !== "yen") return this.b.last = t.don; let s = 0; const L = list.filter(([n, w]) => w > 0 && (n !== this.b.last || list.length < 2)); for (const [, w] of L) s += w; let r = this.rnd() * s; for (const [n, w] of L) if ((r -= w) <= 0) return this.b.last = n; return this.b.last = L[0][0]; }
 
     /* ---- Giáp Uyên */
     stepCua(dt) {

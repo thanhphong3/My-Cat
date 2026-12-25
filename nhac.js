@@ -1,0 +1,145 @@
+/* Nhạc riêng và tiếng gầm riêng cho sáu đối thủ, tổng hợp hoàn toàn bằng phép tính, không cần tệp âm thanh nào.
+   Mỗi bài có ba lớp cùng độ dài, chạy khớp nhau: [0] nền, [1] thêm vào từ giai đoạn 2, [2] thêm vào ở giai đoạn 3 hoặc khi phong độ cao.
+   Phần tính nằm gọn trong hàm loi() để chạy được cả trong Worker (không làm giật trận đấu) lẫn trong node (thu_nhac.js). */
+(function (root) {
+  function loi() {
+    const SR = 32000, TAU = Math.PI * 2;
+    /* ---- bản nhạc. buoc: một bước dài bao nhiêu giây; o: mỗi ô nhịp có mấy bước; goc: nốt gốc (số MIDI); thang: thang âm; hoa: bậc gốc của từng ô, để kiểm tra giai điệu có thuận với bè trầm
+       Mỗi bè: [nhạc cụ, quãng tám, âm lượng, lệch trái phải, bài]. Trong bài: 0..9 a..e là bậc của thang âm, "-" ngân tiếp, "." nghỉ. Bè gõ: x mạnh, o nhẹ. Bài ngắn hơn thì lặp lại cho đủ. */
+    const BAI = {
+      // Cóc Tía: nặng nề, vênh váo, mưa rào và tiếng ếch
+      coc: { buoc: .15, o: 16, lac: .12, goc: 31, thang: [0, 3, 5, 7, 10], hoa: "00230040", lop: [[
+        ["tram", 0, .85, 0, "5..5..5.5...3.4. 5..5..5.5...4.3. 7..7..7.7...5.4. 3..3..3.3...4.3. 5..5..5.5...3.4. 5..5..5.5...4.3. 4..4..4.4...4.4. 5..5..3.5......."],
+        ["ken", 3, .42, -.15, "5--54-3-5---..3- 4-3-2-1-0---.... 0-1-2--24-3-2-1- 3-----..3-4-5--- 5--56-5-8---..7- 6-5-4-3-5---.... 4--43-2-1-2-3-4- 5---3---0---...."],
+        ["trong", 0, .9, 0, "x..o..x.x...o.o."], ["mo", 0, .32, .35, "..x...x...x.x.x."], ["ech", 0, .30, -.4, "............x.x. ................"]], [
+        ["con", 0, .42, .2, "o.xoo.xoo.xoo.xo"], ["xuc", 0, .22, -.3, "xoooxoooxoooxooo"], ["tranh", 3, .34, .4, "0.3.5.3.0.3.5.3. 0.3.5.3.0.3.5.3. 2.5.7.5.2.5.7.5. 3.6.8.6.3.6.8.6. 0.3.5.3.0.3.5.3. 0.3.5.3.0.3.5.3. 4.7.9.7.4.7.9.7. 5.3.0.3.5.8.a.8."]], [
+        ["nhi", 4, .26, .25, "0-------3------- 5-----4-3------- 2-------5------- 3---------4-6--- 5-------8------- 8-----6-5------- 7-------4------- 3-------5-------"],
+        ["chum", 0, .42, .1, "x............... ............x..."], ["trong", 0, .5, 0, "..........xx..xx"], ["ty", 2, .4, -.3, "55.555.55.55.555 55.555.55.55.555 77.777.77.77.777 33.333.33.33.333 55.555.55.55.555 55.555.55.55.555 44.444.44.44.444 55.555.53.55.555"]]] },
+      // Kim Lý: ngày hội, sáng và nhanh, cá vượt vũ môn
+      ly: { buoc: .1172, o: 16, goc: 26, thang: [0, 2, 4, 7, 9], hoa: "00430413", lop: [[
+        ["tram", 0, .72, 0, "5...5.8.5...5.4. 5...5.8.5...3.4. 4...4.7.4...4.3. 3...3.6.3...3.4. 5...5.8.5...5.4. 4...4.7.4...3.2. 1...1.4.1...1.2. 3...3.6.3...4.3."],
+        ["sao", 4, .40, -.12, "0-2-3---5---4-3- 2---3-2-0------- 4-5-4-3-4---2-3- 3-----2-1-2-3--- 5-7-8---7-5-4-3- 4---5-4-2------- 1-2-3-1-4-3-2-1- 3---4-3-1-----.."],
+        ["tranh", 3, .36, .35, "0.3.5.3.7.5.3.5. 0.3.5.3.7.5.3.5. 4.7.9.7.4.7.9.7. 3.6.8.6.3.6.8.6. 0.3.5.3.7.5.3.5. 4.7.9.7.4.7.9.7. 1.4.6.4.1.4.6.4. 3.6.8.6.a.8.6.8."],
+        ["trong", 0, .72, 0, "x..ox.x.x..ox.oo"], ["phach", 0, .26, .3, "..x...x...x...x."]], [
+        ["con", 0, .42, -.25, "xoxxoxxoxoxxoxxo"], ["chum", 0, .26, .3, "o.o.o.o.o.o.o.x."], ["ty", 2, .36, -.35, "0.00.0.00.00.0.0 0.00.0.00.00.0.0 4.44.4.44.44.4.4 3.33.3.33.33.3.3 0.00.0.00.00.0.0 4.44.4.44.44.4.4 1.11.1.11.11.1.1 3.33.3.33.33.3.3"]], [
+        ["nhi", 4, .27, .2, "0---3---5---3--- 5-------3------- 4---2---4---5--- 3-------6------- 8---7---5---7--- 7-------4------- 6---4---1---4--- 3-----4-6-------"],
+        ["sao", 5, .20, -.3, "3.5.3.5.3.5.3.5. ................ 4.5.4.5.4.5.4.5. ................"], ["chum", 0, .44, 0, "x............... ........x......."], ["trong", 0, .5, 0, "......xx......xx"]]] },
+      // Chú Tễu: chiếu chèo, trống cơm, hỏi rồi đáp
+      roi: { buoc: .134, o: 16, lac: .22, goc: 31, thang: [0, 2, 4, 7, 9], hoa: "00330410", lop: [[
+        ["tram", 0, .7, 0, "5...3...5...3.4. 5...3...5...4.3. 3...6...3...6.4. 3...6...3.4.3... 5...3...5...3.4. 4...7...4...3.2. 1...4...1...4.2. 5...3...5......."],
+        ["nhi", 3, .36, -.15, "3-4-5-4-3-2-3--- 2-3-2-1-0---0-1- 2--23-2-1--12-1- 0-1-2-1-3---3-4- 5-5-4-5-7-5-4-3- 4-4-3-4-5-4-3-2- 1-2-3-2-1-2-4-3- 2-1-0---0-..0-.."],
+        ["con", 0, .62, .1, "x..xo.x.x..xo.oo x..xo.x.x.xxo.x."], ["phach", 0, .34, .35, "x...x...x...x.x."], ["mo", 0, .24, -.35, "..o...o...o...oo"], ["trong", 0, .5, 0, "x.......x......."]], [
+        ["tranh", 3, .36, .4, "0.3.2.3.0.3.2.3. 0.3.2.3.5.3.2.3. 3.6.5.6.3.6.5.6. 3.6.5.6.8.6.5.6. 0.3.2.3.0.3.2.3. 4.7.6.7.4.7.6.7. 1.4.3.4.1.4.3.4. 5.7.8.7.5.3.2.0."], ["xuc", 0, .22, -.3, "xoxoxoxoxoxoxoxo"], ["trong", 0, .55, 0, "..x...x...x.x.x."]], [
+        ["sao", 4, .30, .2, "................ 5-7-8-7-5---3-5- ................ 3-5-6-5-8---6-8- ................ 7-8-9-7-9---8-7- ................ 5-7-8-a-a-------"],
+        ["con", 0, .5, -.2, "xooxooxoxooxooxo"], ["chum", 0, .42, 0, "x............... ..............x."], ["ken", 3, .20, -.3, "0---.0--3---.3-- 0---.0--3---.... 3---.3--6---.6-- 3---.3--6---...."]]] },
+      // Kim Quy: chậm, uy nghi, chuông chiêng và đàn bầu
+      rua: { buoc: .1786, o: 16, goc: 26, thang: [0, 2, 5, 7, 9], hoa: "00223300", lop: [[
+        ["tram", 0, .8, 0, "5-------3---4--- 5-------3---4--- 2-------2---3--- 2-------2---3--- 3-------3---4--- 3-------3---4--- 5-------3---1--- 5-----------3-4-"],
+        ["bau", 4, .46, -.1, "3-------5---4--- 3---2---0------- 2-------3-4-5--- 4---3---2------- 3-------6---5--- 4---5-4-3------- 5---4-3-2---1--- 0-------0-1-2---"],
+        ["chieng", 1, .52, .1, "0............... ................ 2............... ................ 3............... ................ 0............... ................"],
+        ["trong", 0, .95, 0, "x.....o.x...o..."], ["chuong", 4, .22, .35, "........5....... ........3....... ........7....... ........4....... ........6....... ........3....... ........5....... ........0......."]], [
+        ["con", 0, .5, .2, "x.ooo.xoo.xoo.oo"], ["ty", 2, .42, -.35, "0.0.0.0.0.0.0.0. 0.0.0.0.0.0.0.0. 2.2.2.2.2.2.2.2. 2.2.2.2.2.2.2.2. 3.3.3.3.3.3.3.3. 3.3.3.3.3.3.3.3. 0.0.0.0.0.0.0.0. 0.0.0.0.0.0.3.4."], ["tranh", 3, .30, .4, "0.3.5.3.5.3.8.5. 0.3.5.3.5.3.8.5. 2.5.7.5.7.5.a.7. 2.5.7.5.7.5.a.7. 3.6.8.6.8.6.b.8. 3.6.8.6.8.6.b.8. 0.3.5.3.5.3.8.5. 0.3.5.3.5.8.a.8."]], [
+        ["nhi", 4, .30, .25, "5-------8---7--- 8---7---5------- 7-------8-9-a--- 9---8---7------- 8-------b---a--- 9---a-9-8------- a---9-8-7---6--- 5-------5-6-7---"],
+        ["chum", 0, .5, 0, "x...............  ........x......."], ["trong", 0, .65, 0, "..x...x...x.x.xx"], ["con", 0, .4, -.25, "oooxoooxoooxoxxx"]]] },
+      // Dạ Điệp: nhịp ba, chuông gió, đẹp mà lạnh
+      buom: { buoc: .112, o: 12, goc: 33, thang: [0, 2, 3, 7, 8], hoa: "004300234433", lop: [[
+        ["tram", 0, .62, 0, "5-----3----- 5-----3----- 4-----4----- 3-----3----- 5-----3----- 5-----3----- 2-----2----- 3-----3----- 4-----4----- 4-----4----- 3-----3----- 3-----3-----"],
+        ["chuong", 3, .44, -.12, "5-----7----- 8-----7--6-- 7-----5----- 6-------..3- 5-----7----- 8--9--8--7-- 7-----8----- 6----------- 9-----7----- 5--7--9----- 8-----6----- 3--1--3--6--"],
+        ["tranh", 2, .34, .35, "0.2.3.5.3.2. 0.2.3.5.3.2. 4.5.7.9.7.5. 3.6.8.6.3.1. 0.2.3.5.3.2. 0.2.3.5.3.2. 2.3.7.8.7.3. 3.6.8.6.3.1. 4.5.7.9.7.5. 4.5.7.9.7.5. 3.6.8.b.8.6. 3.6.8.6.3.1."],
+        ["trong", 0, .55, 0, "x.....o....."], ["xuc", 0, .20, .3, "..x..x..x..x"]], [
+        ["sao", 3, .32, .2, "3----------- 5-----3----- 4-----5----- 6----------- 3----------- 5-----8----- 7----------- 8-----6----- 4-----5----- 7----------- 6-----8----- 6-----------"],
+        ["con", 0, .42, -.2, "x.oo.ox.oo.o"], ["ty", 2, .30, -.35, "0..0..0..0.. 0..0..0..0.. 4..4..4..4.. 3..3..3..3.."]], [
+        ["nhi", 4, .28, -.2, "5-----5--7-- 8----------- 9-----7----- 8-----6----- 5-----7----- a-----8----- 7-----8----- b----------- 9-----a----- c-----9----- b-----8----- 6-----------"],
+        ["chum", 0, .36, .1, "x........... ............"], ["tranh", 3, .28, .4, "532532532532 532532532532 975975975975 863863863863 532532532532 532532532532 873873873873 863863863863 975975975975 975975975975 b86b86b86b86 863863863863"], ["trong", 0, .6, 0, "...o..x..o.x"]]] },
+      // Nguyệt Ảnh: nhanh, gằn; lớp 2 là sáo nhại lại giai điệu chậm nửa ô, như cái bóng bám theo
+      anh: { buoc: .1042, o: 16, goc: 28, thang: [0, 3, 5, 7, 10], hoa: "00420143", lop: [[
+        ["tram", 0, .72, 0, "5.5.5.5.5.5.4.5. 5.5.5.5.5.5.8.5. 4.4.4.4.4.4.3.4. 7.7.7.7.7.7.6.7. 5.5.5.5.5.5.4.5. 6.6.6.6.6.6.5.6. 4.4.4.4.4.4.7.4. 3.3.3.3.3.3.4.3."],
+        ["nhi", 3, .38, -.18, "5---3-4-5-----6- 7-6-5-4-5------- 4---6-7-6-----5- 7---6-5-4-5-3--- 8---7-6-8-----9- 8-7-6-5-6------- 7---6-7-9-----8- 8-----7-6-4-3---"],
+        ["trong", 0, .9, 0, "x..x..x.x..x..oo"], ["phach", 0, .24, .3, "....x.......x..."], ["xuc", 0, .18, -.3, "o.o.o.o.o.o.o.o."]], [
+        ["sao", 4, .24, .4, "........5---3-4- 5-----6-7-6-5-4- 5-------4---6-7- 6-----5-7---6-5- 4-5-3---8---7-6- 8-----9-8-7-6-5- 6-------7---6-7- 9-----8-8-----7-"],
+        ["con", 0, .46, .2, "x.oox.oox.oox.xo"], ["ty", 2, .36, -.35, "0.00.00.0.00.00. 0.00.00.0.00.00. 4.44.44.4.44.44. 2.22.22.2.22.22. 0.00.00.0.00.00. 1.11.11.1.11.11. 4.44.44.4.44.44. 3.33.33.3.33.33."]], [
+        ["tranh", 3, .32, .35, "0350350350350350 0350350350350350 4794794794794794 2572572572572572 0350350350350350 1461461461461461 4794794794794794 3683683683683683"],
+        ["chum", 0, .46, 0, "x............... x.......x......."], ["trong", 0, .6, 0, "..x...x...x...xx"], ["nhi", 4, .20, .1, "5-------8------- 7-------5------- 6-------4------- 7-------9------- 8-------a------- 8-------6------- 9-------7------- 8-------6-------"]]] },
+    };
+    const BAC = "0123456789abcde", GO = new Set(["trong", "con", "phach", "mo", "chum", "xuc", "ech"]);
+    let hat = 7; const nn = () => { hat = (hat * 1664525 + 1013904223) >>> 0; return hat / 2147483648 - 1; };      // tiếng ồn gieo hạt: lần nào tính cũng ra đúng một bản
+    const cao = m => 440 * Math.pow(2, (m - 69) / 12), kep = (x, a, b) => x < a ? a : x > b ? b : x;
+    /** đọc một bè thành danh sách nốt [bước, dài mấy bước, bậc hoặc x/o] */
+    function doc(B, bai) {
+      const bs = bai.trim().split(/\s+/), so = B.hoa.length, r = []; for (const b of bs) if (b.length !== B.o) throw Error("ô nhịp sai độ dài: " + b);
+      if (so % bs.length) throw Error("số ô không chia hết: " + bs.length); let cuoi = null;
+      for (let i = 0; i < so * B.o; i++) { const c = bs[(i / B.o | 0) % bs.length][i % B.o]; if (c === "-") { if (cuoi) cuoi[1]++; } else if (c === ".") cuoi = null; else { cuoi = [i, 1, c]; r.push(cuoi); } } return r;
+    }
+    const not = (B, bac, tam) => B.goc + 12 * tam + B.thang[bac % B.thang.length] + 12 * Math.floor(bac / B.thang.length);
+
+    /* ---- nhạc cụ: mỗi hàm trả về một mảng mẫu một kênh */
+    const mang = s => new Float32Array(Math.ceil(s * SR)), cua = (i, n, dau, cuoi) => Math.min(1, i / (dau * SR), (n - i) / (cuoi * SR));
+    /** lọc cộng hưởng hai cực */
+    const loc = (f, q) => { const w = TAU * f / SR, al = Math.sin(w) / (2 * q), a0 = 1 + al, b0 = al / a0, a1 = -2 * Math.cos(w) / a0, a2 = (1 - al) / a0; let x1 = 0, x2 = 0, y1 = 0, y2 = 0; return x => { const y = b0 * x - b0 * x2 - a1 * y1 - a2 * y2; x2 = x1; x1 = x; y2 = y1; y1 = y; return y; }; };
+    /** răng cưa không chói: bù ở chỗ gãy */
+    const rang = () => { let p = 0; return f => { const d = f / SR; p += d; if (p >= 1) p -= 1; let y = 2 * p - 1; if (p < d) { const t = p / d; y -= t + t - t * t - 1; } else if (p > 1 - d) { const t = (p - 1) / d; y -= t * t + t + t + 1; } return y; }; };
+    /** dây gảy (Karplus–Strong) */
+    function day(f, dai, sang, tat) { const n = Math.ceil(dai * SR), y = new Float32Array(n), T = SR / f - 1.5, L = Math.floor(T), fr = T - L, b = new Float32Array(L + 2); let s = 0; for (let i = 0; i < b.length; i++) { s += (nn() - s) * sang; b[i] = s; } let tb = 0; for (const v of b) tb += v / b.length; for (let i = 0; i < b.length; i++) b[i] -= tb; let j = 0, tr = 0; const N = b.length; for (let i = 0; i < n; i++) { const a = b[j], c = b[(j + 1) % N], v = a + (c - a) * (1 - fr); y[i] = a * Math.min(1, (n - i) / 400); b[j] = tat * .5 * (v + tr); tr = v; j = (j + 1) % N; } return y; }
+    /** tiếng ngân có luyến: f0 là nốt liền trước, rung dần về cuối */
+    const ngan = (f, f0, dai, rung, sau, tan) => { let p = 0; return i => { const t = i / SR, g = f0 ? Math.exp(-t / .035) : 0, r = kep((t - .18) / .3, 0, 1); p += tan / SR; return f * Math.pow(2, (g * Math.log2((f0 || f) / f)) + r * sau / 12 * Math.sin(TAU * p)) * (1 + rung * 0); }; };
+    const CU = {
+      tranh(f, d) { return day(f, Math.max(.9, d + .5), .75, .9965); },
+      ty(f, d) { return day(f, Math.max(.35, d + .15), .5, .985); },
+      tram(f, d) { const n = Math.ceil((d + .08) * SR), y = new Float32Array(n); for (let i = 0; i < n; i++) { const t = i / SR, p = TAU * f * t; y[i] = Math.tanh(1.7 * (Math.sin(p) + .5 * Math.sin(2 * p) + .26 * Math.sin(3 * p) + .12 * Math.sin(4 * p))) * (.35 + .65 * Math.exp(-t * 3.2)) * cua(i, n, .006, .06) * .8; } return y; },
+      bau(f, d, f0) { const n = Math.ceil((d + .5) * SR), y = new Float32Array(n), F = ngan(f, f0 || f * .89, d, 0, .32, 5.4); let p = 0; for (let i = 0; i < n; i++) { p += TAU * F(i) / SR; const t = i / SR; y[i] = (Math.sin(p) + .42 * Math.sin(2 * p) * Math.exp(-t * 2) + .2 * Math.sin(3 * p) * Math.exp(-t * 4) + .1 * Math.sin(5 * p) * Math.exp(-t * 7)) * (.35 + .65 * Math.exp(-t * 1.3)) * cua(i, n, .008, .45) * .75; } return y; },
+      sao(f, d, f0) { const n = Math.ceil((d + .09) * SR), y = new Float32Array(n), F = ngan(f, f0, d, 0, .16, 5.2), hoi = loc(Math.min(f * 2, 7000), 1.6); let p = 0; for (let i = 0; i < n; i++) { p += TAU * F(i) / SR; const t = i / SR, thoi = .10 + .35 * Math.exp(-t * 22); y[i] = (Math.sin(p) + .22 * Math.sin(2 * p) + .08 * Math.sin(3 * p) + hoi(nn()) * thoi) * cua(i, n, .035, .08) * (.86 + .14 * Math.sin(TAU * 5.2 * t) * kep((t - .2) / .3, 0, 1)) * .8; } return y; },
+      nhi(f, d, f0) { const n = Math.ceil((d + .08) * SR), y = new Float32Array(n), F = ngan(f, f0, d, 0, .30, 5.8), o = rang(), a = loc(520, 1.1), b = loc(1250, 1.8), c = loc(2700, 2.4); for (let i = 0; i < n; i++) { const x = o(F(i)) + .05 * nn(); y[i] = (a(x) * 1.1 + b(x) * .9 + c(x) * .45 + x * .06) * cua(i, n, .03, .07); } return y; },
+      ken(f, d, f0) { const n = Math.ceil((d + .06) * SR), y = new Float32Array(n), F = ngan(f, f0, d, 0, .22, 5), o = rang(), a = loc(900, 2.2), b = loc(1900, 3), c = loc(320, .9); for (let i = 0; i < n; i++) { const x = o(F(i)); y[i] = Math.tanh(1.6 * (a(x) + .55 * b(x) + .8 * c(x))) * cua(i, n, .018, .05) * .85; } return y; },
+      chuong(f) { const n = Math.ceil(2.1 * SR), y = new Float32Array(n), H = [[1, 1, 1.9], [2.756, .5, 3.6], [5.404, .24, 6.5], [8.93, .1, 11]]; for (const [h, a, k] of H) if (f * h < SR * .46) for (let i = 0; i < n; i++) { const t = i / SR; y[i] += a * Math.sin(TAU * f * h * t) * Math.exp(-t * k); } for (let i = 0; i < n; i++) y[i] *= cua(i, n, .003, .2) * .6; return y; },
+      chieng(f) { const n = Math.ceil(4.2 * SR), y = new Float32Array(n), H = [[1, 1, .8, .02], [1.51, .5, 1.1, .05], [2.02, .6, 1, .09], [2.74, .38, 1.5, .14], [3.38, .3, 1.8, .2], [4.6, .2, 2.4, .26], [6.1, .13, 3.2, .3]]; for (const [h, a, k, v] of H) for (let i = 0; i < n; i++) { const t = i / SR; y[i] += a * Math.sin(TAU * f * h * t * (1 + .0012 * Math.sin(TAU * 1.3 * t))) * Math.exp(-t * k) * (1 - Math.exp(-t / v)); } for (let i = 0; i < n; i++) y[i] *= cua(i, n, .004, .6) * .55; return y; },
+      trong(m) { const n = Math.ceil(.55 * SR), y = new Float32Array(n), l = loc(900, .8); let p = 0; for (let i = 0; i < n; i++) { const t = i / SR; p += TAU * (56 + 98 * Math.exp(-t * 26)) / SR; y[i] = (Math.sin(p) * Math.exp(-t * 7.5) + .3 * Math.sin(p * 1.6) * Math.exp(-t * 16) + l(nn()) * 1.1 * Math.exp(-t * 60)) * cua(i, n, .001, .1) * (m ? 1 : .55); } return y; },
+      con(m, g = 196) { const n = Math.ceil(.22 * SR), y = new Float32Array(n), l = loc(1900, .7); let p = 0; for (let i = 0; i < n; i++) { const t = i / SR; p += TAU * g * (1 + .6 * Math.exp(-t * 45)) / SR; y[i] = (Math.sin(p) * Math.exp(-t * 20) + l(nn()) * .9 * Math.exp(-t * 55)) * cua(i, n, .001, .04) * (m ? 1 : .5); } return y; },
+      phach(m) { const n = Math.ceil(.09 * SR), y = new Float32Array(n), l = loc(2300, 2.6), k = loc(1250, 5); for (let i = 0; i < n; i++) { const t = i / SR, x = nn() * Math.exp(-t * 70); y[i] = (l(x) * 2 + k(x) * 1.6) * cua(i, n, .0005, .02) * (m ? 1 : .55); } return y; },
+      mo(m) { const n = Math.ceil(.16 * SR), y = new Float32Array(n), f = m ? 560 : 470; for (let i = 0; i < n; i++) { const t = i / SR; y[i] = (Math.sin(TAU * f * t) + .5 * Math.sin(TAU * f * 1.52 * t) * Math.exp(-t * 40)) * Math.exp(-t * 32) * cua(i, n, .001, .03) * (m ? 1 : .6); } return y; },
+      chum(m) { const n = Math.ceil((m ? 1.3 : .09) * SR), y = new Float32Array(n), a = loc(5200, .8), b = loc(8800, 1.2); for (let i = 0; i < n; i++) { const t = i / SR, x = nn(); y[i] = (a(x) + b(x)) * Math.exp(-t * (m ? 3.4 : 48)) * cua(i, n, .001, .02) * (m ? .8 : .6); } return y; },
+      xuc(m) { const n = Math.ceil(.06 * SR), y = new Float32Array(n), a = loc(6400, 1.1); for (let i = 0; i < n; i++) y[i] = a(nn()) * cua(i, n, .012, .04) * (m ? 1.2 : .7); return y; },
+      ech(m) { return coc(.24, 118, 31, m ? 1 : .6); },
+    };
+    /** tiếng ộp: răng cưa bị ngắt theo nhịp rất nhanh, qua hai khoang miệng */
+    function coc(dai, f, nhip, to) { const n = Math.ceil(dai * SR), y = new Float32Array(n), o = rang(), a = loc(430, 2.4), b = loc(980, 3); let p = 0; for (let i = 0; i < n; i++) { const u = i / n; p += nhip * (1 + .5 * u) / SR; const c = p % 1, g = c < .55 ? Math.sin(Math.PI * c / .55) : 0; const x = o(f * (1 + .25 * u)) * g; y[i] = Math.tanh(2.2 * (a(x) + .7 * b(x))) * cua(i, n, .01, .05) * to; } return y; }
+
+    /* ---- tiếng gầm riêng */
+    const KEU = {
+      coc() { const y = mang(1.7), dan = (z, t0, g) => { const k = t0 * SR | 0; for (let i = 0; i < z.length && k + i < y.length; i++) y[k + i] += z[i] * g; }; dan(coc(.42, 86, 24, 1), 0, .9); dan(coc(.95, 72, 21, 1), .52, 1.1); dan(CU.trong(1), 0, .5); dan(CU.trong(1), .52, .7); return y; },
+      ly() { const y = mang(1.9), n = y.length, a = loc(700, .9), b = loc(1800, .8); let p = 0, q = 0; for (let i = 0; i < n; i++) { const t = i / SR, u = i / n, s = Math.sin(Math.PI * Math.min(1, u * 1.25)) ** 1.5, x = nn(); p += TAU * (70 + 210 * u * u) / SR; q += TAU * (420 + 900 * u + 160 * Math.sin(TAU * 11 * t)) / SR; y[i] = ((a(x) * 1.3 + b(x) * .9 * u) * s + Math.tanh(1.5 * Math.sin(p)) * .55 * s + Math.sin(q) * .16 * s * (.5 + .5 * Math.sin(TAU * 17 * t))) * cua(i, n, .03, .3); } return y; },
+      rua() { const y = mang(2.8), n = y.length, g = CU.chieng(65.4), o = rang(), a = loc(210, 1.6), b = loc(520, 2.2); for (let i = 0; i < n; i++) { const t = i / SR, u = i / n, x = o((52 - 14 * u) * (1 + .03 * Math.sin(TAU * 6 * t))); y[i] = g[i] * .9 + Math.tanh(1.9 * (a(x) + .6 * b(x))) * .7 * Math.sin(Math.PI * Math.min(1, u * 1.6 + .02)) * cua(i, n, .08, .3); } return y; },
+      buom() { const y = mang(1.6), n = y.length, w = loc(2600, .8); let p = 0, m = 0; for (let i = 0; i < n; i++) { const t = i / SR, u = i / n, e = cua(i, n, .04, .5); m += TAU * (31 - 12 * u) / SR; p += TAU * (980 + 520 * Math.sin(Math.PI * u) + 210 * Math.sin(m)) / SR; const canh = Math.max(0, Math.sin(m)) ** 2; y[i] = (Math.sin(p) * .34 * (.4 + .6 * canh) + Math.sin(p * 1.503) * .2 * canh + w(nn()) * .9 * canh * (1 - .5 * u) + Math.sin(TAU * 98 * t) * .22) * e; } return y; },
+      anh() { const y = mang(1.5), n = y.length, o = rang(), v = rang(), b1 = loc(620, 3), b2 = loc(1150, 4), b3 = loc(1750, 4), b4 = loc(2900, 5); for (let i = 0; i < n; i++) { const t = i / SR, u = i / n, f = 300 + 330 * Math.sin(Math.PI * Math.pow(u, .7)) + 14 * Math.sin(TAU * 27 * t), x = o(f) + .7 * v(f * .5) + .12 * nn(), mo = Math.sin(Math.PI * Math.pow(u, .8)); y[i] = Math.tanh(2.3 * (b1(x) * (1 - .4 * mo) + b2(x) * mo * 1.1 + b3(x) * (1 - mo) * .7 + b4(x) * .35)) * cua(i, n, .05, .35) * .85; } return y; },
+    };
+
+    /** vang nhẹ kiểu mặt hồ: bốn vòng trễ và hai tầng khuếch tán */
+    function vang(x, le) { const y = new Float32Array(x.length); for (const [T, g] of [[1117, .78], [1277, .76], [1429, .74], [1559, .72]]) { const N = T + le, b = new Float32Array(N); let j = 0, lp = 0; for (let i = 0; i < x.length; i++) { const v = b[j]; lp += (v - lp) * .55; b[j] = x[i] + lp * g; y[i] += v * .25; if (++j >= N) j = 0; } } for (const T of [223 + le, 557 + le]) { const b = new Float32Array(T); let j = 0; for (let i = 0; i < y.length; i++) { const v = b[j], z = y[i] - .5 * v; b[j] = z; y[i] = v + .5 * z; if (++j >= T) j = 0; } } return y; }
+    const LUC = [.115, .085, .085];      // độ to đích của từng lớp (căn trung bình bình phương)
+    /** tính một lớp của một bài: trả về [trái, phải], đuôi ngân được gập về đầu nên lặp lại không vấp */
+    function lam(id, i) {
+      const B = BAI[id]; hat = 7 + i * 101; const dai = B.hoa.length * B.o * B.buoc, N = Math.round(dai * SR), duoi = Math.round(2.4 * SR), L = new Float32Array(N + duoi), R = new Float32Array(N + duoi), G = new Float32Array(N + duoi), nho = {}; let da = cao(B.goc); while (da < 165) da *= 2;      // da: trống con căng đúng nốt gốc của bài
+      for (const [cu, tam, to, lech, bai] of B.lop[i]) {
+        const go = GO.has(cu); let tr = null; const gl = Math.cos((lech + 1) * Math.PI / 4) * to, gr = Math.sin((lech + 1) * Math.PI / 4) * to, gv = go ? .10 : cu === "tram" ? .04 : cu === "chuong" || cu === "bau" || cu === "sao" ? .42 : .26;
+        for (const [b, d, c] of doc(B, bai)) {
+          const t = (b + (b % 2 ? B.lac || 0 : 0)) * B.buoc, i0 = Math.round(t * SR); let y;
+          if (go) { const k = cu + c; if (c !== "x" && c !== "o") throw Error("bè gõ chỉ dùng x, o: " + c); y = (nho[k] || (nho[k] = [0, 0, 0].map(() => CU[cu](c === "x", da))))[b % 3]; }
+          else { const bac = BAC.indexOf(c); if (bac < 0) throw Error("nốt lạ: " + c); const f = cao(not(B, bac, tam)), lien = tr && tr[0] + tr[1] === b && (cu === "bau" || cu === "nhi" || cu === "sao" || cu === "ken") ? tr[2] : 0; const k = lien ? "" : cu + bac + "_" + d; y = nho[k] || CU[cu](f, d * B.buoc, lien); if (k) nho[k] = y; tr = [b, d, f]; }
+          const nh = go ? 1 : b % B.o === 0 ? 1.1 : b % 4 === 0 ? 1 : .88, n = Math.min(y.length, L.length - i0); for (let j = 0; j < n; j++) { const v = y[j] * nh; L[i0 + j] += v * gl; R[i0 + j] += v * gr; G[i0 + j] += v * to * gv; }
+        }
+      }
+      const vl = vang(G, 0), vr = vang(G, 23), a = new Float32Array(N), b = new Float32Array(N); let s = 0;
+      for (let j = 0; j < N; j++) { a[j] = L[j] + vl[j]; b[j] = R[j] + vr[j]; if (j < duoi) { a[j] += L[N + j] + vl[N + j]; b[j] += R[N + j] + vr[N + j]; } s += a[j] * a[j] + b[j] * b[j]; }
+      const g = LUC[i] / Math.sqrt(s / (2 * N) || 1); for (let j = 0; j < N; j++) { a[j] = Math.tanh(a[j] * g * 1.15) / 1.15; b[j] = Math.tanh(b[j] * g * 1.15) / 1.15; } return [a, b];
+    }
+    function keu(id) { hat = 77; const y = KEU[id](); let p = 0, s = 0; for (const v of y) { p = Math.max(p, Math.abs(v)); s += v * v; } const g = Math.min(.7 / p, .125 / Math.sqrt(s / y.length)); for (let i = 0; i < y.length; i++) y[i] *= g; return y; }
+    return { SR, BAI, KEU, CU, cao, lam, keu, doc, not, GO, BAC };
+  }
+  const L = loi(); let tho = null, so = 0; const cho = {};
+  /** gọi việc nặng sang Worker; máy không cho dùng Worker thì tính tại chỗ, mỗi lần một lớp */
+  function viec(ten, ds) {
+    if (tho === null) try { tho = new Worker(URL.createObjectURL(new Blob(["const L=(" + loi + ")();onmessage=e=>{const[i,t,d]=e.data;try{const r=L[t](...d);postMessage([i,r],t==='lam'?r.map(x=>x.buffer):[r.buffer])}catch(x){postMessage([i,null,String(x)])}}"], { type: "text/javascript" }))); tho.onmessage = e => { const [i, r, x] = e.data, c = cho[i]; delete cho[i]; if (c) r ? c[0](r) : c[1](Error(x)); }; tho.onerror = e => { if (e.preventDefault) e.preventDefault(); tho = false; for (const i in cho) { const c = cho[i]; delete cho[i]; c[2](); } }; } catch (e) { tho = false; }
+    const taiCho = xong => setTimeout(() => xong(L[ten](...ds)), 30);
+    return new Promise((ok, loi_) => { if (!tho) return taiCho(ok); const i = ++so; cho[i] = [ok, loi_, () => taiCho(ok)]; tho.postMessage([i, ten, ds]); });
+  }
+  const api = { ...L, viec }; root.HNhac = api; if (typeof module !== "undefined") module.exports = api;
+})(typeof window !== "undefined" ? window : globalThis);

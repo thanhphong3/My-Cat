@@ -13,6 +13,10 @@ Both modes let you fight all eight opponents, or **Boss Rush**, which is Abyss S
 
 **Endless Night** is free roam only. It is described below.
 
+**Practice Room**: pick an opponent, one attack to repeat, a phase and a speed. You cannot be defeated, your gauges refill, and a checklist walks you through all eight moves.
+
+The **Moves** button in the menu, and in the pause screen, shows the move list with the buttons of whatever you are playing on.
+
 English or Vietnamese, picked from your browser and switchable in the menu. Works with keyboard, mouse, touch or gamepad.
 
 | Action | Keyboard, mouse | Gamepad |
@@ -120,6 +124,8 @@ Winning, or clearing floors in Endless Night, earns star shards. Spend them on:
 
 **Achievements**: 30 goals, such as winning untouched or landing a 50-hit combo. Each one pays star shards once.
 
+**Music**: six opponents have their own theme in Vietnamese folk colours (zither, monochord, bamboo flute, fiddle, drums and gongs). Each has three layers that join in as the boss gets angrier. The themes and five of the roars are calculated on your device when the fight starts, so they add nothing to the download.
+
 **Settings** (the sliders button) has graphics quality, music, sound effects, screen shake and an optional star seed intro. Graphics are on Auto and drop by themselves on slower devices.
 
 ## Run it locally
@@ -144,9 +150,11 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 - `tuyet3d.js`: the three ultimate cinematics
 - `canhvat.js`: scenery and weather
 - `hau3d.js`: post-processing (bloom, moon rays, depth of field, colour)
+- `chieu.js`: the cat's move list and every boss attack, used by the move list and the Practice Room, no DOM
+- `nhac.js`: boss themes and roars, synthesised in a worker, no DOM
 - `chu.js`: English and Vietnamese text
 - `data/`: film frames, models and sound
-- `thu_*.js`: rule tests, for example `node thu_tudo.js 8`, `node thu_tudo.js 8 rong` for one boss, `node thu_tuchay.js 12 coc` for one auto-run boss, or `node thu_dem.js` for Endless Night
+- `thu_*.js`: rule tests, for example `node thu_tudo.js 8`, `node thu_tudo.js 8 rong` for one boss, `node thu_tuchay.js 12 coc` for one auto-run boss, `node thu_dem.js` for Endless Night, `node thu_chieu.js` for the Practice Room or `node thu_nhac.js` for the music
 
 ---
 
@@ -168,14 +176,19 @@ Trận nào cũng khép lại bằng một hồi kết dàn dựng. Mỗi đối
 - **Kim Quy**: khi nó thu mình lăn tới, phản đòn, tung chưởng hoặc bổ nhào để lật ngửa.
 - **Dạ Điệp**: khi nó hoá thành bốn con, đánh con có đèn sáng dưới bụng.
 
-**Đêm Vô Tận**: gặp đủ tám đối thủ, thắng một tầng thì chọn một phúc sen, boss mạnh dần, gục là hết đêm. Có 19 phúc để ghép thành lối đánh riêng, boss mang lời nguyền từ tầng 2, cứ năm tầng gặp một trùm. Chọn **Đêm nay** thì ai chơi cùng ngày cũng gặp cùng một đêm, và chép được kết quả để khoe.
+**Đêm Vô Tận**: gặp đủ tám đối thủ, thắng một tầng thì chọn một phúc sen, boss mạnh dần, gục là hết đêm. Có 19 phúc để ghép thành lối đánh riêng, boss mang lời nguyền từ tầng 2, cứ năm tầng gặp một trùm. Chọn **Đêm nay** thì ai chơi cùng ngày cũng gặp cùng một đêm, nâng cấp tạm tắt cho công bằng, và chép được kết quả để khoe.
+
+**Phòng tập**: chọn đối thủ, một đòn để nó lặp lại, giai đoạn và tốc độ. Mèo không gục, các vạch tự đầy, có danh sách tám chiêu để tập lần lượt. Nút **Chiêu** ở menu và ở màn tạm dừng mở bảng chiêu, nút bấm hiện đúng theo bàn phím, màn chạm hoặc tay cầm.
 
 - **Phản đòn**: cào đúng lúc đòn của boss chạm tới.
+- **Né**: né liền tay từ lần thứ ba thì hụt hơi. Né chuẩn hoặc nghỉ một chút là lại sức.
+- **Chơi tiếp**: gục thì được chơi tiếp với 60 máu, điểm chia đôi. Độ khó Khó chỉ cho một lần mỗi trận.
 - **Trảm nguyệt**: né sát giờ rồi cào ngay.
 - **Lướt cào**: né rồi cào ngay khi còn đang lướt.
 - **Bổ nhào**: nhảy, cào ba nhát rồi cào thêm một nhát để lao xuống.
 - **Phong độ**: đổi đòn liên tục để lên hạng từ D tới SSS, hạng càng cao điểm càng nhân nhiều.
 - **Tuyệt chiêu**: vòng nộ quanh chân dung có ba vạch. Bấm U (tay cầm: RT) là dùng hết số vạch đã đầy, phần lẻ được giữ lại: 1 vạch Liên Hoa Pháo, 2 vạch Vạn Liên Tinh Trảm, 3 vạch Hạt Sao Giáng Thế. Để dành càng nhiều, chiêu càng mạnh.
 - **Sen hồi máu**: nở khi boss đổi giai đoạn và sau mỗi hai lần boss choáng, chạy tới để nhặt.
+- **Nhạc**: sáu đối thủ có bài nhạc riêng, mỗi bài ba lớp, boss càng giận nhạc càng dồn.
 - **Mảnh sao**: nhận sau mỗi trận, dùng để nâng cấp và mua bộ lông ở menu.
 - **Thành tích**: 30 mục, mỗi mục thưởng mảnh sao một lần.

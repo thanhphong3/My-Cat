@@ -1,0 +1,29 @@
+/* Bảng chiêu của mèo và danh sách đòn của từng đối thủ. Dùng cho Bảng chiêu, Phòng tập và Hành trình. Không đụng tới màn hình nên chạy được bằng node. */
+(function (root) {
+  // phim: các nút bấm lần lượt; "K_" là giữ K. goi: câu nhắc ngắn trong Phòng tập, ev: tên sự kiện của tudo.js báo là vừa làm được chiêu đó
+  const CHIEU = [
+    { id: "cao", ten: "Cào liên hoàn", phim: ["J", "J", "J"], goi: "J ba lần liền tay", ta: "Ba nhát liền tay, nhát thứ ba đau nhất." },
+    { id: "ne", ten: "Né chuẩn|chiêu", phim: ["L"], goi: "L khi vùng đỏ vừa đầy", ta: "Né đúng lúc đòn chạm tới. Thời gian chậm lại, được thêm sen và nộ." },
+    { id: "phandon", ten: "Phản đòn|chiêu", phim: ["J"], goi: "J đúng lúc đòn giáng xuống", ta: "Vung nhát cào đầu tiên đúng lúc đòn cận chiến giáng tới. Không mất máu, boss mau choáng." },
+    { id: "chuong", ten: "Tung chưởng", phim: ["K_"], goi: "giữ K nửa giây rồi thả", ta: "Giữ rồi thả, tốn một phần thanh sen. Phá được nhiều chiêu riêng của boss." },
+    { id: "luot", ten: "Lướt cào", phim: ["L", "J"], goi: "L rồi J ngay khi còn đang lướt", ta: "Né rồi cào khi còn đang lướt. Áp sát rất nhanh." },
+    { id: "bo", ten: "Bổ nhào", phim: ["N", "J", "J", "J", "J"], goi: "nhảy, J ba lần, rồi J lần nữa", ta: "Nhảy, cào ba nhát trên không, cào lần nữa để lao xuống." },
+    { id: "tram", ten: "Trảm nguyệt", phim: ["L", "J"], goi: "né chuẩn xong thì J ngay", ta: "Né chuẩn rồi cào ngay. Nhát cào đau nhất của mèo." },
+    { id: "tuyet", ten: "Tuyệt chiêu", phim: ["U"], goi: "bấm nút tuyệt chiêu khi vạch nộ đầy", ta: "Đầy một vạch nộ là dùng được. Để dành hai, ba vạch thì mạnh hơn nhiều." },
+  ];
+  // [tên trạng thái trong luật, tên hiển thị, 1 nếu phản đòn được]
+  const DON = {
+    cua: [["dam", "Đập càng", 1], ["quet", "Quét càng", 1], ["tia", "Tia sáng"], ["gai", "Gai trồi"], ["nhay", "Nhảy đè"], ["xoay", "Tia xoay"], ["mua", "Mưa đá sao"]],
+    rong: [["lao", "Lao tới", 1], ["den", "Thả đèn lửa"], ["lua", "Phun lửa"], ["vong", "Cuộn vòng"], ["loc", "Lốc lửa"], ["mua", "Mưa đèn trời"]],
+    anh: [["vo", "Chuỗi cào", 1], ["dao", "Lưỡi trăng"], ["nhao", "Nhào xuống"], ["thu", "Thế thủ", 1], ["phanthan", "Phân thân", 1], ["nguyet", "Trăng máu"]],
+    coc: [["luoi", "Thè lưỡi", 1], ["nhay", "Nhảy dồn", 1], ["bong", "Bong bóng"], ["hut", "Hút gió"], ["mua", "Gọi sét"]],
+    ly: [["phong", "Vọt lên", 1], ["luot", "Lướt nước", 1], ["vay", "Phóng vảy"], ["quay", "Quẫy đuôi"], ["mon", "Vượt vũ môn"]],
+    roi: [["gay", "Vung gậy", 1], ["quatb", "Ném quạt"], ["xoay", "Xoay tít"], ["phao", "Dây pháo"], ["nhin", "Ngoảnh lại"], ["trong", "Trống cái"]],
+    rua: [["chem", "Chém gươm", 1], ["quet", "Quét gươm", 1], ["giam", "Giậm chân", 1], ["lan", "Lăn mai", 1], ["mua", "Mưa gươm"], ["tran", "Trận gươm"]],
+    buom: [["lao", "Sà xuống", 1], ["rac", "Rắc phấn"], ["gio", "Quạt gió"], ["ao", "Hoá bốn con", 1], ["xoan", "Xoáy đèn"]],
+  };
+  const TOC = [["cham", "Chậm một nửa", .5], ["vua", "Hơi chậm", .75], ["that", "Như thật", 1]];
+  /** đang tập đòn này thì chiêu nào làm được */
+  const lamDuoc = (id, quai, don) => id !== "ne" && id !== "tram" && id !== "phandon" ? true : don === "yen" ? false : id !== "phandon" || !don || DON[quai].some(d => d[0] === don && d[2]);
+  const api = { CHIEU, DON, TOC, lamDuoc, theo: id => CHIEU.find(c => c.id === id) }; if (typeof module !== "undefined") module.exports = api; else root.HChieu = api;
+})(typeof self !== "undefined" ? self : this);
