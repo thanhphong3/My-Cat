@@ -141,6 +141,10 @@
         m.x += m.vx * dt; m.y += m.vy * dt; if (!ground || m.vz > 0) { m.vz -= 31 * dt; m.z = Math.min(11.5, m.z + m.vz * dt); if (m.z <= 0) { if (m.vz < -4) this.emit("dap"); m.z = 0; m.vz = 0; m.nhay = 0; } }
       }
       m.spd = hyp(m.vx, m.vy); if (m.z <= 0 && m.st === "di") { m.buoc = (m.buoc || 0) + m.spd * dt; if (m.buoc > 2.3) { m.buoc = 0; this.emit("buoc"); } }
+      if (this.quai === "rong" && !this.tu && m.st !== "ne" && this.b.st !== "lao") {      // thân rồng đẩy mèo ra, không cho đứng lọt bên trong; đang né thì vẫn lướt qua được
+        let px = 0, py = 0; const day = (s, R) => { const dx = m.x - s.x, dy = m.y - s.y, d = hyp(dx, dy) || .01, e = R - d; if (e > 0 && Math.abs(s.z - m.z - .7) < 1.2) { px += dx / d * e; py += dy / d * e; } }; day(this.b, 1.7); for (let i = 0; i < NSEG; i++) day(this.seg[i], 1.3);
+        const l = hyp(px, py); if (l > .001) { const k = Math.min(l, 13 * dt) / l; m.x += px * k; m.y += py * k; }
+      }
       const r = hyp(m.x, m.y); if (r > RA) { m.x *= RA / r; m.y *= RA / r; }
       if (this.quai === "cua" && this.b.z < 2.5 && this.b.z > -3) { const b = this.b, dx = m.x - b.x, dy = m.y - b.y, d = hyp(dx, dy) || .01, R = (m.z > 3.6 ? 2.2 : 3.35) * CS; if (d < R && m.z < 5) { m.x = b.x + dx / d * R; m.y = b.y + dy / d * R; } }
     }

@@ -99,7 +99,7 @@ body.cham.td.tay #pad{display:grid;grid-template-columns:repeat(2,auto);gap:4px}
 body.cham.td.choi.du #pad .pU{display:block}body.cham.td.tay #pad .pU{order:0;grid-column:2}body.cham.td:not(.tay) #pad .pU{position:absolute;right:0;bottom:calc(100% + 8px)}
 @media(orientation:portrait){body.cham.choi{justify-content:space-evenly}#goc{bottom:auto;top:8px;left:auto;right:8px}#hop{position:fixed;z-index:2}
  body.choi:not(.td) #san{width:min(100vw,75vh);aspect-ratio:5/4}
- body.cham.td.choi{justify-content:flex-start}body.cham.td.choi #goc{top:172px}body.cham.td.choi #san{height:calc(100vh - 210px);height:calc(100dvh - 210px)}
+ body.cham.td.choi{justify-content:flex-start}body.td.choi #goc{top:var(--day,172px)}body.cham.td.choi #san{height:calc(100vh - 210px);height:calc(100dvh - 210px)}
  body.cham.td.choi #pad{position:fixed;right:12px;bottom:12px}body.cham.td.choi:not(.tay) #pad{left:12px;bottom:40px}body.cham.td.tay #pad button{width:91px}#can{width:150px;height:150px;bottom:28px}
  body:not(.choi) #san{width:100vw;height:100vh;height:100dvh;aspect-ratio:auto}
  #mo{grid-template:auto minmax(0,1fr) auto auto auto/minmax(0,1fr);grid-template-areas:"ten" "." "thu" "chon" "phim";gap:10px;padding:64px 16px max(14px,env(safe-area-inset-bottom));background:linear-gradient(0deg,#0b0e1cfa 0,#0b0e1ceb 54%,#0b0e1c00 78%),linear-gradient(180deg,#0b0e1cb0,#0b0e1c00 22%)}

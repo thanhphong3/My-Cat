@@ -50,7 +50,7 @@ root.HCanh = function (THREE, canvas, MODELS, mucDau = "cao") {
 
   /* ------------------------------------------------------------ vật liệu vẽ kiểu hoạt hình cho mô hình */
   // KI: 1 đá, 2 lông mèo, 3 giấy đèn lồng; LAY: lá đung đưa; NOI: bập bềnh trên nước
-  const uMir = { value: 0 }, uKe = { value: 0 }, CHUNG = { uKe, uLp, uLc, uMir, uT, uMood, uLoe, uH0, uSa, tSM, uSM, uBg, uCt };
+  const uMir = { value: 0 }, uKe = { value: 0 }, uMc = { value: new THREE.Vector4() }, CHUNG = { uKe, uMc, uLp, uLc, uMir, uT, uMood, uLoe, uH0, uSa, tSM, uSM, uBg, uCt };
   const VS = `attribute vec3 aC,aE;attribute vec2 aG;uniform float uT,uMood,uMir;varying vec3 vN,vC,vE,vW,vO;varying vec2 vG;void main(){mat4 m=modelMatrix;vec3 po=position;vG=aG;vO=position;
     #ifdef LAY
     float sw=aG.y*aG.y*(.26+.5*uMood);po.x+=sin(uT*(1.1+uMood)+po.z*.6+po.y)*sw;po.y+=cos(uT*(.9+uMood)+po.z*.5+po.x)*sw*.8;vG.y=.35;
@@ -63,14 +63,19 @@ root.HCanh = function (THREE, canvas, MODELS, mucDau = "cao") {
     w.y+=sin(uT*1.3+instanceMatrix[3].x*1.7)*.05*(1.-2.*uMir);
     #endif
     vW=w.xyz;vN=mat3(m)*normal;vC=aC*aC;vE=aE*aE;gl_Position=projectionMatrix*viewMatrix*w;}`;
-  const FS = `uniform vec3 uLp,uLc,uFc,uTi,uH0,uSa,uSu;uniform float uKe;uniform float uE,uMir,uFa,uDim,uT,uMood,uLoe,uCt,uGn;varying vec3 vN,vC,vE,vW,vO;varying vec2 vG;
+  const FS = `uniform vec3 uLp,uLc,uFc,uTi,uH0,uSa,uSu;uniform float uKe;uniform vec4 uMc;uniform float uE,uMir,uFa,uDim,uT,uMood,uLoe,uCt,uGn;varying vec3 vN,vC,vE,vW,vO;varying vec2 vG;
     #ifndef KI
     #define KI 0
     #endif
     ${BONG}
     float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));} float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
     vec3 go(vec3 N,float h,float k){vec3 sx=dFdx(vW),sy=dFdy(vW),r1=cross(sy,N),r2=cross(N,sx);float dt=dot(sx,r1);vec3 g=sign(dt)*(dFdx(h)*r1+dFdy(h)*r2);return normalize(abs(dt)*N-k*g);}
-    void main(){ if(uMir>.5&&vW.y>0.)discard; vec3 N=normalize(vN),V=normalize(cameraPosition-vW),w0=vW;float ds=length(cameraPosition-vW);if(uGn>0.&&(uMir<.5||uGn>5.)&&(ds-uGn)/1.8<ign(gl_FragCoord.xy))discard; if(!gl_FrontFacing)N=-N; vec3 L=normalize(vec3(.30,.62,-.30)); if(uMir>.5)N.y=-N.y,V.y=-V.y,w0.y=-w0.y;
+    void main(){ if(uMir>.5&&vW.y>0.)discard; vec3 N=normalize(vN),V=normalize(cameraPosition-vW),w0=vW;float ds=length(cameraPosition-vW);if(uGn>0.&&(uMir<.5||uGn>5.)&&(ds-uGn)/1.8<ign(gl_FragCoord.xy))discard;
+    #ifndef CHE
+    #define CHE 1.5
+    #endif
+      if(CHE>.0&&uMc.w>0.&&uMir<.5){if((1.-smoothstep(1.8,3.6,ds))*uMc.w>ign(gl_FragCoord.xy))discard;vec3 mc=uMc.xyz-cameraPosition,pw=vW-cameraPosition;float mq=dot(mc,mc),ms=dot(pw,mc)/mq;if(ms>0.&&ms<1.-CHE/sqrt(mq)&&(1.-smoothstep(.95,1.7,length(pw-mc*ms)/ms))*uMc.w>ign(gl_FragCoord.xy))discard;}
+      if(!gl_FrontFacing)N=-N; vec3 L=normalize(vec3(.30,.62,-.30)); if(uMir>.5)N.y=-N.y,V.y=-V.y,w0.y=-w0.y;
       vec3 al=vC*uTi; float bo=vG.x;
     #if KI==1
       if(uCt>.5&&uMir<.5&&ds<70.){float a=n3(vO*2.1),b=n3(vO*6.3+7.),c0=n3(vO*17.),h=a*.5+b*.35+c0*.15,mo=smoothstep(.35,.9,N.y)*smoothstep(.45,.75,a);al*=.62+.75*h;al=mix(al,al*vec3(.55,1.15,.85)+vec3(.0,.012,.008),mo*.5);N=go(N,h,.10*smoothstep(70.,20.,ds));bo=mix(bo,.55,b*.35+uMood*.25);}
@@ -98,7 +103,7 @@ root.HCanh = function (THREE, canvas, MODELS, mucDau = "cao") {
   const b64 = s => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
   function setG(g, pos, nor, c0, c1, idx) { g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("normal", nor); g.setAttribute("aC", c0); g.setAttribute("aE", c1[0]); g.setAttribute("aG", c1[1]); if (idx) g.setIndex(new THREE.BufferAttribute(idx, 1)); return g; }
   function build(kind) {
-    const D = MODELS[kind], bytes = b64(D.buf), dv = new DataView(bytes.buffer), J = {}, m = mat({ ki: { cua: 1, meo: 2, rong: 3 }[kind] });
+    const D = MODELS[kind], bytes = b64(D.buf), dv = new DataView(bytes.buffer), J = {}, m = mat({ ki: { cua: 1, meo: 2, rong: 3 }[kind], defines: { CHE: kind === "meo" ? "0." : ".55" } });
     const L = D.nodes.map(n => {
       const o = new THREE.Object3D(); o.name = n.n; o.position.set(...n.t); o.rotation.order = "ZYX"; o.rotation.set(...n.r); o.scale.set(...n.s); J[n.n] = o;
       if (n.m) { const [vo, vn, io, inn] = n.m, p = new Float32Array(vn * 3), no = new Int8Array(vn * 3), c = new Uint8Array(vn * 3), e = new Uint8Array(vn * 3), g = new Uint8Array(vn * 2);
@@ -356,13 +361,13 @@ root.HCanh = function (THREE, canvas, MODELS, mucDau = "cao") {
   /** tường nước toả ra trên mặt hồ */
   const vong = (x, y, r0, r1, h, l, c) => { voL.push({ x, y, r0, r1, h, l, c, t: 0 }); if (voL.length > 6) voL.shift(); };
   /** máy của menu; màn hình dọc thì cúi xuống để mèo và boss nằm ở phần trên, phía dưới dành cho nút */
-  const menuCam = (P, dt, t) => P ? setCam(1.7 + .4 * sin(t * .2), -11.6, 2.6, 1.0, 0, -2.5, 52, dt, 0) : setCam(2.2 + .5 * sin(t * .2), -8.6, 1.7, -3.2, 2, 1.95, 54, dt, 0);
+  const menuCam = (P, dt, t) => P ? setCam(-.5 + .3 * sin(t * .2), -11.6, 2.6, -1.0, 0, -2.5, 52, dt, 0) : setCam(2.2 + .5 * sin(t * .2), -8.6, 1.7, -3.2, 2, 1.95, 54, dt, 0);
   function frame(dt, arena, mode) {
     dt = min(.05, dt); const dtT = dt, em = arena.tu && mode === ""; K.em = !!em; K.dtT = dtT; if (em && arena.mode === "danh") dt *= arena.tu.nhanh; uT.value += dt; A = arena; glI = 0; bI = 0; for (const m of GL) m.visible = false; for (const g of beams) g.visible = false; for (const m of DEN) m.visible = false; for (const m of SEN_) m.visible = false; for (const e of THACH) e.visible = false; for (const e of LOC) e.visible = false; const isC = A.quai === "cua"; cg.visible = isC; rong.visible = !isC; const m = A.m, b = A.b, t = uT.value; T_in = A.mt; mg.visible = true; if (mode !== "thang" && mode !== "noi") winT = 0; KK.toiD = KK.quaD = KK.xoaD = KK.nenD = KK.vachD = KK.khung = KK.gan = 0; K.roll = 0; if (!em) DA_.tat(); khongKhi(dt, mode);
     if (mode === "chan") {                                   // chân dung quái cho menu
       mg.visible = false; m.x = 0; m.y = -30; b.x = 0; b.y = 0; b.a = b.ha = .5; if (isC) { b.z = 0; b.st = "nghi"; cuaPose(b, dt); K.cut = true; setCam(3.4, -10.5, 2.1, .5, 0, 2.7, 46, dt, 0); } else { b.z = 3; b.st = "yen"; A.follow(); rongPose(b, A.seg, dt, 1, { jaw: .55, E: 1.2 }); K.cut = true; setCam(1.2, -6.2, 2.7, .1, 0, 3.25, 44, dt, 0); }
     } else if (mode === "nen" && isC) {                         // nền menu: cua đá rình sau lưng mèo
-      m.x = 0; m.y = 0; m.z = 0; m.a = .35; m.spd = 0; m.iv = 0; const P = W < Hh; b.x = P ? .6 : 2.2; b.y = 8.6; b.z = -.25 + .2 * sin(t * .8); b.a = b.ha = .12 + .16 * sin(t * .5); b.st = "nghi"; cuaPose(b, dt); catPose(m, dt, { st: "ngoi" }); shot = "nen"; lay(11, .35); menuCam(P, dt, t);
+      m.x = 0; m.y = 0; m.z = 0; m.a = .35; m.spd = 0; m.iv = 0; const P = W < Hh; b.x = P ? -.1 : 2.2; b.y = 8.6; b.z = -.25 + .2 * sin(t * .8); b.a = b.ha = .12 + .16 * sin(t * .5); b.st = "nghi"; cuaPose(b, dt); catPose(m, dt, { st: "ngoi" }); shot = "nen"; lay(11, .35); menuCam(P, dt, t);
     } else if (mode === "nen") {                                    // nền menu: rồng lượn quanh mèo
       m.x = 0; m.y = 0; m.z = 0; m.a = .35; m.spd = 0; m.iv = 0; b.th = t * .55; b.st = "yen"; const x = cos(b.th) * 7.2, y = 3 + sin(b.th) * 5.4; b.ha = b.a = ang(x - b.x || .01, y - b.y); b.x = x; b.y = y; b.z = 3.3 + 1.1 * sin(t * .9); A.follow(); catPose(m, dt, { st: "ngoi" }); rongPose(b, A.seg, dt, 1, { jaw: .25 + .2 * sin(t) }); shot = "nen"; lay(11, .35); const P = W < Hh; menuCam(P, dt, t);
     } else if (mode === "noi") { if (!winT) RN = null; winT += dt; noiScene(dt); }
@@ -421,6 +426,7 @@ root.HCanh = function (THREE, canvas, MODELS, mucDau = "cao") {
   function draw() {
     R.info.reset(); R.setClearColor(0, 0); if (Qd.bong) veBong();
     const px = uPx.value; uMir.value = 1; goc.scale.z = -1; scFx.scale.y = -1; uPx.value = px * Qd.rf; hien(false, false, true, false); gMk.visible = cv.troi.visible = false; cv.guong.visible = Qd.hau; R.setRenderTarget(rtR); R.clear(); R.render(S3, cam); uMir.value = 0; goc.scale.z = 1; scFx.scale.y = 1; uPx.value = px; gMk.visible = cv.troi.visible = cv.guong.visible = true;
+    { const m = A.m, on = shot === "danh" && !A.tu && K.nhan !== "pha"; up3(m.x, m.y, m.z + .75, _p); uMc.value.set(_p.x, _p.y, _p.z, on ? damp(uMc.value.w, .86, 8, 1 / 60) : 0); }      // vật chắn giữa máy và mèo tan mờ để luôn thấy mèo
     hien(true, true, true, true); uKe.value = Qd.hau ? 0 : 1; R.setRenderTarget(Qd.hau ? hau.chinh : null); R.clear(); R.render(S3, cam); if (!Qd.hau) return;
     _a.copy(cam.position).addScaledVector(moonD, 100).project(cam); const ra = max(abs(_a.x), abs(_a.y)); moonS.set(_a.x * .5 + .5, _a.y * .5 + .5, _a.z < 1 ? clamp((1.5 - ra) / .5) * (1 - uMood.value * .6) * (1 - uSang.value) : 0); hau.xong(moonS);
   }
