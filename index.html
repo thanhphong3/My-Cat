@@ -10,7 +10,7 @@
 :root{color-scheme:dark;--muc:#0b0e1c;--ngoc:#3ff0c8;--sanho:#ff7a6b;--kim:#ffcf6a;--kem:#fff1d6;--ho:#123a56;--tim:#e254e8;--chu:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;--to:"Dela Gothic One","Be Vietnam Pro","Segoe UI Black",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html,body{height:100%;margin:0;background:var(--muc);color:var(--kem);font:600 16px/1.5 var(--chu);overflow:hidden;overscroll-behavior:none}
+html,body{height:100%;margin:0;background:var(--muc);color:var(--kem);font:600 16px/1.5 var(--chu);overflow:hidden;overscroll-behavior:none;touch-action:none}
 body{display:flex;flex-direction:column;align-items:center;justify-content:center;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #san{position:relative;width:min(100vw,177.78vh);width:min(100vw,177.78dvh);aspect-ratio:16/9;overflow:hidden;background:var(--ho) url(img/nen.webp) 64% 50%/cover;touch-action:none;flex:none}
 #san canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -21,6 +21,7 @@ body.td #san,body.nen3 #san{width:100vw;height:100vh;height:100dvh;aspect-ratio:
 body.cham.td.choi.tay #can{display:grid}body.ngung #can,body.ngung #pad{visibility:hidden}#can,#pad{transition:opacity .2s}@media(orientation:landscape){body.canh #can,body.canh #pad{opacity:0}}
 #pad .pN,#pad .pU{display:none}
 button{font:800 16px/1.2 var(--chu);color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+#san canvas,#goc,#pad,#pad button{touch-action:none}html.phong,html.phong body,html.phong #san,html.phong #pad{touch-action:auto}
 button:focus-visible,label:focus-within{outline:3px solid var(--kem);outline-offset:3px}
 .lop{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,2.2vmin,18px);padding:clamp(14px,4vmin,48px)}
 h1{margin:0;font:400 clamp(34px,8vmin,110px)/1.1 var(--to)}

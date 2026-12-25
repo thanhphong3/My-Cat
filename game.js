@@ -549,6 +549,14 @@ for (const n of ["pointerup", "pointercancel"]) addEventListener(n, e => { if (!
 addEventListener("blur", () => { sim.release("*"); if (!window.HS_TEST) pause(); }); document.addEventListener("visibilitychange", () => { if (document.hidden && !window.HS_TEST) { pause(); if (A.ctx) A.ctx.suspend(); } else if (A.ctx) A.ctx.resume(); });
 document.addEventListener("contextmenu", e => { if (touch || (td && screen === "choi")) e.preventDefault(); });
 
+/* Safari trên iPhone vẫn phóng to trang khi chạm đúp hoặc khi hai ngón cùng chạm, kể cả lúc đã có touch-action, nên chặn thêm ở đây.
+   Lỡ trang đã bị phóng to thì thả ra để người chơi chụm hai ngón thu lại. */
+{ const vv = window.visualViewport, phong = () => !!vv && vv.scale > 1.02, chan = e => { if (e.cancelable && !phong()) e.preventDefault(); }, tuy = { passive: false }; let cu = -1e4;
+  if (vv) vv.addEventListener("resize", () => document.documentElement.classList.toggle("phong", phong()));
+  for (const n of ["gesturestart", "gesturechange", "dblclick"]) document.addEventListener(n, chan, tuy);
+  document.addEventListener("touchmove", e => { if (e.touches.length > 1) chan(e); }, tuy);
+  document.addEventListener("touchend", e => { const nhanh = e.timeStamp - cu < 400, t = e.target; cu = e.timeStamp; if ((nhanh || screen === "choi") && !(t.closest && t.closest("button,label,input,select,a") && !t.closest("#pad"))) chan(e); }, tuy); }
+
 /* trang được cập nhật khi đang chơi: giữ lại ván dở */
 const hotk = window.claude && window.claude.hot, KEEP = ["g", "next", "hp", "score", "streak", "best", "count", "keys", "taps", "retries", "revived", "bossG", "levelId"];
 if (hotk && hotk.snapshot) hotk.snapshot(() => !td && !dan && (screen === "choi" || screen === "dung") ? { van: Object.fromEntries(KEEP.map(k => [k, sim[k]])) } : {});
