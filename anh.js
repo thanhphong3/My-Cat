@@ -97,6 +97,6 @@
     p.x += p.vx * bd; p.y += p.vy * bd; p.a = ang(p.vx, p.vy); if (hyp(p.x, p.y) > RA + 8) p.L = 0;
     if (hyp(m.x - p.x, m.y - p.y) < .95 && Math.abs(m.z + .6 - p.z) < 1.0 && !p.cham) { if (A.dangPhan) { p.phan = true; p.t = 0; return "phan"; } p.cham = true; if (A.hurtCat(p.dmg, p.x - p.vx, p.y - p.vy, "dao")) p.L = 0; }
   }
-  const api = { dau, buoc, trung, biPhan, luoi, THAN };
+  const api = { dau, buoc, trung, biPhan, luoi, quat, duong, THAN };
   if (typeof module !== "undefined") module.exports = api; else root.HAnh = api;
 })(typeof self !== "undefined" ? self : this);

@@ -1,6 +1,6 @@
 # Star Seed (Hạt Sao)
 
-A 3D action game that runs in the browser. You play Ink Lotus, a black cat spirit on a moonlit lotus lake, against three opponents: the stone crab Abyss Shell, the Lantern Dragon, and Moonshade, the cat's own shadow under a blood moon.
+A 3D action game that runs in the browser. You play Ink Lotus, a black cat spirit on a moonlit lotus lake, against eight opponents: the stone crab Abyss Shell, the Lantern Dragon, Moonshade (the cat's own shadow under a blood moon), and five spirits of the lotus lake.
 
 **Play: https://thanhphong3.github.io/My-Cat/**
 
@@ -11,7 +11,7 @@ A 3D action game that runs in the browser. You play Ink Lotus, a black cat spiri
 
 Both modes let you fight Abyss Shell, the Lantern Dragon, or **Boss Rush**, which is those two in one night. Your health, ultimate gauge and score carry over, and only part of your health comes back in between.
 
-Free roam adds **Moonshade** and **Endless Night**, both described below.
+Free roam adds **Moonshade**, the **five lake spirits** and **Endless Night**, all described below.
 
 English by default, with Vietnamese in the menu. Works with keyboard, mouse, touch or gamepad.
 
@@ -43,7 +43,7 @@ The camera is a real one inside the 3D scene, not a side view:
 
 The camera sits low behind one shoulder and leaves room on the side you run to. It moves in while you charge or land a close dodge, lifts when the lake fills with danger, and cuts briefly to a closer angle on parries, staggers and phase changes. The cat stays in frame except during the short phase-change shot, and you cannot be hit while that plays.
 
-When the boss is down to its last fifth of health, the fight ends in the same staged finale as auto-run: hold, mash, strike. Moonshade has no finale; its last blow plays out as a duel, two cats dashing past each other.
+When the boss is down to its last fifth of health, the fight ends in the same staged finale as auto-run: hold, mash, strike. Moonshade and the lake spirits have no finale; the last blow plays out as a dash past each other.
 
 - **Parry**: claw just as a claw slam, sweep or dragon charge lands. You take no damage and the boss staggers sooner.
 - **Moon slash**: dodge at the last moment, then claw straight away.
@@ -65,9 +65,23 @@ A duel against a cat as small and fast as you. It has its own moves and its own 
 - **Blood moon** (phase 3): it rises in front of the moon and cuts the whole lake with long slashes.
 - **Launch**: once it is stunned, heavy claws throw it into the air, light claws keep it there and a dive slams it down.
 
+## The lake spirits
+
+Five opponents from Vietnamese folklore. Each has one signature move, and one way to turn it against them:
+
+| Opponent | How it fights | How to turn it around |
+|---|---|---|
+| **Thunder Toad**, uncle to the Sky God | Leaps, tongue lashes, bouncing bubbles, lightning | When it inhales, fire a charged palm into its mouth. It chokes. |
+| **Goldscale**, the carp that would be a dragon | Dives, bursts up under you, scale volleys, leaps the Dragon Gate | Hit it in mid-air with a palm or a dive. It drops. |
+| **Teu the Puppet**, star of the water puppet troupe | Pole swings on the drum beat, fans, spins, firecrackers | Claw while his back is turned, stand still when he looks. He applauds. |
+| **Swordkeeper**, turtle god of the returned sword | Long sword cuts, sword rain, shell roll | Parry, palm or dive into the roll. It flips over and its belly takes far more damage. |
+| **Duskwing**, the moth that swallowed the lamps | Dust that lingers, wing gales, swoops, a spiral of lights | When it splits into four, hit the one with the lit lamp. The others burst into dust. |
+
+A dive also clears dust, and scales, fans and bubbles can be clawed back.
+
 ## Endless Night
 
-One night, as many floors as you can clear. The three opponents take turns and keep getting stronger, and one defeat ends the night.
+One night, as many floors as you can clear. All eight opponents turn up, never the same one twice in a row, and they keep getting stronger. One defeat ends the night.
 
 - **Lotus blessings**: after each floor, pick one of three. There are 19, such as claws that burn, lightning on every fifth hit, a shadow cat that repeats your heavy claws, or perfect dodges that freeze the boss. Most have three levels, and four are duos that need two other blessings first.
 - **Rest**: skip the blessing and recover more health instead.
@@ -84,7 +98,7 @@ Winning, or clearing floors in Endless Night, earns star shards. Spend them on:
 - **Upgrades**: health, claws, palm, ultimate charge, dodge and healing.
 - **Coats**: five more looks for the cat, each with its own claw colour. They change nothing in the fight. Three also need a floor reached in Endless Night.
 
-**Achievements**: 23 goals, such as winning untouched or landing a 50-hit combo. Each one pays star shards once.
+**Achievements**: 29 goals, such as winning untouched or landing a 50-hit combo. Each one pays star shards once.
 
 **Settings** (the sliders button) has graphics quality, music, sound effects, screen shake and an optional star seed intro. Graphics are on Auto and drop by themselves on slower devices.
 
@@ -98,11 +112,13 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 - `sim.js`, `tudo.js`, `nangcap.js`, `thanhtich.js`: fight, upgrade and achievement rules, no DOM
 - `phuc.js`: Endless Night rules: blessings, curses, floor difficulty, daily seed, coats, no DOM
 - `anh.js`: Moonshade's rules, no DOM
+- `hoi.js`: rules of the five lake spirits, no DOM
 - `kich.js`: auto-run script: exchanges, beats, timing and damage, no DOM
 - `dienanh.js`: auto-run staging: poses, camera and effects for every beat, also used by the free roam finale
 - `canh3d.js`: real-time 3D scene, bosses, effects and camera
 - `phep3d.js`: blessing effects, style aura, knockout scene and blessing screen in 3D
 - `anh3d.js`: Moonshade's poses, clones, effects and camera shots
+- `hoi3d.js`: the five lake spirits: models, poses, effects and camera shots
 - `canhvat.js`: scenery and weather
 - `hau3d.js`: post-processing (bloom, moon rays, depth of field, colour)
 - `chu.js`: English and Vietnamese text
@@ -113,13 +129,21 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 
 ## Tiếng Việt
 
-Game hành động 3D chạy trên trình duyệt. Bạn điều khiển mèo Mặc Liên đấu cua đá Giáp Uyên, rồng đèn lồng Đăng Long và Nguyệt Ảnh, cái bóng của chính mình dưới trăng máu. Có hai chế độ: **Tự chạy** (trận đấu dàn dựng như phim, bấm J, K, L theo nhịp) và **Tự do** (tự di chuyển). Đổi ngôn ngữ ngay ở menu.
+Game hành động 3D chạy trên trình duyệt. Bạn điều khiển mèo Mặc Liên đấu cua đá Giáp Uyên, rồng đèn lồng Đăng Long, Nguyệt Ảnh (cái bóng của chính mình dưới trăng máu) và năm đối thủ của hội hồ sen. Có hai chế độ: **Tự chạy** (trận đấu dàn dựng như phim, bấm J, K, L theo nhịp) và **Tự do** (tự di chuyển). Đổi ngôn ngữ ngay ở menu.
 
-Cả hai chế độ đều có Giáp Uyên, Đăng Long và **Liên chiến** (đánh cả hai liền nhau, mang theo máu, nộ và điểm). Riêng Tự do có thêm Nguyệt Ảnh và Đêm Vô Tận.
+Cả hai chế độ đều có Giáp Uyên, Đăng Long và **Liên chiến** (đánh cả hai liền nhau, mang theo máu, nộ và điểm). Riêng Tự do có thêm Nguyệt Ảnh, năm đối thủ hội hồ sen và Đêm Vô Tận.
 
 **Nguyệt Ảnh** nhỏ và nhanh như bạn. Cào trả lưỡi trăng, nó có thể đánh trả lại, càng qua lại càng nhanh và đau. Khi vầng trăng đỏ dựng lên thì đừng cào, giữ K rồi thả để tung chưởng phá thế thủ. Lúc nó choáng, đòn mạnh tung nó lên không để cào tiếp.
 
-**Đêm Vô Tận**: thắng một tầng thì chọn một phúc sen, boss mạnh dần, gục là hết đêm. Có 19 phúc để ghép thành lối đánh riêng, boss mang lời nguyền từ tầng 2, cứ năm tầng gặp một trùm. Chọn **Đêm nay** thì ai chơi cùng ngày cũng gặp cùng một đêm, và chép được kết quả để khoe.
+**Hội hồ sen**: năm đối thủ, mỗi con có một chiêu riêng và một cách hoá giải.
+
+- **Cóc Tía**: khi nó há miệng hút gió, tung chưởng vào miệng cho nghẹn.
+- **Kim Lý**: khi nó đang bay trên không, tung chưởng hoặc bổ nhào cho rơi.
+- **Chú Tễu**: chú quay lưng thì cào, chú ngoảnh lại thì đứng im.
+- **Kim Quy**: khi nó thu mình lăn tới, phản đòn, tung chưởng hoặc bổ nhào để lật ngửa.
+- **Dạ Điệp**: khi nó hoá thành bốn con, đánh con có đèn sáng dưới bụng.
+
+**Đêm Vô Tận**: gặp đủ tám đối thủ, thắng một tầng thì chọn một phúc sen, boss mạnh dần, gục là hết đêm. Có 19 phúc để ghép thành lối đánh riêng, boss mang lời nguyền từ tầng 2, cứ năm tầng gặp một trùm. Chọn **Đêm nay** thì ai chơi cùng ngày cũng gặp cùng một đêm, và chép được kết quả để khoe.
 
 - **Phản đòn**: cào đúng lúc đòn của boss chạm tới.
 - **Trảm nguyệt**: né sát giờ rồi cào ngay.
@@ -129,4 +153,4 @@ Cả hai chế độ đều có Giáp Uyên, Đăng Long và **Liên chiến** (
 - **Tuyệt chiêu**: đầy vòng nộ quanh chân dung thì bấm U (tay cầm: RT).
 - **Sen hồi máu**: nở khi boss đổi giai đoạn và sau mỗi hai lần boss choáng, chạy tới để nhặt.
 - **Mảnh sao**: nhận sau mỗi trận, dùng để nâng cấp và mua bộ lông ở menu.
-- **Thành tích**: 23 mục, mỗi mục thưởng mảnh sao một lần.
+- **Thành tích**: 29 mục, mỗi mục thưởng mảnh sao một lần.

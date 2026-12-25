@@ -29,6 +29,7 @@
     { id: "cuong", ten: "Cuồng Nộ", ta: "Boss nổi giận ngay từ đầu" },
     { id: "sao", ten: "Mưa Sao", ta: "Sao rơi quanh mèo suốt trận" },
     { id: "can", ten: "Hồ Cạn", ta: "Không có sen hồi máu" }];
+  const DOITHU = ["cua", "rong", "coc", "ly", "roi", "rua", "buom"];
   const theo = id => PHUC.find(p => p.id === id), BAC = p => p.so.length;
   /** bộ sinh số ngẫu nhiên có hạt giống */
   const rng = s => () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -42,8 +43,11 @@
     constructor(hat, mo = 0) { this.hat = hat >>> 0; this.mo = mo; this.tang = 1; this.phuc = {}; this.xong = 0; this.dau = rng(tron(this.hat, "dau"))() < .5 ? 0 : 1; }
     /** ảnh chụp tầng hiện tại để đưa cho Arena */
     get tran() { return { tang: this.tang, trum: this.trum, so: this.so, nguyen: this.nguyen, phuc: { ...this.phuc }, so_: (id, n) => theo(id).so[n - 1] }; }
-    /** Nguyệt Ảnh làm trùm ở tầng 5, 15, 25… và từ tầng 8 thì cứ năm tầng lại ghé một lần; các tầng khác là cua và rồng luân phiên */
-    get quai() { const f = this.tang; return f % 10 === 5 || (f > 5 && f % 5 === 3) ? "anh" : (f + this.dau) % 2 ? "cua" : "rong"; }
+    /** Nguyệt Ảnh làm trùm ở tầng 5, 15, 25…; tầng 10, 20… là cua hoặc rồng có hồi kết dàn cảnh. Tầng thường bốc từ túi đủ mặt mọi đối thủ, hết túi mới xáo lại, và không ai đánh hai tầng liền nhau. */
+    get quai() {
+      const trum = f => f % 10 === 5 ? "anh" : (f / 10 + this.dau) % 2 ? "cua" : "rong"; if (this.trum) return trum(this.tang); const r = rng(tron(this.hat, "quai")); let tui = [], truoc = "", q = "";
+      for (let f = 1; f <= this.tang; f++) { if (f % 5 === 0) { truoc = trum(f); continue; } if (!tui.length) { tui = [...DOITHU]; if (f > 5) tui.push("anh"); } const sau = f % 5 === 4 ? trum(f + 1) : "", L = tui.filter(x => x !== truoc && x !== sau); q = L.length ? L[Math.floor(r() * L.length)] : DOITHU.find(x => x !== truoc && x !== sau); const i = tui.indexOf(q); if (i >= 0) tui.splice(i, 1); truoc = q; } return q;
+    }
     /** cứ năm tầng gặp một trùm: to máu hơn, có hồi kết dàn cảnh, thưởng gấp đôi */
     get trum() { return this.tang % 5 === 0; }
     get nguyen() {
