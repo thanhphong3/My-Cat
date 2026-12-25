@@ -335,6 +335,6 @@ root.HDienAnh = function (G) {
     s = { k, nh: k.nh, t: k.t, T: k.T, u: k.T ? clamp(k.t / k.T) : 0, a: k.a, q: k.gd === "qte" ? ease(k.a) : 0, g: k.grade, moi, dan, cho, trung: k.gd === "trung", hong: k.gd === "truot", tg, don: -1 }; if (s.trung) for (const x of s.nh.don || []) if (qua(x[0])) s.don = x[2]; (CANH[k.hoi.id][k.j])(); if (s.cho && s.nh.type === "tap") KK.nenD = max(KK.nenD, .55 * s.q); if (s.trung && k.nhanh < .6) KK.nenD = max(KK.nenD, .35); veVet();
   }
   const xoa = () => { may_ = ""; ma = -1; tr = -1; MC = LI = null; for (const v of VET) { v.P.length = 0; v.e.visible = false; } for (const o of COT) { o.t = 9; o.e.visible = false; } for (const d of DL) d.t = 9; for (const e of KHI) e.visible = false; };
-  return { ve, sau: veRieng, xoa, CANH, get goc() { return may_; }, tat() { for (const e of KHI) e.visible = false; for (const v of VET) v.e.visible = false; } };
+  return { ve, sau: veRieng, xoa, CANH, get goc() { return may_; }, tat() { kI = 0; for (const e of KHI) e.visible = false; if (!VET.some(v => v.moi)) for (const v of VET) v.e.visible = false; }, khi, vet, veVet, cot, manh(cua, ...a) { isC = cua; manh(...a); } };
 };
 })(typeof self !== "undefined" ? self : this);

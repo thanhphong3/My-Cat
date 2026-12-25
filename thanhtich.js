@@ -1,5 +1,5 @@
 /* Thành tích: mỗi mục đạt một lần, thưởng mảnh sao. Không đụng tới màn hình nên chạy thử được bằng node.
-   Đầu vào của xet(): { thang, quai, lien, tu, muc, hang, t, best, dem, miss, cap }: kết quả trận vừa thắng, hoặc { cap } khi vừa nâng cấp. */
+   Đầu vào của xet(): { thang, quai, lien, tu, muc, hang, t, best, dem, miss, cap }: kết quả trận vừa thắng, { cap } khi vừa nâng cấp, hoặc { dvt, tang, phuc, ngay, dem } khi hết một đêm trong Đêm Vô Tận. */
 (function (root) {
   const tuDo = r => r.thang && !r.tu, DS = [
     { id: "cua", ten: "Đáy hồ yên giấc", ta: "Thắng Giáp Uyên", sao: 60, dat: r => r.thang && (r.quai === "cua" || r.lien) },
@@ -15,7 +15,13 @@
     { id: "chuoi", ten: "Vuốt không nghỉ", ta: "Liên hoàn 50 đòn trong một trận Tự do", sao: 120, dat: r => tuDo(r) && r.best >= 50 },
     { id: "den", ten: "Đèn này của bạn", ta: "Đánh trả 4 đèn lửa trong một trận Tự do", sao: 80, dat: r => tuDo(r) && r.dem.phan >= 4 },
     { id: "nhanh", ten: "Nhanh hơn trăng lặn", ta: "Thắng trận Tự do dưới 90 giây", sao: 150, dat: r => tuDo(r) && !r.lien && r.t < 90 },
-    { id: "mai", ten: "Mài vuốt", ta: "Nâng một kỹ năng lên tối đa", sao: 100, dat: r => Object.values(r.cap || {}).some(v => v >= 3) }];
+    { id: "mai", ten: "Mài vuốt", ta: "Nâng một kỹ năng lên tối đa", sao: 100, dat: r => Object.values(r.cap || {}).some(v => v >= 3) },
+    { id: "sss", ten: "Sen thần giáng thế", ta: "Đạt phong độ SSS trong trận Tự do", sao: 120, dat: r => !!r.dem && !r.tu && r.dem.pd >= 6 },
+    { id: "luot", ten: "Gió lướt mặt hồ", ta: "Lướt cào 8 lần trong một trận Tự do", sao: 80, dat: r => (tuDo(r) || r.dvt) && r.dem.luot >= 8 },
+    { id: "dem5", ten: "Thức tới nửa đêm", ta: "Tới tầng 5 trong Đêm Vô Tận", sao: 120, dat: r => r.dvt && r.tang >= 5 },
+    { id: "dem10", ten: "Mèo không ngủ", ta: "Tới tầng 10 trong Đêm Vô Tận", sao: 300, dat: r => r.dvt && r.tang >= 10 },
+    { id: "doi", ten: "Hai phúc hoà một", ta: "Nhận một phúc đôi trong Đêm Vô Tận", sao: 120, dat: r => r.dvt && Object.keys(r.phuc).some(k => /^(baolua|bangvo|song|thuc)$/.test(k)) },
+    { id: "ngay", ten: "Hẹn nhau dưới trăng", ta: "Chơi Đêm nay tới tầng 3", sao: 80, dat: r => r.dvt && r.ngay && r.tang >= 3 }];
   /** co: danh sách id đã đạt; trả về các mục vừa đạt thêm */
   const xet = (r, co = []) => DS.filter(x => !co.includes(x.id) && !!x.dat(r));
   const api = { DS, xet };
