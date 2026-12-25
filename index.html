@@ -18,7 +18,7 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:cente
 body.td #san,body.nen3 #san{width:100vw;height:100vh;height:100dvh;aspect-ratio:auto}
 #can{position:fixed;z-index:2;display:none;left:max(14px,env(safe-area-inset-left));bottom:14px;width:128px;height:128px;border-radius:50%;background:#0b0e1c80;border:3px solid #fff1d666;touch-action:none;place-items:center}
 #can i{width:56px;height:56px;border-radius:50%;background:var(--kem);opacity:.85;pointer-events:none}
-body.cham.td.choi.tay #can{display:grid}body.ngung #can,body.ngung #pad{visibility:hidden}
+body.cham.td.choi.tay #can{display:grid}body.ngung #can,body.ngung #pad{visibility:hidden}#can,#pad{transition:opacity .2s}body.canh #can,body.canh #pad{opacity:0;pointer-events:none}
 #pad .pN,#pad .pU{display:none}
 button{font:800 16px/1.2 var(--chu);color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible,label:focus-within{outline:3px solid var(--kem);outline-offset:3px}
