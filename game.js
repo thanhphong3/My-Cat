@@ -129,7 +129,7 @@ function tiengPhep(n, d) {
   else if (n === "luot") { play("cao2", .9, 1.3); play("ne", .5, 1.3); store.set("dahocluot", "1"); } else if (n === "bo") { play("nhay", .8, .7); store.set("dahocbo", "1"); } else if (n === "bodat") { play("dap", 1, .75); once("damda", .1, .55, 1.35); duck(.3, .3); lac(110, .8, .5); if (navigator.vibrate) navigator.vibrate(25); }
   else if (n === "phongdo") { pdLen = now; play("hoanhao", .22 + .07 * d, .68 + .1 * d); } else if (n === "bang") tiengBang(1); else if (n === "giapvo") { play("songda", .55, 1.7); tiengBang(.6); bao("KHIÊN SEN ĐỠ ĐÒN!", NGOC, 44); } else if (n === "giapmoc") play("hien", .6, 1.4); else return n === "khat"; return true;
 }
-let pdLen = -9, canhHG = false;      // canhHG: đang chiếu cảnh hạ gục, nút cảm ứng tạm ẩn
+let pdLen = -9, canhHG = false;      // canhHG: đang chiếu cảnh hạ gục hoặc tuyệt chiêu, máy ngang thì tạm ẩn nút cảm ứng
 function onTd(n, d) {
   if (view) view.on(n, d); if (ar && ar.tu && onTu(n, d)) return; const isC = ar && ar.quai === "cua", rr = .94 + Math.random() * .12;
   if (n === "vung") once("cao" + Math.min(2, d), .05, .75, d === 3 ? .75 : rr); else if (tiengPhep(n, d)) return; else if (n === "trung") { if (d.cm) once("hoanhao", .1, .4, 1.5); once(d.nang ? "trungnang" : "trung", .05, d.nang ? .9 : .7, rr); add("so3", .8, { ...d, dx: leSo(d.k) }); if (d.nang) { duck(.25, .2); lac(70, .35, .5); } }
@@ -282,7 +282,7 @@ function hudTd(dt) {
   if (ar.tu && ar.mode === "danh" && ar.tu.hoi) { const h = ar.tu.hoi.id, isC = ar.quai === "cua", u = ar.tu.t; if (h === "pha2") theTen((u - .35) / 1.5, isC ? "Giáp Uyên nổi giận" : "Đăng Long nổi giận", "Giai đoạn 2", isC ? TIM : SANHO); else if (h === "pha3" && !ar.tu.j) theTen((u - .45) / 1.6, isC ? "Giáp Uyên hoá cuồng" : "Đăng Long hoá cuồng", "Giai đoạn 3", isC ? TIM : SANHO); else if (h === "pha3" && ar.tu.gd === "trung") theTen((u - .8) / 1.7, "Sen vàng thức tỉnh", "Sức mạnh của Mặc Liên trỗi dậy", KIM); }
   if (ty) { const u = (ar.mt - .5) / .75; if (u > 0 && u < 1) { const p = smooth(u * 6) * smooth((1 - u) * 5), t = "VẠN LIÊN TINH TRẢM", s = vuaKhung(t, 74, 80), y = doc3 ? 40 : -205; poly([[-1000, y - 52], [1000, y - 40], [1000, y + 52], [-1000, y + 40]], MUC, .62 * p); poly([[-1000, y + 40], [1000, y + 52], [1000, y + 57], [-1000, y + 45]], MAU.U, p); poly([[-1000, y - 57], [1000, y - 45], [1000, y - 40], [-1000, y - 52]], NGOC, p); text(t, 60 * (1 - smooth(u * 4)) - 26 * u, y, s, KEM, p, { out: 4, rot: .006 }); } }
   if (ld && !ar.tu && !vao && !kiet && !ty && !doc3 && VY < 40) text(CH.tang(ld.tang), 0, 322 - VY, 30, KIM, .95, { out: 3 });
-  if (canhHG !== !!(kiet && ar.tat)) document.body.classList.toggle("canh", canhHG = !canhHG);
+  if (canhHG !== (ty || !!(kiet && ar.tat))) document.body.classList.toggle("canh", canhHG = !canhHG);
   if (kiet && ar.tat) { const u = (ar.mt - 1.5) / 1.1; if (u > 0) { const p = smooth(u * 9) * (1 - smooth((u - .88) / .12)), t = "HẠ GỤC!", s = vuaKhung(t, 128, 90); text(t, 0, -196, s * (1.7 - .7 * smooth(u * 7) + .06 * u), KEM, p, { out: 6, rot: .03 }); text(CH.quaTang(ld.tang), 0, -196 - s * .74, 32, KIM, smooth((u - .15) * 6) * (1 - smooth((u - .88) / .12)), { out: 3.2 }); } }
   if (ar.mode === "danh" && !ar.tu) phongDo(dt);
   if (ar.mode === "danh") {

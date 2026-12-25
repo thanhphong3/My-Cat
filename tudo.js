@@ -115,7 +115,9 @@
     /* ---- tuyệt chiêu: thời gian ngừng lại, mèo chém chín nhát rồi sen sao nổ */
     tuyetChieu() {
       const m = this.m, b = this.b; if (this.mode !== "danh" || m.no < 100 || m.hp <= 0) return; if (this.tu) this.tu.dong(); m.no = 0; m.nap = false; m.giu = 0; m.vx = m.vy = m.vz = 0; m.z = 0; m.nhay = 0; m.st = "tuyet"; m.t = 0; m.d = TUYET.h0; m.iv = 9; this.buf = null; this.h = []; this.p = []; this.slow = this.stop = 0;
-      if (this.quai === "cua") b.z = 0; b.ket = false; b.mk = null; b.the = 0; this.set("choang", 99); this.mode = "tuyet"; this.mt = 0; this.dem.tuyet++; this.phongDo("tuyet"); this.hen = []; b.bang = 0; const f = this.focus; m.a = ang(f.x - m.x, f.y - m.y); this.tc = { n: 0, no: false, a: Math.atan2(m.y - f.y, m.x - f.x) }; this.emit("tuyet");
+      if (this.quai === "cua") b.z = 0; b.ket = false; b.mk = null; b.the = 0; this.set("choang", 99); this.mode = "tuyet"; this.mt = 0; this.dem.tuyet++; this.phongDo("tuyet"); this.hen = []; b.bang = 0; const f = this.focus, R = this.quai === "cua" ? 8.6 : 6.6, g = Math.atan2(m.y - f.y, m.x - f.x);
+      if (hyp(m.x - f.x, m.y - f.y) < R) for (let i = 0; i < 24; i++) { const a = g + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * .26, x = f.x + Math.cos(a) * R, y = f.y + Math.sin(a) * R; if (hyp(x, y) < RA - 1) { m.x = x; m.y = y; break; } }      // lùi ra một quãng để máy quay cận mặt mèo không bị boss chắn
+      m.a = ang(f.x - m.x, f.y - m.y); if (this.quai === "cua") b.a = b.ha = m.a + Math.PI; this.tc = { n: 0, no: false, a: Math.atan2(m.y - f.y, m.x - f.x) }; this.emit("tuyet");
     }
     stepTuyet(dt) {
       const m = this.m, b = this.b, k = this.tc, C = TUYET, cua = this.quai === "cua"; m.t += dt; m.iv = 9; if (cua) this.stepCua(dt); else this.stepRong(dt); const f = this.focus;
