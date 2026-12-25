@@ -11,7 +11,7 @@ root.HAnh3d = function (G) {
   const G_LUOI = (() => { const P = [], U = [], I = [], n = 24; for (let i = 0; i <= n; i++) { const u = i / n * 2 - 1, a = u * 1.95, w = .46 * (1 - u * u) ** .7, x = sin(a), y = -cos(a); P.push(x, y, 0, x * (1 - w), y * (1 - w) + .10 * w, 0); U.push(i / n, 1, i / n, 0); if (i) { const b = (i - 1) * 2; I.push(b, b + 1, b + 3, b, b + 3, b + 2); } } const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(U, 2)); g.setIndex(I); return g; })();
   const LUOI = Array.from({ length: 16 }, () => them(G_LUOI, SM({ uC: mau() }, VU, "uniform vec3 uC;varying vec2 vU;void main(){float e=smoothstep(.45,1.,vU.y),d=smoothstep(0.,.12,vU.x)*smoothstep(1.,.88,vU.x);gl_FragColor=vec4((uC*(.55+1.1*vU.y)+vec3(1.,.9,.85)*e*e*.9)*(.35+.65*d),1.);}"))); let lI = 0;
   function dao(p) {
-    const e = LUOI[lI++]; if (!e) return; const c = p.phan ? G.vuot() : DO, s = (.78 + .10 * p.qua) * min(1, .4 + p.t * 6), t = uT.value; e.visible = true; e.position.set(p.x, p.y, p.z); e.rotation.set(0, .55 * sin(p.id * 2.1) + (p.qua ? .5 * sin(t * 30) : 0), p.a); e.scale.setScalar(s); e.material.uniforms.uC.value.set(...c); glow(p.x, p.y, p.z, 1.7 * s, c, .38);
+    const e = LUOI[lI++]; if (!e) return; const c = p.phan ? G.vuot() : DO, s = (.78 + .10 * p.qua) * min(1, .4 + p.t * 6) * (p.co || 1), t = uT.value; e.visible = true; e.position.set(p.x, p.y, p.z); e.rotation.set(0, .55 * sin(p.id * 2.1) + (p.qua ? .5 * sin(t * 30) : 0), p.a); e.scale.setScalar(s); e.material.uniforms.uC.value.set(...c); glow(p.x, p.y, p.z, 1.7 * s, c, .38);
     const [x, y] = dir(p.a); for (const q of [-1, 1]) hat(p.x - y * q * .7 * s - x * .3, p.y + x * q * .7 * s - y * .3, p.z + rnd(.05), -x * 2, -y * 2, 0, c, .16 + .05 * p.qua, .3 + .06 * p.qua, 0, 1); if (random() < .18) ripple(p.x, p.y, .3); if (p.qua > 1) hat(p.x, p.y, p.z, rnd(3), rnd(3), rnd(3), C.kim, .16, .35, 0);
   }
 
@@ -39,7 +39,7 @@ root.HAnh3d = function (G) {
     met: { pitch: .50, nod: .28, eye: .6, ear: .85, mouth: .7, brow: .6, e: .4, f1: -.55, p1: .22, f2: -.5, p2: .22, sq: .9 },
     quy: { pitch: .5, sq: .86, f1: -.62, p1: .12, f2: -1.6, p2: .9, e: .8, h1: -.9, h2: .7, eye: .08, brow: .8, ear: .5, nod: -.2 },
     diu: { eye: 1, brow: .3, nod: .02, pitch: .1 } };
-  const dat = (dt, m, o) => { Object.assign(M, { st: "di", t: 9, d: 0, combo: 0, spd: 0, vz: 0 }, m); AM.dang(M, dt, o); };
+  let ngay_ = false; const dat = (dt, m, o) => { Object.assign(M, { st: "di", t: 9, d: 0, combo: 0, spd: 0, vz: 0 }, m); AM.dang(M, dt, ngay_ ? { ...o, ngay: true } : o); };
   /** nhát chém: giữ tay ở tư thế giơ cho tới lúc đòn nổ ra, rồi quét thật nhanh */
   const chem = (b, dt, k, nang, tay, daChem) => dat(dt, { x: b.x, y: b.y, z: b.z + (nang && !daChem ? .35 * ease(k) : 0), a: b.a, st: "cao", combo: nang ? 4 : tay, d: 1, t: daChem ? .32 + min(.6, daChem * 3.2) : nang ? .02 + .08 * k : .28 * min(1, k * 1.6) });
   function dang(dt, A) {
@@ -58,8 +58,15 @@ root.HAnh3d = function (G) {
     else if (st === "met") dat(dt, { ...o, spd: 0 }, { p: { ...TH.met, sq: .9 + .05 * sin(t * 11) }, k: 12 });
     else if (st === "vao") b.z > .2 ? dat(dt, { ...o, vz: -9 }, { p: { ...TH.rinh, f1: -2.6, p1: .9, f2: -2.6, p2: .9, pitch: .3, fly: 1 } }) : dat(dt, o, { p: { ...TH.rinh, sq: .66 + .24 * ease((A.mt - 1.7) / .5), eye: A.mt < 1.95 ? .07 : 1, f2: -.85, p2: .45, pitch: .62 - .3 * ease((A.mt - 1.7) / .6) }, k: 24 });
     else dat(dt, o, {});
-    if (S.fl > 0) S.fl = max(0, S.fl - dt * 8); const u = AM.mat.uniforms; if (b.bang <= 0 || !b.bang) u.uFa.value = max(u.uFa.value * .3, S.fl * .42); uDo.value.w = 1; if (b.an) AM.mg.visible = false;
+    sang(dt, b); if (b.an) AM.mg.visible = false;
   }
+  /** loé trắng khi trúng đòn, màu mắt */
+  function sang(dt, b) {
+    if (S.fl > 0) S.fl = max(0, S.fl - dt * 8); const u = AM.mat.uniforms; if (b.bang <= 0 || !b.bang) u.uFa.value = max(u.uFa.value * .3, S.fl * .42); uDo.value.w = 1;
+  }
+  /** dành cho cảnh dàn sẵn (dienhoi.js): tư thế tuỳ ý, và đặt lại tư thế ngay lập tức khi máy quay cắt cảnh */
+  const datCanh = (dt, m, o, b) => { dat(dt, m, o); sang(dt, b); Object.assign(S, { x: b.x, y: b.y, z: b.z, st: b.st }); }, ngay = A => { ngay_ = true; dang(0, A); ngay_ = false; };
+  let daDiu = false; const diuMat = w => { const v = G.vuot(); daDiu = true; uDo.value.set(lerp(1, v[0], w), lerp(.10, v[1], w), lerp(.14, v[2], w), 1 - .25 * w); };
 
   /* ------------------------------------------------------------ sự kiện */
   /** ánh loé ở mắt: báo sắp ra đòn */
@@ -155,8 +162,8 @@ root.HAnh3d = function (G) {
     Object.assign(m, { x: 0, y: 0, z: 0, a: .35, spd: 0, iv: 0 }); const P = tiLe() < 1, s = sin(t * .33), x = (P ? -1.5 : -3.2) + (P ? 1.2 : .9) * s, y = (P ? 4.4 : 4.0) + .4 * cos(t * .5), v = cos(t * .33) * .55; b.z = 0; b.st = "yen"; const q = clamp(v / .5, -1, 1), a0 = ang(m.x - x, m.y - y), a = a0 + 1.05 * q; dat(dt, { x, y, z: 0, a, spd: 3.1 * abs(q) }, { p: { turn: -.7 * q, brow: 1, ear: .5, nod: .08 } }); b.x = x; b.y = y; b.a = b.ha = a0; catPose(m, dt, { st: "ngoi" }); if (random() < .4) hat(x + rnd(.6), y + rnd(.6), .2 + random(), 0, 0, 1.2, random() < .5 ? DO : KHOI, .22, .9, 0, .2); glow(x, y, .7, 3.2, DO, .16); menuCam(P, dt, t, o);
   }
   /** thắng: cái bóng trở về với chủ, ngồi cạnh nhau, mắt đỏ dịu thành màu ngọc */
-  function thang(dt, A, s) { const m = A.m, w = ease((s - .5) / 1.6), v = G.vuot(); uDo.value.set(lerp(1, v[0], w), lerp(.10, v[1], w), lerp(.14, v[2], w), 1 - .25 * w); AM.mg.visible = true; dat(dt, { x: m.x + 1.25, y: m.y + .55, z: 0, a: m.a - .28 }, { st: "ngoi", ngay: s < dt * 2, p: { turn: .35 * sin(s * .5), tilt: .12 * sin(s * .9 + 1) } }); if (random() < .15) hat(m.x + 1.25 + rnd(.5), m.y + .55 + rnd(.5), .3 + random(), 0, 0, 1, v, .14, 1.2, 0, .1); }
-  function xoa() { hg = null; kA = kV = 0; S.st = ""; S.fl = 0; S.ve = 9; uDo.value.set(1, .10, .14, 1); for (const v of VET) v.e.visible = false; KHIEN.visible = false; AM.mg.visible = false; }
-  return { dau, dang, on, dao, moiKhung, tat, vao, haGuc, mayNguyet, mayPha, menu, thang, xoa, set fl(v) { S.fl = v; }, get fl() { return S.fl; } };
+  function thang(dt, A, s) { const m = A.m, w = daDiu ? 1 : ease((s - .5) / 1.6), v = G.vuot(), cu = daDiu; diuMat(w); daDiu = cu; AM.mg.visible = true; dat(dt, { x: m.x + 1.25, y: m.y + .55, z: 0, a: m.a - .28 }, { st: "ngoi", ngay: s < dt * 2, p: { turn: .35 * sin(s * .5), tilt: .12 * sin(s * .9 + 1) } }); if (random() < .15) hat(m.x + 1.25 + rnd(.5), m.y + .55 + rnd(.5), .3 + random(), 0, 0, 1, v, .14, 1.2, 0, .1); }
+  function xoa() { daDiu = false; hg = null; kA = kV = 0; S.st = ""; S.fl = 0; S.ve = 9; uDo.value.set(1, .10, .14, 1); for (const v of VET) v.e.visible = false; KHIEN.visible = false; AM.mg.visible = false; }
+  return { TH, dat: datCanh, ngay, diuMat, vetDai, dau, dang, on, dao, moiKhung, tat, vao, haGuc, mayNguyet, mayPha, menu, thang, xoa, set fl(v) { S.fl = v; }, get fl() { return S.fl; } };
 };
 })(typeof self !== "undefined" ? self : this);

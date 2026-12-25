@@ -1,4 +1,4 @@
-/* Hội hồ sen: luật của năm đối thủ chỉ có ở trận Tự do và Đêm Vô Tận. Không đụng tới màn hình, chạy thử được bằng node.
+/* Hội hồ sen: luật của năm đối thủ trong trận Tự do và Đêm Vô Tận (tự chạy thì theo kịch bản trong kich.js, dienhoi.js). Không đụng tới màn hình, chạy thử được bằng node.
    coc  Cóc Tía   : nhảy dồn, thè lưỡi, gọi sét. Khi nó hút: tung chưởng vào miệng cho nghẹn.
    ly   Kim Lý    : lặn mất rồi vọt lên từ dưới chân. Đang bay trên không mà trúng chưởng hoặc bổ nhào thì rơi xuống.
    roi  Chú Tễu   : đánh theo nhịp trống. Khi chú quay lưng hát thì cứ đánh, khi chú ngoảnh lại thì đứng im.

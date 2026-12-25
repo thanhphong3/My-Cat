@@ -9,9 +9,9 @@ A 3D action game that runs in the browser. You play Ink Lotus, a black cat spiri
 - **Auto-run**: a choreographed duel. The cat moves by itself; hit J, K, L as each ring closes.
 - **Free roam**: run, jump, dodge and claw anywhere on the lake.
 
-Both modes let you fight Abyss Shell, the Lantern Dragon, or **Boss Rush**, which is those two in one night. Your health, ultimate gauge and score carry over, and only part of your health comes back in between.
+Both modes let you fight all eight opponents, or **Boss Rush**, which is Abyss Shell and the Lantern Dragon in one night. Your health, ultimate gauge and score carry over, and only part of your health comes back in between.
 
-Free roam adds **Moonshade**, the **five lake spirits** and **Endless Night**, all described below.
+**Endless Night** is free roam only. It is described below.
 
 English by default, with Vietnamese in the menu. Works with keyboard, mouse, touch or gamepad.
 
@@ -28,7 +28,7 @@ English by default, with Vietnamese in the menu. Works with keyboard, mouse, tou
 
 ## Auto-run
 
-The fight is a chain of staged exchanges, six per boss, plus a scene for each new phase and a finale. Each beat asks for one button. Hit it and the combo plays out; miss it and the boss lands its own move.
+The fight is a chain of staged exchanges, five or six per boss, plus a scene for each new phase and a finale. Each beat asks for one button. Hit it and the combo plays out; miss it and the boss lands its own move.
 
 The camera is a real one inside the 3D scene, not a side view:
 
@@ -43,7 +43,7 @@ The camera is a real one inside the 3D scene, not a side view:
 
 The camera sits low behind one shoulder and leaves room on the side you run to. It moves in while you charge or land a close dodge, lifts when the lake fills with danger, and cuts briefly to a closer angle on parries, staggers and phase changes. The cat stays in frame except during the short phase-change shot, and you cannot be hit while that plays.
 
-When the boss is down to its last fifth of health, the fight ends in the same staged finale as auto-run: hold, mash, strike. Moonshade and the lake spirits have no finale; the last blow plays out as a dash past each other.
+When the boss is down to its last fifth of health, the fight ends in the same staged finale as auto-run: hold, mash, strike. Moonshade and each lake spirit have a finale of their own: three blows that turn their own trick against them, a quiet beat, a lotus blast, then the two of them sitting side by side on the calm lake.
 
 - **Parry**: claw just as a claw slam, sweep or dragon charge lands. You take no damage and the boss staggers sooner.
 - **Moon slash**: dodge at the last moment, then claw straight away.
@@ -59,7 +59,7 @@ When the boss is down to its last fifth of health, the fight ends in the same st
 
 ## Moonshade
 
-A duel against a cat as small and fast as you. It has its own moves and its own answers:
+A duel against a cat as small and fast as you. In free roam it has its own moves and its own answers:
 
 - **Claw combo**: it lines up a dash, then chains up to four claws. Step off the line and its first claw comes slower, which leaves time to dodge again or parry.
 - **Moon blades**: claw them back. Moonshade can return them too, and each return is faster and hurts more, up to four times.
@@ -70,7 +70,7 @@ A duel against a cat as small and fast as you. It has its own moves and its own 
 
 ## The lake spirits
 
-Five opponents from Vietnamese folklore. Each has one signature move, and one way to turn it against them:
+Five opponents from Vietnamese folklore. Each has one signature move, and in free roam one way to turn it against them:
 
 | Opponent | How it fights | How to turn it around |
 |---|---|---|
@@ -89,7 +89,7 @@ One night, as many floors as you can clear. All eight opponents turn up, never t
 - **Lotus blessings**: after each floor, pick one of three. There are 19, such as claws that burn, lightning on every fifth hit, a shadow cat that repeats your heavy claws, or perfect dodges that freeze the boss. Most have three levels, and four are duos that need two other blessings first.
 - **Rest**: skip the blessing and recover more health instead.
 - **Curses**: from floor 2 the boss carries one to three, such as faster attacks or falling stars. The blessing screen names them in advance.
-- **Overlords**: every fifth floor is tougher and pays double. Moonshade holds floors 5, 15, 25 and so on; the others end in the full staged finale.
+- **Overlords**: every fifth floor is tougher and pays double. Moonshade holds floors 5, 15, 25 and so on. Every overlord fight ends in the full staged finale.
 - **Knockouts**: other floors end with the last blow from two angles, then the boss bursting into light behind the cat.
 - **Unlocks**: new blessings open up as you reach deeper floors.
 - **Tonight**: everyone who plays on the same date gets the same bosses and curses and the same first blessings to choose from, and can copy a short result to share.
@@ -118,6 +118,7 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 - `hoi.js`: rules of the five lake spirits, no DOM
 - `kich.js`: auto-run script: exchanges, beats, timing and damage, no DOM
 - `dienanh.js`: auto-run staging: poses, camera and effects for every beat, also used by the free roam finale
+- `dienhoi.js`: the same staging for Moonshade and the five lake spirits
 - `canh3d.js`: real-time 3D scene, bosses, effects and camera
 - `phep3d.js`: blessing effects, style aura, knockout scene and blessing screen in 3D
 - `anh3d.js`: Moonshade's poses, clones, effects and camera shots
@@ -127,7 +128,7 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 - `hau3d.js`: post-processing (bloom, moon rays, depth of field, colour)
 - `chu.js`: English and Vietnamese text
 - `data/`: film frames, models and sound
-- `thu_*.js`: rule tests, for example `node thu_tudo.js 8`, `node thu_tudo.js 8 rong` for one boss, or `node thu_dem.js` for Endless Night
+- `thu_*.js`: rule tests, for example `node thu_tudo.js 8`, `node thu_tudo.js 8 rong` for one boss, `node thu_tuchay.js 12 coc` for one auto-run boss, or `node thu_dem.js` for Endless Night
 
 ---
 
@@ -135,7 +136,9 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 
 Game hành động 3D chạy trên trình duyệt. Bạn điều khiển mèo Mặc Liên đấu cua đá Giáp Uyên, rồng đèn lồng Đăng Long, Nguyệt Ảnh (cái bóng của chính mình dưới trăng máu) và năm đối thủ của hội hồ sen. Có hai chế độ: **Tự chạy** (trận đấu dàn dựng như phim, bấm J, K, L theo nhịp) và **Tự do** (tự di chuyển). Đổi ngôn ngữ ngay ở menu.
 
-Cả hai chế độ đều có Giáp Uyên, Đăng Long và **Liên chiến** (đánh cả hai liền nhau, mang theo máu, nộ và điểm). Riêng Tự do có thêm Nguyệt Ảnh, năm đối thủ hội hồ sen và Đêm Vô Tận.
+Cả hai chế độ đều có đủ tám đối thủ và **Liên chiến** (đánh Giáp Uyên rồi Đăng Long liền nhau, mang theo máu, nộ và điểm). Riêng Tự do có thêm Đêm Vô Tận.
+
+Trận nào cũng khép lại bằng một hồi kết dàn dựng. Nguyệt Ảnh và năm đối thủ hội hồ sen có hồi kết riêng: ba đòn lấy chính tuyệt kỹ của chúng đánh lại, một nhịp lặng, đoá sen nổ tung, rồi hai bên ngồi cạnh nhau trên mặt hồ yên. Ở Đêm Vô Tận, chỉ tầng trùm mới có hồi kết; các tầng khác hạ gục nhanh để giữ nhịp.
 
 **Nguyệt Ảnh** nhỏ và nhanh như bạn. Cào trả lưỡi trăng, nó có thể đánh trả lại, càng qua lại càng nhanh và đau. Khi vầng trăng đỏ dựng lên thì đừng cào, giữ K rồi thả để tung chưởng phá thế thủ. Lúc nó choáng, đòn mạnh tung nó lên không để cào tiếp.
 

@@ -1,7 +1,7 @@
 /* Luật trận đấu di chuyển tự do (không đụng tới màn hình, chạy thử được bằng node).
    Toạ độ giống Blender: x, y là mặt hồ, z hướng lên; góc a = 0 nhìn về -y. Thời gian tính bằng giây. */
 (function (root) {
-  const { Kich, KETHOI, VAO } = typeof module !== "undefined" ? require("./kich.js") : root.HKich, ANH = typeof module !== "undefined" ? require("./anh.js") : root.HAnh, HOI = typeof module !== "undefined" ? require("./hoi.js") : root.HHoi;
+  const { Kich, ketCua, VAO } = typeof module !== "undefined" ? require("./kich.js") : root.HKich, ANH = typeof module !== "undefined" ? require("./anh.js") : root.HAnh, HOI = typeof module !== "undefined" ? require("./hoi.js") : root.HHoi;
   const TAU = Math.PI * 2, clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, u) => a + (b - a) * u, hyp = Math.hypot;
   const wrap = a => { a = (a + Math.PI) % TAU; return (a < 0 ? a + TAU : a) - Math.PI; }, dir = a => [Math.sin(a), -Math.cos(a)], ang = (x, y) => Math.atan2(x, -y);
   const turn = (a, b, m) => a + clamp(wrap(b - a), -m, m);
@@ -19,7 +19,7 @@
      Cấp cao lời hơn cộng dồn cấp thấp (8%, 17%, 29% máu) để bõ công để dành. Cấp 3: nhay, bo là lúc bật lên trời và lúc lao xuống */
   const NAC = 100, TUYET = [null, { T: 2.9, h0: .95, n: 10, buoc: .09, no: 2.0, dmg: .0045, cuoi: .035, cho: 1 }, { T: 3.6, h0: 1.05, n: 9, buoc: .125, no: 2.8, dmg: .01, cuoi: .08, cho: 1.5 }, { T: 6.7, h0: 2.75, n: 12, buoc: .09, no: 4.55, dmg: .01, cuoi: .17, cho: 2.4, nhay: 1.05, bo: 4 }];
   class Arena {
-    constructor(quai, level, qteLevel, emit = () => {}, rnd = Math.random, auto = false, nc = {}, dem = null) { this.dvt = dem; this.ph = dem ? dem.phuc : {}; this.D = HOI.DS[quai] || null; /* luật riêng của năm con trong hoi.js */ this.kiet = quai === "anh" || this.D || (dem && !dem.trum) ? 0 : KIET; this.nc = { mau: 0, vuot: 0, chuong: 0, no: 0, ne: 0, loc: 0, ...nc }; this.emit = emit; this.rnd = rnd; this.start(quai, level, qteLevel); this.tu = auto ? new Kich(this) : null; }
+    constructor(quai, level, qteLevel, emit = () => {}, rnd = Math.random, auto = false, nc = {}, dem = null) { this.dvt = dem; this.ph = dem ? dem.phuc : {}; this.D = HOI.DS[quai] || null; /* luật riêng của năm con trong hoi.js */ this.kiet = dem && !dem.trum ? 0 : KIET; this.nc = { mau: 0, vuot: 0, chuong: 0, no: 0, ne: 0, loc: 0, ...nc }; this.emit = emit; this.rnd = rnd; this.start(quai, level, qteLevel); this.tu = auto ? new Kich(this) : null; }
     start(quai, level, qteLevel) {
       this.quai = quai; this.levelId = level; this.L = MUC[level]; if (this.dvt) { const L = this.L, s = this.dvt.so; this.L = { ...L, dmg: L.dmg * s.dmg, nhip: L.nhip * s.nhip, mau: L.mau * s.mau, nghi: L.nghi * s.nghi }; } this.QL = qteLevel; this.t = 0; this.mode = "vao"; this.mt = 0; this.score = 0; this.chuoi = 0; this.chuoiT = 0; this.best = 0; this.stop = 0; this.slow = 0; this.h = []; this.p = []; this.hoa = []; this.buf = null; this.tc = null; this.tdo = false; this.tat = false; this.he = 1; this.pd = 0; this.pdT = 0; this.gan = []; this.hen = []; this.trungN = 0; this.saoT = 3;
       this.dem = { bidanh: 0, nechuan: 0, don: 0, phan: 0, choang: 0, hoisinh: 0, phandon: 0, tuyet: 0, tuyet3: 0, luot: 0, bo: 0, pd: 0 }; this.id = 0; const mau = 100 + 12 * this.nc.mau;
@@ -150,7 +150,7 @@
     /** Đêm Vô Tận: sang tầng sau, mang theo máu, nộ, điểm và phong độ; hoi: phần máu được hồi */
     noiDem(cu, hoi) { const m = this.m, o = cu.m; m.hp = Math.min(m.max, Math.round(Math.max(1, o.hp) + hoi * m.max)); m.no = o.no; m.sen = Math.max(30, o.sen); this.score = cu.score; this.best = cu.best; this.t = cu.t; this.dem = { ...cu.dem }; this.pd = cu.pd * .6; this.trungN = cu.trungN; }
     /** trận tự do: boss kiệt sức thì chuyển sang hồi kết dàn sẵn (kich.js, dienanh.js), giống chế độ tự chạy */
-    hoiKet() { const m = this.m; this.tdo = true; this.tu = new Kich(this); this.mode = "danh"; this.mt = 0; Object.assign(m, { st: "di", t: 0, vx: 0, vy: 0, vz: 0, z: 0, iv: 0, tgt: null }); this.tu.vao(KETHOI); this.emit("ket"); }
+    hoiKet() { const m = this.m; this.tdo = true; this.tu = new Kich(this); this.mode = "danh"; this.mt = 0; Object.assign(m, { st: "di", t: 0, vx: 0, vy: 0, vz: 0, z: 0, iv: 0, tgt: null }); this.bong = []; if (this.D) HOI.xoa(this); this.tu.vao(ketCua(this.quai)); this.emit("ket"); }
     set(st, T = 0) { const b = this.b; b.st = st; b.t = 0; b.T = T; b.s = 1; b.n = 0; b.fired = false; if (this.D) HOI.doi(this, st); this.emit("quai", st); }
 
     step(dt, inp = { x: 0, y: 0 }) {
