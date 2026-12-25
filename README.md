@@ -13,7 +13,7 @@ Both modes let you fight all eight opponents, or **Boss Rush**, which is Abyss S
 
 **Endless Night** is free roam only. It is described below.
 
-English by default, with Vietnamese in the menu. Works with keyboard, mouse, touch or gamepad.
+English or Vietnamese, picked from your browser and switchable in the menu. Works with keyboard, mouse, touch or gamepad.
 
 | Action | Keyboard, mouse | Gamepad |
 |---|---|---|
@@ -56,9 +56,13 @@ When the boss is down to its last fifth of health, the fight ends in the same st
 | Swordkeeper | Ride its flying sword, grab it, raise a blade of light and split the lake |
 | Duskwing | Climb by kicking lanterns, spin up a whirlwind, drill down from the moon |
 
+If you fall, you can continue with 60 health for half the score. On Hard you can do that only once per fight.
+
 Miss a beat in the finale and only that beat repeats. Afterwards Abyss Shell sinks into the lake, and every other boss calms down and makes peace with the cat.
 
 - **Parry**: claw just as a claw slam, sweep or dragon charge lands. You take no damage and the boss staggers sooner.
+- **Dodging**: two quick dodges are free. From the third in a row the cat runs out of breath: that dodge barely protects you and the next one takes longer. A perfect dodge, or a short pause, gets your breath back.
+- **Staggers**: a boss gets tougher to stagger each time you do it, so mashing cannot lock it down.
 - **Moon slash**: dodge at the last moment, then claw straight away.
 - **Dash claw**: dodge, then claw while you are still moving. It closes the gap and hits hard.
 - **Dive**: jump, claw three times in the air, then claw again to crash down on the boss.
@@ -76,7 +80,7 @@ A duel against a cat as small and fast as you. In free roam it has its own moves
 
 - **Claw combo**: it lines up a dash, then chains up to four claws. Step off the line and its first claw comes slower, which leaves time to dodge again or parry.
 - **Moon blades**: claw them back. Moonshade can return them too, and each return is faster and hurts more, up to four times.
-- **Red moon guard**: stop clawing. A claw into the guard gets a counter from behind. Hold K and release a charged palm to break it.
+- **Red moon guard**: three claws in a row while it is circling and it reads you, raising this guard. Stop clawing. A claw into the guard gets a counter from behind. Hold K and release a charged palm to break it.
 - **Shadow clones**: four of them dash through you one after another.
 - **Blood moon** (phase 3): it rises in front of the moon and cuts the whole lake with long slashes.
 - **Launch**: once it is stunned, heavy claws throw it into the air, light claws keep it there and a dive slams it down.
@@ -91,7 +95,7 @@ Five opponents from Vietnamese folklore. Each has one signature move, and in fre
 | **Goldscale**, the carp that would be a dragon | Dives, bursts up under you, scale volleys, leaps the Dragon Gate | Hit it in mid-air with a palm or a dive. It drops. |
 | **Teu the Puppet**, star of the water puppet troupe | Pole swings on the drum beat, fans, spins, firecrackers | Claw while his back is turned, stand still when he looks. He applauds. |
 | **Swordkeeper**, turtle god of the returned sword | Long sword cuts, sword rain, shell roll | Parry, palm or dive into the roll. It flips over and its belly takes far more damage. |
-| **Duskwing**, the moth that swallowed the lamps | Dust that lingers, wing gales, swoops, a spiral of lights | When it splits into four, hit the one with the lit lamp. The others burst into dust. |
+| **Duskwing**, the moth that swallowed the lamps | Dust that lingers, wing gales, swoops, a spiral of lights | When it splits into four, hit the one with the lit lamp. The others burst into dust. Three claws in a row while it circles send it up to drop dust on you. |
 
 A dive also clears dust, and scales, fans and bubbles can be clawed back.
 
@@ -105,7 +109,7 @@ One night, as many floors as you can clear. All eight opponents turn up, never t
 - **Overlords**: every fifth floor is tougher and pays double. Moonshade holds floors 5, 15, 25 and so on. Every overlord fight ends in the full staged finale.
 - **Knockouts**: other floors end with the last blow from two angles, then the boss bursting into light behind the cat.
 - **Unlocks**: new blessings open up as you reach deeper floors.
-- **Tonight**: everyone who plays on the same date gets the same bosses and curses and the same first blessings to choose from, and can copy a short result to share.
+- **Tonight**: everyone who plays on the same date gets the same bosses and curses and the same first blessings to choose from, and can copy a short result to share. Upgrades are off in this mode, so results compare fairly.
 
 ## Rewards
 

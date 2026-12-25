@@ -8,8 +8,10 @@
   const RA = 21, CS = 1.15, NSEG = 11, SEGD = 1.0;
   // dmg: quái đánh đau cỡ nào; nhip: thời gian báo trước; mau: máu quái; nghi: quãng nghỉ giữa hai đòn
   const MUC = { de: { ten: "Dễ", dmg: .55, nhip: 1.3, mau: .8, nghi: 1.45 }, thuong: { ten: "Thường", dmg: 1, nhip: 1, mau: 1, nghi: 1 }, kho: { ten: "Khó", dmg: 1.5, nhip: .82, mau: 1.2, nghi: .62 } };
-  const QUAI = { cua: { ten: "Giáp Uyên", hp: 5200 }, rong: { ten: "Đăng Long", hp: 3300 }, anh: { ten: "Nguyệt Ảnh", hp: 4200 }, ...HOI.DS }, MOC = [0, .68, .44], KIET = .2;      // MOC: máu còn bao nhiêu thì sang giai đoạn 2, 3
+  const QUAI = { cua: { ten: "Giáp Uyên", hp: 5200 }, rong: { ten: "Đăng Long", hp: 3300 }, anh: { ten: "Nguyệt Ảnh", hp: 4200, dau: { de: 1.2, thuong: 1.45, kho: .85 }, ben: 1.15 }, ...HOI.DS }, MOC = [0, .68, .44], KIET = .2;      // MOC: máu còn bao nhiêu thì sang giai đoạn 2, 3; dau, voi, ben: hệ số sát thương theo độ khó, quãng nghỉ và sức bền riêng của từng con
   const CAO = [{ d: .30, h: .11, dmg: 13, the: 2.2 }, { d: .30, h: .11, dmg: 13, the: 2.2 }, { d: .48, h: .18, dmg: 27, the: 5.5, nang: true }, { d: .44, h: .13, dmg: 66, the: 14, nang: true }, { d: .40, h: .12, dmg: 30, the: 6, nang: true }];      // đòn thứ tư: trảm nguyệt, chỉ có sau khi né chuẩn; thứ năm: lướt cào, bấm cào ngay khi vừa né
+  // né liền tay: từ lần thứ ba trở đi thì hụt hơi, chỉ lách được một thoáng và lâu mới né tiếp được. Ngưng né đủ lien giây, hoặc né chuẩn được một đòn, là lại sức
+  const HOI_NE = { lien: .9, tu: 2, iv: .12, cho: .35 }, HOISINH = { kho: 1 }, LI = .25;      // HOISINH: số lần được hồi sinh trong một trận, không ghi là không giới hạn
   const BO = { cho: .12, v: 38, dmg: 20, dat: 28, r: 3.4 };      // bổ nhào: lần cào thứ tư trên không, lao xuống tạo vòng nước
   // phong độ: đánh càng đa dạng càng lên hạng; lặp lại một đòn thì gần như không được gì
   const HANG = ["D", "C", "B", "A", "S", "SS", "SSS"], PD = { cao: .12, cao3: .26, khong: .22, luot: .42, tram: .80, bo: .22, bodat: .42, sen: .05, chuong: .48, phan: .38, phandon: .95, nechuan: .60, tuyet: 1.2, tra1: .45, tra2: .60, tra3: .75, tra4: .90 }, LAP = [1, .55, .28, .10];
@@ -21,11 +23,11 @@
   class Arena {
     constructor(quai, level, qteLevel, emit = () => {}, rnd = Math.random, auto = false, nc = {}, dem = null) { this.dvt = dem; this.ph = dem ? dem.phuc : {}; this.D = HOI.DS[quai] || null; /* luật riêng của năm con trong hoi.js */ this.kiet = dem && !dem.trum ? 0 : KIET; this.nc = { mau: 0, vuot: 0, chuong: 0, no: 0, ne: 0, loc: 0, ...nc }; this.emit = emit; this.rnd = rnd; this.start(quai, level, qteLevel); this.tu = auto ? new Kich(this) : null; }
     start(quai, level, qteLevel) {
-      this.quai = quai; this.levelId = level; this.L = MUC[level]; if (this.dvt) { const L = this.L, s = this.dvt.so; this.L = { ...L, dmg: L.dmg * s.dmg, nhip: L.nhip * s.nhip, mau: L.mau * s.mau, nghi: L.nghi * s.nghi }; } this.QL = qteLevel; this.t = 0; this.mode = "vao"; this.mt = 0; this.score = 0; this.chuoi = 0; this.chuoiT = 0; this.best = 0; this.stop = 0; this.slow = 0; this.h = []; this.p = []; this.hoa = []; this.buf = null; this.tc = null; this.tdo = false; this.tat = false; this.he = 1; this.pd = 0; this.pdT = 0; this.gan = []; this.hen = []; this.trungN = 0; this.saoT = 3;
+      this.quai = quai; this.levelId = level; this.L = MUC[level]; if (this.dvt) { const L = this.L, s = this.dvt.so; this.L = { ...L, dmg: L.dmg * s.dmg, nhip: L.nhip * s.nhip, mau: L.mau * s.mau, nghi: L.nghi * s.nghi }; } this.dau = (QUAI[quai].dau || {})[level] || 1; if (QUAI[quai].voi) this.L = { ...this.L, nghi: this.L.nghi * QUAI[quai].voi }; this.QL = qteLevel; this.t = 0; this.mode = "vao"; this.mt = 0; this.score = 0; this.chuoi = 0; this.chuoiT = 0; this.best = 0; this.stop = 0; this.slow = 0; this.h = []; this.p = []; this.hoa = []; this.buf = null; this.tc = null; this.tdo = false; this.tat = false; this.he = 1; this.pd = 0; this.pdT = 0; this.gan = []; this.hen = []; this.trungN = 0; this.saoT = 3;
       this.dem = { bidanh: 0, nechuan: 0, don: 0, phan: 0, choang: 0, hoisinh: 0, phandon: 0, tuyet: 0, tuyet3: 0, luot: 0, bo: 0, pd: 0 }; this.id = 0; const mau = 100 + 12 * this.nc.mau;
-      this.m = { x: 0, y: -12, z: 0, vx: 0, vy: 0, vz: 0, a: Math.PI, st: "di", t: 0, d: 0, combo: -1, comboT: 0, nhay: 0, iv: 0, hp: mau, max: mau, no: 0, phanNe: 0, sach: false, sen: 30, giu: 0, nap: false, cdBan: 0, cdNe: 0, spd: 0, tgt: null, daCao: false, khong: 0, neT: 9, cdLuot: 0, traT: 0, giap: !!this.ph.giap, giapT: 0 }; if (this.dvt && this.dvt.tang > 1) this.mt = 1.1;
+      this.m = { x: 0, y: -12, z: 0, vx: 0, vy: 0, vz: 0, a: Math.PI, st: "di", t: 0, d: 0, combo: -1, comboT: 0, nhay: 0, iv: 0, hp: mau, max: mau, no: 0, phanNe: 0, sach: false, sen: 30, giu: 0, nap: false, cdBan: 0, cdNe: 0, spd: 0, tgt: null, daCao: false, khong: 0, neT: 9, neL: 0, cdLuot: 0, traT: 0, giap: !!this.ph.giap, giapT: 0 }; if (this.dvt && this.dvt.tang > 1) this.mt = 1.1;
       const hp = Math.round(QUAI[quai].hp * this.L.mau); this.mauGoc = QUAI[quai].hp;
-      this.b = { x: 0, y: quai === "cua" ? 5 : 11, z: quai === "cua" ? -7 : 9, a: 0, st: "vao", t: 0, T: 0, hp, max: hp, the: 0, pha: 1, cd: 0, last: "", s: 1, ha: 0, hz: 0, open: 0, n: 0, tx: 0, ty: 0, vong: 1, th: Math.PI / 2, wf: 0, chay: 0, chayT: 0, bang: 0 };
+      this.b = { x: 0, y: quai === "cua" ? 5 : 11, z: quai === "cua" ? -7 : 9, a: 0, st: "vao", t: 0, T: 0, hp, max: hp, the: 0, soCh: 0, pha: 1, cd: 0, last: "", s: 1, ha: 0, hz: 0, open: 0, n: 0, tx: 0, ty: 0, vong: 1, th: Math.PI / 2, wf: 0, chay: 0, chayT: 0, bang: 0 };
       this.seg = Array.from({ length: NSEG + 1 }, (_, i) => ({ x: 0, y: 11 + (i + 1) * SEGD, z: 9 })); this.bong = []; if (quai === "anh") ANH.dau(this); if (this.D) HOI.dau(this);
     }
     get bossHp() { return this.b.hp / this.b.max; }
@@ -94,18 +96,20 @@
     themNo(v) { const m = this.m, c = m.no; m.no = Math.min(3 * NAC, m.no + v * (this.tu ? 2.3 : 1.8) * (1 + .12 * this.nc.no) * (1 + this.phuc("trieu") / 100) * (this.pd >= 4 ? 1.25 : 1)); const n = this.capNo; if (n > Math.floor(c / NAC)) this.emit("noday", n); }
     /** cấp tuyệt chiêu đang dùng được: số vạch nộ đã đầy, 0 tới 3 */
     get capNo() { return Math.min(3, Math.floor(this.m.no / NAC + 1e-9)); }
+    /** thanh choáng phải đầy tới đâu: mỗi lần choáng xong boss lì hơn, nên bấm loạn không khoá được nó cả trận */
+    get nguongThe() { return 100 * (QUAI[this.quai].ben || 1) * (1 + LI * this.b.soCh); }
     /** sau mỗi đòn: kiệt sức, choáng hay chuyển giai đoạn */
     kiemTra() {
       const b = this.b; if (this.tu) return; if (b.hp <= b.max * this.kiet) { this.finish(); return; }
-      if (b.the >= 100 && b.st !== "choang" && b.st !== "bay") { b.the = 0; this.dem.choang++; this.set("choang", 3.6); b.ket = false; this.h = this.h.filter(h => h.k === "vong" && !h.by); this.emit("choang"); if (this.dem.choang % 2) this.moHoa(); }
+      if (b.the >= this.nguongThe && b.st !== "choang" && b.st !== "bay") { b.the = 0; b.soCh++; this.dem.choang++; this.set("choang", 3.6); b.ket = false; this.h = this.h.filter(h => h.k === "vong" && !h.by); this.emit("choang"); if (this.dem.choang % 2) this.moHoa(); }
       else if (b.pha < 3 && b.hp < b.max * MOC[b.pha] && b.st !== "choang" && b.st !== "bay") { b.pha++; b.ket = false; this.h = this.h.filter(h => !h.by); this.set("gam", b.pha === 3 ? 1.9 : 1.6); this.m.iv = Math.max(this.m.iv, 1.5); this.emit("pha", b.pha); this.moHoa(); }
     }
     hurtCat(dmg, x, y, src) {
       const m = this.m; if (this.mode !== "danh") return false;
       if (PHAN[src] && this.dangPhan) { this.phanDon(x, y, src); return true; }
-      if (m.iv > 0) { if (m.neT < .24 && !m.chuan) { m.chuan = true; this.slow = 1.0; this.dem.nechuan++; m.phanNe = 1.4; m.sen = Math.min(100, m.sen + 22); this.themNo(12); this.score += 500; this.phongDo("nechuan"); const bg = this.phuc("bang"); if (bg) { this.b.bang = bg; this.emit("bang", bg); } this.emit("nechuan"); } return false; }
+      if (m.iv > 0) { if (m.neT < .24 && !m.chuan) { m.chuan = true; m.neL = -1; this.slow = 1.0; this.dem.nechuan++; m.phanNe = 1.4; m.sen = Math.min(100, m.sen + 22); this.themNo(12); this.score += 500; this.phongDo("nechuan"); const bg = this.phuc("bang"); if (bg) { this.b.bang = bg; this.emit("bang", bg); } this.emit("nechuan"); } return false; }
       if (m.giap && this.ph.giap) { m.giap = false; m.giapT = this.phuc("giap"); m.iv = .9; this.stop = .08; this.emit("giapvo"); return true; }
-      dmg = Math.round(dmg * this.L.dmg); m.hp = Math.max(0, m.hp - dmg); this.dem.bidanh++; this.chuoi = 0; this.pd = Math.max(0, this.pd - 1.6); this.gan = []; const d = hyp(m.x - x, m.y - y) || 1; m.vx = (m.x - x) / d * 11; m.vy = (m.y - y) / d * 11; m.vz = 6; m.z = Math.max(m.z, .02); m.st = "dau"; m.t = 0; m.d = .5; m.iv = 1.15; m.nap = false; m.giu = 0; m.phanNe = 0; this.themNo(5); this.stop = .08; this.emit("dau", { dmg, src });
+      dmg = Math.round(dmg * this.L.dmg * this.dau); m.hp = Math.max(0, m.hp - dmg); this.dem.bidanh++; this.chuoi = 0; this.pd = Math.max(0, this.pd - 1.6); this.gan = []; const d = hyp(m.x - x, m.y - y) || 1; m.vx = (m.x - x) / d * 11; m.vy = (m.y - y) / d * 11; m.vz = 6; m.z = Math.max(m.z, .02); m.st = "dau"; m.t = 0; m.d = .5; m.iv = 1.15; m.nap = false; m.giu = 0; m.phanNe = 0; this.themNo(5); this.stop = .08; this.emit("dau", { dmg, src });
       if (m.hp <= 0) { this.hen = []; this.pd = 0; this.mode = "over"; this.mt = 0; this.emit("over"); } return true;
     }
     /** nhát cào đầu tiên của một chuỗi, vừa vung ra: đang có thể phản đòn. Bấm loạn thì các nhát sau không phản được. */
@@ -140,6 +144,8 @@
     }
     /** cấp 2: mỗi nhát mèo hiện ra ở một phía khác quanh boss */
     chemQuanh(k, f, cua) { const m = this.m, i = k.n - 1, a = k.a + i * 2.4, R = cua ? 4.4 : 2.4, x = f.x + Math.cos(a) * R, y = f.y + Math.sin(a) * R, l = Math.max(1, hyp(x, y) / RA); m.x = x / l; m.y = y / l; m.z = Math.max(0, f.z - 1.4 + 1.1 * (i % 3)); m.a = ang(f.x - m.x, f.y - m.y); m.st = "cao"; m.t = 0; m.combo = i % 3; m.d = .3; }
+    /** còn được hồi sinh mấy lần: ở độ khó Khó chỉ một lần mỗi trận */
+    get conHoiSinh() { const n = HOISINH[this.levelId]; return n == null ? Infinity : Math.max(0, n - this.dem.hoisinh); }
     revive() { const m = this.m; m.hp = 60; m.iv = 2.5; m.st = "di"; m.t = 0; this.h = []; this.p = this.p.filter(p => p.k === "sen"); this.mode = "danh"; this.score = Math.floor(this.score / 2); this.dem.hoisinh++; this.hoa = []; this.b.ket = false; if (this.quai === "cua" || (this.D && !this.D.bay)) this.b.z = 0; this.set("nghi", 1.6); this.buf = null; if (this.tu) this.tu.dong(); }
     finish() {
       this.h = []; this.p = []; this.hoa = []; this.b.ket = false; this.slow = 0; this.m.nap = false; this.buf = null; this.hen = []; this.b.chay = this.b.bang = 0; this.tat = this.kiet === 0; this.emit("kiet");
@@ -174,7 +180,7 @@
       const il = Math.min(1, hyp(inp.x, inp.y)), ground = m.z <= 0 && m.vz <= 0; if (m.nap) { m.giu += dt; if (m.giu >= .55 && !m.day && m.sen >= this.giaSen) { m.day = true; this.emit("day"); } } else m.day = false;
       const k = this.buf && this.buf.k, free = m.st === "di" || (m.st === "cao" && m.t > CAO[m.combo].h + .07) || (m.st === "ban" && m.t > .14);
       if (k === "L" && m.cdNe <= 0 && m.st !== "ne" && (free || m.st === "cao")) {
-        this.buf = null; const f = this.focus, a = il > .2 ? ang(inp.x, inp.y) : ang(m.x - f.x, m.y - f.y), [x, y] = dir(a); m.a = a; m.vx = x * 24; m.vy = y * 24; m.vz = 0; m.st = "ne"; m.t = m.neT = 0; m.d = .26; m.iv = .30; m.cdNe = .5 * (1 - .12 * this.nc.ne); m.chuan = false; this.emit("ne");
+        this.buf = null; const f = this.focus, a = il > .2 ? ang(inp.x, inp.y) : ang(m.x - f.x, m.y - f.y), [x, y] = dir(a); m.a = a; m.vx = x * 24; m.vy = y * 24; m.vz = 0; m.st = "ne"; m.neL = m.neT < HOI_NE.lien ? m.neL + 1 : 0; const hut = m.neL >= HOI_NE.tu; m.t = m.neT = 0; m.d = .26; m.iv = hut ? HOI_NE.iv : .30; m.cdNe = .5 * (1 - .12 * this.nc.ne) + (hut ? HOI_NE.cho : 0); m.chuan = false; this.emit("ne", hut);
       } else if (k === "N" && free && m.nhay < 2) { this.buf = null; m.vz = m.nhay ? 10.5 : 12; m.z = Math.max(m.z, .01); m.nhay++; m.st = "di"; this.emit("nhay", m.nhay); }
       else if (k === "J" && free && m.z > .3 && m.khong >= 3 && m.phanNe <= 0) {      // bổ nhào
         this.buf = null; const T = this.near(6.5), o = T || { x: m.x + m.vx * .3, y: m.y + m.vy * .3, r: 0 }, dx = m.x - o.x, dy = m.y - o.y, d = hyp(dx, dy) || .01, R = T ? Math.min(d, T.r + .5) : 0; m.bx = o.x + dx / d * R; m.by = o.y + dy / d * R; if (T) m.a = ang(-dx, -dy); m.st = "bo"; m.t = 0; m.d = 1.5; m.cham = false; m.vx = m.vy = 0; m.khong = 9; m.iv = Math.max(m.iv, .15); this.dem.bo++; this.emit("bo");
@@ -332,6 +338,6 @@
 
     get rank() { if (this.tu && !this.tdo) return this.tu.rank; const d = this.dem, n = d.bidanh / this.he; if (d.hoisinh) return "C"; return n <= 2 ? "S" : n <= 5 ? "A" : n <= 9 ? "B" : "C"; }
   }
-  const api = { Arena, Kich, VAO, HANG, KO, BO, MUC, QUAI, MOC, KIET, TUYET, NAC, TPHAN, RA, CS, NSEG, SEGD, dir, ang, wrap, turn, clamp, lerp };
+  const api = { Arena, Kich, VAO, HANG, KO, BO, MUC, QUAI, MOC, KIET, TUYET, NAC, TPHAN, HOI_NE, HOISINH, RA, CS, NSEG, SEGD, dir, ang, wrap, turn, clamp, lerp };
   if (typeof module !== "undefined") module.exports = api; else root.HTudo = api;
 })(typeof self !== "undefined" ? self : this);

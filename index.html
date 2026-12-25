@@ -5,6 +5,18 @@
 <title>Star Seed</title>
 <meta name="claude:search" content="3D action game in the browser, in English with a Vietnamese option. You play Ink Lotus, a black cat spirit on a moonlit lotus lake, against eight opponents: the stone crab Abyss Shell, the Lantern Dragon, your own shadow Moonshade, the Thunder Toad, the carp Goldscale, Teu the water puppet, the turtle Swordkeeper and the moth Duskwing. Two modes: auto-run, where the cat moves by itself and you hit J, K, L as rings close (quick time events), and free roam, where you run, jump, dodge and claw. Parries, a cinematic ultimate, three boss phases with changing weather, an endless roguelite mode with lotus blessings, a daily run, cat coats, permanent upgrades and gamepad support. Three difficulty levels, ranks S to C.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Play Ink Lotus, a black cat spirit on a moonlit lotus lake, against eight opponents. A 3D action game that runs in the browser.">
+<meta name="theme-color" content="#0b0e1c">
+<link rel="icon" href="img/bieutuong.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/bieutuong.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Star Seed · Hạt Sao">
+<meta property="og:description" content="A black cat spirit, a moonlit lotus lake, eight opponents. Play in the browser.">
+<meta property="og:url" content="https://thanhphong3.github.io/My-Cat/">
+<meta property="og:image" content="https://thanhphong3.github.io/My-Cat/img/chiase.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800;900&family=Dela+Gothic+One&display=swap">
 <style>
 :root{color-scheme:dark;--muc:#0b0e1c;--ngoc:#3ff0c8;--sanho:#ff7a6b;--kim:#ffcf6a;--kem:#fff1d6;--ho:#123a56;--tim:#e254e8;--chu:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;--to:"Dela Gothic One","Be Vietnam Pro","Segoe UI Black",system-ui,sans-serif}
@@ -94,7 +106,7 @@ kbd.w{border-radius:9px;padding:0 .6em;background:var(--kem);font-size:12px}kbd.
 .ky{display:flex;align-items:center;gap:8px;font-size:clamp(13px,1.9vmin,16px);line-height:1.25;color:#c4cfe8}.ky .hoa{width:clamp(44px,8.4vmin,74px);height:auto;display:block}.ky b{display:block}.ky b.co{font-size:clamp(17px,3vmin,26px);font-weight:900;color:var(--kim);font-variant-numeric:tabular-nums}
 label.o{display:flex;align-items:center;gap:9px;min-height:40px;cursor:pointer;font-size:clamp(14px,2vmin,17px);padding-inline:8px;width:fit-content}label.o input{width:20px;height:20px;accent-color:var(--ngoc);margin:0}
 #thu{grid-area:thu;align-self:end;max-width:100%;justify-self:end;display:grid;justify-items:end;gap:clamp(8px,1.6vmin,16px);text-align:end}
-#thu>div:first-of-type,#thu .nhan{text-shadow:0 0 4px #0b0e1c,0 1px 12px #0b0e1c,0 0 22px #0b0e1c}#thu .nhan{margin:0}#thu>div:first-of-type{padding-inline-end:4px}#tenquai{font:400 clamp(24px,min(6vmin,3.4vw),64px)/1.12 var(--to);white-space:nowrap}#phuquai{font-weight:800;font-size:clamp(14px,2.3vmin,20px);color:color-mix(in srgb,var(--qc) 62%,#fff)}#ta{font-size:clamp(14px,2.1vmin,18px);line-height:1.4;max-width:24em;margin-inline-start:auto;margin-top:4px}
+#thu>div:first-of-type,#thu .nhan{text-shadow:0 0 4px #0b0e1c,0 1px 12px #0b0e1c,0 0 22px #0b0e1c}#thu .nhan{margin:0}#thu>div:first-of-type{padding-inline-end:4px;position:relative;isolation:isolate}@media(orientation:landscape){#thu>div:first-of-type::before{content:"";position:absolute;z-index:-1;inset:-44px -60px -26px -56px;background:radial-gradient(closest-side at 58% 52%,#0b0e1ce6 0,#0b0e1cc4 48%,#0b0e1c00 100%);pointer-events:none}}#tenquai{font:400 clamp(24px,min(6vmin,3.4vw),64px)/1.12 var(--to);white-space:nowrap}#phuquai{font-weight:800;font-size:clamp(14px,2.3vmin,20px);color:color-mix(in srgb,var(--qc) 62%,#fff)}#ta{font-size:clamp(14px,2.1vmin,18px);line-height:1.4;max-width:24em;margin-inline-start:auto;margin-top:4px}
 #quai{display:grid;grid-template-columns:repeat(5,auto);gap:clamp(11px,1.9vmin,20px) clamp(12px,2vmin,22px);padding:4px 8px 8px}#quai button{width:clamp(50px,10vmin,96px);aspect-ratio:1;border-radius:50% 50% 50% 14%;overflow:hidden;box-shadow:0 0 0 3px #35426b;background:var(--ho);transition:transform .15s,box-shadow .15s;filter:saturate(.7) brightness(.8)}
 #quai button[aria-pressed=true]{box-shadow:0 0 0 4px var(--muc),0 0 0 8px var(--qc);filter:none}#quai button:hover{filter:none}#quai svg{width:100%;height:100%;display:block}#dem{display:flex;gap:clamp(10px,1.6vmin,18px);padding-inline:8px}#dem button{min-height:44px;padding:0 clamp(12px,2.2vmin,24px);font-size:clamp(14px,2.1vmin,18px)}#quai img{width:100%;height:100%;object-fit:cover;display:block}#quai button{position:relative}#quai img+img{position:absolute;inset:0;clip-path:polygon(72% 0,100% 0,100% 100%,28% 100%)}#quai [data-q=lien]::after{content:"";position:absolute;inset:0;background:linear-gradient(113.7deg,#0000 calc(50% - 2px),var(--kem) calc(50% - 1.5px) calc(50% + 1.5px),#0000 calc(50% + 2px))}
 #huongdan{grid-area:phim;display:flex;flex-wrap:wrap;gap:4px 22px;font-size:clamp(13px,1.9vmin,16px);max-width:none;min-height:1.9em;align-items:center}#huongdan span{display:inline-flex;align-items:center;gap:7px}#loi3d{color:var(--kim);font-size:15px}

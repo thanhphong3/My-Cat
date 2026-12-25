@@ -14,6 +14,9 @@
   /** nhát chém theo đường thẳng: báo trước T giây rồi chém trong chớp mắt */
   const duong = (A, x, y, a, r, w, T, dmg, o = {}) => { const h = { id: ++A.id, k: "duong", x, y, a, r, w, t: 0, T, dmg, src: "vuot", by: true, ...o }; A.h.push(h); return h; };
   const giu = b => { const r = hyp(b.x, b.y); if (r > RA - 1) { b.x *= (RA - 1) / r; b.y *= (RA - 1) / r; } };
+  /** mèo cào liền tay mấy nhát mà không đổi đòn thì boss đọc được bài. Trả về true khi tới lúc phản ứng; xong thì phải nghỉ cho giây mới đọc lại */
+  function doc(A, so = DOC.so, cho = DOC.cho) { const b = A.b; b.docN = A.t - (b.docT || -9) < 1.5 ? (b.docN || 0) + 1 : 1; b.docT = A.t; if (b.docN < so || A.t < (b.docC || 0)) return false; b.docN = 0; b.docC = A.t + cho; return true; }
+  const DOC = { so: 3, cho: 9, ho: .45 };      // so: mấy nhát liền thì bị đọc; cho: bao lâu mới đọc lại; ho: thế thủ vừa dựng thì chỉ chặn chứ chưa đánh trả, để nhát cào lỡ tay không bị phạt oan
   const xoaBong = A => { A.bong = []; A.b.an = 0; };
 
   function dau(A) { A.m.y = -4.2; Object.assign(A.b, { x: 0, y: 6, z: 14, a: 0, ha: 0, vx: 0, vy: 0, vz: 0, an: 0, spd: 0, giat: 0, vong: 1, don: 0, chanT: 0 }); A.bong = []; }
@@ -21,9 +24,10 @@
     const b = A.b, m = A.m; if (o.tuyet) return dmg;
     if (b.st === "thu" && !b.no) {
       if (o.loai === "chuong" || o.k === "phandon") { b.no = true; A.dem.thu = (A.dem.thu || 0) + 1; A.score += 800; A.themNo(10); b.the += 55; ke(A, "vothu"); A.set("loang", 1.6); return dmg * 1.6; }
-      ke(A, "chan", { d: o.k }); if (o.k === "sen" || o.k === "phan") return false; b.no = true; b.t = 0; b.st = "phankich"; b.fired = false; b.mk = null; A.emit("quai", "phankich"); return false;
+      ke(A, "chan", { d: o.k }); if (o.k === "sen" || o.k === "phan" || b.t < b.ho) return false; b.no = true; b.t = 0; b.st = "phankich"; b.fired = false; b.mk = null; A.emit("quai", "phankich"); return false;
     }
-    if (b.an) return false; b.giat = .16; const l = hyp(b.x - m.x, b.y - m.y) || 1, nang = o.nang, v = nang ? 9 : 2.6;
+    if (b.an) return false; if (b.st === "nghi" && o.vuot && doc(A)) { b.no = false; A.set("thu"); b.ho = DOC.ho; ke(A, "chan", { d: "doc" }); return dmg * .5; }      // bị cào dồn thì đọc được bài: dựng thế thủ ngay
+    b.giat = .16; const l = hyp(b.x - m.x, b.y - m.y) || 1, nang = o.nang, v = nang ? 9 : 2.6;
     if (MEM[b.st]) { b.vx = (b.x - m.x) / l * v; b.vy = (b.y - m.y) / l * v; }
     if (b.st === "choang" && A.mode === "danh") {      // đang choáng: đòn mạnh tung lên không, đòn nhẹ giữ lơ lửng, bổ nhào thì nện xuống nước
       if (o.k === "bo" || o.k === "bodat") { if (b.z > .4) { b.vz = -34; b.nen = true; } } else if (nang && b.z < .7) { b.vz = 13; b.vx *= .25; b.vy *= .25; ke(A, "tung"); } else if (b.z > .3) { b.vz = Math.max(b.vz, 4.6); b.vx *= .4; b.vy *= .4; }
@@ -41,7 +45,7 @@
       b.a = turn(b.a, to, 9 * dt); if ((b.don -= dt) <= 0) { b.don = .7 + A.rnd() * .9; b.vong = A.rnd() < .5 ? 1 : -1; } const xa = 5.6, k = clamp((D - xa) / 2, -1, 1), v = D > 9 ? 9 : 5.2; lao(v, tx * k - ty * b.vong * .8, ty * k + tx * b.vong * .8);
       if (u > b.T) A.set(A.pick([["vo", 4], ["dao", D > 5 ? 3 : 1.4], ["nhao", 2.4], ["thu", b.pha > 1 ? 2 : 0], ["phanthan", b.pha > 1 ? 2.6 : 0], ["nguyet", b.pha === 3 ? 3.2 : 0]]));
     } else if (b.st === "gam" || b.st === "choang" || b.st === "loang" || b.st === "met") {
-      if (b.st === "gam") { b.a = turn(b.a, to, 6 * dt); b.vx = b.vy = 0; } else if (b.st === "choang" && b.z > .3 && A.mode === "danh") b.t -= dt * .7; if (b.st === "met") b.a = turn(b.a, to, 2 * dt); if (b.t > b.T && b.z < .2) A.set("nghi", (b.st === "met" ? .5 : .3) * A.L.nghi);
+      if (b.st === "gam") { b.a = turn(b.a, to, 6 * dt); b.vx = b.vy = 0; } else if (b.st === "choang" && b.z > .3 && A.mode === "danh" && (b.treo = (b.treo || 0) + dt) < 3.2) b.t -= dt * .7; if (b.st === "met") b.a = turn(b.a, to, 2 * dt); if (b.t > b.T && b.z < .2) A.set("nghi", (b.st === "met" ? .5 : .3) * A.L.nghi);
     } else if (b.st === "vo") {
       const n = Math.min(4, 1 + b.pha), T = (b.lai ? .46 : .78) * N;
       if (!b.n) {      // ngắm rồi lao thẳng tới
@@ -74,7 +78,7 @@
       if (b.n < dot && u > T + b.n * cach) { const a = b.goc + b.n * 1.05, [x, y] = dir(a); if (b.n < 2) for (let i = -2; i <= 2; i++) { const cx = m.x - y * i * 5.4, cy = m.y + x * i * 5.4; duong(A, cx - x * 26, cy - y * 26, a, 52, 1.05, T1, 14, { dai: true }); } else for (let i = 0; i < 4; i++) { const e = a + i * Math.PI / 4, [p, q] = dir(e); duong(A, m.x - p * 26, m.y - q * 26, e, 52, .95, T1 * 1.15, 14, { dai: true }); } b.n++; ke(A, "ve", { n: b.n }); }
       if (u > T + (dot - 1) * cach + T1 * 1.15 + .35) { b.vz = -14; A.set("met", 1.9); }
     }
-    if (!["vo", "nhao", "phankich"].includes(b.st)) b.mk = null; if (b.st !== "vo") b.lai = false;
+    if (!["vo", "nhao", "phankich"].includes(b.st)) b.mk = null; if (b.st !== "vo") b.lai = false; if (b.st !== "thu") b.ho = 0; if (b.st !== "choang") b.treo = 0;      /* treo: giữ lơ lửng chỉ kéo dài cơn choáng được một lúc */
     if (TUDO[b.st]) {      // trọng lực, đà bị đánh văng
       if (b.z > 0 || b.vz > 0) { b.vz -= (b.st === "choang" && b.vz > -20 ? 17 : G) * dt; b.z += b.vz * dt; if (b.z <= 0) { b.z = 0; if (b.nen) { b.nen = false; b.vz = 5.5; ke(A, "nenxuong"); } else { if (b.vz < -5) ke(A, "roi"); b.vz = 0; } } } const q = Math.exp(-dt * (b.z > .2 ? 1.2 : 6)); b.vx *= q; b.vy *= q; b.x += b.vx * dt; b.y += b.vy * dt;
     } else { b.vx = b.vy = 0; if (b.st !== "nguyet") b.vz = 0; }
@@ -97,6 +101,6 @@
     p.x += p.vx * bd; p.y += p.vy * bd; p.a = ang(p.vx, p.vy); if (hyp(p.x, p.y) > RA + 8) p.L = 0;
     if (hyp(m.x - p.x, m.y - p.y) < .95 && Math.abs(m.z + .6 - p.z) < 1.0 && !p.cham) { if (A.dangPhan) { p.phan = true; p.t = 0; return "phan"; } p.cham = true; if (A.hurtCat(p.dmg, p.x - p.vx, p.y - p.vy, "dao")) p.L = 0; }
   }
-  const api = { dau, buoc, trung, biPhan, luoi, quat, duong, THAN };
+  const api = { dau, buoc, trung, biPhan, luoi, quat, duong, doc, DOC, THAN };
   if (typeof module !== "undefined") module.exports = api; else root.HAnh = api;
 })(typeof self !== "undefined" ? self : this);

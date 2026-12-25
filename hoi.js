@@ -6,7 +6,7 @@
    buom Dạ Điệp   : rắc bụi phấn, bay theo hình xoắn ốc. Khi hoá thành bốn con thì chỉ con có đèn sáng là thật.
    tudo.js đọc bảng DS: mỗi con có dau, parts, focus, trung (trả về false là đòn không ăn), biPhan, don (một bước của từng đòn), xoa (dọn đòn dở). */
 (function (root) {
-  const { quat, duong } = typeof module !== "undefined" ? require("./anh.js") : root.HAnh;
+  const { quat, duong, doc } = typeof module !== "undefined" ? require("./anh.js") : root.HAnh;
   const TAU = Math.PI * 2, clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, u) => a + (b - a) * u, hyp = Math.hypot, wrap = a => { a = (a + Math.PI) % TAU; return (a < 0 ? a + TAU : a) - Math.PI; }, dir = a => [Math.sin(a), -Math.cos(a)], ang = (x, y) => Math.atan2(x, -y), turn = (a, b, m) => a + clamp(wrap(b - a), -m, m);
   const RA = 21, vong4 = w => 4 * w * (1 - w);
   const ke = (A, k, d = {}) => A.emit("hoi", { k, x: A.b.x, y: A.b.y, z: A.b.z + A.D.than, a: A.b.a, ...d });
@@ -21,7 +21,7 @@
 
   /* ================================================================ Cóc Tía */
   const coc = {
-    ten: "Cóc Tía", hp: 4500, than: 1.35, day: 2.1, R: 8, co: 2, than0: { x: 0, y: 7, z: 9 },
+    ten: "Cóc Tía", hp: 4500, dau: { thuong: 1.25 }, than: 1.35, day: 2.1, R: 8, co: 2, than0: { x: 0, y: 7, z: 9 },
     parts(A) {
       const b = A.b, [x, y] = dir(b.a), hut = b.st === "hut", P = [{ x: b.x, y: b.y, z: b.z + 1.35, r: 1.75, m: b.st === "choang" ? 1.6 : b.st === "met" || b.st === "loang" ? 1.3 : 1, k: "than" }];
       if (hut) P.push({ x: b.x + x * 1.6, y: b.y + y * 1.6, z: b.z + 1.1, r: .8, m: 1.3, k: "mieng" }); if (b.luoi) P.push({ x: b.x + x * (1.2 + b.luoi), y: b.y + y * (1.2 + b.luoi), z: .8, r: .75, m: 1.6, k: "luoi" }); return P;
@@ -145,11 +145,12 @@
 
   /* ================================================================ Dạ Điệp */
   const buom = {
-    ten: "Dạ Điệp", hp: 4100, than: 0, day: 0, R: 6.6, co: 1, bay: 2.9,
+    ten: "Dạ Điệp", hp: 4100, dau: { de: 1.2, thuong: 1.6, kho: 1.2 }, voi: .85, ben: 1.4, than: 0, day: 0, R: 6.6, co: 1, bay: 2.9,
     parts(A) { const b = A.b; if (A.ao.length) return A.ao.map((o, i) => ({ x: o.x, y: o.y, z: o.z, r: 1.05, m: 1.2, k: "ao", i })); return [{ x: b.x, y: b.y, z: b.z, r: 1.25, m: b.st === "choang" ? 1.6 : b.st === "met" || b.st === "loang" ? 1.45 : 1.1, k: "buom" }]; },
     focus(A) { const b = A.b; return A.ao.length && !b.lao ? { x: b.cx, y: b.cy, z: 1.8 } : { x: b.x, y: b.y, z: b.z }; },
     trung(A, dmg, o, x, y) {
-      const b = A.b; if (!A.ao.length) return dmg; let i = -1, d = 9; A.ao.forEach((q, j) => { const e = hyp(q.x - x, q.y - y); if (e < d) { d = e; i = j; } }); const q = A.ao[i]; if (!q) return false;
+      const b = A.b; if (!A.ao.length) { if (b.st === "nghi" && o.vuot && doc(A)) { A.set("rac"); } return dmg; }      // bị cào dồn: vụt lên cao, rắc phấn xuống đầu mèo
+      let i = -1, d = 9; A.ao.forEach((q, j) => { const e = hyp(q.x - x, q.y - y); if (e < d) { d = e; i = j; } }); const q = A.ao[i]; if (!q) return false;
       if (q.that) { A.ao = []; for (const h of A.h) if (h.by) h.L = 0; Object.assign(b, { x: q.x, y: q.y, z: q.z }); b.the += 45; A.dem.that = (A.dem.that || 0) + 1; A.score += 1000; A.themNo(10); ke(A, "that"); A.set("loang", 2.6); return dmg * 1.6; }
       A.ao.splice(i, 1); if (q.h) q.h.L = 0; ke(A, "gia", { x: q.x, y: q.y, z: q.z }); buom.bui(A, q.x, q.y, 1.9, .75, 4); return false;
     },
