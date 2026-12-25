@@ -12,7 +12,7 @@
   const CAO = [{ d: .30, h: .11, dmg: 13, the: 2.2 }, { d: .30, h: .11, dmg: 13, the: 2.2 }, { d: .48, h: .18, dmg: 27, the: 5.5, nang: true }, { d: .44, h: .13, dmg: 66, the: 14, nang: true }, { d: .40, h: .12, dmg: 30, the: 6, nang: true }];      // đòn thứ tư: trảm nguyệt, chỉ có sau khi né chuẩn; thứ năm: lướt cào, bấm cào ngay khi vừa né
   const BO = { cho: .12, v: 38, dmg: 20, dat: 28, r: 3.4 };      // bổ nhào: lần cào thứ tư trên không, lao xuống tạo vòng nước
   // phong độ: đánh càng đa dạng càng lên hạng; lặp lại một đòn thì gần như không được gì
-  const HANG = ["D", "C", "B", "A", "S", "SS", "SSS"], PD = { cao: .12, cao3: .26, khong: .22, luot: .42, tram: .80, bo: .22, bodat: .42, sen: .05, chuong: .48, phan: .38, phandon: .95, nechuan: .60, tuyet: 1.2 }, LAP = [1, .55, .28, .10];
+  const HANG = ["D", "C", "B", "A", "S", "SS", "SSS"], PD = { cao: .12, cao3: .26, khong: .22, luot: .42, tram: .80, bo: .22, bodat: .42, sen: .05, chuong: .48, phan: .38, phandon: .95, nechuan: .60, tuyet: 1.2, tra1: .45, tra2: .60, tra3: .75, tra4: .90 }, LAP = [1, .55, .28, .10];
   const PHAN = { dam: 1, quet: 1, lao: 1, vuot: 1 }, TPHAN = .19, KO = 2.6;      // đòn cận chiến có thể phản, và cửa sổ phản đòn (giây) tính từ lúc vung nhát đầu
   const TUYET = { T: 3.6, h0: 1.05, n: 9, buoc: .125, no: 2.8, dmg: .008, cuoi: .05 };      // tuyệt chiêu: tụ lực, 9 nhát chém, sen sao nổ
   class Arena {
@@ -237,7 +237,7 @@
             p.L = 0; const v = (p.big ? 82 * (1 + this.phuc("chuong") / 100) : 7) * (1 + .1 * this.nc.chuong) * (q.k === "than" ? 1 : 1.1); if (p.con) { this.phu(4 * (1 + .1 * this.nc.chuong), "sen", p.x, p.y, p.z); break; }
             this.hurtBoss(v, p.big ? 13 : .8, p.x, p.y, p.z, { nang: p.big, k: "sen", loai: p.big ? "chuong" : "sen", sen: p.big ? 0 : 1.5 }); if (p.big && this.ph.bangvo && b.bang > 0) { b.bang = 0; this.phu(this.phuc("bangvo"), "bang", p.x, p.y, p.z, { no: true, the: 10 }); } break;
           }
-        } else if (p.k === "dao") { if (ANH.luoi(this, p, bd) === "phan") { m.sach = false; m.traT = 2; this.dem.phan++; this.score += 300; this.phongDo("phan"); this.emit("phan", p); } }
+        } else if (p.k === "dao") { if (ANH.luoi(this, p, bd) === "phan") { m.sach = false; m.traT = 2; this.dem.phan++; this.score += 300; this.phongDo(p.qua ? "tra" + Math.min(4, p.qua) : "phan"); this.emit("phan", p); } }
         else if (p.k === "den") {
           p.t += bd; if (p.phan) { const l = hyp(b.x - p.x, b.y - p.y, b.z - p.z) || 1, v = 27 * dt; p.x += (b.x - p.x) / l * v; p.y += (b.y - p.y) / l * v; p.z += (b.z - p.z) / l * v; if (l < 1.7) { p.L = 0; this.emit("denno", p); this.hurtBoss(34, 17, p.x, p.y, p.z, { nang: true, k: "phan", sen: 6 }); } continue; }
           const l = hyp(m.x - p.x, m.y - p.y) || 1, v = 4.3 * Math.min(1, p.t / 1.2); p.vx += ((m.x - p.x) / l * v - p.vx) * 2.2 * bd; p.vy += ((m.y - p.y) / l * v - p.vy) * 2.2 * bd; p.x += p.vx * bd; p.y += p.vy * bd; p.z += (1.0 + .15 * Math.sin(p.t * 4 + p.id) - p.z) * 1.6 * bd;
