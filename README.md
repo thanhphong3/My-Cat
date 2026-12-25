@@ -22,7 +22,7 @@ English by default, with Vietnamese in the menu. Works with keyboard, mouse, tou
 | Claw | J / left click | X |
 | Throw lotus, hold to charge | K / right click | Y / LT |
 | Dodge | L / Shift | B / RB |
-| Ultimate, when the gauge is full | U / R | RT |
+| Ultimate, with at least one full gauge bar | U / R | RT |
 | Turn the camera | Q / E | Right stick |
 | Pause | Esc / P | Start |
 
@@ -50,7 +50,10 @@ When the boss is down to its last fifth of health, the fight ends in the same st
 - **Dash claw**: dodge, then claw while you are still moving. It closes the gap and hits hard.
 - **Dive**: jump, claw three times in the air, then claw again to crash down on the boss.
 - **Style**: mixing moves raises your rank from D to SSS, and a higher rank multiplies your score. Repeating one move or getting hit drops it. From S up, your ultimate also fills faster.
-- **Ultimate**: hits, parries and close dodges fill the ring around your portrait.
+- **Ultimate**: hits, parries and close dodges fill the ring around your portrait, which has three bars. The button uses every full bar you have, and any part-filled bar is kept:
+  - 1 bar, **Lotus Cannon**: a quick beam of jade light.
+  - 2 bars, **Starfall Lotus**: nine slashes from all sides, then the lotus marks explode.
+  - 3 bars, **Star Seed Descent**: the cat leaps to the moon, calls down golden lotuses and dives as a comet. It hits harder than three Lotus Cannons.
 - **Healing lotus**: blooms when the boss changes phase and after every other stagger. Walk onto it.
 - **Phase 3**: a storm breaks. The crab spins low beams you must jump and calls down meteors. The dragon sends fire tornadoes and falling lanterns.
 
@@ -98,7 +101,7 @@ Winning, or clearing floors in Endless Night, earns star shards. Spend them on:
 - **Upgrades**: health, claws, palm, ultimate charge, dodge and healing.
 - **Coats**: five more looks for the cat, each with its own claw colour. They change nothing in the fight. Three also need a floor reached in Endless Night.
 
-**Achievements**: 29 goals, such as winning untouched or landing a 50-hit combo. Each one pays star shards once.
+**Achievements**: 30 goals, such as winning untouched or landing a 50-hit combo. Each one pays star shards once.
 
 **Settings** (the sliders button) has graphics quality, music, sound effects, screen shake and an optional star seed intro. Graphics are on Auto and drop by themselves on slower devices.
 
@@ -119,6 +122,7 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 - `phep3d.js`: blessing effects, style aura, knockout scene and blessing screen in 3D
 - `anh3d.js`: Moonshade's poses, clones, effects and camera shots
 - `hoi3d.js`: the five lake spirits: models, poses, effects and camera shots
+- `tuyet3d.js`: the three ultimate cinematics
 - `canhvat.js`: scenery and weather
 - `hau3d.js`: post-processing (bloom, moon rays, depth of field, colour)
 - `chu.js`: English and Vietnamese text
@@ -150,7 +154,7 @@ Cả hai chế độ đều có Giáp Uyên, Đăng Long và **Liên chiến** (
 - **Lướt cào**: né rồi cào ngay khi còn đang lướt.
 - **Bổ nhào**: nhảy, cào ba nhát rồi cào thêm một nhát để lao xuống.
 - **Phong độ**: đổi đòn liên tục để lên hạng từ D tới SSS, hạng càng cao điểm càng nhân nhiều.
-- **Tuyệt chiêu**: đầy vòng nộ quanh chân dung thì bấm U (tay cầm: RT).
+- **Tuyệt chiêu**: vòng nộ quanh chân dung có ba vạch. Bấm U (tay cầm: RT) là dùng hết số vạch đã đầy, phần lẻ được giữ lại: 1 vạch Liên Hoa Pháo, 2 vạch Vạn Liên Tinh Trảm, 3 vạch Hạt Sao Giáng Thế. Để dành càng nhiều, chiêu càng mạnh.
 - **Sen hồi máu**: nở khi boss đổi giai đoạn và sau mỗi hai lần boss choáng, chạy tới để nhặt.
 - **Mảnh sao**: nhận sau mỗi trận, dùng để nâng cấp và mua bộ lông ở menu.
-- **Thành tích**: 29 mục, mỗi mục thưởng mảnh sao một lần.
+- **Thành tích**: 30 mục, mỗi mục thưởng mảnh sao một lần.

@@ -3,7 +3,7 @@ const T = require("./tudo.js"), P = require("./phuc.js"), { LEVELS } = require("
 const dt = 1 / 60, NN = +process.argv[2] || 12; let fail = 0; const ok = (c, m) => { if (!c) { fail++; console.log("  HONG:", m); } }, avg = a => a.reduce((x, y) => x + y, 0) / (a.length || 1);
 /** tay nghề: skill = khả năng né đúng lúc; da = chịu khó đổi đòn */
 const nguoi = (skill, react, tps, da) => ({ skill, act(A, st) {
-  const m = A.m; if (A.mode !== "danh") return { x: 0, y: 0 }; st.c = (st.c || 0) - dt; if (m.no >= 100 && R() < dt * 2 * skill) A.press("U");
+  const m = A.m; if (A.mode !== "danh") return { x: 0, y: 0 }; st.c = (st.c || 0) - dt; st.cap = st.cap || 1 + Math.floor(R() * 3); if (A.capNo >= st.cap && R() < dt * 2 * skill) { A.press("U"); st.cap = 0; }
   for (const h of A.h) { if (h.thap && h.on && m.z <= 0) { if (Math.abs(T.wrap(T.ang(m.x - h.x, m.y - h.y) - h.a)) < .22 && R() < skill * .5) A.press("N"); continue; } if (h.k === "loc") { const dx = m.x - h.x, dy = m.y - h.y, d = Math.hypot(dx, dy) || 1; if (d < 3.4 && R() < skill) { st.go = .15; st.gx = dx / d; st.gy = dy / d; } continue; }
     if (st.seen !== h.id && h.t > react) { if (h.k === "vong") { const d = Math.hypot(m.x - h.x, m.y - h.y) - h.r; if (d > 0 && d < 3) { st.seen = h.id; if (R() < skill) { A.press("N"); st.c = .25; } } continue; }
       if (h.k === "tron" || h.k === "quat" || h.k === "duong") { const left = (h.T || 0) - h.t; if (left < .16 && left > -.05) { const d = Math.hypot(m.x - h.x, m.y - h.y); if (h.k === "duong" || d < h.r + 1) { st.seen = h.id; if (R() < skill) { const a = T.ang(m.x - h.x, m.y - h.y) + (h.k === "duong" ? 1.5 : 0), [x, y] = T.dir(a); A.press("L"); st.go = .2; st.gx = x; st.gy = y; st.c = .17; } } } } }

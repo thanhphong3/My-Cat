@@ -48,13 +48,13 @@
       const D = HOI[this.A.quai].filter(h => h.pha <= b.pha); let C = D.filter(h => !this.da.includes(h.id)); if (!C.length) { this.da = []; C = D.filter(h => h.id !== this.truoc); } const p = Math.max(...C.map(h => h.pha)); C = C.filter(h => h.pha === p); return C[Math.floor(this.A.rnd() * C.length)];
     }
     vao(h, j = 0) { this.hoi = h; this.j = j; this.truoc = h.id; if (h.pha) this.da.push(h.id); this.clear(); this.nhanh = 1; this.dung = 0; this.A.emit("hoi", h.id); this.sang("mo", h.nhip[j].vao); }
-    tiep() { if (this.muonNo) { this.muonNo = false; if (this.A.m.no >= 100 && this.A.b.hp > this.A.b.max * KIET + 1) { this.gd = "nghi"; this.xep(); this.A.tuyetChieu(); return; } } this.vao(this.chon()); }
+    tiep() { if (this.muonNo) { this.muonNo = false; if (this.A.capNo && this.A.b.hp > this.A.b.max * KIET + 1) { this.gd = "nghi"; this.xep(); this.A.tuyetChieu(); return; } } this.vao(this.chon()); }
     /** đặt mèo và boss về hai bên sân trước khi tung tuyệt chiêu */
     xep() { const { m, b, seg, quai } = this.A; Object.assign(m, { x: -6, y: -1, z: 0, a: Math.PI / 2 }); Object.assign(b, { x: 4, y: 0, z: quai === "cua" ? 0 : 2.8, a: -Math.PI / 2, ha: -Math.PI / 2 }); seg.forEach((s, i) => Object.assign(s, { x: 5.4 + i, y: .6 * Math.sin(i * .7), z: 2.8 })); }
     /** nhảy tới một hồi cho trước (dùng khi thử nghiệm) */
     dat(id, j = 0) { const h = [...HOI[this.A.quai], PHA[2], PHA[3], KETHOI].find(x => x.id === id); this.vao(h, j); }
     /** U: tung tuyệt chiêu ngay nếu chưa ra đòn, không thì chờ hết hồi này */
-    no() { if (this.A.m.no < 100 || !this.hoi || !this.hoi.pha) return; this.muonNo = true; if (this.gd === "mo" || this.gd === "qte") this.tiep(); }
+    no() { if (!this.A.capNo || !this.hoi || !this.hoi.pha) return; this.muonNo = true; if (this.gd === "mo" || this.gd === "qte") this.tiep(); }
 
     press(k) {
       if (this.gd !== "qte") return; const q = this.nh, good = k === "*" || k === this.k;

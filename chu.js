@@ -23,6 +23,7 @@
     // gợi ý
     "Chạm chỗ trống rồi kéo để chạy": "Touch an empty spot and drag to run", "Chạm J ba lần để cào thành chuỗi": "Tap J three times for a claw combo", "Chạm L khi vùng đỏ sắp đầy để né chuẩn": "Tap L just before the red zone fills", "Giữ K rồi thả để tung chưởng sen": "Hold K, then let go for a Lotus Palm", "W A S D để chạy, phím cách để nhảy": "W A S D to run, Space to jump", "Bấm J ba lần để cào thành chuỗi": "Press J three times for a claw combo", "Bấm L khi vùng đỏ sắp đầy để né chuẩn": "Press L just before the red zone fills",
     "Bấm đúng nút khi vòng tròn khép vừa khít": "Hit the button as the ring closes on it",
+    "Để dành đủ 2, 3 vạch nộ, tuyệt chiêu mạnh hơn": "Save up 2 or 3 bars for a stronger ultimate", "Gieo một hạt sao": "Plant a Star Seed", "Để dành đủ ba vạch nộ rồi tung tuyệt chiêu cấp 3": "Save all three bars and unleash the level 3 ultimate",
     "Bấm U để tung tuyệt chiêu": "Press U to unleash your ultimate", "Chạm nút sao để tung tuyệt chiêu": "Tap the star to unleash your ultimate", "Bấm J đúng lúc đòn giáng xuống để phản đòn": "Press J just as the blow lands to parry", "Chạm J đúng lúc đòn giáng xuống để phản đòn": "Tap J just as the blow lands to parry",
     "Tay cầm: cần trái chạy, A nhảy, X cào, Y ném sen, B né, RT tuyệt chiêu.": "Gamepad: left stick runs, A jumps, X claws, Y throws, B dodges, RT ultimate.",
     // tự chạy: trận đấu dàn cảnh
@@ -30,7 +31,7 @@
     "đòn": "hits", "Đòn liên hoàn dài nhất": "Longest combo",
     "XÔNG LÊN!": "RUSH IN!", "HẤT TUNG!": "LAUNCH!", "NỆN XUỐNG!": "SLAM DOWN!", "GẠT!": "DEFLECT!", "LÁCH!": "SLIP!", "ĐẤM THẲNG!": "STRAIGHT PUNCH!", "BẬT LÊN!": "LEAP!", "CHÉM ĐÔI!": "CUT THROUGH!", "XOÁY!": "SPIN!", "LAO XUỐNG!": "DIVE!", "THỨC TỈNH": "AWAKEN",
     // đòn mới
-    "NÉ CHUẨN! CÀO NGAY!": "PERFECT DODGE! CLAW NOW!", "PHẢN ĐÒN!": "PARRY!", "TRẢM NGUYỆT!": "MOON SLASH!", "TUYỆT CHIÊU SẴN SÀNG!": "ULTIMATE READY!", "SEN HỒI MÁU ĐÃ NỞ": "A HEALING LOTUS BLOOMS", "GIÁP UYÊN HOÁ CUỒNG": "ABYSS SHELL GOES BERSERK", "ĐĂNG LONG HOÁ CUỒNG": "THE DRAGON GOES BERSERK", "VẠN LIÊN TINH TRẢM": "STARFALL LOTUS",
+    "NÉ CHUẨN! CÀO NGAY!": "PERFECT DODGE! CLAW NOW!", "PHẢN ĐÒN!": "PARRY!", "TRẢM NGUYỆT!": "MOON SLASH!", "TUYỆT CHIÊU 1 SẴN SÀNG!": "ULTIMATE LV 1 READY!", "TUYỆT CHIÊU 2 SẴN SÀNG!": "ULTIMATE LV 2 READY!", "TUYỆT CHIÊU 3 SẴN SÀNG!": "ULTIMATE LV 3 READY!", "LIÊN HOA PHÁO": "LOTUS CANNON", "HẠT SAO GIÁNG THẾ": "STAR SEED DESCENT", "SEN HỒI MÁU ĐÃ NỞ": "A HEALING LOTUS BLOOMS", "GIÁP UYÊN HOÁ CUỒNG": "ABYSS SHELL GOES BERSERK", "ĐĂNG LONG HOÁ CUỒNG": "THE DRAGON GOES BERSERK", "VẠN LIÊN TINH TRẢM": "STARFALL LOTUS",
     "Tuyệt chiêu": "Ultimate", "tuyệt chiêu": "ultimate", "Phản đòn": "Parries", "Mảnh sao": "Star shards",
     // cài đặt, nâng cấp
     "Cài đặt": "Settings", "Xong": "Done", "Hình ảnh": "Graphics", "Tự động": "Auto", "Thấp": "Low", "Vừa": "Medium", "Cao": "High", "Nhạc": "Music", "Hiệu ứng âm thanh": "Sound effects", "Tắt": "Off", "Nhỏ": "Quiet", "To": "Loud", "Rung màn hình": "Screen shake", "Nhẹ": "Light", "Đủ": "Full",

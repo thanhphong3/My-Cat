@@ -26,6 +26,7 @@
     { id: "nhanh", ten: "Nhanh hơn trăng lặn", ta: "Thắng trận Tự do dưới 90 giây", sao: 150, dat: r => tuDo(r) && !r.lien && r.t < 90 },
     { id: "mai", ten: "Mài vuốt", ta: "Nâng một kỹ năng lên tối đa", sao: 100, dat: r => Object.values(r.cap || {}).some(v => v >= 3) },
     { id: "sss", ten: "Sen thần giáng thế", ta: "Đạt phong độ SSS trong trận Tự do", sao: 120, dat: r => !!r.dem && !r.tu && r.dem.pd >= 6 },
+    { id: "sao3", ten: "Gieo một hạt sao", ta: "Để dành đủ ba vạch nộ rồi tung tuyệt chiêu cấp 3", sao: 120, dat: r => !!r.dem && (r.dem.tuyet3 || 0) >= 1 },
     { id: "luot", ten: "Gió lướt mặt hồ", ta: "Lướt cào 8 lần trong một trận Tự do", sao: 80, dat: r => (tuDo(r) || r.dvt) && r.dem.luot >= 8 },
     { id: "dem5", ten: "Thức tới nửa đêm", ta: "Tới tầng 5 trong Đêm Vô Tận", sao: 120, dat: r => r.dvt && r.tang >= 5 },
     { id: "dem10", ten: "Mèo không ngủ", ta: "Tới tầng 10 trong Đêm Vô Tận", sao: 300, dat: r => r.dvt && r.tang >= 10 },
