@@ -78,7 +78,8 @@
     { id: "hoa", ten: "Hoả Miêu", ta: "Mướp vàng, vuốt than hồng", gia: 250, tang: 0, mau: [.78, .22, .035], vuot: [1, .42, .12] },
     { id: "ngoc", ten: "Ngọc Miêu", ta: "Ngọc bích đáy hồ", gia: 450, tang: 3, mau: [.03, .26, .20], sang: .05, vuot: [.55, 1, .45] },
     { id: "kim", ten: "Kim Miêu", ta: "Vàng ròng của trùm hồ", gia: 800, tang: 5, mau: [.95, .46, .05], sang: .10, vuot: [1, .78, .25] },
-    { id: "da", ten: "Dạ Quang", ta: "Mèo dệt từ trời sao", gia: 1200, tang: 10, mau: [.10, .035, .26], sang: .30, vuot: [.85, .45, 1] }];
+    { id: "da", ten: "Dạ Quang", ta: "Mèo dệt từ trời sao", gia: 1200, tang: 10, mau: [.10, .035, .26], sang: .30, vuot: [.85, .45, 1] },
+    { id: "sao", ten: "Hạt Sao", ta: "Nụ sen nở từ tám mảnh sao", gia: 0, tang: 0, hanh: 8, mau: [.80, .30, .34], sang: .14, vuot: [1, .86, .45] }];
   const long = id => LONG.find(x => x.id === id) || LONG[0];
   const api = { PHUC, NGUYEN, LONG, HOI, NGHI, Luot, theo, long, thuong, moKhoa, ngay, rng, tron };
   if (typeof module !== "undefined") module.exports = api; else root.HPhuc = api;

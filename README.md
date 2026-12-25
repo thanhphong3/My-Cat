@@ -9,7 +9,11 @@ A 3D action game that runs in the browser. You play Ink Lotus, a black cat spiri
 - **Auto-run**: a choreographed duel. The cat moves by itself; hit J, K, L as each ring closes.
 - **Free roam**: run, jump, dodge and claw anywhere on the lake.
 
-Both modes let you fight all eight opponents, or **Boss Rush**, which is Abyss Shell and the Lantern Dragon in one night. Your health, ultimate gauge and score carry over, and only part of your health comes back in between.
+**Journey** (free roam) is the place to start: eight chapters with a short story. The cat begins with a few basic moves, and each opponent you beat teaches one more: the dive, Dash Claw, the Moon slash, the parry, the two stronger ultimates and a stone shell that blocks the first hit. Finishing it unlocks a coat.
+
+Both modes let you fight all eight opponents, or **Boss Rush**, which is Abyss Shell and the Lantern Dragon in one night. Your health, ultimate gauge and score carry over, and only part of your health comes back in between. In free roam, Boss Rush can also be all eight bosses in a row, each with less health.
+
+Each opponent's picture shows your best rank for the chosen mode and difficulty.
 
 **Endless Night** is free roam only. It is described below.
 
@@ -120,9 +124,10 @@ One night, as many floors as you can clear. All eight opponents turn up, never t
 Winning, or clearing floors in Endless Night, earns star shards. Spend them on:
 
 - **Upgrades**: health, claws, palm, ultimate charge, dodge and healing.
+- **Talismans**: eight charms that change how you fight, each with a drawback. The Lotus Beads throw three lotuses at once but take away the charged palm, for example. Equip up to two. They work in free roam and are off in Tonight.
 - **Coats**: five more looks for the cat, each with its own claw colour. They change nothing in the fight. Three also need a floor reached in Endless Night.
 
-**Achievements**: 30 goals, such as winning untouched or landing a 50-hit combo. Each one pays star shards once.
+**Achievements**: 34 goals, such as winning untouched or landing a 50-hit combo. Each one pays star shards once.
 
 **Music**: six opponents have their own theme in Vietnamese folk colours (zither, monochord, bamboo flute, fiddle, drums and gongs). Each has three layers that join in as the boss gets angrier. The themes and five of the roars are calculated on your device when the fight starts, so they add nothing to the download.
 
@@ -136,6 +141,8 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 
 - `game.js`: menu, HUD, sound, input
 - `sim.js`, `tudo.js`, `nangcap.js`, `thanhtich.js`: fight, upgrade and achievement rules, no DOM
+- `hanhtrinh.js`: Journey chapters, story and unlocks, and the Boss Rush line-ups, no DOM
+- `bua.js`: the talisman list; their effects are in `tudo.js`, no DOM
 - `phuc.js`: Endless Night rules: blessings, curses, floor difficulty, daily seed, coats, no DOM
 - `anh.js`: Moonshade's rules, no DOM
 - `hoi.js`: rules of the five lake spirits, no DOM
@@ -154,7 +161,7 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 - `nhac.js`: boss themes and roars, synthesised in a worker, no DOM
 - `chu.js`: English and Vietnamese text
 - `data/`: film frames, models and sound
-- `thu_*.js`: rule tests, for example `node thu_tudo.js 8`, `node thu_tudo.js 8 rong` for one boss, `node thu_tuchay.js 12 coc` for one auto-run boss, `node thu_dem.js` for Endless Night, `node thu_chieu.js` for the Practice Room or `node thu_nhac.js` for the music
+- `thu_*.js`: rule tests, for example `node thu_tudo.js 8`, `node thu_tudo.js 8 rong` for one boss, `node thu_tuchay.js 12 coc` for one auto-run boss, `node thu_dem.js` for Endless Night, `node thu_chieu.js` for the Practice Room, `node thu_hanh.js` for Journey, talismans and the long Boss Rush, or `node thu_nhac.js` for the music
 
 ---
 
@@ -178,6 +185,10 @@ Trận nào cũng khép lại bằng một hồi kết dàn dựng. Mỗi đối
 
 **Đêm Vô Tận**: gặp đủ tám đối thủ, thắng một tầng thì chọn một phúc sen, boss mạnh dần, gục là hết đêm. Có 19 phúc để ghép thành lối đánh riêng, boss mang lời nguyền từ tầng 2, cứ năm tầng gặp một trùm. Chọn **Đêm nay** thì ai chơi cùng ngày cũng gặp cùng một đêm, nâng cấp tạm tắt cho công bằng, và chép được kết quả để khoe.
 
+**Hành trình**: nên chơi đầu tiên. Tám chương có cốt truyện ngắn. Lúc đầu mèo chỉ biết vài chiêu, thắng ai thì học thêm một chiêu của người đó. Xong cả tám chương được một bộ lông riêng.
+
+**Liên chiến**: hai trận liền, hoặc cả tám boss liền nhau, mỗi con bớt máu. Hạng cao nhất hiện ngay trên ảnh từng đối thủ.
+
 **Phòng tập**: chọn đối thủ, một đòn để nó lặp lại, giai đoạn và tốc độ. Mèo không gục, các vạch tự đầy, có danh sách tám chiêu để tập lần lượt. Nút **Chiêu** ở menu và ở màn tạm dừng mở bảng chiêu, nút bấm hiện đúng theo bàn phím, màn chạm hoặc tay cầm.
 
 - **Phản đòn**: cào đúng lúc đòn của boss chạm tới.
@@ -191,4 +202,5 @@ Trận nào cũng khép lại bằng một hồi kết dàn dựng. Mỗi đối
 - **Sen hồi máu**: nở khi boss đổi giai đoạn và sau mỗi hai lần boss choáng, chạy tới để nhặt.
 - **Nhạc**: sáu đối thủ có bài nhạc riêng, mỗi bài ba lớp, boss càng giận nhạc càng dồn.
 - **Mảnh sao**: nhận sau mỗi trận, dùng để nâng cấp và mua bộ lông ở menu.
-- **Thành tích**: 30 mục, mỗi mục thưởng mảnh sao một lần.
+- **Bùa**: tám lá đổi cách đánh, lá nào cũng có cái được và cái mất, đeo tối đa hai lá. Mua ở thẻ Bùa trong bảng Nâng cấp.
+- **Thành tích**: 34 mục, mỗi mục thưởng mảnh sao một lần.
