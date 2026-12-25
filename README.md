@@ -123,7 +123,7 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 - `hau3d.js`: post-processing (bloom, moon rays, depth of field, colour)
 - `chu.js`: English and Vietnamese text
 - `data/`: film frames, models and sound
-- `thu_*.js`: rule tests, for example `node thu_tudo.js 8` `node thu_tudo.js 8 rong` for one boss, or `node thu_dem.js` for Endless Night
+- `thu_*.js`: rule tests, for example `node thu_tudo.js 8`, `node thu_tudo.js 8 rong` for one boss, or `node thu_dem.js` for Endless Night
 
 ---
 
