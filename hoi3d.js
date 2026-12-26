@@ -183,7 +183,7 @@ root.HHoi3d = function (G) {
       if (S.yen) P = { ...P, nhip: S.vui ? 3 : 5, bien: .38, pi: -.95, ro: 0 }; if (A.mode === "vao" && !A.tu) P = { ...P, pi: A.mt < 1.9 ? -.25 : -1.2, giua: 0, nhip: A.mt < 1.9 ? 11 : 4, bien: A.mt < 1.9 ? .6 : .18 };
       const w = st === "lao" && b.fired || st === "gam" ? 22 : 10; dat(con[0], dt, b.x, b.y, b.z, b.st === "nghi" || S.yen ? b.a : (b.ha ?? b.a), { pi: q.s("pi", P.pi + (canh ? .6 * (b.ngua || 0) : 0), w, .6), nhip: P.nhip, bien: q("bien", P.bien, 11), giua: q.s("giua", P.giua, w, .55), den: q("den", P.den, 12), ro: q.s("ro", P.ro, 9, .6) + (canh ? b.vat || 0 : 0), khep: P.khep, bung: q.s("bung", P.bung, 11, .4), dau: q.s("dn", P.dau, 11, .6) }); } };
   })();
-  const CON = { coc, ly, roi, rua, buom };
+  const chuot = root.HChuot3d({ ...G, nan, cau, tru, hop, vanh, tien, ong, tam, nut, luoi, nen, tr, h2, n2, chat }), CON = { coc, ly, roi, rua, buom };
 
   /* ------------------------------------------------------------ đồ nghề: vảy, quạt, gươm nhỏ, pháo, bóng nước, lưỡi gió, bụi phấn, vũ môn */
   const mDo = chat(), O = new THREE.Object3D(); O.rotation.order = "ZYX"; const kho = (g, n) => { const e = new THREE.InstancedMesh(g, mDo, n); e.count = 0; e.frustumCulled = false; e.visible = false; goc.add(e); return { e, n: 0, max: n }; }, ve = (k, x, y, z, rx, ry, rz, s = 1) => { if (k.n >= k.max) return; O.position.set(x, y, z); O.rotation.set(rx, ry, rz); Array.isArray(s) ? O.scale.set(...s) : O.scale.setScalar(s); O.updateMatrix(); k.e.setMatrixAt(k.n++, O.matrix); };
@@ -314,6 +314,6 @@ root.HHoi3d = function (G) {
   /** thắng: đối thủ thành bạn, ngồi cạnh mèo ngắm đèn trời */
   function thang(dt, A, s) { const m = A.m, b = A.b, [x, y, a] = BAN[A.quai], t = uT.value; Object.assign(b, { st: "yen", k: 0, xoay: 0, x: m.x + x, y: m.y + y, z: A.quai === "buom" ? 1.8 + .15 * sin(t * 1.3) : 0, a: m.a + a, mo: false, luoi: 0, pha: 1 }); b.ha = b.a; if (A.quai === "ly") { b.ha = b.a = m.a + a + .25 * sin(t * .6); b.x += .25 * sin(t * .5); } A.ao = []; S.vui = true; if (s < dt * 2) S.x = undefined; dang(dt, A); if (random() < .12) hat(b.x + rnd(1), b.y + rnd(1), .4 + 1.6 * random(), 0, 0, 1, MAU[A.quai], .14, 1.2, 0, .1); }
   function xoa() { const q = cu; xaPha(S); cu = q; rua.KP.on = false; cong.k = 0; an(); for (const v of VET_) v.e.visible = false; for (const e of [...BONG_, ...GIO_, ...BUI_, HUT_]) e.visible = false; for (const k in CON) for (const m of CON[k].m) { m.uniforms.uFa.value = 0; m.uniforms.uE.value = 1; } }
-  return { MAU, dau, dang, ngay, dan, on, no, moiKhung, tat, vao, mayPha, menu, thang, xoa, an, xaTuyet: q => XR[q], bk: q => ({ coc: 1.7, ly: 1.2, roi: .7, rua: 2.0, buom: 1.2 })[q], mats: q => CON[q].m, tatCa: Object.fromEntries(Object.entries(CON).map(([k, v]) => [k, v.m])), set fl(v) { S.fl = v; }, get fl() { return S.fl || 0; } };
+  return { chuot, MAU, dau, dang, ngay, dan, on, no, moiKhung, tat, vao, mayPha, menu, thang, xoa, an, xaTuyet: q => XR[q], bk: q => ({ coc: 1.7, ly: 1.2, roi: .7, rua: 2.0, buom: 1.2 })[q], mats: q => CON[q].m, tatCa: Object.fromEntries(Object.entries(CON).map(([k, v]) => [k, v.m])), set fl(v) { S.fl = v; }, get fl() { return S.fl || 0; } };
 };
 })(typeof self !== "undefined" ? self : this);
