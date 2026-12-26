@@ -195,6 +195,6 @@ root.HHoiChuot3d = function (G) {
   }
   const tungNhe = (b, p) => { if (random() < p) bay.push({ x: b.x + rnd(1), y: b.y, z: b.z + 1, vx: rnd(2), vy: rnd(2), vz: 1.5, t: 0, l: 2.4, i: floor(random() * 99) }); };
   function dau() { for (const k of KHO) k.n = 0; HOA.g.visible = false; bongMeo.g.visible = false; } function cuoi() { for (const k of KHO) { k.e.count = k.n; k.e.visible = k.n > 0; if (k.n) k.e.instanceMatrix.needsUpdate = true; } }
-  return { CON, MAU, on, no, dan, khung, phoXa, mayPha, vao, menu, thang, dau, cuoi, hoaSen, an() { HOA.g.visible = bongMeo.g.visible = false; }, xoa() { bay = []; }, set boPhim(v) { boPhim = v; }, MOC, DAI, xa: { manh: 9, quan: 13, so: 9 }, bk: { manh: 1.4, quan: 2.4, so: 1.4 } };
+  return { ve, con, nguoi, tungGiay, KMANH, KTRANG, KHOM, KDEN, CON, MAU, on, no, dan, khung, phoXa, mayPha, vao, menu, thang, dau, cuoi, hoaSen, an() { HOA.g.visible = bongMeo.g.visible = false; }, xoa() { bay = []; }, set boPhim(v) { boPhim = v; }, MOC, DAI, xa: { manh: 9, quan: 13, so: 9 }, bk: { manh: 1.4, quan: 2.4, so: 1.4 } };
 };
 })(typeof self !== "undefined" ? self : this);

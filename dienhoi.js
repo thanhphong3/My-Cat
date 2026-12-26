@@ -233,6 +233,6 @@ root.HDienHoi = function (G) {
   // hồi kết của bảy đối thủ (trừ Giáp Uyên) nằm trong dienket.js
   const KET = root.HDienKet(G, { bo, guom, mon, truocTrang, giau, ke, keu, mau: () => A && A.D || anh() ? mau() : C.lua, mayGam, AN });
 
-  return { K: Ka, mau, loe: () => { AN.fl = HN.fl = 1; }, khung, ngay, treo, nam, giau, dung, mayGam, tam, ket, raMat, KET, CANH };
+  return { bo, ke, keu, K: Ka, mau, loe: () => { AN.fl = HN.fl = 1; }, khung, ngay, treo, nam, giau, dung, mayGam, tam, ket, raMat, KET, CANH };
 };
 })(typeof self !== "undefined" ? self : this);

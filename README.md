@@ -152,7 +152,7 @@ Winning, or clearing floors in Endless Night, earns star shards. Spend them on:
 
 **Music**: all eight opponents have their own theme in Vietnamese folk colours (zither, monochord, bamboo flute, fiddle, drums and gongs). The Lantern Dragon gets a lion-dance drum line, Abyss Shell a limping march in seven. Each has three layers that join in as the boss gets angrier. The themes and five of the roars are calculated on your device when the fight starts, so they add nothing to the download.
 
-**Settings** (the sliders button) has the language, sound on or off, music, sound effects, graphics quality, full screen, screen shake and an optional star seed intro. Graphics are on Auto and drop by themselves on slower devices.
+**Settings** (the sliders button) has the language, sound on or off, music, sound effects, graphics quality, full screen, screen shake, the boss story intros (off, first time or always) and an optional star seed intro. Graphics are on Auto and drop by themselves on slower devices.
 
 ## Run it locally
 
@@ -175,6 +175,7 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 - `kich.js`: auto-run script: exchanges, beats, timing and damage, no DOM
 - `dienanh.js`: auto-run staging: poses, camera and effects for every beat, also used by the free roam finale
 - `dienhoi.js`: the same staging for Moonshade and the five lake spirits
+- `dienmo.js`: the story intro before each boss (4 shots each; captions and shot times live in the `MO` table of `hanhtrinh.js`)
 - `dienket.js`: a separate finale for every boss except Abyss Shell, whose finale is in `dienanh.js`
 - `canh3d.js`: real-time 3D scene, bosses, effects and camera
 - `luoi3d.js`: decodes the Blender meshes, skins the cat and rat bodies, and samples the Blender animation clips

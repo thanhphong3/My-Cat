@@ -44,6 +44,20 @@
     [.5, 4.0, "Trả đây. Dòng cuối cùng.", 1], [4.6, 9.2, "Tý vá lại từng mảnh. Vá xong hết, chừa đúng một lỗ."],
     [9.8, 13.9, "Tao gặm đấy. Có tên bạn tao trong đó.", 1], [14.5, 16.9, "Cả phố im thin thít. Rồi một đứa bé bước ra."], [17.2, 18.9, "Con tin.", 1],
     [19.8, 24.1, "Cánh sen thứ nhất nở. Còn mười một cánh nữa."], [24.8, 26.7, "Bạn chú là ai?", 1], [27.0, 28.8, "Để nó tự kể.", 1]] } };
+  /* Lời của phim mở trận, mỗi đối thủ một phim. moc: lúc bắt đầu từng cảnh và lúc hết phim, dienmo.js dựng cảnh theo đúng mốc này; loi: như PHIM */
+  const MO = {
+    coc: { moc: [0, 4.6, 8.4, 12.4, 17], loi: [[0.5, 4.3, "Đêm rằm, một hạt sao rơi xuống hồ sen rồi vỡ làm tám mảnh."], [4.9, 8.1, "Cóc Tía nghiến răng gọi mưa. Được dăm giọt, trời lại nín."], [8.8, 12, "Sáng thế này, chắc là sấm rơi ra.", 1], [13, 16.7, "Của ta. Ai đụng vào, ta kêu cho sập trời.", 1]] },
+    ly: { moc: [0, 4.4, 8.3, 12.2, 16.6], loi: [[0.5, 4.1, "Ba trăm lần Kim Lý nhảy qua vũ môn. Ba trăm lần rơi xuống."], [4.8, 8, "Rồi có một đốm sáng trôi ngang qua mũi nó."], [8.9, 12, "Nuốt ánh sáng vào bụng thì cần gì phải nhảy nữa?", 1], [12.6, 16.3, "Từ đó nó quay lưng lại với cái cổng, ngồi chờ mình hoá rồng."]] },
+    buom: { moc: [0, 4.4, 8.4, 12.4, 17.2], loi: [[0.5, 4.1, "Dạ Điệp thức chờ trời sáng để đi ngủ. Chờ mãi."], [4.9, 8, "Đói quá. Uống một ngọn đèn thôi.", 1], [8.8, 12.1, "Một ngọn, rồi một ngọn nữa. Quanh hồ tối dần."], [12.7, 14.6, "Chỉ ngọn đèn trên chùa là nó chừa lại."], [15, 17, "Còn một ngọn nữa kìa.", 1]] },
+    roi: { moc: [0, 4.4, 9.8, 13.8, 18], loi: [[0.5, 4.1, "Trống hội nổi lên giữa hồ. Chẳng có ai ngồi xem."], [5, 9.4, "Chú Tễu diễn mãi vở mười hai người bạn, hết lượt này sang lượt khác."], [10.3, 13.5, "Diễn thêm một lượt nữa thôi.", 1], [14.9, 17.6, "A, có khách!", 1]] },
+    rua: { moc: [0, 4.4, 8.2, 12.4, 16.8], loi: [[0.5, 4.1, "Gươm thần trả về hồ đã lâu. Kim Quy nằm canh từ dạo ấy."], [5.6, 8, "Mảnh sao thứ năm rơi trúng chuôi gươm."], [8.7, 12.1, "Từ đó, gợn nước nào nghe cũng giống bước chân kẻ trộm."], [13.4, 16.4, "Lại thêm một đứa nữa.", 1]] },
+    rong: { moc: [0, 4.6, 8.2, 12.4, 17], loi: [[0.5, 4.3, "Rước trăng xong, người ta về cả. Những chiếc đèn ở lại trên mặt nước."], [5, 8, "Một mảnh sao rơi vào giữa đám đèn nguội."], [8.6, 12.1, "Ngọn này gọi ngọn kia dậy, níu lấy nhau cho đỡ lạnh."], [13.6, 16.7, "Đừng bỏ bọn ta lại.", 1]] },
+    cua: { moc: [0, 4.4, 8.6, 12.6, 17], loi: [[0.5, 4.1, "Mảnh sao thứ bảy chìm lâu lắm, chìm mãi xuống tận đáy hồ."], [5.2, 8.3, "Nó gõ trúng một tấm mai, nghe đánh cốc."], [9, 12.2, "Mấy trăm năm rồi mới có người gọi cụ dậy."], [13.8, 16.7, "Đứa nào gõ cửa nhà ta?", 1]] },
+    anh: { moc: [0, 4.4, 8.4, 12.4, 17], loi: [[0.5, 4.1, "Mặc Liên cúi xuống nước. Không có ai nhìn lại."], [4.9, 8.1, "Cái bóng đã đứng dậy, bước ra khỏi mặt hồ."], [9, 12.1, "Nó mấp máy miệng, mà không ra tiếng nào."], [13, 16.7, "Nó chỉ muốn một lần được đứng ở chỗ sáng."]] },
+    manh: { moc: [0, 4.4, 8.8, 11.6, 16], loi: [[0.5, 4.1, "Mười hai mảnh sổ Trời rơi xuống kinh thành chuột, vương khắp phố."], [5.1, 8.5, "Có bàn tay gỗ sắp thò xuống giành đấy! Tao nói thật!", 1], [9, 11.4, "Xạo!", 1], [13.8, 15.8, "Tao nói rồi mà!", 1]] },
+    quan: { moc: [0, 4.4, 8.4, 12.6, 16.8], loi: [[0.5, 4.1, "Phố có đám cưới. Muốn rước dâu qua thì phải dâng lễ cho Quan Mèo."], [4.9, 8.1, "Bao nhiêu hòm lễ cũng chui vào bụng quan, chưa nghe quan khen ngon lần nào."], [9.7, 12.4, "Bụng rỗng không. Đấy là con mèo gỗ!", 1], [12.8, 14.9, "Chẳng ai quay lại. Chỉ có quan là nhìn xuống."]] },
+    so: { moc: [0, 4.4, 8, 11.4, 15.8], loi: [[0.5, 4, "Mười hai mảnh giấy tự tìm về với nhau."], [5.2, 7.7, "Thiếu một dòng.", 1], [8.5, 11, "Tao nuốt mất rồi.", 1], [12.4, 15.5, "Vậy thì nhả ra.", 1]] } };
+  for (const q in MO) MO[q].dai = MO[q].moc[MO[q].moc.length - 1];
   /* Tý nghe được đòn sắp tới và luôn nói đúng. don: lời nó báo; xao: lời cả phố đáp, giai đoạn sau thì bớt chắc hơn */
   const NGHE = { don: {
     manh: { dap: "Nó sắp đập xuống!", vet: "Nó sắp vét ngang!", denroi: "Đèn sắp rụng!", chup: "Nó sắp chụp liền mấy phát!" },
@@ -60,5 +74,5 @@
   /* Liên chiến: ngắn là hai trận đủ cỡ, dài là cả tám boss đã bớt máu, chỉ trận cuối có hồi kết */
   const LIEN = { ngan: ["cua", "rong"], dai: ["cua", "rong", "coc", "ly", "buom", "roi", "rua", "anh"] };
   const lien = (dai, i) => dai ? { ko: i < 7, so: { mau: i < 7 ? .5 : .7, dmg: .9 } } : {}, noi = (dai, i) => dai ? [1 + .5 * i, .22] : [1.8, .4];      // noi: [hệ số xếp hạng, phần máu được hồi]
-  const api = { CHUONG, TY, DUONG, PHIM, NGHE, N, khoa, cap, giap, tran, LIEN, lien, noi }; if (typeof module !== "undefined") module.exports = api; else root.HHanh = api;
+  const api = { CHUONG, TY, DUONG, PHIM, MO, NGHE, N, khoa, cap, giap, tran, LIEN, lien, noi }; if (typeof module !== "undefined") module.exports = api; else root.HHanh = api;
 })(typeof self !== "undefined" ? self : this);
