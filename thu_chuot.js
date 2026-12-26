@@ -42,7 +42,7 @@ function choi(quai, lv, bot, { limit = 420, revive = true } = {}) {
   ok(GIAP.map(g => g.chi).join() === "Tý,Sửu,Dần,Mão,Thìn,Tỵ,Ngọ,Mùi,Thân,Dậu,Tuất,Hợi" && GIAP.every((g, i) => g.so === i + 1), "thu tu con giap"); for (const k in HH.DUONG) { const d = HH.DUONG[k], g = GIAP.find(x => x.id === k); ok(g && g.so === d.so && g.vai === d.vai && VAI[d.vai], "o chuong " + k); }
   // chữ: ngắn vừa bảng, có đủ tiếng Anh, phụ đề khớp giờ phim
   for (const d of Object.values(HH.DUONG)) for (const c of d.chuong) for (const s of [...c.truoc, ...c.sau]) ok(s.length < 140, "doan dai qua " + s.length + ": " + s); CH.lang = "en"; for (const c of D.chuong) [...c.truoc, ...c.sau].forEach(CH.t); for (const q in HH.NGHE.don) Object.values(HH.NGHE.don[q]).forEach(CH.t); HH.NGHE.xao.flat().forEach(CH.t); CH.t(HH.NGHE.sau); for (const k in VAI.chuot.chu) CH.t(VAI.chuot.chu[k]);
-  for (const k in HH.PHIM) { const f = HH.PHIM[k]; let cu = 0; for (const [a, b, s] of f.loi) { ok(a >= cu && b > a && b <= f.dai, "phu de lech gio " + s); ok((b - a) * 24 >= s.length, "phu de tat som qua, doc khong kip: " + s); cu = b; CH.t(s); } } ok(!CH.thieu.size, "thieu ban dich: " + [...CH.thieu]);
+  for (const f of [HH.PHIM, HH.MO, HH.HAU].flatMap(B => Object.values(B))) { let cu = 0; for (const [a, b, s] of f.loi) { ok(a >= cu && b > a && b <= f.dai, "phu de lech gio " + s); ok((b - a) * 24 >= s.length, "phu de tat som qua, doc khong kip: " + s); cu = b; CH.t(s); } } ok(!CH.thieu.size, "thieu ban dich: " + [...CH.thieu]);
 }
 const NN = +process.argv[2] || 30, QUAI = process.argv[3] ? [process.argv[3]] : ["manh", "quan", "so"];
 for (const quai of QUAI) for (const lv of ["de", "thuong", "kho"]) {

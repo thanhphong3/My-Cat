@@ -57,7 +57,19 @@
     manh: { moc: [0, 4.4, 8.8, 11.6, 16], loi: [[0.5, 4.1, "Mười hai mảnh sổ Trời rơi xuống kinh thành chuột, vương khắp phố."], [5.1, 8.5, "Có bàn tay gỗ sắp thò xuống giành đấy! Tao nói thật!", 1], [9, 11.4, "Xạo!", 1], [13.8, 15.8, "Tao nói rồi mà!", 1]] },
     quan: { moc: [0, 4.4, 8.4, 12.6, 16.8], loi: [[0.5, 4.1, "Phố có đám cưới. Muốn rước dâu qua thì phải dâng lễ cho Quan Mèo."], [4.9, 8.1, "Bao nhiêu hòm lễ cũng chui vào bụng quan, chưa nghe quan khen ngon lần nào."], [9.7, 12.4, "Bụng rỗng không. Đấy là con mèo gỗ!", 1], [12.8, 14.9, "Chẳng ai quay lại. Chỉ có quan là nhìn xuống."]] },
     so: { moc: [0, 4.4, 8, 11.4, 15.8], loi: [[0.5, 4, "Mười hai mảnh giấy tự tìm về với nhau."], [5.2, 7.7, "Thiếu một dòng.", 1], [8.5, 11, "Tao nuốt mất rồi.", 1], [12.4, 15.5, "Vậy thì nhả ra.", 1]] } };
-  for (const q in MO) MO[q].dai = MO[q].moc[MO[q].moc.length - 1];
+  /* Lời của phim kết từng đối thủ (dienhau.js), ghi như MO. Sổ Trời thì có phim kết chương ở PHIM */
+  const HAU = {
+    coc: { moc: [0, 4.8, 9, 13.6], loi: [[0.5, 4.4, "Cóc Tía nhả mảnh sao ra, ngượng nghịu nghiến răng ba tiếng."], [5.6, 8.4, "Lần này thì mưa thật."], [10, 12.6, "Rồng trên kia đi đâu hết rồi?", 1]] },
+    ly: { moc: [0, 4.4, 8.8, 13.2], loi: [[0.5, 4, "Kim Lý trả lại mảnh sao, bụng nhẹ tênh."], [4.9, 8.3, "Rồi nó quay lại nhảy lần thứ ba trăm lẻ một."], [9.5, 12.8, "Vẫn là cá. Nhưng là con cá đã ở bên kia cổng."]] },
+    buom: { moc: [0, 4.6, 8.8, 13.6], loi: [[0.5, 4.2, "Dạ Điệp trả lại từng ngọn đèn một."], [6.4, 8.6, "Nó đậu lên đầu mèo, nhẹ như không."], [9.8, 12.4, "Bao giờ trời sáng thì gọi ta nhé.", 1]] },
+    roi: { moc: [0, 4.8, 9, 14], loi: [[0.5, 4.4, "Vở diễn xong. Lần này có người ngồi xem đến hết."], [5.8, 8.6, "Cảm ơn khách đã ngồi lại.", 1], [9.6, 13.4, "Chú Tễu hạ màn, tắt đèn. Tiếng trống còn vọng một lúc lâu."]] },
+    rua: { moc: [0, 4.8, 9.2, 14], loi: [[0.5, 4.4, "Kim Quy thả gươm xuống đáy hồ, thôi không canh nữa."], [5, 8.8, "Bao giờ cần lên trời thì xuống đây mà lấy.", 1], [10, 13.6, "Đêm ấy có tiếng bước chân đi qua. Nó vẫn ngủ ngon."]] },
+    rong: { moc: [0, 4.6, 9, 13.8], loi: [[0.5, 4.1, "Đăng Long cúi đầu, trả lại mảnh sao."], [5.2, 8.6, "Mặc Liên thắp lại từng chiếc đèn một."], [9.6, 13.3, "Có một chiếc vẽ chú mèo mực. Mặc Liên ngồi xuống cạnh nó."]] },
+    cua: { moc: [0, 4.4, 8.8, 13.4], loi: [[1.9, 4, "Trời sáng chưa?", 1], [4.8, 8.4, "Mặc Liên lắc đầu. Cụ bẻ cho mèo một mẩu mai."], [9.4, 12.8, "Rồi cụ nằm lại đúng chỗ cũ, ngủ tiếp."]] },
+    anh: { moc: [0, 4.8, 9.6, 14.8, 20.6], loi: [[0.6, 4.4, "Mặc Liên không giằng lấy mảnh sao. Mèo ngồi xuống bên cạnh."], [5.4, 9, "Lần đầu tiên, cái bóng được ngồi ở chỗ sáng."], [10.2, 14.4, "Tám mảnh gom về một chỗ. Giữa hồ mọc lên một nụ sen mười hai cánh."], [15.6, 19.8, "Trời vẫn chưa sáng, mà xa xa đã có tiếng vó ngựa."]] },
+    manh: { moc: [0, 4.4, 9, 14.2], loi: [[0.5, 4, "Bàn tay gỗ rụt lên, bỏ lại đủ mười hai mảnh."], [5, 8.7, "Ghép xong vẫn thủng một lỗ, vừa khít hai cái răng của Tý."], [9.3, 10.9, "Nó gặp may thôi!", 1], [11.3, 13.9, "Chỉ có lũ chuột con là lẽo đẽo theo sau."]] },
+    quan: { moc: [0, 4.6, 9, 14.2], loi: [[0.5, 4.2, "Quan Mèo đổ kềnh. Lễ vật của bao nhiêu đám cưới lăn ra khắp phố."], [5, 8.6, "Đám cưới đi qua, khỏi phải dâng gì cho ai."], [9.3, 10.4, "Ai làm đổ quan thế?", 1], [10.5, 11.2, "Tao!", 1], [11.6, 13, "Chắc tại gió.", 1]] } };
+  for (const B of [MO, HAU]) for (const q in B) B[q].dai = B[q].moc[B[q].moc.length - 1];
   /* Tý nghe được đòn sắp tới và luôn nói đúng. don: lời nó báo; xao: lời cả phố đáp, giai đoạn sau thì bớt chắc hơn */
   const NGHE = { don: {
     manh: { dap: "Nó sắp đập xuống!", vet: "Nó sắp vét ngang!", denroi: "Đèn sắp rụng!", chup: "Nó sắp chụp liền mấy phát!" },
@@ -74,5 +86,5 @@
   /* Liên chiến: ngắn là hai trận đủ cỡ, dài là cả tám boss đã bớt máu, chỉ trận cuối có hồi kết */
   const LIEN = { ngan: ["cua", "rong"], dai: ["cua", "rong", "coc", "ly", "buom", "roi", "rua", "anh"] };
   const lien = (dai, i) => dai ? { ko: i < 7, so: { mau: i < 7 ? .5 : .7, dmg: .9 } } : {}, noi = (dai, i) => dai ? [1 + .5 * i, .22] : [1.8, .4];      // noi: [hệ số xếp hạng, phần máu được hồi]
-  const api = { CHUONG, TY, DUONG, PHIM, MO, NGHE, N, khoa, cap, giap, tran, LIEN, lien, noi }; if (typeof module !== "undefined") module.exports = api; else root.HHanh = api;
+  const api = { CHUONG, TY, DUONG, PHIM, MO, HAU, NGHE, N, khoa, cap, giap, tran, LIEN, lien, noi }; if (typeof module !== "undefined") module.exports = api; else root.HHanh = api;
 })(typeof self !== "undefined" ? self : this);
