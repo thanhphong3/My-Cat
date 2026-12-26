@@ -1,5 +1,5 @@
-/* Hành trình: tám chương theo thứ tự, thắng chương nào thì mèo học được một chiêu ở chương đó. Boss đầu nhẹ tay hơn vì mèo còn ít chiêu.
-   mo: phần thưởng của chương: chiêu (id trong chieu.js), cấp tuyệt chiêu, vỏ đá, bộ lông. so: hệ số máu và sát thương của boss.
+/* Hành trình: tám chương tám mảnh sao, rồi tới mười hai con giáp, mỗi con một chương (cốt truyện dài hơi ở COT-TRUYEN.md). Thắng chương nào thì mèo học được một chiêu ở chương đó. Boss đầu nhẹ tay hơn vì mèo còn ít chiêu.
+   mo: phần thưởng của chương: chiêu (id trong chieu.js), cấp tuyệt chiêu, vỏ đá, bộ lông, ánh sáng của một canh giờ (id trong bua.js). phim: đoạn phim chiếu trên mặt hồ khi xong chương (phim.js). so: hệ số máu và sát thương của boss.
    Không đụng tới màn hình nên chạy thử được bằng node. */
 (function (root) {
   const CHUONG = [
@@ -26,14 +26,17 @@
       sau: ["Giáp Uyên ngáp một cái, hỏi trời sáng chưa, rồi nằm lại đúng chỗ cũ.", "Cụ cho mèo một mẩu mai cứng như đá. Đêm ấy cụ chỉ nghe chuông chùa đánh một tiếng, rồi có gì êm lắm rơi trúng lưng."] },
     { quai: "anh", mo: { long: "sao" }, so: { mau: 1.2, dmg: 1.1 },
       truoc: ["Mặt nước không còn soi thấy Mặc Liên nữa. Cái bóng đã bước ra ngoài, tay cầm mảnh cuối cùng.", "Nó mấp máy miệng mà không ra tiếng. Nó chỉ muốn một lần được đứng ở chỗ sáng."],
-      sau: ["Mặc Liên không giằng lấy mảnh sao. Mèo ngồi xuống cạnh cái bóng, cả hai cùng nhìn nó sáng.", "Giữa hồ mọc lên một nụ sen mười hai cánh, trong nhuỵ có tám chấm sáng. Trời vẫn chưa sáng, mà xa xa đã có tiếng vó ngựa."] }];
+      sau: ["Mặc Liên không giằng lấy mảnh sao. Mèo ngồi xuống cạnh cái bóng, cả hai cùng nhìn nó sáng.", "Giữa hồ mọc lên một nụ sen mười hai cánh, trong nhuỵ có tám chấm sáng. Trời vẫn chưa sáng, mà xa xa đã có tiếng vó ngựa."] },
+    { quai: "ngua", mo: { bua: "trua" }, phim: "ngua", so: { mau: 1.1, dmg: 1.05 },
+      truoc: ["Tiếng vó tới gần. Một con ngựa lao qua mặt hồ, kéo sau lưng một vệt nắng trưa, chạy vòng mãi không dừng được.", "Có con chuột ngồi trên mái chùa nói vọng xuống: đừng gom mảnh sao nữa, gom đủ là có người chết đấy. Rồi nó biến mất."],
+      sau: ["Vệt nắng tan, cánh sen đầu tiên nở. Ngựa thở hổn hển: bên kia sáng lắm, tôi thấy rồi.", "Nó kể có mười hai người canh trời, ai cũng có lỗi, ai cũng bị đày. Đếm mãi chỉ ra mười một cái tên. Ghế thứ tư... quên rồi, lạ ghê.", "Nó dọn về ở bên hồ, chia cho Mặc Liên một vệt nắng trưa. Chịu đứng lại một nhịp thì nắng tới."] }];
   const N = CHUONG.length, daMo = (n, f) => CHUONG.slice(0, n).some(f);
   /** các chiêu chưa học được khi mới xong n chương */
-  const khoa = n => CHUONG.slice(n).filter(c => c.mo.chieu).map(c => c.mo.chieu), cap = n => Math.max(1, ...CHUONG.slice(0, n).map(c => c.mo.cap || 1)), giap = n => daMo(n, c => c.mo.giap);
+  const khoa = n => CHUONG.slice(n).filter(c => c.mo.chieu).map(c => c.mo.chieu), cap = n => Math.max(1, ...CHUONG.slice(0, n).map(c => c.mo.cap || 1)), giap = n => daMo(n, c => c.mo.giap), bua = n => CHUONG.slice(0, n).filter(c => c.mo.bua).map(c => c.mo.bua);
   /** tuỳ chọn cho Arena khi đánh chương i, đã xong n chương */
   const tran = (i, n) => ({ khoa: khoa(n), cap: cap(n), giap: giap(n), so: CHUONG[i].so });
   /* Liên chiến: ngắn là hai trận đủ cỡ, dài là cả tám boss đã bớt máu, chỉ trận cuối có hồi kết */
   const LIEN = { ngan: ["cua", "rong"], dai: ["cua", "rong", "coc", "ly", "buom", "roi", "rua", "anh"] };
   const lien = (dai, i) => dai ? { ko: i < 7, so: { mau: i < 7 ? .5 : .7, dmg: .9 } } : {}, noi = (dai, i) => dai ? [1 + .5 * i, .22] : [1.8, .4];      // noi: [hệ số xếp hạng, phần máu được hồi]
-  const api = { CHUONG, N, khoa, cap, giap, tran, LIEN, lien, noi }; if (typeof module !== "undefined") module.exports = api; else root.HHanh = api;
+  const api = { CHUONG, N, khoa, cap, giap, bua, tran, LIEN, lien, noi }; if (typeof module !== "undefined") module.exports = api; else root.HHanh = api;
 })(typeof self !== "undefined" ? self : this);

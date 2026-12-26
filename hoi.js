@@ -1,9 +1,10 @@
-/* Hội hồ sen: luật của năm đối thủ trong trận Tự do và Đêm Vô Tận (tự chạy thì theo kịch bản trong kich.js, dienhoi.js). Không đụng tới màn hình, chạy thử được bằng node.
+/* Hội hồ sen: luật của sáu đối thủ trong trận Tự do và Đêm Vô Tận (tự chạy thì theo kịch bản trong kich.js, dienhoi.js). Không đụng tới màn hình, chạy thử được bằng node.
    coc  Cóc Tía   : nhảy dồn, thè lưỡi, gọi sét. Khi nó hút: tung chưởng vào miệng cho nghẹn.
    ly   Kim Lý    : lặn mất rồi vọt lên từ dưới chân. Đang bay trên không mà trúng chưởng hoặc bổ nhào thì rơi xuống.
    roi  Chú Tễu   : đánh theo nhịp trống. Khi chú quay lưng hát thì cứ đánh, khi chú ngoảnh lại thì đứng im.
    rua  Kim Quy   : gươm thần và mai cứng. Khi nó thu mình lăn đi thì phản đòn, tung chưởng hoặc bổ nhào để lật ngửa.
    buom Dạ Điệp   : rắc bụi phấn, bay theo hình xoắn ốc. Khi hoá thành bốn con thì chỉ con có đèn sáng là thật.
+   ngua Ngựa     : không dừng chân được, phi tới đâu để lại vệt nắng tới đó. Chặn đầu lúc nó đang phi (phản đòn, tung chưởng, bổ nhào) thì nó mới đứng lại.
    tudo.js đọc bảng DS: mỗi con có dau, parts, focus, trung (trả về false là đòn không ăn), biPhan, don (một bước của từng đòn), xoa (dọn đòn dở). */
 (function (root) {
   const { quat, duong, doc } = typeof module !== "undefined" ? require("./anh.js") : root.HAnh;
@@ -177,15 +178,69 @@
     }
   };
 
-  const DS = { coc, ly, roi, rua, buom };
+  /* ================================================================ Ngựa canh giờ Ngọ */
+  const PHI = { phi: 1, vong: 1, keo: 1 };      // những đòn đang phóng nước đại: chặn được đầu thì ngựa đứng lại
+  /** vệt nắng trưa ngựa kéo lại sau lưng: giẫm vào thì bỏng; nhảy, né hoặc bổ nhào cho tắt đều qua được. dai: số giây còn nóng */
+  const vetNang = (A, x, y, a, r, dai, w = .7, T = .35) => { const h = { id: ++A.id, k: "nang", x, y, a, r, w, t: 0, T, L: T + dai, dmg: 7 }; A.h.push(h); return h; };
+  const ngua = {
+    ten: "Ngựa", hp: 4300, dau: { thuong: 1.15 }, than: 1.55, day: 1.55, R: 8.2, co: 2,
+    parts(A) { const b = A.b, [x, y] = dir(b.a), m = b.st === "ghim" ? 1.7 : b.st === "choang" ? 1.6 : b.st === "met" || b.st === "loang" ? 1.4 : 1; return [{ x: b.x - x * .3, y: b.y - y * .3, z: b.z + 1.45, r: 1.35, m, k: "than" }, { x: b.x + x * 1.6, y: b.y + y * 1.6, z: b.z + 2.0, r: .75, m: m * 1.1, k: "dau" }]; },
+    /** ghìm được cương: chưởng, bổ nhào hoặc phản đòn đúng lúc nó đang phi. Ngựa khựng lại, mọi vệt nắng tắt, và đây là lúc duy nhất nó đứng yên */
+    ghim(A) { const b = A.b; for (const h of A.h) if (h.by || h.k === "nang") h.L = Math.min(h.L ?? 1e9, h.k === "nang" ? h.t + .6 : 0); b.the += 25; A.dem.dung = (A.dem.dung || 0) + 1; A.score += 800; A.themNo(10); A.set("ghim", 3.4); b.z = 0; ke(A, "ghim"); },
+    trung(A, dmg, o) { const b = A.b; if (PHI[b.st] && b.fired && (o.loai === "chuong" || o.k === "bo" || o.k === "bodat")) { ngua.ghim(A); return dmg * 1.4; } return dmg; },
+    biPhan(A) { if (PHI[A.b.st]) ngua.ghim(A); },
+    vao(A) { const b = A.b, w = clamp(A.mt / 1.95), a = lerp(3.0, -Math.PI / 2, w), r = lerp(14, 1.5, w ** 1.4), x = Math.cos(a) * r, y = 8 + Math.sin(a) * r * .8; if (w < 1) { b.ha = b.a = ang(x - b.x, y - b.y) || 0; } else b.ha = b.a = turn(b.a, 0, .16); b.x = x; b.y = y; b.z = 0; if (w >= 1 && !b.fired) { b.fired = true; ke(A, "hi"); } },
+    chon: (A, D, p) => [["phi", 4], ["vong", 2.6], ["da", D < 6.5 ? 3.4 : .4], ["giam", 2.6], ["trua", p > 1 ? 2.6 : 0], ["keo", p === 3 ? 3.6 : 0]],
+    don: {
+      nghi(A, dt, c) {      // không dừng chân được: chạy nước kiệu vòng quanh mèo, lúc khép vào lúc giãn ra
+        const b = A.b, m = A.m; b.z = 0; if (c.u < dt * 1.5) { b.th = Math.atan2(b.y - m.y, b.x - m.x); b.vong = A.rnd() < .5 ? 1 : -1; } const R = 6.6 + 1.6 * Math.sin(A.t * 1.7), v = 11; b.th += b.vong * 1.25 * dt; const g = giu({ x: m.x + Math.cos(b.th + b.vong * .5) * R, y: m.y + Math.sin(b.th + b.vong * .5) * R }, 17.5); b.ha = b.a = turn(b.a, ang(g.x - b.x, g.y - b.y), 4.2 * dt); di(b, b.a, v * dt); b.toc = v;
+      },
+      phi(A, dt, c) {      // cào nước lấy đà rồi phi thẳng, để lại vệt nắng; mỗi giai đoạn thêm một lượt, lượt sau quay đầu nhanh hơn
+        const b = A.b, m = A.m, T = (b.n ? .56 : 1.0) * c.N, n = 1 + b.pha; b.z = 0; b.k = c.u / T;
+        if (!b.fired) { if (!b.mk) { b.mk = duong(A, b.x, b.y, b.a, 26, 1.25, T, 0, { ma: true }); ke(A, "ngam"); } if (c.u < T * .78) b.ha = b.a = turn(b.a, c.to, 7.5 * dt); if (b.k > .35) di(b, b.a, -1.6 * dt); Object.assign(b.mk, { x: b.x, y: b.y, a: b.a, r: clamp(c.D + 9, 14, 28) }); if (c.u >= T) { b.fired = true; b.len = b.mk.r; b.mk.L = 0; b.trungM = false; b.vet = vetNang(A, b.x, b.y, b.a, .1, 2.6 + .5 * b.pha); ke(A, "phi"); } return; }
+        const v = 30; b.toc = v; di(b, b.a, v * dt); b.len -= v * dt; if (b.vet) { b.vet.r = hyp(b.x - b.vet.x, b.y - b.vet.y); b.vet.t = Math.min(b.vet.t, .1); } if (ngua.dung(A, c, 17)) return; if (b.len <= 0 || hyp(b.x, b.y) > RA - 2.4) { b.mk = b.vet = null; b.fired = false; b.t = 0; ke(A, "quay"); if (++b.n >= n) met(A, 1.35); }
+      },
+      vong(A, dt, c) {      // chạy một vòng vây mèo lại bằng nắng, rồi nhảy vào giữa vòng giậm xuống
+        const b = A.b, m = A.m, T0 = .55 * c.N, S = 1.25 * c.N, T1 = .52 * c.N, R = 5.4; b.k = clamp(c.u / T0);
+        if (!b.mk) { const g = giu({ x: m.x + m.vx * .25, y: m.y + m.vy * .25 }, 12.5); b.cx = g.x; b.cy = g.y; b.th = Math.atan2(b.y - g.y, b.x - g.x); b.vong = A.rnd() < .5 ? 1 : -1; b.mk = dam(A, g.x, g.y, 4.3, T0 + S + T1, 16, "dam", b.pha > 1 ? 9 : 0); ke(A, "ngam"); }
+        if (c.u < T0) { const x = b.cx + Math.cos(b.th) * R, y = b.cy + Math.sin(b.th) * R, k = 1 - Math.exp(-dt * 7); if (hyp(x - b.x, y - b.y) > .4) b.ha = b.a = turn(b.a, ang(x - b.x, y - b.y), 12 * dt); b.x += (x - b.x) * k; b.y += (y - b.y) * k; return; }
+        if (c.u < T0 + S) { if (!b.fired) { b.fired = true; b.trungM = false; b.doan = 0; b.th0 = b.th; ke(A, "phi"); } const w = (c.u - T0) / S; b.th = b.th0 + b.vong * TAU * 1.02 * w; const x = b.cx + Math.cos(b.th) * R, y = b.cy + Math.sin(b.th) * R; b.ha = b.a = ang(-Math.sin(b.th) * b.vong, Math.cos(b.th) * b.vong); b.x = x; b.y = y; b.toc = 27; const n = 10; if (w * n >= b.doan && b.doan < n) { const p = b.th0 + b.vong * TAU * b.doan / n, q = p + b.vong * TAU / n, X = b.cx + Math.cos(p) * R, Y = b.cy + Math.sin(p) * R, U = b.cx + Math.cos(q) * R, V = b.cy + Math.sin(q) * R; vetNang(A, X, Y, ang(U - X, V - Y), hyp(U - X, V - Y), T1 + 1.3 + (1 - w) * S, .6, .16); b.doan++; } ngua.dung(A, c, 13); return; }
+        const w = clamp((c.u - T0 - S) / T1); if (!b.nhay) { b.nhay = true; b.fired = false; b.x0 = b.x; b.y0 = b.y; ke(A, "nhay"); } b.x = lerp(b.x0, b.cx, w); b.y = lerp(b.y0, b.cy, w); b.ha = b.a = turn(b.a, ang(b.cx - b.x0, b.cy - b.y0), 14 * dt); b.z = 3.4 * vong4(w); if (w >= 1) { b.z = 0; b.mk = null; ke(A, "nen"); met(A, 1.3); }
+      },
+      da(A, dt, c) {      // quay mông lại rồi tung hai vó sau: đứng sau lưng ngựa là chỗ nguy hiểm nhất
+        const b = A.b, T = (b.n ? .5 : .8) * c.N, n = Math.min(3, 1 + b.pha); b.z = 0; b.k = c.u / T;
+        if (!b.fired) { const g = c.to + Math.PI; if (c.u < T * .72) { b.ha = b.a = turn(b.a, g, 9 * dt); if (c.D > 3.4) di(b, c.to, 9 * dt); } if (!b.mk) { b.mk = quat(A, T, 5.6, .85, 15, { src: "quet", cao: 1.9 }); ke(A, "ngam"); } Object.assign(b.mk, { x: b.x, y: b.y, a: b.a + Math.PI }); if (c.u >= T) { b.fired = true; b.mk.on = true; b.mk.L = b.mk.t + .16; ke(A, "da"); } }
+        else if (c.u > T + .34) { b.mk = null; b.fired = false; b.t = 0; if (++b.n >= n) met(A, 1); }
+      },
+      giam(A, dt, c) {      // áp sát, chồm hai chân sau rồi giậm xuống; từ giai đoạn hai mặt nước nứt ra thành những đường nắng
+        const b = A.b, m = A.m, T = (b.n ? .66 : .9) * c.N; if (!b.toi) { b.z = 0; b.k = 0; b.ha = b.a = turn(b.a, c.to, 9 * dt); if (c.D > 3.6) di(b, b.a, 15 * dt); if (c.D < 4 || c.u > .9) { b.toi = true; b.t = 0; } return; }
+        b.k = c.u / T; if (!b.mk) { b.mk = dam(A, b.x + c.tx * 2.3, b.y + c.ty * 2.3, 3.5, T, 16, "dam", 10); ke(A, "chom"); } if (c.u < T * .62) { b.ha = b.a = turn(b.a, c.to, 6 * dt); if (c.D > 3) di(b, b.a, 5 * dt); const [x, y] = dir(b.a), g = giu({ x: b.x + x * 2.3, y: b.y + y * 2.3 }, RA); b.mk.x = g.x; b.mk.y = g.y; }
+        if (c.u >= T) { const x = b.mk.x, y = b.mk.y, a0 = b.a, s = b.pha > 1 ? 1 + 2 * (b.pha - 1) : 0; b.mk = null; b.t = 0; ke(A, "giam", { x, y }); for (let i = 0; i < s; i++) vetNang(A, x, y, a0 + (i - (s - 1) / 2) * .62, 9, 1.7, .55, .5); if (++b.n >= b.pha) met(A, 1.2); }
+      },
+      trua(A, dt, c) {      // chạy dọc bờ hồ, hí lên cho nắng đứng bóng rơi xuống từng cột
+        const b = A.b, T = .7 * c.N, n = 5 + 2 * b.pha, R = 15.5; b.z = 0; b.k = clamp(c.u / T); if (!b.fired) { b.fired = true; b.th = Math.atan2(b.y, b.x); b.vong = A.rnd() < .5 ? 1 : -1; ke(A, "goi"); }
+        const x = Math.cos(b.th + b.vong * .3) * R, y = Math.sin(b.th + b.vong * .3) * R; b.th += b.vong * .85 * dt; b.ha = b.a = turn(b.a, ang(x - b.x, y - b.y), 6 * dt); di(b, b.a, 14.5 * dt); b.toc = 14.5; if (c.u > T + b.n * .28 && b.n < n) { const [X, Y] = b.n % 3 ? tam(A, 6) : tam(A, 0, .5); dam(A, X, Y, 1.95, 1.0 * c.N, 13, "trua", 0, 99); b.n++; } if (c.u > T + n * .28 + 1) nghi(A, .5);
+      },
+      keo(A, dt, c) {      // giai đoạn ba: kéo luôn quả cầu nắng chạy xuyên hồ. Quả cầu lăn sau lưng ngựa, vệt nắng rộng gấp đôi
+        const b = A.b, m = A.m, T = (b.n ? .8 : 1.3) * c.N, n = 3; b.z = 0; b.k = c.u / T;
+        if (!b.fired) { const G = giu({ x: b.x, y: b.y }, 15); if (!b.mk) { b.mk = duong(A, b.x, b.y, b.a, 34, 2.3, T, 0, { ma: true }); ke(A, b.n ? "ngam" : "keo"); if (!b.mat) b.mat = { x: b.x, y: b.y, s: 0 }; } if (c.u < T * .8) b.ha = b.a = turn(b.a, c.to, 6 * dt); b.x = G.x; b.y = G.y; b.mat.s = Math.min(1, b.mat.s + dt / .8); const [x, y] = dir(b.a), k = 1 - Math.exp(-dt * 7); b.mat.x += (b.x - x * 3.4 - b.mat.x) * k; b.mat.y += (b.y - y * 3.4 - b.mat.y) * k; let r = 6; while (r < 42 && hyp(b.x + x * r, b.y + y * r) < RA - 3) r += .5; Object.assign(b.mk, { x: b.x, y: b.y, a: b.a, r }); if (c.u >= T) { b.fired = true; b.len = r; b.mk.L = 0; b.trungM = false; b.vet = vetNang(A, b.mat.x, b.mat.y, b.a, .1, 3.2, 1.5); ke(A, "phi", { to: true }); } return; }
+        const v = 25, [x, y] = dir(b.a); b.toc = v; di(b, b.a, v * dt); b.len -= v * dt; b.mat.x = b.x - x * 3.8; b.mat.y = b.y - y * 3.8; if (b.vet) { b.vet.r = Math.max(.1, hyp(b.mat.x - b.vet.x, b.mat.y - b.vet.y)); b.vet.t = Math.min(b.vet.t, .1); } if (ngua.dung(A, c, 17)) return; if (!b.trungM && hyp(m.x - b.mat.x, m.y - b.mat.y) < 2.3 && m.z < 3.4 && A.hurtCat(18, b.mat.x, b.mat.y, "mat")) b.trungM = true; if (A.mode !== "danh") return; if (b.len <= 0) { b.mk = b.vet = null; b.fired = false; b.t = 0; ke(A, "quay"); if (++b.n >= n) { ke(A, "tatnang", { x: b.mat.x, y: b.mat.y, z: 1.8 }); met(A, 1.9); } }
+      },
+      ghim(A, dt, c) { const b = A.b; b.z = 0; const q = Math.exp(-dt * 5); b.vx *= q; b.vy *= q; b.x += b.vx * dt; b.y += b.vy * dt; if (c.u > b.T) { ke(A, "chaylai"); nghi(A, .3); } }
+    },
+    /** ngựa đang phi có húc trúng mèo không; trả về true nếu bị phản đòn, đòn đang đánh coi như bỏ */
+    dung(A, c, dmg) { const b = A.b, m = A.m, st = b.st; if (b.trungM || hyp(m.x - b.x, m.y - b.y) > 1.9 || m.z > 1.9) return false; const [x, y] = dir(b.a); if (A.hurtCat(dmg, b.x - x, b.y - y, "lao")) b.trungM = true; return b.st !== st; }
+  };
+
+  const DS = { coc, ly, roi, rua, buom, ngua };
   for (const id in DS) { const D = DS[id]; D.id = id; if (!D.focus) D.focus = A => ({ x: A.b.x, y: A.b.y, z: A.b.z + D.than }); }
 
   function dau(A) { const m = A.m, b = A.b; m.y = -5; Object.assign(b, { x: 0, y: 6.5, z: A.D.bay || 0, a: 0, ha: 0, vx: 0, vy: 0, vz: 0, doi: 0, vong: 1, toc: 0, xoay: 0 }); A.kiem = []; A.ao = []; }
   /** dọn những gì đòn đang dở để lại, khi choáng, bị phản đòn, dính tuyệt chiêu hoặc hết trận */
-  function xoa(A) { const b = A.b; b.mk = null; b.luoi = 0; b.lan = false; b.cong = null; b.mo = false; b.lao = false; b.xoay = 0; b.fired = false; b.n = 0; b.goc = undefined; A.kiem = []; A.ao = []; if (A.D.bay) b.ha = b.a; }
+  function xoa(A) { const b = A.b; b.mk = null; b.luoi = 0; b.lan = false; b.cong = null; b.mo = false; b.lao = false; b.xoay = 0; b.fired = false; b.n = 0; b.goc = undefined; b.mat = b.vet = null; b.nhay = b.toi = false; A.kiem = []; A.ao = []; if (A.D.bay) b.ha = b.a; }
   /** gọi mỗi lần boss đổi trạng thái */
-  function doi(A, st) { xoa(A); const b = A.b; if (st === "nghi" || st === "choang" || st === "loang" || st === "gam" || st === "lat") b.vx = b.vy = 0; if (st === "lan" || st === "luot" || st === "phong") b.ha = b.a; if ((st === "choang" || st === "loang" || st === "gam") && A.quai === "ly") b.z = Math.max(b.z, -.4); }
-  function biPhan(A) { const b = A.b, m = A.m, l = hyp(b.x - m.x, b.y - m.y) || 1; for (const h of A.h) if (h.by) h.L = 0; if (A.D.biPhan) A.D.biPhan(A); if (b.st !== "choang" && b.st !== "lat") A.set("loang", 1.3); b.vx = (b.x - m.x) / l * 7; b.vy = (b.y - m.y) / l * 7; }
+  function doi(A, st) { xoa(A); const b = A.b; if (st === "nghi" || st === "choang" || st === "loang" || st === "gam" || st === "lat" || st === "ghim") b.vx = b.vy = 0; if (st === "lan" || st === "luot" || st === "phong") b.ha = b.a; if ((st === "choang" || st === "loang" || st === "gam") && A.quai === "ly") b.z = Math.max(b.z, -.4); }
+  function biPhan(A) { const b = A.b, m = A.m, l = hyp(b.x - m.x, b.y - m.y) || 1; for (const h of A.h) if (h.by) h.L = 0; if (A.D.biPhan) A.D.biPhan(A); if (b.st !== "choang" && b.st !== "lat" && b.st !== "ghim") A.set("loang", 1.3); b.vx = (b.x - m.x) / l * 7; b.vy = (b.y - m.y) / l * 7; }
 
   function buoc(A, dt) {
     const b = A.b, m = A.m, D_ = A.D, dx = m.x - b.x, dy = m.y - b.y, D = hyp(dx, dy) || .01; b.t += dt; b.the = Math.max(0, b.the - dt * 1.7); b.toc = 0; stepKiem(A, dt); if (b.st === "vao") { D_.vao(A); return; }

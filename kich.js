@@ -8,7 +8,7 @@
   const J = (...a) => nhip("tap", "J", ...a), K = (...a) => nhip("tap", "K", ...a), L = (label, vao, lead, T, o) => nhip("tap", "L", label, vao, lead, T, [], { tru: 17, thu: true, ...o });
   const mua = (t0, n, d, w = 1) => Array.from({ length: n }, (_, i) => [+(t0 + i * d).toFixed(3), w, 0]);
   const NEN = K("NỆN XUỐNG!", .8, .95, 3.0, [[.2, 2, 1], [.66, 5, 2]], { cham: [[0, .2, .5]] });
-  // các nhịp dùng chung cho Nguyệt Ảnh và năm con ở hội hồ sen; phần nhìn của chúng nằm trong dienhoi.js
+  // các nhịp dùng chung cho Nguyệt Ảnh và sáu con ở hội hồ sen; phần nhìn của chúng nằm trong dienhoi.js
   const NE = (vao, label = "NÉ!") => L(label, vao, 1.0, 1.3, { cham: [[.05, .55, .4]], hut: .06 }), NHAY = vao => L("NHẢY!", vao, 1.0, 1.3, { cham: [[.12, .7, .4]], hut: .06 }), BAT = vao => L("BẬT LÊN!", vao, 1.0, 1.3, { hut: .1 }), LACH = vao => L("LÁCH!", vao, .8, .6, { hut: .12 });
   const LIEN = (label, vao = .6) => J(label, vao, .9, 2.5, [...mua(.42, 6, .13), [1.25, 4, 2]], { cham: [[1.25, 1.4, .35]], hut: .3 }), HAT = J("HẤT TUNG!", .6, .9, 1.4, [[.12, 3, 1]], { cham: [[.12, .45, .45]], hut: .25 }), TRA = vao => J("ĐÁNH TRẢ!", vao, .9, .7, [[.5, 1.5, 1]], { hut: .1 }), GAT = vao => J("GẠT!", vao, .8, .6, [[.04, 1, 1]], { hut: .12 });
   const CHUONG = (label = "CHƯỞNG!") => K(label, .4, .95, 2.4, [[.6, 5, 2]], { hut: .2 }), XOAY = J("XOÁY!", .4, .9, 2.2, [...mua(.2, 6, .11), [1.15, 5, 2]], { hut: .2 }), DAM = K("ĐẤM THẲNG!", .3, .95, 2.3, [[.16, 6, 2]], { cham: [[0, .14, .5]], hut: .2 }), GIU = vao => nhip("hold", "K", "", vao, 0, 1.4, [[.12, 3, 2]], { hut: .15, tru: 17 }), CHEM = J("CHÉM ĐÔI!", .4, .9, 1.35, [[.12, 2, 2]], { cham: [[.12, .5, .4]], hut: .15 }), LAO = K("LAO XUỐNG!", .5, .95, 3.0, [[.2, 1, 1], [.66, 6, 2]], { cham: [[0, .2, .5]] });
@@ -72,9 +72,16 @@
       { id: "b_ao", pha: 2, mau: .17, nhip: [NE(2.1, "LÁCH!"), HAT, NEN] },
       { id: "b_xoan", pha: 3, mau: .19, nhip: [NHAY(1.9), BAT(.4), LAO] },
     ],
+    ngua: [
+      { id: "n_phi", pha: 1, mau: .16, nhip: [NE(1.7), LIEN("PHẢN ĐÒN!")] },
+      { id: "n_da", pha: 1, mau: .16, nhip: [NHAY(1.6), XOAY] },
+      { id: "n_ghim", pha: 2, mau: .17, nhip: [GIU(1.7), CHUONG()] },
+      { id: "n_vong", pha: 2, mau: .17, nhip: [BAT(2.1), HAT, NEN] },
+      { id: "n_keo", pha: 3, mau: .19, nhip: [NE(2.1, "LÁCH!"), BAT(.4), LAO] },
+    ],
   };
   const PHA = [null, null, { id: "pha2", nhip: [{ vao: 4.4 }] }, { id: "pha3", nhip: [{ vao: 3.6 }, nhip("hold", "K", "THỨC TỈNH", .9, 0, 2.6, [], { tru: 0, tiep: true, truot: 1.4 })] }];
-  /* hồi kết: mỗi đối thủ một kiểu dứt điểm và một chuỗi nút riêng; trượt thì làm lại đúng nhịp đó. Phần nhìn của Giáp Uyên ở dienanh.js, bảy con còn lại ở dienket.js.
+  /* hồi kết: mỗi đối thủ một kiểu dứt điểm và một chuỗi nút riêng; trượt thì làm lại đúng nhịp đó. Phần nhìn của Giáp Uyên ở dienanh.js, tám con còn lại ở dienket.js.
      Nhịp cuối kéo dài hơn tám giây: đòn quyết định, chuyện xảy ra với boss, rồi cảnh khép lại. */
   const CK = (key, label, vao, lead, T, don = [], o = {}) => nhip("tap", key, label, vao, lead, T, don, { lai: true, tru: 8, truot: 1.4, ...o }), TICH = (vao, T, don = []) => nhip("hold", "K", "", vao, 0, T, don, { lai: true, tru: 8, truot: 1.5 }), DON = (key, day, vao, T, don) => nhip("mash", key, "", vao, 0, T, don, { lai: true, tru: 10, truot: 1.5, day }), CHAM = { cham: [[0, .14, .5]] };
   const KET = {
@@ -94,6 +101,8 @@
     rua: [CK("L", "NHẢY LÊN GƯƠM!", 2.4, 1.0, 1.5, [], { cham: [[.05, .4, .5]] }), CK("J", "BẮT GƯƠM!", .3, .9, 1.2, [[.1, 1, 1]]), TICH(.8, .6), CK("J", "CHÉM ĐÔI MẶT HỒ!", .7, 1.0, 8.6, [[.34, 4, 2], [3.6, 1, 2]], { cham: [[0, .3, .5]] })],
     // đạp đèn lồng mà lên, cuốn thành lốc, rồi khoan từ mặt trăng xuống
     buom: [CK("L", "BẬT LÊN!", 2.3, 1.0, .9), CK("J", "ĐẠP ĐÈN!", .2, .8, .9, [[.45, 1, 1]]), CK("J", "ĐẠP ĐÈN!", .15, .75, .9, [[.45, 1, 1]]), DON("L", "CUỐN LÊN!", .7, .8, [[.1, 2, 2]]), CK("K", "XUYÊN TÂM!", .8, 1.0, 8.4, [[.3, 3, 2], [2.6, 1, 2]], CHAM)],
+    // nhảy lên lưng ngựa đang phi, bám lấy bờm, gom nắng, rồi kéo dây cương cho nó đứng lại
+    ngua: [CK("L", "NHẢY LÊN LƯNG!", 2.6, 1.0, 1.3, [], { cham: [[.1, .5, .5]] }), DON("J", "BÁM LẤY BỜM!", .9, .8, [[.1, 1, 1]]), TICH(.8, .7, [[.2, 1, 1]]), CK("K", "ĐỨNG LẠI NÀO!", .8, 1.2, 8.8, [[.3, 2, 2], [2.2, 3, 2]], CHAM)],
   };
   const KETHOI = Object.fromEntries(Object.entries(KET).map(([q, n]) => [q, { id: "ket", nhip: n }])), ketCua = quai => KETHOI[quai], NANG = n => n.don.reduce((x, d) => x + d[1], 0);
   const DIEM = { perfect: [1000, 1.12], great: [700, 1], good: [400, .86] }, CHU = { perfect: "HOÀN HẢO!", great: "TUYỆT!", good: "ĐƯỢC!" };

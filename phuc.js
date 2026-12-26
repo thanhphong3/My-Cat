@@ -29,7 +29,7 @@
     { id: "cuong", ten: "Cuồng Nộ", ta: "Boss nổi giận ngay từ đầu" },
     { id: "sao", ten: "Mưa Sao", ta: "Sao rơi quanh mèo suốt trận" },
     { id: "can", ten: "Hồ Cạn", ta: "Không có sen hồi máu" }];
-  const DOITHU = ["cua", "rong", "coc", "ly", "roi", "rua", "buom"];
+  const DOITHU = ["cua", "rong", "coc", "ly", "roi", "rua", "buom", "ngua"];
   const theo = id => PHUC.find(p => p.id === id), BAC = p => p.so.length;
   /** bộ sinh số ngẫu nhiên có hạt giống */
   const rng = s => () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
