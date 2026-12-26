@@ -1,4 +1,4 @@
-/* Nhạc riêng cho cả chín đối thủ và tiếng gầm riêng cho từng con ở hội hồ sen, tổng hợp hoàn toàn bằng phép tính, không cần tệp âm thanh nào.
+/* Nhạc riêng cho cả tám đối thủ và tiếng gầm riêng cho năm con, tổng hợp hoàn toàn bằng phép tính, không cần tệp âm thanh nào.
    Mỗi bài có ba lớp cùng độ dài, chạy khớp nhau: [0] nền, [1] thêm vào từ giai đoạn 2, [2] thêm vào ở giai đoạn 3 hoặc khi phong độ cao.
    Phần tính nằm gọn trong hàm loi() để chạy được cả trong Worker (không làm giật trận đấu) lẫn trong node (thu_nhac.js). */
 (function (root) {
@@ -51,17 +51,6 @@
         ["con", 0, .42, -.2, "x.oo.ox.oo.o"], ["ty", 2, .30, -.35, "0..0..0..0.. 0..0..0..0.. 4..4..4..4.. 3..3..3..3.."]], [
         ["nhi", 4, .28, -.2, "5-----5--7-- 8----------- 9-----7----- 8-----6----- 5-----7----- a-----8----- 7-----8----- b----------- 9-----a----- c-----9----- b-----8----- 6-----------"],
         ["chum", 0, .36, .1, "x........... ............"], ["tranh", 3, .28, .4, "532532532532 532532532532 975975975975 863863863863 532532532532 532532532532 873873873873 863863863863 975975975975 975975975975 b86b86b86b86 863863863863"], ["trong", 0, .6, 0, "...o..x..o.x"]]] },
-      // Ngựa: nhịp nước đại, ba tiếng vó một phách, thang oán phương nam nên vừa hừng hực vừa nhớ nhà
-      ngua: { buoc: .108, o: 12, goc: 26, thang: [0, 4, 5, 7, 9], hoa: "003344220023", lop: [[
-        ["tram", 0, .72, 0, "5.55.55.55.5 5.55.55.54.3 3.33.33.33.3 3.33.33.33.4 4.44.44.44.4 4.44.44.43.2 2.22.22.22.2 2.22.22.23.4 5.55.55.55.5 5.55.55.54.3 2.22.22.22.2 3.33.33.33.4"],
-        ["ken", 3, .36, -.14, "5-----7--8-- 9-----8--7-- 8--a--9--8-- 8--------..5 9-----b--a-- 9--8--7--5-- 7-----8--9-- 7--5--3----- 5-----7--8-- a-----9--8-- 7--9--a--9-- 8--------5--"],
-        ["tranh", 3, .28, .35, "0.1.3.5.3.1. 0.1.3.5.3.1. 3.5.8.a.8.5. 3.5.8.a.8.5. 4.6.9.b.9.6. 4.6.9.b.9.6. 2.4.7.9.7.4. 2.4.7.9.7.4. 0.1.3.5.3.1. 0.1.3.5.3.1. 2.4.7.9.7.4. 3.5.8.a.8.5."],
-        ["trong", 0, .85, 0, "x..o..x..o.x"], ["mo", 0, .30, .3, "x.ox.ox.ox.o"]], [
-        ["con", 0, .44, -.2, "x.oo.ox.oo.o"], ["ty", 2, .36, -.35, "0.00.00.00.0 0.00.00.00.0 3.33.33.33.3 3.33.33.33.3 4.44.44.44.4 4.44.44.44.4 2.22.22.22.2 2.22.22.22.2 0.00.00.00.0 0.00.00.00.0 2.22.22.22.2 3.33.33.33.3"],
-        ["sao", 4, .24, .22, "3----------- 5-----3----- 3-----5----- 3----------- 4-----6----- 4----------- 5-----2----- 4-----5----- 3-----5----- 0----------- 2-----5----- 3-----------"]], [
-        ["nhi", 3, .34, .2, "a-----8--9-- a--9--8--7-- 8-----a--b-- c--b--a--8-- b-----9----- e-----b--9-- c-----a--9-- 7--9--a----- a-----8--a-- d-----c--b-- c--a--9--7-- 8--a--d-----"],
-        ["tranh", 3, .24, .4, "135135135135 135135135135 358358358358 358358358358 469469469469 469469469469 247247247247 247247247247 135135135135 135135135135 247247247247 358358358358"],
-        ["chum", 0, .42, 0, "x........... ......x..x.."], ["trong", 0, .55, 0, "...x.xx..xxx"]]] },
       // Nguyệt Ảnh: nhanh, gằn; lớp 2 là sáo nhại lại giai điệu chậm nửa ô, như cái bóng bám theo
       anh: { buoc: .1042, o: 16, goc: 28, thang: [0, 3, 5, 7, 10], hoa: "00420143", lop: [[
         ["tram", 0, .72, 0, "5.5.5.5.5.5.4.5. 5.5.5.5.5.5.8.5. 4.4.4.4.4.4.3.4. 7.7.7.7.7.7.6.7. 5.5.5.5.5.5.4.5. 6.6.6.6.6.6.5.6. 4.4.4.4.4.4.7.4. 3.3.3.3.3.3.4.3."],
@@ -142,7 +131,6 @@
       ly() { const y = mang(1.9), n = y.length, a = loc(700, .9), b = loc(1800, .8); let p = 0, q = 0; for (let i = 0; i < n; i++) { const t = i / SR, u = i / n, s = Math.sin(Math.PI * Math.min(1, u * 1.25)) ** 1.5, x = nn(); p += TAU * (70 + 210 * u * u) / SR; q += TAU * (420 + 900 * u + 160 * Math.sin(TAU * 11 * t)) / SR; y[i] = ((a(x) * 1.3 + b(x) * .9 * u) * s + Math.tanh(1.5 * Math.sin(p)) * .55 * s + Math.sin(q) * .16 * s * (.5 + .5 * Math.sin(TAU * 17 * t))) * cua(i, n, .03, .3); } return y; },
       rua() { const y = mang(2.8), n = y.length, g = CU.chieng(65.4), o = rang(), a = loc(210, 1.6), b = loc(520, 2.2); for (let i = 0; i < n; i++) { const t = i / SR, u = i / n, x = o((52 - 14 * u) * (1 + .03 * Math.sin(TAU * 6 * t))); y[i] = g[i] * .9 + Math.tanh(1.9 * (a(x) + .6 * b(x))) * .7 * Math.sin(Math.PI * Math.min(1, u * 1.6 + .02)) * cua(i, n, .08, .3); } return y; },
       buom() { const y = mang(1.6), n = y.length, w = loc(2600, .8); let p = 0, m = 0; for (let i = 0; i < n; i++) { const t = i / SR, u = i / n, e = cua(i, n, .04, .5); m += TAU * (31 - 12 * u) / SR; p += TAU * (980 + 520 * Math.sin(Math.PI * u) + 210 * Math.sin(m)) / SR; const canh = Math.max(0, Math.sin(m)) ** 2; y[i] = (Math.sin(p) * .34 * (.4 + .6 * canh) + Math.sin(p * 1.503) * .2 * canh + w(nn()) * .9 * canh * (1 - .5 * u) + Math.sin(TAU * 98 * t) * .22) * e; } return y; },
-      ngua() { const y = mang(1.9), n = y.length, o = rang(), v = rang(), b1 = loc(880, 2.6), b2 = loc(1700, 3), b3 = loc(3100, 3), mui = loc(520, 1.1); let p = 0; for (let i = 0; i < n; i++) { const t = i / SR, u = Math.min(1, t / 1.35), rung = 9 + 6 * u; p += TAU * rung / SR; const len = u < .16 ? u / .16 : 1, f = (430 + 470 * len) * (1 - .62 * Math.max(0, u - .16) ** 1.1) * (1 + .13 * Math.sin(p) * len), x = o(f) + .5 * v(f * 1.004) + .16 * nn(), hi = Math.tanh(2 * (b1(x) * .8 + b2(x) + b3(x) * .5)) * (.62 + .38 * Math.sin(p + 1)) * cua(i, Math.round(1.42 * SR), .05, .3) * (t < 1.42 ? 1 : 0), q = t - 1.38, phi = q > 0 ? mui(nn()) * 2.4 * Math.sin(Math.PI * Math.min(1, q / .46)) * (.5 + .5 * Math.sin(TAU * 26 * q)) : 0; y[i] = (hi * .8 + phi) * cua(i, n, .01, .06); } return y; },
       anh() { const y = mang(1.5), n = y.length, o = rang(), v = rang(), b1 = loc(620, 3), b2 = loc(1150, 4), b3 = loc(1750, 4), b4 = loc(2900, 5); for (let i = 0; i < n; i++) { const t = i / SR, u = i / n, f = 300 + 330 * Math.sin(Math.PI * Math.pow(u, .7)) + 14 * Math.sin(TAU * 27 * t), x = o(f) + .7 * v(f * .5) + .12 * nn(), mo = Math.sin(Math.PI * Math.pow(u, .8)); y[i] = Math.tanh(2.3 * (b1(x) * (1 - .4 * mo) + b2(x) * mo * 1.1 + b3(x) * (1 - mo) * .7 + b4(x) * .35)) * cua(i, n, .05, .35) * .85; } return y; },
     };
 
