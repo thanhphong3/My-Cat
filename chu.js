@@ -3,6 +3,7 @@
   const EN = {
     "Hạt Sao": "Star Seed", "Mặc Liên": "Ink Lotus", "Giáp Uyên": "Abyss Shell", "Đăng Long": "Lantern Dragon", "Hộ thần đáy hồ": "Guardian of the lake bed", "Rồng đèn lồng": "Spirit of the forgotten festival",
     // menu
+    "Chọn trận": "Pick a fight", "Mèo của bạn": "Your cat", "Đóng": "Close", "Kiểu chơi": "Ways to play", "Đấu một đối thủ": "Fight one opponent", "Nâng cấp và bùa": "Upgrades and talismans", "Âm thanh": "Sound", "Tiếng Việt": "Tiếng Việt",
     "Chế độ": "Mode", "Tự chạy": "Auto-run", "Tự do": "Free roam", "Mèo tự di chuyển. Bạn bấm đúng nút khi vòng tròn khép lại.": "The cat moves for you. Hit each button as its ring closes.", "Bạn tự chạy, nhảy, né và cào khắp mặt hồ.": "You run, jump, dodge and claw anywhere on the lake.",
     "Đối thủ": "Opponent", "Cua đá già hơn cả hồ sen. Nhắm lõi sáng mà đánh.": "A stone crab older than the lake. Strike its glowing core.", "Rồng kết từ đèn lồng bị bỏ quên. Đánh trả đèn lửa về phía nó.": "Festival lanterns nobody came to see. Swat its fire back at it.",
     "Độ khó": "Difficulty", "Dễ": "Easy", "Thường": "Normal", "Khó": "Hard", "Vào trận": "Fight", "Xem cảnh hạt sao nở trước": "Watch the star seed bloom first", "Chưa có kỷ lục": "No record yet", "Kỷ lục": "Best",

@@ -4,6 +4,17 @@ A 3D action game that runs in the browser. You play Ink Lotus, a black cat spiri
 
 **Play: https://thanhphong3.github.io/My-Cat/**
 
+## Menu
+
+The main screen stays almost empty so you can see the lake, the cat and the opponent you picked. It has four buttons:
+
+- **Pick a fight** opens a panel with Journey, Boss Rush, Endless Night, Practice Room, the eight opponents, the mode and the difficulty. The scene moves aside so you can still see the opponent.
+- **Fight** starts whatever is picked.
+- **Your cat** opens upgrades and talismans, the wardrobe, the move list and achievements.
+- **Settings** (the sliders button) has the language, sound, graphics, full screen and screen shake.
+
+Esc, or a click on the scene, closes an open panel.
+
 ## Modes
 
 - **Auto-run**: a choreographed duel. The cat moves by itself; hit J, K, L as each ring closes.
@@ -19,9 +30,9 @@ Each opponent's picture shows your best rank for the chosen mode and difficulty.
 
 **Practice Room**: pick an opponent, one attack to repeat, a phase and a speed. You cannot be defeated, your gauges refill, and a checklist walks you through all eight moves.
 
-The **Moves** button in the menu, and in the pause screen, shows the move list with the buttons of whatever you are playing on.
+**Move list**, under **Your cat** and in the pause screen, shows every move with the buttons of whatever you are playing on.
 
-English or Vietnamese, picked from your browser and switchable in the menu. Works with keyboard, mouse, touch or gamepad.
+English or Vietnamese, picked from your browser and switchable in Settings. Works with keyboard, mouse, touch or gamepad.
 
 | Action | Keyboard, mouse | Gamepad |
 |---|---|---|
@@ -130,13 +141,13 @@ Winning, or clearing floors in Endless Night, earns star shards. Spend them on:
 - **Upgrades**: health, claws, palm, ultimate charge, dodge and healing.
 - **Talismans**: eight charms that change how you fight, each with a drawback. The Lotus Beads throw three lotuses at once but take away the charged palm, for example. Equip up to two. They work in free roam and are off in Tonight.
 - **Coats**: five more looks for the cat, each with its own claw colour. They change nothing in the fight. Three also need a floor reached in Endless Night.
-- **Accessories**: four things for the head (leaf hat, lotus crown, moon pin, dragon horns) and four for the neck (checkered scarf, golden bell, pearl necklace, night cape). Wear one of each. They are only for looks. Hover or tap to try one on. Coats and accessories share the **Wardrobe** button in the menu.
+- **Accessories**: four things for the head (leaf hat, lotus crown, moon pin, dragon horns) and four for the neck (checkered scarf, golden bell, pearl necklace, night cape). Wear one of each. They are only for looks. Hover or tap to try one on. Coats and accessories share the **Wardrobe** button under **Your cat**.
 
 **Achievements**: 34 goals, such as winning untouched or landing a 50-hit combo. Each one pays star shards once.
 
 **Music**: all eight opponents have their own theme in Vietnamese folk colours (zither, monochord, bamboo flute, fiddle, drums and gongs). The Lantern Dragon gets a lion-dance drum line, Abyss Shell a limping march in seven. Each has three layers that join in as the boss gets angrier. The themes and five of the roars are calculated on your device when the fight starts, so they add nothing to the download.
 
-**Settings** (the sliders button) has graphics quality, music, sound effects, screen shake and an optional star seed intro. Graphics are on Auto and drop by themselves on slower devices.
+**Settings** (the sliders button) has the language, sound on or off, music, sound effects, graphics quality, full screen, screen shake and an optional star seed intro. Graphics are on Auto and drop by themselves on slower devices.
 
 ## Run it locally
 
@@ -175,7 +186,9 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 
 ## Tiếng Việt
 
-Game hành động 3D chạy trên trình duyệt. Bạn điều khiển mèo Mặc Liên đấu cua đá Giáp Uyên, rồng đèn lồng Đăng Long, Nguyệt Ảnh (cái bóng của chính mình dưới trăng máu) và năm đối thủ của hội hồ sen. Có hai chế độ: **Tự chạy** (trận đấu dàn dựng như phim, bấm J, K, L theo nhịp) và **Tự do** (tự di chuyển). Đổi ngôn ngữ ngay ở menu.
+Game hành động 3D chạy trên trình duyệt. Bạn điều khiển mèo Mặc Liên đấu cua đá Giáp Uyên, rồng đèn lồng Đăng Long, Nguyệt Ảnh (cái bóng của chính mình dưới trăng máu) và năm đối thủ của hội hồ sen. Có hai chế độ: **Tự chạy** (trận đấu dàn dựng như phim, bấm J, K, L theo nhịp) và **Tự do** (tự di chuyển). Đổi ngôn ngữ trong Cài đặt.
+
+Màn hình chính để trống cho thấy cảnh, chỉ có bốn nút: **Chọn trận** (Hành trình, Liên chiến, Đêm Vô Tận, Phòng tập, tám đối thủ, chế độ và độ khó), **Vào trận**, **Mèo của bạn** (nâng cấp và bùa, tủ đồ, bảng chiêu, thành tích) và nút **Cài đặt** (ngôn ngữ, âm thanh, hình ảnh, toàn màn hình). Bấm Esc hoặc bấm ra cảnh để đóng bảng đang mở.
 
 Cả hai chế độ đều có đủ tám đối thủ và **Liên chiến** (đánh Giáp Uyên rồi Đăng Long liền nhau, mang theo máu, nộ và điểm). Riêng Tự do có thêm Đêm Vô Tận.
 
@@ -197,7 +210,7 @@ Trận nào cũng khép lại bằng một hồi kết dàn dựng. Mỗi đối
 
 **Liên chiến**: hai trận liền, hoặc cả tám boss liền nhau, mỗi con bớt máu. Hạng cao nhất hiện ngay trên ảnh từng đối thủ.
 
-**Phòng tập**: chọn đối thủ, một đòn để nó lặp lại, giai đoạn và tốc độ. Mèo không gục, các vạch tự đầy, có danh sách tám chiêu để tập lần lượt. Nút **Chiêu** ở menu và ở màn tạm dừng mở bảng chiêu, nút bấm hiện đúng theo bàn phím, màn chạm hoặc tay cầm.
+**Phòng tập**: chọn đối thủ, một đòn để nó lặp lại, giai đoạn và tốc độ. Mèo không gục, các vạch tự đầy, có danh sách tám chiêu để tập lần lượt. **Bảng chiêu** trong Mèo của bạn và ở màn tạm dừng, nút bấm hiện đúng theo bàn phím, màn chạm hoặc tay cầm.
 
 - **Phản đòn**: cào đúng lúc đòn của boss chạm tới.
 - **Né**: né liền tay từ lần thứ ba thì hụt hơi. Né chuẩn hoặc nghỉ một chút là lại sức.
@@ -212,6 +225,6 @@ Trận nào cũng khép lại bằng một hồi kết dàn dựng. Mỗi đối
 - **Đăng Long**: có thêm cú quật đuôi (nhảy qua hoặc phản đòn) và từ giai đoạn 2 biết lặn xuống hồ rồi trồi lên ngay dưới chân.
 - **Nhạc**: cả tám đối thủ có bài nhạc riêng, mỗi bài ba lớp, boss càng giận nhạc càng dồn.
 - **Mảnh sao**: nhận sau mỗi trận, dùng để nâng cấp, mua bùa, bộ lông và phụ kiện ở menu.
-- **Phụ kiện**: bốn món đội đầu (nón lá, vòng sen, trâm trăng, sừng rồng) và bốn món đeo cổ (khăn rằn, chuông vàng, chuỗi ngọc, áo choàng đêm), mỗi chỗ đeo một món, chỉ để đẹp. Mở nút **Tủ đồ** ở menu, rê hoặc chạm vào để đeo thử.
+- **Phụ kiện**: bốn món đội đầu (nón lá, vòng sen, trâm trăng, sừng rồng) và bốn món đeo cổ (khăn rằn, chuông vàng, chuỗi ngọc, áo choàng đêm), mỗi chỗ đeo một món, chỉ để đẹp. Mở **Tủ đồ** trong Mèo của bạn, rê hoặc chạm vào để đeo thử.
 - **Bùa**: tám lá đổi cách đánh, lá nào cũng có cái được và cái mất, đeo tối đa hai lá. Mua ở thẻ Bùa trong bảng Nâng cấp.
 - **Thành tích**: 34 mục, mỗi mục thưởng mảnh sao một lần.
