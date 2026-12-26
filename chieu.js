@@ -21,6 +21,10 @@
     roi: [["gay", "Vung gậy", 1], ["quatb", "Ném quạt"], ["xoay", "Xoay tít"], ["phao", "Dây pháo"], ["nhin", "Ngoảnh lại"], ["trong", "Trống cái"]],
     rua: [["chem", "Chém gươm", 1], ["quet", "Quét gươm", 1], ["giam", "Giậm chân", 1], ["lan", "Lăn mai", 1], ["mua", "Mưa gươm"], ["tran", "Trận gươm"]],
     buom: [["lao", "Sà xuống", 1], ["rac", "Rắc phấn"], ["gio", "Quạt gió"], ["ao", "Hoá bốn con", 1], ["xoan", "Xoáy đèn"]],
+    // ba chặng chương Tý: vào tập thì người chơi cũng là chuột
+    manh: [["dap", "Đập tay", 1], ["vet", "Vét ngang", 1], ["denroi", "Rung đèn"], ["chup", "Chụp liền", 1]],
+    quan: [["tat", "Tát", 1], ["vo", "Vồ", 1], ["kieu", "Kiệu húc", 1], ["trong", "Gõ bụng"], ["an", "Mở bụng ăn lễ"], ["phao", "Pháo cưới"]],
+    so: [["trang", "Quạt trang giấy"], ["an", "Đóng dấu", 1], ["muc", "Vẩy mực"], ["gap", "Gập bìa", 1], ["doi", "Lời dối"], ["loctrang", "Lốc giấy"]],
   };
   const TOC = [["cham", "Chậm một nửa", .5], ["vua", "Hơi chậm", .75], ["that", "Như thật", 1]];
   /** đang tập đòn này thì chiêu nào làm được */

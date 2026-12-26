@@ -1,5 +1,6 @@
-/* Hành trình: tám chương theo thứ tự, thắng chương nào thì mèo học được một chiêu ở chương đó. Boss đầu nhẹ tay hơn vì mèo còn ít chiêu.
-   mo: phần thưởng của chương: chiêu (id trong chieu.js), cấp tuyệt chiêu, vỏ đá, bộ lông. so: hệ số máu và sát thương của boss.
+/* Hành trình: mỗi chương người chơi nhập vai một con giáp đi sửa lỗi của mình, chương lại chia thành từng chặng, thắng chặng nào thì học được thêm ở chặng đó.
+   Chương 1 là Tý (ba chặng), chương 4 là Mặc Liên (tám chặng, chặng đầu nhẹ tay hơn vì mèo còn ít chiêu). Danh sách mười hai con nằm ở vai.js.
+   mo: phần thưởng của chặng: chiêu (id trong chieu.js), cấp tuyệt chiêu, vỏ đá, bộ lông, cánh sen. so: hệ số máu và sát thương của boss.
    Không đụng tới màn hình nên chạy thử được bằng node. */
 (function (root) {
   const CHUONG = [
@@ -27,13 +28,37 @@
     { quai: "anh", mo: { long: "sao" }, so: { mau: 1.2, dmg: 1.1 },
       truoc: ["Mặt nước không còn soi thấy Mặc Liên nữa. Cái bóng đã bước ra ngoài, tay cầm mảnh cuối cùng.", "Nó mấp máy miệng mà không ra tiếng. Nó chỉ muốn một lần được đứng ở chỗ sáng."],
       sau: ["Mặc Liên không giằng lấy mảnh sao. Mèo ngồi xuống cạnh cái bóng, cả hai cùng nhìn nó sáng.", "Giữa hồ mọc lên một nụ sen mười hai cánh, trong nhuỵ có tám chấm sáng. Trời vẫn chưa sáng, mà xa xa đã có tiếng vó ngựa."] }];
-  const N = CHUONG.length, daMo = (n, f) => CHUONG.slice(0, n).some(f);
-  /** các chiêu chưa học được khi mới xong n chương */
-  const khoa = n => CHUONG.slice(n).filter(c => c.mo.chieu).map(c => c.mo.chieu), cap = n => Math.max(1, ...CHUONG.slice(0, n).map(c => c.mo.cap || 1)), giap = n => daMo(n, c => c.mo.giap);
-  /** tuỳ chọn cho Arena khi đánh chương i, đã xong n chương */
-  const tran = (i, n) => ({ khoa: khoa(n), cap: cap(n), giap: giap(n), so: CHUONG[i].so });
+  /* Chương Tý: con chuột gặm mất một dòng trong sổ Trời. Án của nó là nói thật mà không ai tin */
+  const TY = [
+    { quai: "manh", mo: { cap: 1 }, so: { mau: 1, dmg: .8 },
+      truoc: ["Tý gặm mất một dòng trong sổ Trời, bị đày xuống kinh thành chuột dưới gốc đa. Án của nó: nói thật mà không ai tin.", "Mười hai mảnh sổ rơi theo, vương khắp phố. Tý bảo sắp có bàn tay gỗ thò xuống giành. Cả phố cười ồ."],
+      sau: ["Bàn tay gỗ rụt lên. Tý ghép đủ mười hai mảnh, ở giữa vẫn thủng một lỗ, vừa khít hai cái răng của nó.", "Người lớn bảo nó gặp may. Chỉ có lũ chuột con lẽo đẽo theo sau. Nó huýt một tiếng, cả đàn chạy tới."] },
+    { quai: "quan", mo: { cap: 2 }, so: { mau: 1, dmg: .9 },
+      truoc: ["Phố có đám cưới. Lệ cũ là phải dâng lễ cho Quan Mèo thì kiệu dâu mới được đi qua.", "Tý áp tai vào bụng quan, nghe rỗng không. Nó bảo đấy chỉ là con mèo gỗ. Chẳng ai buồn quay lại."],
+      sau: ["Quan Mèo đổ kềnh. Trong bụng gỗ còn nguyên lễ vật của bao nhiêu đám cưới, chưa ai ăn miếng nào.", "Cô dâu cúi chào Tý. Đàn chuột con giờ đông kín phố. Vậy mà hỏi ai làm đổ quan, cả phố vẫn bảo: chắc tại gió."] },
+    { quai: "so", mo: { sen: 1 }, so: { mau: 1, dmg: 1 },
+      truoc: ["Mười hai mảnh tự ghép lại. Cuốn sổ mở mắt, đòi Tý nhả ra dòng chữ nó đã nuốt.", "Sổ viết lên mặt nước: đứng trong vòng đỏ là chết. Tý nhìn một cái là biết sổ đang nói dối."],
+      sau: ["Cuốn sổ khép lại, chừa đúng một lỗ thủng. Tên người bạn thì Tý không nói, có ai tin nó cũng không nói.", "Cuối sổ còn một dòng mẻ: T... báo Trời. Cả phố quay sang nhìn Tý. Nó gắt: dấu nặng chứ!"] }];
+  /* Lời hiện theo từng cảnh của phim kết chương, cùng mốc giờ với MOC trong hoichuot3d.js: [từ giây, tới giây, lời, 1 nếu là lời nhân vật] */
+  const PHIM = { so: { dai: 29, loi: [
+    [.5, 4.0, "Trả đây. Dòng cuối cùng.", 1], [4.6, 9.2, "Tý vá lại từng mảnh. Vá xong hết, chừa đúng một lỗ."],
+    [9.8, 13.9, "Tao gặm đấy. Có tên bạn tao trong đó.", 1], [14.5, 16.9, "Cả phố im thin thít. Rồi một đứa bé bước ra."], [17.2, 18.9, "Con tin.", 1],
+    [19.8, 24.1, "Cánh sen thứ nhất nở. Còn mười một cánh nữa."], [24.8, 26.7, "Bạn chú là ai?", 1], [27.0, 28.8, "Để nó tự kể.", 1]] } };
+  /* Tý nghe được đòn sắp tới và luôn nói đúng. don: lời nó báo; xao: lời cả phố đáp, giai đoạn sau thì bớt chắc hơn */
+  const NGHE = { don: {
+    manh: { dap: "Nó sắp đập xuống!", vet: "Nó sắp vét ngang!", denroi: "Đèn sắp rụng!", chup: "Nó sắp chụp liền mấy phát!" },
+    quan: { tat: "Nó sắp tát!", vo: "Nó sắp vồ!", kieu: "Kiệu sắp húc tới!", trong: "Nó sắp gõ bụng!", an: "Nó sắp mở bụng ra ăn!", phao: "Pháo cưới sắp nổ!" },
+    so: { trang: "Nó sắp quạt giấy!", an: "Nó sắp đóng dấu!", muc: "Nó sắp vẩy mực!", gap: "Nó sắp gập bìa!", doi: "Nó sắp nói dối!", loctrang: "Giấy sắp cuốn thành lốc!" } },
+    xao: [["Xạo!", "Lại bịa!", "Ai mà tin!", "Nói điêu!"], ["Trùng hợp thôi!", "Hên xui!", "Đoán mò!"], ["Ơ…", "Đúng thật à?", "Hay là…"]], sau: "Tao nói rồi mà!" };
+  /* Các chương đã chơi được. id trùng với id trong GIAP (vai.js); xong, chon: khoá nhớ tiến độ và chặng đang chọn; cap0: cấp tuyệt chiêu lúc mới vào */
+  const DUONG = { ty: { id: "ty", so: 1, ten: "Tý", vai: "chuot", cap0: 0, chuong: TY, xong: "chuot.xong", chon: "chuot.chang", ko: true }, mao: { id: "mao", so: 4, ten: "Mặc Liên", vai: "meo", cap0: 1, chuong: CHUONG, xong: "hanh.xong", chon: "hanh.chuong", ko: false } };
+  const N = CHUONG.length, daMo = (n, f, D) => D.chuong.slice(0, n).some(f), MEO = DUONG.mao;
+  /** các chiêu chưa học được khi mới xong n chặng của một chương; không nói rõ chương nào thì là chương của mèo */
+  const khoa = (n, D = MEO) => D.chuong.slice(n).filter(c => c.mo.chieu).map(c => c.mo.chieu), cap = (n, D = MEO) => Math.max(D.cap0, ...D.chuong.slice(0, n).map(c => c.mo.cap || D.cap0)), giap = (n, D = MEO) => daMo(n, c => c.mo.giap, D);
+  /** tuỳ chọn cho Arena khi đánh chặng i, đã xong n chặng */
+  const tran = (i, n, D = MEO) => ({ khoa: khoa(n, D), cap: cap(n, D), giap: giap(n, D), so: D.chuong[i].so, vai: D.vai, ko: D.ko });
   /* Liên chiến: ngắn là hai trận đủ cỡ, dài là cả tám boss đã bớt máu, chỉ trận cuối có hồi kết */
   const LIEN = { ngan: ["cua", "rong"], dai: ["cua", "rong", "coc", "ly", "buom", "roi", "rua", "anh"] };
   const lien = (dai, i) => dai ? { ko: i < 7, so: { mau: i < 7 ? .5 : .7, dmg: .9 } } : {}, noi = (dai, i) => dai ? [1 + .5 * i, .22] : [1.8, .4];      // noi: [hệ số xếp hạng, phần máu được hồi]
-  const api = { CHUONG, N, khoa, cap, giap, tran, LIEN, lien, noi }; if (typeof module !== "undefined") module.exports = api; else root.HHanh = api;
+  const api = { CHUONG, TY, DUONG, PHIM, NGHE, N, khoa, cap, giap, tran, LIEN, lien, noi }; if (typeof module !== "undefined") module.exports = api; else root.HHanh = api;
 })(typeof self !== "undefined" ? self : this);

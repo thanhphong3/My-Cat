@@ -82,7 +82,24 @@
         ["nhi", 3, .34, .2, "5-------6-7-8- a-----9-8----- 9-------7-6-4- b-----a-9----- b-------a-8-6- c-----b-a-9-7- a-------8-5-8- 8-----a-b-a-8-"],
         ["ken", 2, .26, -.25, "5-..5-..5-5-.. 5-..5-..5-5-.. 4-..4-..4-4-.. 4-..4-..4-4-.. 6-..6-..6-6-.. 7-..7-..7-7-.. 5-..5-..5-5-.. 3-..3-..3-3-.."],
         ["chum", 0, .44, 0, "x............. ......x...x..."], ["trong", 0, .6, 0, "......x...x.xx"]]] },
+      // Quan Mèo và bàn tay gỗ: đám cưới chuột, kèn loa trống con rước dâu, vui mà lén lút
+      quan: { buoc: .125, o: 16, lac: .16, goc: 29, thang: [0, 2, 4, 7, 9], hoa: "00330430", lop: [[
+        ["tram", 0, .74, 0, "5...5.3.5...3.4. 5...5.3.5...4.3. 3...3.6.3...3.4. 3...3.6.3...6.4. 5...5.3.5...3.2. 4...4.7.4...4.3. 3...3.6.3...3.4. 5...3...5......."],
+        ["ken", 3, .38, -.14, "5-5-7-5-3---5-3- 2-3-2-0-3------- 3-3-5-3-6---5-3- 5-3-2-3-1------- 5-5-7-5-8---7-5- 4-5-7-5-4---2-4- 3-5-3-2-1---2-3- 5-------0---...."],
+        ["trong", 0, .78, 0, "x..ox.x.x..ox.xo"], ["phach", 0, .30, .3, "x...x...x.x.x..."], ["mo", 0, .26, -.35, "..o...o...o.o.o."]], [
+        ["con", 0, .46, -.22, "xooxxoxoxooxxoxo"], ["tranh", 3, .34, .38, "0.3.5.7.5.3.5.3. 0.3.5.7.5.3.5.3. 3.6.8.6.3.6.8.6. 3.6.8.6.3.6.8.6. 0.3.5.7.5.3.5.3. 4.7.9.7.4.7.9.7. 3.6.8.6.3.6.8.6. 0.3.5.7.8.7.5.3."], ["xuc", 0, .20, -.3, "xoxoxoxoxoxoxoxo"]], [
+        ["sao", 4, .30, .2, "0---2---3---2--- 5-------3---2--- 3---5---6---5--- 8-------6---5--- 5---7---8---7--- 9-------7---4--- 6---5---3---1--- 0-------3-------"],
+        ["chum", 0, .42, 0, "x............... ............x.x."], ["trong", 0, .52, 0, "......xx......xx"], ["ty", 2, .34, -.35, "0.00.0.00.00.0.0 0.00.0.00.00.0.0 3.33.3.33.33.3.3 3.33.3.33.33.3.3 0.00.0.00.00.0.0 4.44.4.44.44.4.4 3.33.3.33.33.3.3 0.00.0.00.00.0.0"]]] },
+      // Sổ Trời: đàn bầu chậm trên nền phách lật trang, càng về sau càng gấp như ai đang đòi nợ
+      so: { buoc: .142, o: 16, goc: 28, thang: [0, 3, 5, 7, 10], hoa: "00224430", lop: [[
+        ["tram", 0, .80, 0, "5-----5.5---4--- 5-----5.5---3--- 2-----2.7---2--- 2-----2.7---3--- 4-----4.4---3--- 4-----4.4---2--- 3-----3.3---4--- 5-----5.5---4---"],
+        ["bau", 4, .44, -.1, "3-----5---4-3--- 2---3---0------- 4-----5---7-5--- 4---3---2------- 7-----6---4-6--- 5---4---2------- 3---5-6-8---6--- 5---4-3-0-------"],
+        ["trong", 0, .82, 0, "x.....o.x..o...."], ["phach", 0, .24, .35, "..o.x.o...o.x.oo"], ["chuong", 4, .20, .3, "0.......5....... 3............... 2.......7....... 4............... 4.......6....... 2............... 3.......8....... 5..............."]], [
+        ["con", 0, .46, .2, "x.oox.oox.oox.xo"], ["ty", 2, .40, -.35, "0.0.0.0.0.0.0.0. 0.0.0.0.0.0.0.0. 2.2.2.2.2.2.2.2. 2.2.2.2.2.2.2.2. 4.4.4.4.4.4.4.4. 4.4.4.4.4.4.4.4. 3.3.3.3.3.3.3.3. 0.0.0.0.0.0.3.4."], ["xuc", 0, .22, -.25, "ooxoooxoooxoooxo"]], [
+        ["nhi", 3, .32, .22, "5-------8---7--- 6---5---3------- 7-------9---7--- 6---5---7------- 9-------b---9--- 7---6---4------- 8-------a---8--- 7---6---5-------"],
+        ["tranh", 3, .30, .4, "0353035303530353 0353035303530353 2575257525752575 2575257525752575 4797479747974797 4797479747974797 3686368636863686 0353035303534768"], ["chum", 0, .42, 0, "x............... ........x......."], ["trong", 0, .56, 0, "..x...x...x.x.xx"]]] },
     };
+    const MUON = { manh: "quan" };      // bàn tay gỗ dùng chung nhạc đám cưới với Quan Mèo, vì nó là tay của ông quan
     const BAC = "0123456789abcde", GO = new Set(["trong", "con", "phach", "mo", "chum", "xuc", "ech"]);
     let hat = 7; const nn = () => { hat = (hat * 1664525 + 1013904223) >>> 0; return hat / 2147483648 - 1; };      // tiếng ồn gieo hạt: lần nào tính cũng ra đúng một bản
     const cao = m => 440 * Math.pow(2, (m - 69) / 12), kep = (x, a, b) => x < a ? a : x > b ? b : x;
@@ -134,6 +151,12 @@
       anh() { const y = mang(1.5), n = y.length, o = rang(), v = rang(), b1 = loc(620, 3), b2 = loc(1150, 4), b3 = loc(1750, 4), b4 = loc(2900, 5); for (let i = 0; i < n; i++) { const t = i / SR, u = i / n, f = 300 + 330 * Math.sin(Math.PI * Math.pow(u, .7)) + 14 * Math.sin(TAU * 27 * t), x = o(f) + .7 * v(f * .5) + .12 * nn(), mo = Math.sin(Math.PI * Math.pow(u, .8)); y[i] = Math.tanh(2.3 * (b1(x) * (1 - .4 * mo) + b2(x) * mo * 1.1 + b3(x) * (1 - mo) * .7 + b4(x) * .35)) * cua(i, n, .05, .35) * .85; } return y; },
     };
 
+    /** tiếng gỗ kẽo kẹt: từng khấc bật ra, càng lúc càng mau */
+    const kot = (dai, tu, toi, f, to) => { const n = Math.ceil(dai * SR), y = new Float32Array(n), a = loc(f, 7), b = loc(f * 2.3, 6), c = loc(f * .46, 4); let p = 0, k = 0; for (let i = 0; i < n; i++) { const u = i / n; p += (tu + (toi - tu) * u) / SR; if (p >= 1) { p -= 1; k = 1; } const x = k * (.7 + .3 * nn()); k *= .86; y[i] = (a(x) + .7 * b(x) + .9 * c(x)) * cua(i, n, .01, .05) * to; } return y; }, tron = (y, z, t0, g) => { const k = t0 * SR | 0; for (let i = 0; i < z.length && k + i < y.length; i++) y[k + i] += z[i] * g; };
+    KEU.manh = () => { const y = mang(1.9); tron(y, kot(1.2, 16, 46, 620, 1), 0, 2.4); tron(y, CU.trong(1), 1.18, .9); tron(y, CU.mo(1), 1.2, .5); tron(y, kot(.5, 60, 20, 480, 1), 1.3, 1.6); return y; };
+    KEU.quan = () => { const y = mang(1.9), n = y.length, o = rang(), a = loc(720, 3), b = loc(1300, 4), c = loc(480, 5); let p = 0; for (let i = 0; i < n; i++) { const t = i / SR, u = i / n; p += (30 - 10 * u) / SR; const g = .35 + .65 * Math.max(0, Math.cos(TAU * p)) ** 3, m = Math.sin(Math.PI * Math.pow(u, .75)), x = o(170 + 190 * m + 9 * Math.sin(TAU * 23 * t)); y[i] = Math.tanh(2.2 * (a(x) * (1 - .4 * m) + b(x) * m * 1.1 + c(x) * .8)) * g * cua(i, n, .04, .3) * .8; } for (const [t0, g] of [[0, .9], [.16, .7], [1.45, .8]]) tron(y, CU.mo(1), t0, g); return y; };
+    KEU.so = () => { const y = mang(2.2), n = y.length, a = loc(3100, .9), b = loc(1200, 1), g = CU.chieng(cao(28)); let p = 0; for (let i = 0; i < n; i++) { const u = i / n; p += (13 + 26 * Math.sin(Math.PI * u)) / SR; const c = p % 1, lat = Math.exp(-c * 7), x = nn(); y[i] = (a(x) * 1.2 + b(x) * .9) * lat * Math.sin(Math.PI * Math.min(1, u * 1.15)) * cua(i, n, .03, .25) + (g[i] || 0) * .55 * cua(i, n, .01, .4); } tron(y, CU.trong(1), 1.55, .8); return y; };
+
     /** vang nhẹ kiểu mặt hồ: bốn vòng trễ và hai tầng khuếch tán */
     function vang(x, le) { const y = new Float32Array(x.length); for (const [T, g] of [[1117, .78], [1277, .76], [1429, .74], [1559, .72]]) { const N = T + le, b = new Float32Array(N); let j = 0, lp = 0; for (let i = 0; i < x.length; i++) { const v = b[j]; lp += (v - lp) * .55; b[j] = x[i] + lp * g; y[i] += v * .25; if (++j >= N) j = 0; } } for (const T of [223 + le, 557 + le]) { const b = new Float32Array(T); let j = 0; for (let i = 0; i < y.length; i++) { const v = b[j], z = y[i] - .5 * v; b[j] = z; y[i] = v + .5 * z; if (++j >= T) j = 0; } } return y; }
     const LUC = [.115, .085, .085];      // độ to đích của từng lớp (căn trung bình bình phương)
@@ -154,7 +177,7 @@
       const g = LUC[i] / Math.sqrt(s / (2 * N) || 1); for (let j = 0; j < N; j++) { a[j] = Math.tanh(a[j] * g * 1.15) / 1.15; b[j] = Math.tanh(b[j] * g * 1.15) / 1.15; } return [a, b];
     }
     function keu(id) { hat = 77; const y = KEU[id](); let p = 0, s = 0; for (const v of y) { p = Math.max(p, Math.abs(v)); s += v * v; } const g = Math.min(.7 / p, .125 / Math.sqrt(s / y.length)); for (let i = 0; i < y.length; i++) y[i] *= g; return y; }
-    return { SR, BAI, KEU, CU, cao, lam, keu, doc, not, GO, BAC };
+    return { SR, BAI, MUON, KEU, CU, cao, lam, keu, doc, not, GO, BAC };
   }
   const L = loi(); let tho = null, so = 0; const cho = {};
   /** gọi việc nặng sang Worker; máy không cho dùng Worker thì tính tại chỗ, mỗi lần một lớp */

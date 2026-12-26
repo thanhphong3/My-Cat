@@ -12,14 +12,14 @@
     // [kiểu mảnh, máu, bán kính chỗ nằm, góc]: giay nổi trên nước, hom cất trong hòm sơn phải gặm mới ra, bay lượn trên không, chan nằm trong tay gỗ
     const BAY = [["giay", 26, 6, .3], ["giay", 26, 9, 1.9], ["hom", 130, 11, 5.6], ["bay", 26, 8, 3.4], ["giay", 26, 14, 4.4], ["hom", 130, 13, 2.6], ["bay", 26, 12, .9], ["giay", 26, 16, 3.1], ["giay", 26, 15, 5.1], ["hom", 130, 15.5, 1.2], ["bay", 26, 14, 5.9], ["chan", 180, 0, 0]];
     const manh = {
-      ten: "Mười hai mảnh sổ", hp: BAY.reduce((s, b) => s + b[1], 0), ben: 1e6, than: 0, R: 8, co: 1, tay: true, hang: true, nghe: true, dem: BAY.length, than0: { x: 0, y: 0, z: 0 },
+      ten: "Mười hai mảnh sổ", hp: BAY.reduce((s, b) => s + b[1], 0), ben: 1e6, than: 0, R: 8, co: 1, tay: true, hang: true, vai: "chuot", nghe: true, dem: BAY.length, than0: { x: 0, y: 0, z: 0 },
       khoi(A) { const k = A.b.max / this.hp; A.b.y = 0; A.b.z = 22; A.manh = BAY.map(([kieu, hp, R, a], i) => ({ i, kieu, hp: hp * k, max: hp * k, x: 0, y: 0, z: 0, tx: Math.sin(a) * R, ty: -Math.cos(a) * R, vx: 0, vy: 0, a: i * 1.7, r: kieu === "hom" ? .95 : .6, rung: 0, het: false })); A.fo = { x: 0, y: 0, z: 1, s: null }; },
       parts(A) { const P = []; for (const s of A.manh) if (!s.het && (s.kieu !== "chan" || ho(A))) P.push({ x: s.x, y: s.y, z: s.z + .5, r: s.kieu === "chan" ? 1.5 : s.r, m: s.kieu === "chan" ? 1.3 : 1, k: s.kieu, i: s.i }); return P; },
       focus: A => A.fo,
       moi(A, dt) {
         const m = A.m, b = A.b, F = A.fo; let g = null, gd = 1e9, con = 0;
         for (const s of A.manh) {
-          s.rung = Math.max(0, s.rung - dt); if (s.het) continue; con++; if (s.kieu === "chan") { s.x = b.x; s.y = b.y; s.z = b.z; if (!ho(A)) continue; }
+          s.rung = Math.max(0, s.rung - dt); if (s.het && A.tap && (s.cho = (s.cho || 0) + dt) > 3) { s.het = false; s.cho = 0; s.hp = s.max; } /* Phòng tập: mảnh nhặt rồi một lát lại rơi xuống */ if (s.het) continue; con++; if (s.kieu === "chan") { s.x = b.x; s.y = b.y; s.z = b.z; if (!ho(A)) continue; }
           else if (A.mode !== "vao") { const q = Math.exp(-dt * 1.6); s.vx *= q; s.vy *= q; s.x += s.vx * dt; s.y += s.vy * dt; s.a += (s.kieu === "hom" ? 0 : .3) * dt; if (s.kieu === "bay") { const r = hyp(s.x, s.y) || 1; s.x += -s.y / r * 2.2 * dt; s.y += s.x / r * 2.2 * dt; s.z = 1.5 + .7 * Math.sin(A.t * 1.3 + s.i); } else { s.x += .25 * Math.sin(A.t * .5 + s.i * 2) * dt; s.y += .25 * Math.cos(A.t * .43 + s.i) * dt; s.z = 0; } giu(s, RA - 1.6); }
           const d = hyp(s.x - m.x, s.y - m.y) - (F.s === s ? 3 : 0) - (s.kieu === "chan" ? 4 : 0); if (d < gd) { gd = d; g = s; }
         }
@@ -37,8 +37,8 @@
       don: {
         nghi(A, dt, c) { const b = A.b, m = A.m, k = 1 - Math.exp(-dt * 1.7); b.x += (m.x * .8 - b.x) * k; b.y += (m.y * .8 + 1.5 - b.y) * k; b.z += (10.5 - b.z) * (1 - Math.exp(-dt * 5)); b.a = turn(b.a, 0, dt); },
         dap(A, dt, c) {      // giáng một phát; hụt thì tay mắc lại trong bùn, đó là lúc gặm được mảnh nó đang nắm
-          const b = A.b, m = A.m, T = (b.n ? .85 : 1.1) * c.N; b.k = c.u / T; if (!b.mk) { b.mk = dam(A, m.x, m.y, 2.9, T, 16, "dam", b.n + 1 >= b.pha ? 8 : 0); ke(A, "ngam"); } const w = clamp(c.u / T); if (w < .7) { const k = 1 - Math.exp(-dt * 7), g = giu({ x: m.x + m.vx * .12, y: m.y + m.vy * .12 }, RA - 2); b.mk.x += (g.x - b.mk.x) * k; b.mk.y += (g.y - b.mk.y) * k; }
-          const k2 = 1 - Math.exp(-dt * 12); b.x += (b.mk.x - b.x) * k2; b.y += (b.mk.y - b.y) * k2; b.z = w < .82 ? b.z + (12 - b.z) * k2 : 12 * (1 - (w - .82) / .18) ** 1.5; if (w >= 1) { b.x = b.mk.x; b.y = b.mk.y; b.z = 0; b.mk = null; ke(A, "tayxuong2"); this.xo(A, b.x, b.y, 5, 9); if (++b.n < b.pha) { b.t = 0; } else met(A, b.pha === 1 ? 2.6 : 2.3); }
+          const b = A.b, m = A.m, T = (b.n ? .85 : 1.1) * c.N; b.k = c.u / T; if (!b.mk) { b.mk = dam(A, m.x, m.y, 2.9, T, 16, "dam", b.n + 1 >= b.pha ? 8 : 0, 4.2); ke(A, "ngam"); } const w = clamp(c.u / T); if (w < .7) { const k = 1 - Math.exp(-dt * 7), g = giu({ x: m.x + m.vx * .12, y: m.y + m.vy * .12 }, RA - 2); b.mk.x += (g.x - b.mk.x) * k; b.mk.y += (g.y - b.mk.y) * k; }
+          const k2 = 1 - Math.exp(-dt * 12); b.x += (b.mk.x - b.x) * k2; b.y += (b.mk.y - b.y) * k2; b.z = w < .82 ? b.z + (12 - b.z) * k2 : 12 * (1 - (w - .82) / .18) ** 1.5; if (w >= 1) { b.x = b.mk.x; b.y = b.mk.y; b.z = 0; b.mk = null; ke(A, "tayxuong2"); this.xo(A, b.x, b.y, 5, 9); if (++b.n < b.pha) { b.t = 0; } else { met(A, b.pha === 1 ? 2.6 : 2.3); ke(A, "taymac"); } }
         },
         xo(A, x, y, R, v) { for (const s of A.manh) if (!s.het && s.kieu !== "chan" && s.kieu !== "hom") { const d = hyp(s.x - x, s.y - y) || .1; if (d < R) { s.vx += (s.x - x) / d * v * (1 - d / R); s.vy += (s.y - y) / d * v * (1 - d / R); } } },
         vet(A, dt, c) {      // đặt tay xuống một bên hồ rồi quét ngang qua chỗ chuột đứng
@@ -48,14 +48,14 @@
         },
         denroi(A, dt, c) { const b = A.b, n = 5 + 3 * b.pha; b.k = clamp(c.u / .5); b.z += (13 - b.z) * 4 * dt; if (c.u < .35) b.rung = 1; if (c.u > .45 + b.n * .15 && b.n < n) { const [x, y] = b.n % 3 ? tam(A, 7) : [A.m.x + A.m.vx * .4, A.m.y + A.m.vy * .4]; dam(A, x, y, 1.75, 1.15 * c.N, 12, "denroi", 0, 3); b.n++; } if (c.u > .45 + n * .15 + .9) nghi(A, .7); },
         chup(A, dt, c) {      // chụp liền ba bốn phát nhỏ, phát cuối mắc tay
-          const b = A.b, m = A.m, n = 2 + b.pha, T = (b.n ? .52 : .9) * c.N; b.k = c.u / T; if (!b.mk) { const g = giu({ x: m.x + m.vx * .22, y: m.y + m.vy * .22 }, RA - 2); b.mk = dam(A, g.x, g.y, 2.1, T, 13, "dam"); ke(A, "ngam"); } const w = clamp(c.u / T), k2 = 1 - Math.exp(-dt * 14); b.x += (b.mk.x - b.x) * k2; b.y += (b.mk.y - b.y) * k2; b.z = w < .6 ? b.z + (4.6 - b.z) * k2 : 4.6 * (1 - (w - .6) / .4); if (w >= 1) { b.z = 0; b.mk = null; ke(A, "tayxuong2"); this.xo(A, b.x, b.y, 3.6, 6); if (++b.n < n) b.t = 0; else met(A, 2.1); }
+          const b = A.b, m = A.m, n = 2 + b.pha, T = (b.n ? .52 : .9) * c.N; b.k = c.u / T; if (!b.mk) { const g = giu({ x: m.x + m.vx * .22, y: m.y + m.vy * .22 }, RA - 2); b.mk = dam(A, g.x, g.y, 2.1, T, 13, "dam", 0, 4.2); ke(A, "ngam"); } const w = clamp(c.u / T), k2 = 1 - Math.exp(-dt * 14); b.x += (b.mk.x - b.x) * k2; b.y += (b.mk.y - b.y) * k2; b.z = w < .6 ? b.z + (4.6 - b.z) * k2 : 4.6 * (1 - (w - .6) / .4); if (w >= 1) { b.z = 0; b.mk = null; ke(A, "tayxuong2"); this.xo(A, b.x, b.y, 3.6, 6); if (++b.n < n) b.t = 0; else { met(A, 2.1); ke(A, "taymac"); } }
         },
       }
     };
 
     /* ================================================================ Chặng 2: Quan Mèo */
     const quan = {
-      ten: "Quan Mèo", hp: 4300, dau: { de: 1, thuong: 1.1 }, than: 2.3, day: 2.6, R: 9, co: 2, hang: true, nghe: true, than0: { x: 0, y: 8, z: 14 },
+      ten: "Quan Mèo", hp: 4300, dau: { de: 1, thuong: 1.1 }, than: 2.3, day: 2.6, R: 9, co: 2, hang: true, vai: "chuot", nghe: true, than0: { x: 0, y: 8, z: 14 },
       parts(A) { const b = A.b, [x, y] = dir(b.a), an = b.st === "an" && b.fired, P = [{ x: b.x, y: b.y, z: b.z + 1.9, r: 2.1, m: b.st === "choang" ? 1.6 : ho(A) ? 1.35 : 1, k: "than" }]; if (an || b.st === "choang" || b.st === "loang") P.push({ x: b.x + x * 1.9, y: b.y + y * 1.9, z: b.z + 1.3, r: .95, m: 1.7, k: "bung" }); return P; },
       trung(A, dmg, o) { const b = A.b; if (b.st === "an" && b.fired && o.loai === "chuong") { b.the += 55; A.dem.nghen = (A.dem.nghen || 0) + 1; A.score += 800; ke(A, "dayruot"); A.set("loang", 2.8); return dmg * 1.9; } return dmg; },
       vao(A) { const b = A.b, w = clamp((A.mt - .5) / 1.3); b.y = lerp(25, 7, w); b.z = 0; b.a = 0; b.wf = A.mt * 2; if (A.mt > .5 + .43 * (b.n + 1) && b.n < 3) { b.n++; ke(A, "buocgo"); } if (A.mt > 2.0 && !b.fired) { b.fired = true; ke(A, "meogo"); } },
@@ -90,7 +90,7 @@
 
     /* ================================================================ Chặng 3: Sổ Trời */
     const so = {
-      ten: "Sổ Trời", hp: 4400, dau: { de: 1, thuong: 1.1 }, than: .2, R: 7.4, co: 1, bay: 2.3, hang: true, nghe: true, than0: { x: 0, y: 6, z: 12 },
+      ten: "Sổ Trời", hp: 4400, dau: { de: 1, thuong: 1.1 }, than: .2, R: 7.4, co: 1, bay: 2.3, hang: true, vai: "chuot", nghe: true, than0: { x: 0, y: 6, z: 12 },
       parts(A) { const b = A.b; return [{ x: b.x, y: b.y, z: b.z + .2, r: 1.55, m: b.st === "choang" ? 1.6 : ho(A) ? 1.45 : 1, k: "than" }]; },
       vao(A) { const b = A.b, w = clamp((A.mt - .4) / 1.7), e = 1 - (1 - w) ** 2; b.x = 6 * Math.sin(e * 5) * (1 - e); b.y = lerp(12, 7, e); b.z = lerp(-3, 2.6, e); b.a = (1 - e) * 9; if (A.mt > 2.0 && !b.fired) { b.fired = true; ke(A, "mosach"); } },
       chon: (A, D, p) => [["trang", 3], ["an", 3], ["muc", 2.8], ["gap", D < 9 ? 3 : 1], ["doi", p > 1 ? 3.6 : .9], ["loctrang", p === 3 && !A.h.some(h => h.k === "loc") ? 3 : 0]],
@@ -100,7 +100,7 @@
           const b = A.b, T = .75 * c.N, n = 2 + b.pha; b.k = clamp(c.u / T); b.ha = b.a = turn(b.a, c.to, 5 * dt); b.z += (1.7 - b.z) * 4 * dt; if (c.u > T + b.n * .5 * c.N && b.n < n) { const q = 5 + (b.n % 2) + (b.pha > 2 ? 2 : 0); for (let i = 0; i < q; i++) ban(A, "trang", b.x, b.y, 1.05, b.a + (i - (q - 1) / 2) * .24, 14, { r: .5, L: 2.4, dmg: 10 }); b.n++; ke(A, "trang"); } if (c.u > T + n * .5 * c.N + .3) nghi(A, .8);
         },
         an(A, dt, c) {      // gập lại thành con dấu, đóng xuống mặt hồ
-          const b = A.b, m = A.m, T = (b.n ? .78 : 1.1) * c.N; b.k = c.u / T; if (!b.mk) { b.mk = dam(A, m.x, m.y, 3.3, T, 18, "dam", b.n + 1 >= b.pha ? 11 : 0); ke(A, "ngam"); } const w = clamp(c.u / T), k2 = 1 - Math.exp(-dt * 10); if (w < .72) { const k = 1 - Math.exp(-dt * 7), g = giu({ x: m.x, y: m.y }, RA - 2); b.mk.x += (g.x - b.mk.x) * k; b.mk.y += (g.y - b.mk.y) * k; } b.x += (b.mk.x - b.x) * k2; b.y += (b.mk.y - b.y) * k2; b.z = w < .8 ? b.z + (7.5 - b.z) * k2 : lerp(7.5, .7, ((w - .8) / .2) ** 1.6);
+          const b = A.b, m = A.m, T = (b.n ? .78 : 1.1) * c.N; b.k = c.u / T; if (!b.mk) { b.mk = dam(A, m.x, m.y, 3.3, T, 18, "dam", b.n + 1 >= b.pha ? 11 : 0, 4.2); ke(A, "ngam"); } const w = clamp(c.u / T), k2 = 1 - Math.exp(-dt * 10); if (w < .72) { const k = 1 - Math.exp(-dt * 7), g = giu({ x: m.x, y: m.y }, RA - 2); b.mk.x += (g.x - b.mk.x) * k; b.mk.y += (g.y - b.mk.y) * k; } b.x += (b.mk.x - b.x) * k2; b.y += (b.mk.y - b.y) * k2; b.z = w < .8 ? b.z + (7.5 - b.z) * k2 : lerp(7.5, .7, ((w - .8) / .2) ** 1.6);
           if (w >= 1) { b.x = b.mk.x; b.y = b.mk.y; b.z = .7; b.mk = null; ke(A, "dongan"); if (++b.n < b.pha) b.t = 0; else met(A, 1.8); }
         },
         muc(A, dt, c) {      // viết những nét mực dài cắt ngang mặt hồ, nét nào cũng đi qua chỗ chuột

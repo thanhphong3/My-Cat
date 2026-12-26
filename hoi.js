@@ -193,7 +193,7 @@
     if (st === "gam" || st === "choang" || st === "met" || st === "loang") {      // những lúc hở: rơi xuống nước, trôi theo đà bị đánh
       const nen = D_.tay ? A.mode === "kiet" ? 24 : st === "gam" ? 10.5 : 0 : D_.bay ? st === "gam" ? 3.2 : A.mode === "kiet" || A.mode === "tuyet" ? 1.9 : 1.0 : 0; if (st !== "choang") b.ha = b.a = turn(b.a, c.to, (st === "gam" ? 5 : 1.4) * dt); if (D_.bay || nen) b.z += (nen - b.z) * 4 * dt; else if (b.z > 0 || b.vz > 0) { b.vz -= 26 * dt; b.z += b.vz * dt; if (b.z <= 0) { if (b.vz < -5) ke(A, "roi"); b.z = b.vz = 0; } } else b.z += (0 - b.z) * Math.min(1, 8 * dt);
       const q = Math.exp(-dt * 5); b.vx *= q; b.vy *= q; b.x += b.vx * dt; b.y += b.vy * dt; if (b.t > b.T && b.z < nen + .3) nghi(A, st === "met" ? .55 : .3);
-    } else { b.vz = 0; if (D_.nghe && st === "nghi" && !b.ke && b.t > b.T - .95) { b.ke = A.pick(D_.chon(A, D, b.pha)); b.T = Math.max(b.T, b.t + .7); ke(A, "nghe", { don: b.ke }); } /* chuột nghe được đòn sắp tới trước cả khi nó ra tay */ if (st === "nghi" && b.t > b.T) A.set(b.ke || A.pick(D_.chon(A, D, b.pha))); else D_.don[st](A, dt, c); }
+    } else { b.vz = 0; if (D_.nghe && st === "nghi" && !b.ke && !(A.tap && A.tap.don === "yen") && b.t > b.T - .95) { b.ke = A.pick(D_.chon(A, D, b.pha)); b.T = Math.max(b.T, b.t + .7); ke(A, "nghe", { don: b.ke }); } /* chuột nghe được đòn sắp tới trước cả khi nó ra tay */ if (st === "nghi" && b.t > b.T) A.set(b.ke || A.pick(D_.chon(A, D, b.pha))); else D_.don[st](A, dt, c); }
     b.wf += dt * 1.5; giu(b, D_.bay ? RA + 1 : RA - 2);
   }
 
