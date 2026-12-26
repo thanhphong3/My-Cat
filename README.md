@@ -68,6 +68,8 @@ If you fall, you can continue with 60 health for half the score. On Hard you can
 
 Miss a beat in the finale and only that beat repeats. Afterwards Abyss Shell sinks into the lake, and every other boss calms down and makes peace with the cat.
 
+Your rank for a fight comes from three grades: **evasion** (how often you were hit), **speed** (how fast you wore the boss down, judged against that boss) and **style** (your average style rank). An S needs top marks in at least two of them and a near-top third. The win screen shows all three and what the next grade would take. Continuing after a fall caps the rank at C. Early Journey chapters are graded more gently, because the cat does not know every move yet.
+
 - **Parry**: claw just as a claw slam, sweep or dragon charge lands. You take no damage and the boss staggers sooner.
 - **Dodging**: two quick dodges are free. From the third in a row the cat runs out of breath: that dodge barely protects you and the next one takes longer. A perfect dodge, or a short pause, gets your breath back.
 - **Staggers**: a boss gets tougher to stagger each time you do it, so mashing cannot lock it down.
@@ -81,6 +83,8 @@ Miss a beat in the finale and only that beat repeats. Afterwards Abyss Shell sin
   - 3 bars, **Star Seed Descent**: the cat leaps to the moon, calls down golden lotuses and dives as a comet. It hits harder than three Lotus Cannons.
 - **Healing lotus**: blooms when the boss changes phase and after every other stagger. Walk onto it.
 - **Phase 3**: a storm breaks. The crab spins low beams you must jump and calls down meteors. The dragon sends fire tornadoes and falling lanterns.
+
+The Lantern Dragon also has a **tail whip**, a low sweep you can jump or parry (it swings twice from phase 2), and from phase 2 it **dives and rises**: it slips under the lake and bursts up beneath you. Keep moving when the water circles.
 
 ## Moonshade
 
@@ -126,10 +130,11 @@ Winning, or clearing floors in Endless Night, earns star shards. Spend them on:
 - **Upgrades**: health, claws, palm, ultimate charge, dodge and healing.
 - **Talismans**: eight charms that change how you fight, each with a drawback. The Lotus Beads throw three lotuses at once but take away the charged palm, for example. Equip up to two. They work in free roam and are off in Tonight.
 - **Coats**: five more looks for the cat, each with its own claw colour. They change nothing in the fight. Three also need a floor reached in Endless Night.
+- **Accessories**: four things for the head (leaf hat, lotus crown, moon pin, dragon horns) and four for the neck (checkered scarf, golden bell, pearl necklace, night cape). Wear one of each. They are only for looks. Hover or tap to try one on. Coats and accessories share the **Wardrobe** button in the menu.
 
 **Achievements**: 34 goals, such as winning untouched or landing a 50-hit combo. Each one pays star shards once.
 
-**Music**: six opponents have their own theme in Vietnamese folk colours (zither, monochord, bamboo flute, fiddle, drums and gongs). Each has three layers that join in as the boss gets angrier. The themes and five of the roars are calculated on your device when the fight starts, so they add nothing to the download.
+**Music**: all eight opponents have their own theme in Vietnamese folk colours (zither, monochord, bamboo flute, fiddle, drums and gongs). The Lantern Dragon gets a lion-dance drum line, Abyss Shell a limping march in seven. Each has three layers that join in as the boss gets angrier. The themes and five of the roars are calculated on your device when the fight starts, so they add nothing to the download.
 
 **Settings** (the sliders button) has graphics quality, music, sound effects, screen shake and an optional star seed intro. Graphics are on Auto and drop by themselves on slower devices.
 
@@ -144,6 +149,7 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 - `hanhtrinh.js`: Journey chapters, story and unlocks, and the Boss Rush line-ups, no DOM
 - `bua.js`: the talisman list; their effects are in `tudo.js`, no DOM
 - `phuc.js`: Endless Night rules: blessings, curses, floor difficulty, daily seed, coats, no DOM
+- `phukien.js`: the accessories: list and wearing rules (no DOM), and the 3D pieces, built from code
 - `anh.js`: Moonshade's rules, no DOM
 - `hoi.js`: rules of the five lake spirits, no DOM
 - `kich.js`: auto-run script: exchanges, beats, timing and damage, no DOM
@@ -161,7 +167,7 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 - `nhac.js`: boss themes and roars, synthesised in a worker, no DOM
 - `chu.js`: English and Vietnamese text
 - `data/`: film frames, models and sound
-- `thu_*.js`: rule tests, for example `node thu_tudo.js 8`, `node thu_tudo.js 8 rong` for one boss, `node thu_tuchay.js 12 coc` for one auto-run boss, `node thu_dem.js` for Endless Night, `node thu_chieu.js` for the Practice Room, `node thu_hanh.js` for Journey, talismans and the long Boss Rush, or `node thu_nhac.js` for the music
+- `thu_*.js`: rule tests, for example `node thu_tudo.js 8`, `node thu_tudo.js 8 rong` for one boss, `node thu_tuchay.js 12 coc` for one auto-run boss, `node thu_dem.js` for Endless Night, `node thu_chieu.js` for the Practice Room, `node thu_hanh.js` for Journey, talismans and the long Boss Rush, `node thu_phukien.js` for the accessories, or `node thu_nhac.js` for the music
 
 ---
 
@@ -200,7 +206,10 @@ Trận nào cũng khép lại bằng một hồi kết dàn dựng. Mỗi đối
 - **Phong độ**: đổi đòn liên tục để lên hạng từ D tới SSS, hạng càng cao điểm càng nhân nhiều.
 - **Tuyệt chiêu**: vòng nộ quanh chân dung có ba vạch. Bấm U (tay cầm: RT) là dùng hết số vạch đã đầy, phần lẻ được giữ lại: 1 vạch Liên Hoa Pháo, 2 vạch Vạn Liên Tinh Trảm, 3 vạch Hạt Sao Giáng Thế. Để dành càng nhiều, chiêu càng mạnh.
 - **Sen hồi máu**: nở khi boss đổi giai đoạn và sau mỗi hai lần boss choáng, chạy tới để nhặt.
-- **Nhạc**: sáu đối thủ có bài nhạc riêng, mỗi bài ba lớp, boss càng giận nhạc càng dồn.
-- **Mảnh sao**: nhận sau mỗi trận, dùng để nâng cấp và mua bộ lông ở menu.
+- **Hạng**: chấm ba mặt là né đòn, tốc độ và phong độ. Muốn lên S phải xuất sắc ít nhất hai mặt, mặt còn lại cũng gần nhất. Màn thắng cho biết từng mặt còn thiếu gì. Đã chơi tiếp thì hạng dừng ở C.
+- **Đăng Long**: có thêm cú quật đuôi (nhảy qua hoặc phản đòn) và từ giai đoạn 2 biết lặn xuống hồ rồi trồi lên ngay dưới chân.
+- **Nhạc**: cả tám đối thủ có bài nhạc riêng, mỗi bài ba lớp, boss càng giận nhạc càng dồn.
+- **Mảnh sao**: nhận sau mỗi trận, dùng để nâng cấp, mua bùa, bộ lông và phụ kiện ở menu.
+- **Phụ kiện**: bốn món đội đầu (nón lá, vòng sen, trâm trăng, sừng rồng) và bốn món đeo cổ (khăn rằn, chuông vàng, chuỗi ngọc, áo choàng đêm), mỗi chỗ đeo một món, chỉ để đẹp. Mở nút **Tủ đồ** ở menu, rê hoặc chạm vào để đeo thử.
 - **Bùa**: tám lá đổi cách đánh, lá nào cũng có cái được và cái mất, đeo tối đa hai lá. Mua ở thẻ Bùa trong bảng Nâng cấp.
 - **Thành tích**: 34 mục, mỗi mục thưởng mảnh sao một lần.

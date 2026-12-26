@@ -1,0 +1,11 @@
+/* Kiểm phụ kiện: danh sách hợp lệ, luật đeo đồ, đủ bản dịch, đủ hình trên thẻ, và tổng giá đủ để mảnh sao còn chỗ tiêu */
+const fs = require("fs"), P = require("./phukien.js"), CH = require("./chu.js"), HP = require("./phuc.js"); let hong = 0; const ok = (d, t) => { if (!d) { hong++; console.log("  HONG: " + t); } };
+const id = P.DS.map(x => x.id), game = fs.readFileSync(__dirname + "/game.js", "utf8"), chu = fs.readFileSync(__dirname + "/chu.js", "utf8"), html = fs.readFileSync(__dirname + "/index.html", "utf8"), hinh = game.slice(game.indexOf("const HINHPK"), game.indexOf("const pkCo"));
+ok(new Set(id).size === id.length, "trung id"); for (const c of ["dau", "co"]) ok(P.DS.filter(x => x.cho === c).length >= 3, "it mon cho " + c);
+for (const x of P.DS) { ok(["dau", "co"].includes(x.cho) && x.gia > 0 && x.mau.length === 2, "sai du lieu " + x.id); ok(new RegExp("\\b" + x.id + ": \\(m, n\\)").test(hinh), "thieu hinh the " + x.id); for (const s of [x.ten, x.ta]) ok(chu.includes(JSON.stringify(s) + ":"), "thieu ban dich: " + s); }
+for (const s of ["Tủ đồ", "Đội đầu", "Đeo cổ", "Đeo", "Đang đeo, bấm để tháo", "Mặc được ngay trong Tủ đồ."]) ok(chu.includes(JSON.stringify(s) + ":"), "thieu ban dich: " + s);
+ok(html.indexOf("phukien.js") > 0 && html.indexOf("phukien.js") < html.indexOf("canh3d.js"), "phukien.js phai nap truoc canh3d.js");
+const eq = (a, b, t) => ok(JSON.stringify(a) === JSON.stringify(b), t + " " + JSON.stringify(a)); const khong = { dau: "", co: "" };
+eq(P.chuan({}, id), khong, "khong deo gi"); eq(P.chuan(null, []), khong, "du lieu rong"); eq(P.chuan({ dau: "non", co: "khan" }, id), { dau: "non", co: "khan" }, "deo hai mon"); eq(P.chuan({ dau: "non", co: "khan" }, ["khan"]), { dau: "", co: "khan" }, "chua mua ma van deo"); eq(P.chuan({ dau: "khan", co: "non" }, id), khong, "deo sai cho"); eq(P.chuan({ dau: "la_hoac", co: 5 }, id), khong, "id la");
+const tong = P.DS.reduce((s, x) => s + x.gia, 0), long = HP.LONG.reduce((s, x) => s + (x.gia || 0), 0); ok(tong >= 5000 && tong <= 12000, "tong gia " + tong); console.log(P.DS.length + " mon, tong " + tong + " manh sao, bo long " + long);
+console.log(hong ? "CO LOI: " + hong : "DAT HET"); process.exitCode = hong ? 1 : 0;

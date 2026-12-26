@@ -20,14 +20,17 @@
      T: cả cảnh dài bao lâu; h0: lúc trúng nhát đầu; n, buoc: số nhát và khoảng cách; no: lúc nổ; dmg, cuoi: phần máu mỗi nhát và phát cuối; cho: boss choáng sau đó.
      Cấp cao lời hơn cộng dồn cấp thấp (8%, 17%, 29% máu) để bõ công để dành. Cấp 3: nhay, bo là lúc bật lên trời và lúc lao xuống */
   const NAC = 100, TUYET = [null, { T: 2.9, h0: .95, n: 10, buoc: .09, no: 2.0, dmg: .0045, cuoi: .035, cho: 1 }, { T: 3.6, h0: 1.05, n: 9, buoc: .125, no: 2.8, dmg: .01, cuoi: .08, cho: 1.5 }, { T: 6.7, h0: 2.75, n: 12, buoc: .09, no: 4.55, dmg: .01, cuoi: .17, cho: 2.4, nhay: 1.05, bo: 4 }];
+  /* Xếp hạng theo ba mặt, mỗi mặt được 0 tới 3 điểm (C B A S). CHUAN: [đánh mất bao nhiêu máu boss mỗi giây thì gọi là nhanh vừa, phong độ trung bình bao nhiêu thì gọi là đẹp], đo từng con một vì mỗi con hở sườn một kiểu */
+  const CHUAN = { anh: [110, 2.3], buom: [130, 2.6], coc: [118, 2.6], cua: [160, 3.2], ly: [97, 2], roi: [105, 2], rong: [96, 2.7], rua: [135, 2.2] }, NHIPHANG = { de: .9, thuong: 1, kho: 1.12 };
+  const BAC_NE = [1, 3, 6], BAC_NHANH = [1.18, .92, .68], BAC_DEP = [1, .62, .36], TONG = [8, 5, 3], CHUH = "SABC";
   class Arena {
     constructor(quai, level, qteLevel, emit = () => {}, rnd = Math.random, auto = false, nc = {}, dem = null, o = {}) { /* o.tap: Phòng tập { don, pha, toc }, mèo không gục, boss không kiệt sức; o.khoa: chiêu chưa mở trong Hành trình; o.cap: cấp tuyệt chiêu cao nhất; o.giap: chặn đòn đầu tiên; o.so: { mau, dmg } hệ số của boss; o.ko: hạ gục là xong, không có hồi kết; o.bua: bùa đang đeo (bua.js) */
       this.o = o; this.tap = o.tap || null; this.bua = new Set(auto ? [] : o.bua || []); this.khoa = new Set(o.khoa || []); this.capToi = o.cap || 3; this.dvt = dem; this.ph = dem ? dem.phuc : {}; this.D = HOI.DS[quai] || null; /* luật riêng của năm con trong hoi.js */ this.kiet = dem && !dem.trum || this.tap || o.ko ? 0 : KIET; this.nc = { mau: 0, vuot: 0, chuong: 0, no: 0, ne: 0, loc: 0, ...nc }; this.emit = emit; this.rnd = rnd; this.start(quai, level, qteLevel); this.tu = auto ? new Kich(this) : null; }
     start(quai, level, qteLevel) {
       this.quai = quai; this.levelId = level; this.L = MUC[level]; if (this.dvt) { const L = this.L, s = this.dvt.so; this.L = { ...L, dmg: L.dmg * s.dmg, nhip: L.nhip * s.nhip, mau: L.mau * s.mau, nghi: L.nghi * s.nghi }; } if (this.o.so) this.L = { ...this.L, dmg: this.L.dmg * (this.o.so.dmg || 1), mau: this.L.mau * (this.o.so.mau || 1) }; this.dau = (QUAI[quai].dau || {})[level] || 1; if (QUAI[quai].voi) this.L = { ...this.L, nghi: this.L.nghi * QUAI[quai].voi }; this.QL = qteLevel; this.t = 0; this.mode = "vao"; this.mt = 0; this.score = 0; this.chuoi = 0; this.chuoiT = 0; this.best = 0; this.stop = 0; this.slow = 0; this.h = []; this.p = []; this.hoa = []; this.buf = null; this.tc = null; this.tdo = false; this.tat = false; this.he = 1; this.pd = 0; this.pdT = 0; this.gan = []; this.hen = []; this.trungN = 0; this.saoT = 3;
-      this.dem = { bidanh: 0, nechuan: 0, don: 0, phan: 0, choang: 0, hoisinh: 0, phandon: 0, tuyet: 0, tuyet3: 0, luot: 0, bo: 0, pd: 0 }; this.id = 0; const mau = 100 + 12 * this.nc.mau - (this.bua.has("chi") ? 20 : 0);
+      this.dem = { bidanh: 0, nechuan: 0, don: 0, phan: 0, choang: 0, hoisinh: 0, phandon: 0, tuyet: 0, tuyet3: 0, luot: 0, bo: 0, pd: 0, tg: 0, td: 0, pdS: 0, chuan: 0 }; /* để xếp hạng (xem hangBa). tg: giây đánh nhau theo đồng hồ của boss; chuan: đáng ra mất chừng ấy giây; pdS / td: phong độ trung bình so với mức chuẩn của boss đó */ this.id = 0; const mau = 100 + 12 * this.nc.mau - (this.bua.has("chi") ? 20 : 0);
       this.m = { x: 0, y: -12, z: 0, vx: 0, vy: 0, vz: 0, a: Math.PI, st: "di", t: 0, d: 0, combo: -1, comboT: 0, nhay: 0, iv: 0, hp: mau, max: mau, no: 0, phanNe: 0, sach: false, sen: 30, giu: 0, nap: false, cdBan: 0, cdNe: 0, spd: 0, tgt: null, daCao: false, khong: 0, neT: 9, neL: 0, cdLuot: 0, traT: 0, giap: !!this.ph.giap, giapT: 0, giapH: !!this.o.giap, tramL: 0 }; if (this.dvt && this.dvt.tang > 1) this.mt = 1.1;
-      const hp = Math.round(QUAI[quai].hp * this.L.mau); this.mauGoc = QUAI[quai].hp;
+      const hp = Math.round(QUAI[quai].hp * this.L.mau); this.mauGoc = QUAI[quai].hp; const ch = CHUAN[quai], nhe = 1 - .06 * this.khoa.size - .07 * (3 - this.capToi); this.cPd = ch[1] * nhe; this.dem.chuan = hp * (1 - this.kiet) / (ch[0] * nhe * (NHIPHANG[level] || 1)); /* nhe: Hành trình còn thiếu chiêu thì chấm nhẹ tay hơn */
       this.b = { x: 0, y: quai === "cua" ? 5 : 11, z: quai === "cua" ? -7 : 9, a: 0, st: "vao", t: 0, T: 0, hp, max: hp, the: 0, soCh: 0, pha: 1, cd: 0, last: "", s: 1, ha: 0, hz: 0, open: 0, n: 0, tx: 0, ty: 0, vong: 1, th: Math.PI / 2, wf: 0, chay: 0, chayT: 0, bang: 0 };
       this.seg = Array.from({ length: NSEG + 1 }, (_, i) => ({ x: 0, y: 11 + (i + 1) * SEGD, z: 9 })); this.bong = []; if (quai === "anh") ANH.dau(this); if (this.D) HOI.dau(this);
     }
@@ -50,10 +53,10 @@
       }
       if (this.quai === "anh") return b.an ? [] : [{ x: b.x, y: b.y, z: b.z + ANH.THAN, r: 1.0, m: b.st === "choang" ? 1.6 : b.st === "met" || b.st === "loang" ? 1.35 : 1, k: "meo" }];
       const lo = b.st === "choang" ? 1.6 : b.st === "met" ? 1.4 : 1.2;
-      return [{ x: b.x, y: b.y, z: b.z, r: 1.35, m: lo, k: "dau" }, ...this.seg.slice(0, NSEG).map((s, i) => ({ x: s.x, y: s.y, z: s.z, r: .85, m: .8, k: "than", i }))];
+      const P = [{ x: b.x, y: b.y, z: b.z, r: 1.35, m: lo, k: "dau" }, ...this.seg.slice(0, NSEG).map((s, i) => ({ x: s.x, y: s.y, z: s.z, r: .85, m: .8, k: "than", i }))]; return b.st === "troi" ? P.filter(q => q.z > -.5) : P;      // khúc nào đang lặn thì không đánh tới
     }
     near(max) { let best = null, bd = max; const m = this.m; for (const q of this.parts()) { const d = hyp(q.x - m.x, q.y - m.y, q.z - m.z - .6) - q.r - (q.m > 1.1 ? .8 : 0); if (d < bd) { bd = d; best = q; } } return best && { ...best, d: hyp(best.x - m.x, best.y - m.y, best.z - m.z - .6) - best.r }; }
-    get focus() { const b = this.b; if (this.D) return this.D.focus(this); return this.quai === "cua" ? { x: b.x, y: b.y, z: Math.max(0, b.z) + 2.6 } : { x: b.x, y: b.y, z: b.z + (this.quai === "anh" ? ANH.THAN : 0) }; }
+    get focus() { const b = this.b; if (this.D) return this.D.focus(this); return this.quai === "cua" ? { x: b.x, y: b.y, z: Math.max(0, b.z) + 2.6 } : { x: b.x, y: b.y, z: Math.max(.3, b.z + (this.quai === "anh" ? ANH.THAN : 0)) }; }
 
     /* ---- phúc sen (chỉ có trong Đêm Vô Tận) */
     phuc(id) { const n = this.ph[id]; return n ? this.dvt.so_(id, n) : 0; }
@@ -120,7 +123,7 @@
     get dangPhan() { const m = this.m; return m.st === "cao" && m.sach && m.t < this.tphan && !this.khoa.has("phandon"); }
     phanDon(x, y, src) {
       const m = this.m, b = this.b; m.sach = false; m.iv = .7; this.slow = .75; this.stop = .11; this.dem.phandon++; this.score += 800; m.sen = Math.min(100, m.sen + 18); this.themNo(16); this.emit("phandon", { x: lerp(m.x, x, .3), y: lerp(m.y, y, .3), z: m.z + 1.1, src });
-      if (src === "lao") b.len = 0; const f = this.focus; if (this.quai === "anh") ANH.biPhan(this); else if (this.D) HOI.biPhan(this); this.hurtBoss(38 * (this.bua.has("guong") ? 2 : 1) * (1 + .06 * this.nc.vuot) * (1 + this.phuc("guong") / 100), 42, f.x, f.y, f.z, { nang: true, k: "phandon", sen: 0 });
+      if (src === "lao") b.len = 0; if (this.quai === "rong" && src === "quet") { b.mk = null; this.set("met", 1.7); } const f = this.focus; if (this.quai === "anh") ANH.biPhan(this); else if (this.D) HOI.biPhan(this); this.hurtBoss(38 * (this.bua.has("guong") ? 2 : 1) * (1 + .06 * this.nc.vuot) * (1 + this.phuc("guong") / 100), 42, f.x, f.y, f.z, { nang: true, k: "phandon", sen: 0 });
     }
     /** sen hồi máu nở trên mặt hồ, chỉ có ở chế độ tự di chuyển */
     moHoa() { if (this.hoa.length > 1 || this.nguyen("can") || this.bua.has("chi")) return; const a = this.rnd() * TAU, r = 5 + this.rnd() * 9, h = { id: ++this.id, x: Math.cos(a) * r, y: Math.sin(a) * r, t: 0, L: 15 }; this.hoa.push(h); this.emit("hoano", h); }
@@ -156,7 +159,7 @@
       this.mode = "kiet"; this.mt = 0; this.set("choang", 99);
     }
     /** Liên chiến: vào trận sau với máu, nộ, điểm và số liệu của trận trước; được nghỉ lấy lại một phần máu. he: chuỗi này dài bằng mấy trận thường, dùng để xếp hạng; hoi: phần máu hồi lại */
-    noi(cu, he = 1.8, hoi = .4) { const m = this.m, o = cu.m; m.hp = Math.min(m.max, Math.round(Math.max(0, o.hp) + hoi * m.max)); m.no = o.no; m.sen = Math.max(30, o.sen); this.score = cu.score; this.best = cu.best; this.t = cu.t; this.dem = { ...cu.dem }; this.he = he; if (this.tu && cu.tu) this.tu.count = { ...cu.tu.count }; }
+    noi(cu, he = 1.8, hoi = .4) { const m = this.m, o = cu.m; m.hp = Math.min(m.max, Math.round(Math.max(0, o.hp) + hoi * m.max)); m.no = o.no; m.sen = Math.max(30, o.sen); this.score = cu.score; this.best = cu.best; this.t = cu.t; this.dem = { ...cu.dem, chuan: cu.dem.chuan + this.dem.chuan }; this.he = he; if (this.tu && cu.tu) this.tu.count = { ...cu.tu.count }; }
     /** Đêm Vô Tận: sang tầng sau, mang theo máu, nộ, điểm và phong độ; hoi: phần máu được hồi */
     noiDem(cu, hoi) { const m = this.m, o = cu.m; m.hp = Math.min(m.max, Math.round(Math.max(1, o.hp) + hoi * m.max)); m.no = o.no; m.sen = Math.max(30, o.sen); this.score = cu.score; this.best = cu.best; this.t = cu.t; this.dem = { ...cu.dem }; this.pd = cu.pd * .6; this.trungN = cu.trungN; }
     /** trận tự do: boss kiệt sức thì chuyển sang hồi kết dàn sẵn (kich.js, dienanh.js), giống chế độ tự chạy */
@@ -171,6 +174,7 @@
       if (this.tu) { if (this.mode === "vao") { if (this.mt > VAO) { this.mode = "danh"; this.emit("vaotran"); } } else { this.tu.step(dt); if ((this.chuoiT -= dt) <= 0) this.chuoi = 0; } return; }
       if (this.stop > 0) { this.stop -= dt; dt *= .06; }
       let bd = dt; if (this.slow > 0) { this.slow -= dt; bd = dt * .22; } if (this.b.bang > 0 && this.slow <= 0) { this.b.bang -= dt; bd = 0; }
+      if (this.mode === "danh") { const d = this.dem; d.tg += bd; d.td += dt; d.pdS += this.pd / this.cPd * dt; }
       if (this.pd > 0 && this.mode === "danh") this.pd = Math.max(0, this.pd - dt * (.09 + .10 * this.pd) * ((this.pdT -= dt) > 0 ? 1 : 2.6));
       if ((this.chuoiT -= dt) <= 0) this.chuoi = 0;
       if (this.mode === "vao") { if (this.mt > 3.2) { this.mode = "danh"; this.b.z = this.quai === "cua" || (this.D && !this.D.bay) ? 0 : this.b.z; this.set("nghi", .9); if (this.nguyen("cuong")) this.b.pha = 2; this.emit("vaotran"); } inp = { x: 0, y: 0 }; }
@@ -318,34 +322,54 @@
       if (b.st === "vao") { const w = clamp(this.mt / 3); b.th = Math.PI / 2 + w * 3.4; const r = 14 - 3 * w; const x = Math.cos(b.th) * r, y = Math.sin(b.th) * r; b.ha = ang(x - b.x, y - b.y) || b.ha; b.x = x; b.y = y; b.z = lerp(10, 3.4, w); b.a = b.ha; }
       else if (b.st === "nghi") {
         if (u < dt * 1.5) { b.th = Math.atan2(b.y, b.x); b.vong = wrap(b.ha - ang(-b.y, b.x)) ** 2 < 2.4 ? 1 : -1; } orbit(10.5);
-        if (u > b.T + .8) { this.set(this.pick([["lao", 4], ["den", this.p.filter(p => p.k === "den").length > 3 ? 0 : 3], ["lua", 3], ["vong", b.pha > 1 ? 3 : 0], ["loc", b.pha === 3 && !this.h.some(h => h.k === "loc") ? 4 : 0], ["mua", b.pha === 3 ? 3.5 : 0]])); }
+        if (u > b.T + .2) { this.set(this.pick([["lao", D > 7 ? 4 : 2.5], ["duoi", D < 10 ? 4 : 1.5], ["troi", b.pha > 1 ? 3.5 : 0], ["den", this.p.filter(p => p.k === "den").length > 3 ? 0 : 3], ["lua", 3], ["vong", b.pha > 1 ? 2.5 : 0], ["loc", b.pha === 3 && !this.h.some(h => h.k === "loc") ? 4 : 0], ["mua", b.pha === 3 ? 3.5 : 0]])); }
       } else if (b.st === "gam") { b.ha = b.a = turn(b.ha, to, 3 * dt); b.z += (4.2 - b.z) * 2 * dt; if (u > b.T) this.set("nghi", .2); }
       else if (b.st === "choang") { b.z += ((this.mode === "kiet" || this.mode === "tuyet" ? 2.6 : 1.0) - b.z) * 3 * dt; b.ha = b.a = turn(b.ha, to, .8 * dt); if (u > b.T) this.set("nghi", .3 * this.L.nghi); }
       else if (b.st === "lao") {
         const T = (b.n ? .6 : 1.05) * N; b.k = u / T;
         if (!b.mk) { b.mk = { id: ++this.id, k: "duong", x: b.x, y: b.y, a: b.ha, w: 1.55, r: 24, t: 0, T, by: true }; this.h.push(b.mk); this.emit("laoven"); }
         if (u < T) { if (u < T * .78) { b.ha = b.a = turn(b.ha, to, 6 * dt); } const [x, y] = dir(b.ha); b.x -= x * 3.2 * dt; b.y -= y * 3.2 * dt; b.z += (1.15 - b.z) * 3.2 * dt; Object.assign(b.mk, { x: b.x, y: b.y, a: b.ha, r: clamp(D + 8, 14, 27) }); }
-        else { if (!b.fired) { b.fired = true; b.len = b.mk.r; b.mk.L = 0; b.hitOnce = false; this.emit("lao"); } const [x, y] = dir(b.ha), v = 29; b.x += x * v * dt; b.y += y * v * dt; b.z += (1.1 - b.z) * 8 * dt; if (!b.hitOnce && hyp(m.x - b.x, m.y - b.y, m.z + .6 - b.z) < 1.95) { if (this.hurtCat(18, b.x - x, b.y - y, "lao")) b.hitOnce = true; if (b.st !== "lao") { this.follow(); return; } } if ((b.len -= v * dt) <= 0) { b.mk = null; if (b.pha > 1 && b.n < b.pha - 1 && this.mode === "danh") { b.n++; b.t = 0; b.fired = false; } else this.set("met", 1.75); } }
+        else { if (!b.fired) { b.fired = true; b.len = b.mk.r; b.mk.L = 0; b.hitOnce = false; this.emit("lao"); } const [x, y] = dir(b.ha), v = 29; b.x += x * v * dt; b.y += y * v * dt; b.z += (1.1 - b.z) * 8 * dt; if (!b.hitOnce && hyp(m.x - b.x, m.y - b.y, m.z + .6 - b.z) < 1.95) { if (this.hurtCat(18, b.x - x, b.y - y, "lao")) b.hitOnce = true; if (b.st !== "lao") { this.follow(); return; } } if ((b.len -= v * dt) <= 0) { b.mk = null; if (b.pha > 1 && b.n < b.pha - 1 && this.mode === "danh") { b.n++; b.t = 0; b.fired = false; } else this.set("met", 1.5); } }
       } else if (b.st === "met") { b.z += (.95 - b.z) * 4 * dt; b.ha = b.a = turn(b.ha, to, .9 * dt); if (u > b.T) this.set("nghi", .6 * this.L.nghi); }
       else if (b.st === "den") {
-        orbit(8, 11, 3.6); const n = b.pha > 1 ? 7 : 5; if (u > .5 * N + b.n * .22 && b.n < n) { const s = this.seg[(b.n * 2 + 1) % NSEG]; this.p.push({ id: ++this.id, k: "den", x: s.x, y: s.y, z: s.z, vx: 0, vy: 0, vz: 0, t: 0, L: 12 }); b.n++; this.emit("thaden1"); } if (u > .5 * N + n * .22 + .8) this.set("nghi", .7 * this.L.nghi);
+        orbit(8, 11, 3.6); const n = b.pha > 1 ? 7 : 5; if (u > .5 * N + b.n * .22 && b.n < n) { const s = this.seg[(b.n * 2 + 1) % NSEG]; this.p.push({ id: ++this.id, k: "den", x: s.x, y: s.y, z: s.z, vx: 0, vy: 0, vz: 0, t: 0, L: 12 }); b.n++; this.emit("thaden1"); } if (u > .5 * N + n * .22 + .25) this.set("nghi", b.pha > 1 ? 0 : .3 * this.L.nghi);      // từ giai đoạn 2, thả đèn xong là đánh tiếp ngay
       } else if (b.st === "lua") {
         const T = 1.05 * N, S = 1.8; b.k = u / T; const [x, y] = dir(b.ha); if (!b.mk) { b.mk = { id: ++this.id, k: "quat", x: 0, y: 0, a: b.ha, g: .40, r: 13, t: 0, T, dmg: 14, cao: 3.2, src: "lua", by: true }; this.h.push(b.mk); this.emit("luaven"); }
         b.ha = b.a = turn(b.ha, to, (u < T * .8 ? 5.5 : u < T ? 0 : b.pha > 1 ? .85 : .65) * dt); const v = u < T ? (D - 8.5) * 1.6 : 0; b.x += x * v * dt; b.y += y * v * dt; b.z += ((u < T + S ? 2.7 : 1.2) - b.z) * 3 * dt; b.mk.x = b.x + x * 1.3; b.mk.y = b.y + y * 1.3; b.mk.a = b.ha;
-        if (u >= T && !b.fired) { b.fired = true; b.mk.on = true; this.emit("lua"); } if (u > T + S && b.mk && b.mk.on) { b.mk.on = false; b.mk.L = 0; } if (u > T + S + .1) { b.mk = null; this.set("met", 1.3); }
+        if (u >= T && !b.fired) { b.fired = true; b.mk.on = true; this.emit("lua"); } if (u > T + S && b.mk && b.mk.on) { b.mk.on = false; b.mk.L = 0; } if (u > T + S + .1) { b.mk = null; this.set("met", 1.15); }
+      } else if (b.st === "duoi") {                        // quay lưng, lấy cả thân làm roi quật một vòng cung sát mặt nước; từ giai đoạn 2 quật ngược lại một lần nữa
+        const T = (b.n ? .62 : .95) * N, V = .30; b.k = clamp(u / T); if (!b.mk) { b.s = b.n ? -b.s : this.rnd() < .5 ? 1 : -1; b.mk = { id: ++this.id, k: "quat", x: b.x, y: b.y, a: to, g: 1.3, r: 10, t: 0, T, dmg: 18, cao: 1.15, src: "quet", once: true, by: true }; this.h.push(b.mk); this.emit("duoiven"); }
+        if (u < T * .72) { b.mk.a = turn(b.mk.a, to, 5 * dt); const [x, y] = dir(to), v = (D - 6) * 1.8; b.x += x * v * dt; b.y += y * v * dt; } b.mk.x = b.x; b.mk.y = b.y; b.z += (1.25 - b.z) * 5 * dt;
+        if (u >= T && !b.fired) { b.fired = true; b.mk.on = true; b.mk.L = b.mk.t + V * .8; this.emit("duoi", b.mk); }
+        const w = clamp((u - T + .17) / V), q = b.mk.a - b.s * 1.75 + b.s * 3.5 * (w * w * (3 - 2 * w)), vut = w > 0, k = 1 - Math.exp(-dt * (vut ? 34 : 7)); b.ha = b.a = turn(b.ha, q + Math.PI, (vut ? 26 : 9) * dt); this.roi(q, vut ? .06 : .04, k);      // roi vút sớm một chút để khúc giữa thân đi ngang mèo đúng lúc đòn có hiệu lực
+        if (u > T + V + (b.n || b.pha < 2 ? .25 : .1)) { b.mk = null; if (b.pha > 1 && !b.n) { b.n = 1; b.t = 0; b.fired = false; } else this.set("met", 1.2); } this.kep(); return;
+      } else if (b.st === "troi") {                        // lặn xuống hồ, bóng lướt theo mèo rồi trồi thẳng lên, vắt cầu vồng sang bên kia và lặn tiếp
+        const S = 2.6, n = b.pha; if (b.fired === false) { b.fired = 0; b.v0 = b.z; this.emit("troiven"); }
+        if (b.fired === 0) { const T = .62 * N, w = clamp(u / T); b.k = w; this.fly(b.x + dir(b.ha)[0] * 5, b.y + dir(b.ha)[1] * 5, b.z, 8, 3, dt); b.z = lerp(b.v0, -S, w * w); if (b.z < 0 && !b.uot) { b.uot = true; this.emit("lanxuong", { x: b.x, y: b.y }); } if (w >= 1) { b.fired = 1; b.t = 0; } }
+        else if (b.fired === 1) { const T = (b.n ? .85 : 1.05) * N; b.k = clamp(u / T); b.z = -S; if (!b.mk) b.mk = this.warn(m.x, m.y, 2.7, T, 18, "troi", b.n === n - 1 ? 10 : 0, 3); if (u < T * .66) { const l = Math.max(1, hyp(m.x, m.y) / 17), k = 1 - Math.exp(-dt * 6); b.mk.x += (m.x / l - b.mk.x) * k; b.mk.y += (m.y / l - b.mk.y) * k; } const k = 1 - Math.exp(-dt * 5), px = b.x, py = b.y; b.x += (b.mk.x - b.x) * k; b.y += (b.mk.y - b.y) * k; if (hyp(b.x - px, b.y - py) > .02) b.ha = b.a = turn(b.ha, ang(b.x - px, b.y - py), 8 * dt);
+          if (u >= T) { b.x = b.mk.x; b.y = b.mk.y; b.mk = null; const [x, y] = dir(b.ha); if (hyp(b.x + x * 8, b.y + y * 8) > 15) b.ha = b.a = ang(-b.x, -b.y); b.fired = 2; b.t = 0; b.n++; this.emit("troilen", { x: b.x, y: b.y }); } }
+        else { const het = b.n >= n, T = 1.0, w = clamp(u / T), [x, y] = dir(b.ha); b.x += x * 8.5 * dt; b.y += y * 8.5 * dt; b.z = -S + (het ? S + 3.2 : 0) * w + 4 * (het ? 5 : 8.6) * w * (1 - w); b.k = 1; if (w > .5 && !het && b.z < 0 && !b.uot) { b.uot = true; this.emit("lanxuong", { x: b.x, y: b.y }); } if (b.z > .5) b.uot = false; if (w >= 1) { b.t = 0; if (het) { b.uot = false; this.set("met", 1.5); } else b.fired = 1; } }
       } else if (b.st === "loc") {                         // ba cột lốc lửa đuổi theo mèo
-        orbit(7, 13, 5); b.k = u / (.9 * N); if (!b.fired && u > .5 * N) { b.fired = true; for (let i = 0; i < 3; i++) { const a = Math.atan2(m.y, m.x) + (i + .5) * TAU / 3; this.h.push({ id: ++this.id, k: "loc", x: Math.cos(a) * 13, y: Math.sin(a) * 13, vx: 0, vy: 0, r: 1.25, t: 0, T: .9 * N, L: 8.5, dmg: 13 }); } this.emit("loc"); } if (u > 1.3 * N) this.set("nghi", 1.2 * this.L.nghi);
+        orbit(7, 13, 5); b.k = u / (.9 * N); if (!b.fired && u > .5 * N) { b.fired = true; for (let i = 0; i < 3; i++) { const a = Math.atan2(m.y, m.x) + (i + .5) * TAU / 3; this.h.push({ id: ++this.id, k: "loc", x: Math.cos(a) * 13, y: Math.sin(a) * 13, vx: 0, vy: 0, r: 1.25, t: 0, T: .9 * N, L: 8.5, dmg: 13 }); } this.emit("loc"); } if (u > 1.3 * N) this.set("nghi", .5 * this.L.nghi);
       } else if (b.st === "mua") {                         // bay vút lên, thả đèn trời rơi thành hình hoa quanh mèo
         orbit(11, 12, 8.5); const T = .7 * N, n = 4; b.k = u / T; if (u > T + b.n * .95 * N && b.n < n) { for (let i = 0; i < 5; i++) { const a = i * Math.PI / 2 + b.n * Math.PI / 4, r = i < 4 ? 4.7 : 0, x = m.x + Math.cos(a) * r, y = m.y + Math.sin(a) * r; if (hyp(x, y) < RA + 1) this.warn(x, y, 2.3, 1.2 * N, 15, "muaden", 0, 3); } b.n++; } if (u > T + n * .95 * N + 1.2) this.set("nghi", .5 * this.L.nghi);
       } else if (b.st === "vong") {
         const T = 2.3 * N; b.k = u / T; if (!b.mk) { b.tx = m.x; b.ty = m.y; b.mk = this.warn(m.x, m.y, 5.4, T, 24, "vong"); b.th = Math.atan2(b.y - b.ty, b.x - b.tx); this.emit("vong"); } b.th += 3.7 * dt; const R = lerp(Math.max(6.4, hyp(b.x - b.tx, b.y - b.ty)), 6.4, clamp(u * 2)), x = b.tx + Math.cos(b.th) * R, y = b.ty + Math.sin(b.th) * R, k = 1 - Math.exp(-dt * 9), px = b.x, py = b.y; b.x += (x - b.x) * k; b.y += (y - b.y) * k; b.z += (1.3 - b.z) * 5 * dt; if (hyp(b.x - px, b.y - py) > 1e-4) b.ha = b.a = turn(b.ha, ang(b.x - px, b.y - py), 9 * dt);
-        if (u > T + .15) { b.mk = null; this.set("met", 1.5); }
+        if (u > T + .15) { b.mk = null; this.set("met", 1.35); }
       }
-      if (!["lao", "lua", "vong"].includes(b.st)) b.mk = null; const r = hyp(b.x, b.y); if (r > 24) { b.x *= 24 / r; b.y *= 24 / r; } this.follow();
+      if (!["lao", "lua", "vong", "duoi", "troi"].includes(b.st)) b.mk = null; if (b.st !== "troi") b.uot = false; b.san = b.st === "troi" ? -3.4 : Math.min(.55, (b.san ?? .55) + 7 * dt); this.kep(); this.follow();
     }
-    follow() { let q = this.b, d = 1.45; const [x, y] = dir(this.b.ha); q = { x: q.x - x * .3, y: q.y - y * .3, z: q.z }; for (let i = 0; i < this.seg.length; i++) { const s = this.seg[i]; let ex = s.x - q.x, ey = s.y - q.y, ez = s.z - q.z; ez += .012 * Math.sin(this.t * 3 - i * .8); const l = hyp(ex, ey, ez) || 1; s.x = q.x + ex / l * d; s.y = q.y + ey / l * d; s.z = Math.max(.55, q.z + ez / l * d); q = s; d = SEGD * (1 - .025 * i); } }
+    kep() { const b = this.b, r = hyp(b.x, b.y); if (r > 24) { b.x *= 24 / r; b.y *= 24 / r; } }
+    /** thân rồng duỗi thẳng thành roi theo hướng q, càng ra đuôi càng trễ; k: bám nhanh hay chậm */
+    roi(q, tre, k) { const b = this.b; this.seg.forEach((s, i) => { const [x, y] = dir(q - b.s * tre * i), R = 1.4 + i * .98; s.x += (b.x + x * R - s.x) * k; s.y += (b.y + y * R - s.y) * k; s.z += (Math.max(.6, 1.15 - .05 * i) - s.z) * k; }); }
+    follow() { let q = this.b, d = 1.45; const [x, y] = dir(this.b.ha); q = { x: q.x - x * .3, y: q.y - y * .3, z: q.z }; for (let i = 0; i < this.seg.length; i++) { const s = this.seg[i]; let ex = s.x - q.x, ey = s.y - q.y, ez = s.z - q.z; ez += .012 * Math.sin(this.t * 3 - i * .8); const l = hyp(ex, ey, ez) || 1; s.x = q.x + ex / l * d; s.y = q.y + ey / l * d; s.z = Math.max(this.b.san ?? .55, q.z + ez / l * d); q = s; d = SEGD * (1 - .025 * i); } }
 
-    get rank() { if (this.tu && !this.tdo) return this.tu.rank; const d = this.dem, n = d.bidanh / this.he; if (d.hoisinh) return "C"; return n <= 2 ? "S" : n <= 5 ? "A" : n <= 9 ? "B" : "C"; }
+    /** ba mặt để xếp hạng: né đòn, tốc độ, phong độ. h: hạng 0 (S) tới 3 (C); them: còn thiếu bao nhiêu thì lên được hạng kế */
+    get hangBa() {
+      const d = this.dem, xet = (v, B) => { const i = B.findIndex(x => v >= x); return i < 0 ? 3 : i; }, ne = d.bidanh / this.he, hn = [...BAC_NE, 1 / 0].findIndex(x => ne <= x), nh = d.tg ? d.chuan / d.tg : 0, hh = xet(nh, BAC_NHANH), dp = d.td ? d.pdS / d.td : 0, hd = xet(dp, BAC_DEP);
+      return { ne: { h: hn, them: hn ? Math.max(1, d.bidanh - Math.floor(BAC_NE[hn - 1] * this.he)) : 0 }, nhanh: { h: hh, them: hh ? Math.max(1, Math.ceil(d.tg - d.chuan / BAC_NHANH[hh - 1])) : 0 }, dep: { h: hd, them: hd ? BAC_DEP[hd - 1] - dp : 0 } };
+    }
+    get rank() { if (this.tu && !this.tdo) return this.tu.rank; if (this.dem.hoisinh) return "C"; const b = this.hangBa, t = 9 - b.ne.h - b.nhanh.h - b.dep.h, i = TONG.findIndex(x => t >= x); return CHUH[i < 0 ? 3 : i]; }
   }
   const api = { Arena, Kich, VAO, HANG, KO, BO, MUC, QUAI, MOC, KIET, TUYET, NAC, TPHAN, HOI_NE, HOISINH, RA, CS, NSEG, SEGD, dir, ang, wrap, turn, clamp, lerp };
   if (typeof module !== "undefined") module.exports = api; else root.HTudo = api;

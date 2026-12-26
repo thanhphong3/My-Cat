@@ -14,7 +14,7 @@
   // [tên trạng thái trong luật, tên hiển thị, 1 nếu phản đòn được]
   const DON = {
     cua: [["dam", "Đập càng", 1], ["quet", "Quét càng", 1], ["tia", "Tia sáng"], ["gai", "Gai trồi"], ["nhay", "Nhảy đè"], ["xoay", "Tia xoay"], ["mua", "Mưa đá sao"]],
-    rong: [["lao", "Lao tới", 1], ["den", "Thả đèn lửa"], ["lua", "Phun lửa"], ["vong", "Cuộn vòng"], ["loc", "Lốc lửa"], ["mua", "Mưa đèn trời"]],
+    rong: [["lao", "Lao tới", 1], ["duoi", "Quật đuôi", 1], ["troi", "Lặn rồi trồi"], ["den", "Thả đèn lửa"], ["lua", "Phun lửa"], ["vong", "Cuộn vòng"], ["loc", "Lốc lửa"], ["mua", "Mưa đèn trời"]],
     anh: [["vo", "Chuỗi cào", 1], ["dao", "Lưỡi trăng"], ["nhao", "Nhào xuống"], ["thu", "Thế thủ", 1], ["phanthan", "Phân thân", 1], ["nguyet", "Trăng máu"]],
     coc: [["luoi", "Thè lưỡi", 1], ["nhay", "Nhảy dồn", 1], ["bong", "Bong bóng"], ["hut", "Hút gió"], ["mua", "Gọi sét"]],
     ly: [["phong", "Vọt lên", 1], ["luot", "Lướt nước", 1], ["vay", "Phóng vảy"], ["quay", "Quẫy đuôi"], ["mon", "Vượt vũ môn"]],
