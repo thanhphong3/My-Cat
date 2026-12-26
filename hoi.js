@@ -6,7 +6,7 @@
    buom Dạ Điệp   : rắc bụi phấn, bay theo hình xoắn ốc. Khi hoá thành bốn con thì chỉ con có đèn sáng là thật.
    tudo.js đọc bảng DS: mỗi con có dau, parts, focus, trung (trả về false là đòn không ăn), biPhan, don (một bước của từng đòn), xoa (dọn đòn dở). */
 (function (root) {
-  const { quat, duong, doc } = typeof module !== "undefined" ? require("./anh.js") : root.HAnh;
+  const { quat, duong, doc } = typeof module !== "undefined" ? require("./anh.js") : root.HAnh, CHUOT = typeof module !== "undefined" ? require("./chuot.js") : root.HChuot;
   const TAU = Math.PI * 2, clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, u) => a + (b - a) * u, hyp = Math.hypot, wrap = a => { a = (a + Math.PI) % TAU; return (a < 0 ? a + TAU : a) - Math.PI; }, dir = a => [Math.sin(a), -Math.cos(a)], ang = (x, y) => Math.atan2(x, -y), turn = (a, b, m) => a + clamp(wrap(b - a), -m, m);
   const RA = 21, vong4 = w => 4 * w * (1 - w);
   const ke = (A, k, d = {}) => A.emit("hoi", { k, x: A.b.x, y: A.b.y, z: A.b.z + A.D.than, a: A.b.a, ...d });
@@ -177,23 +177,23 @@
     }
   };
 
-  const DS = { coc, ly, roi, rua, buom };
+  const DS = { coc, ly, roi, rua, buom, ...CHUOT({ clamp, lerp, wrap, dir, ang, turn, giu, di, nghi, met, ke, ban, dam, tam, duong, quat, RA, vong4 }) };
   for (const id in DS) { const D = DS[id]; D.id = id; if (!D.focus) D.focus = A => ({ x: A.b.x, y: A.b.y, z: A.b.z + D.than }); }
 
-  function dau(A) { const m = A.m, b = A.b; m.y = -5; Object.assign(b, { x: 0, y: 6.5, z: A.D.bay || 0, a: 0, ha: 0, vx: 0, vy: 0, vz: 0, doi: 0, vong: 1, toc: 0, xoay: 0 }); A.kiem = []; A.ao = []; }
+  function dau(A) { const m = A.m, b = A.b; m.y = -5; Object.assign(b, { x: 0, y: 6.5, z: A.D.bay || 0, a: 0, ha: 0, vx: 0, vy: 0, vz: 0, doi: 0, vong: 1, toc: 0, xoay: 0 }); A.kiem = []; A.ao = []; if (A.D.khoi) A.D.khoi(A); }
   /** dọn những gì đòn đang dở để lại, khi choáng, bị phản đòn, dính tuyệt chiêu hoặc hết trận */
-  function xoa(A) { const b = A.b; b.mk = null; b.luoi = 0; b.lan = false; b.cong = null; b.mo = false; b.lao = false; b.xoay = 0; b.fired = false; b.n = 0; b.goc = undefined; A.kiem = []; A.ao = []; if (A.D.bay) b.ha = b.a; }
+  function xoa(A) { const b = A.b; b.mk = null; b.luoi = 0; b.lan = false; b.cong = null; b.mo = false; b.lao = false; b.xoay = 0; b.fired = false; b.n = 0; b.goc = undefined; b.ke = null; A.kiem = []; A.ao = []; if (A.D.xoa) A.D.xoa(A); if (A.D.bay) b.ha = b.a; }
   /** gọi mỗi lần boss đổi trạng thái */
   function doi(A, st) { xoa(A); const b = A.b; if (st === "nghi" || st === "choang" || st === "loang" || st === "gam" || st === "lat") b.vx = b.vy = 0; if (st === "lan" || st === "luot" || st === "phong") b.ha = b.a; if ((st === "choang" || st === "loang" || st === "gam") && A.quai === "ly") b.z = Math.max(b.z, -.4); }
-  function biPhan(A) { const b = A.b, m = A.m, l = hyp(b.x - m.x, b.y - m.y) || 1; for (const h of A.h) if (h.by) h.L = 0; if (A.D.biPhan) A.D.biPhan(A); if (b.st !== "choang" && b.st !== "lat") A.set("loang", 1.3); b.vx = (b.x - m.x) / l * 7; b.vy = (b.y - m.y) / l * 7; }
+  function biPhan(A) { const b = A.b, m = A.m, l = hyp(b.x - m.x, b.y - m.y) || 1; for (const h of A.h) if (h.by) h.L = 0; if (A.D.biPhan && A.D.biPhan(A) === true) return; if (b.st !== "choang" && b.st !== "lat") A.set("loang", 1.3); b.vx = (b.x - m.x) / l * 7; b.vy = (b.y - m.y) / l * 7; }
 
   function buoc(A, dt) {
-    const b = A.b, m = A.m, D_ = A.D, dx = m.x - b.x, dy = m.y - b.y, D = hyp(dx, dy) || .01; b.t += dt; b.the = Math.max(0, b.the - dt * 1.7); b.toc = 0; stepKiem(A, dt); if (b.st === "vao") { D_.vao(A); return; }
+    const b = A.b, m = A.m, D_ = A.D, dx = m.x - b.x, dy = m.y - b.y, D = hyp(dx, dy) || .01; b.t += dt; b.the = Math.max(0, b.the - dt * 1.7); b.toc = 0; if (D_.moi) D_.moi(A, dt); stepKiem(A, dt); if (b.st === "vao") { D_.vao(A); return; }
     const c = { u: b.t, N: A.L.nhip * (b.pha > 1 ? .9 : 1), dx, dy, D, tx: dx / D, ty: dy / D, to: ang(dx, dy) }, st = b.st;
     if (st === "gam" || st === "choang" || st === "met" || st === "loang") {      // những lúc hở: rơi xuống nước, trôi theo đà bị đánh
-      const nen = D_.bay ? st === "gam" ? 3.2 : A.mode === "kiet" || A.mode === "tuyet" ? 1.9 : 1.0 : 0; if (st !== "choang") b.ha = b.a = turn(b.a, c.to, (st === "gam" ? 5 : 1.4) * dt); if (D_.bay) b.z += (nen - b.z) * 4 * dt; else if (b.z > 0 || b.vz > 0) { b.vz -= 26 * dt; b.z += b.vz * dt; if (b.z <= 0) { if (b.vz < -5) ke(A, "roi"); b.z = b.vz = 0; } } else b.z += (0 - b.z) * Math.min(1, 8 * dt);
+      const nen = D_.tay ? A.mode === "kiet" ? 24 : st === "gam" ? 10.5 : 0 : D_.bay ? st === "gam" ? 3.2 : A.mode === "kiet" || A.mode === "tuyet" ? 1.9 : 1.0 : 0; if (st !== "choang") b.ha = b.a = turn(b.a, c.to, (st === "gam" ? 5 : 1.4) * dt); if (D_.bay || nen) b.z += (nen - b.z) * 4 * dt; else if (b.z > 0 || b.vz > 0) { b.vz -= 26 * dt; b.z += b.vz * dt; if (b.z <= 0) { if (b.vz < -5) ke(A, "roi"); b.z = b.vz = 0; } } else b.z += (0 - b.z) * Math.min(1, 8 * dt);
       const q = Math.exp(-dt * 5); b.vx *= q; b.vy *= q; b.x += b.vx * dt; b.y += b.vy * dt; if (b.t > b.T && b.z < nen + .3) nghi(A, st === "met" ? .55 : .3);
-    } else { b.vz = 0; if (st === "nghi" && b.t > b.T) A.set(A.pick(D_.chon(A, D, b.pha))); else D_.don[st](A, dt, c); }
+    } else { b.vz = 0; if (D_.nghe && st === "nghi" && !b.ke && b.t > b.T - .95) { b.ke = A.pick(D_.chon(A, D, b.pha)); b.T = Math.max(b.T, b.t + .7); ke(A, "nghe", { don: b.ke }); } /* chuột nghe được đòn sắp tới trước cả khi nó ra tay */ if (st === "nghi" && b.t > b.T) A.set(b.ke || A.pick(D_.chon(A, D, b.pha))); else D_.don[st](A, dt, c); }
     b.wf += dt * 1.5; giu(b, D_.bay ? RA + 1 : RA - 2);
   }
 
