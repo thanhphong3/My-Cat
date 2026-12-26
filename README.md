@@ -177,6 +177,8 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 - `dienhoi.js`: the same staging for Moonshade and the five lake spirits
 - `dienket.js`: a separate finale for every boss except Abyss Shell, whose finale is in `dienanh.js`
 - `canh3d.js`: real-time 3D scene, bosses, effects and camera
+- `luoi3d.js`: decodes the Blender meshes, skins the cat and rat bodies, and samples the Blender animation clips
+- `data/mohinh.js`, `data/chuyendong.js`: meshes and animation clips exported from Blender (generated, do not edit by hand)
 - `khopmeo.js`: the cat's rig: pose table, springs, planted paws, tail and ear follow-through
 - `khopboss.js`: Abyss Shell's rig: planted legs, claws and shell sway
 - `phep3d.js`: blessing effects, style aura, knockout scene and blessing screen in 3D

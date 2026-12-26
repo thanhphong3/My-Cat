@@ -56,7 +56,7 @@ root.HCanh = function (THREE, canvas, MODELS, mucDau = "cao") {
     #ifdef UON
     uniform vec2 uUon;
     #endif
-    attribute vec3 aC,aE;attribute vec2 aG;uniform float uT,uMood,uMir;varying vec3 vN,vC,vE,vW,vO;varying vec2 vG;void main(){mat4 m=modelMatrix;vec3 po=position;vG=aG;vO=position;
+    attribute vec3 aC,aE;attribute vec2 aG;attribute float aT;uniform float uT,uMood,uMir;varying vec3 vN,vC,vE,vW,vO;varying vec2 vG;varying float vT;void main(){mat4 m=modelMatrix;vec3 po=position;vG=aG;vO=position;vT=aT;
     #ifdef LAY
     float sw=aG.y*aG.y*(.26+.5*uMood);po.x+=sin(uT*(1.1+uMood)+po.z*.6+po.y)*sw;po.y+=cos(uT*(.9+uMood)+po.z*.5+po.x)*sw*.8;vG.y=.35;
     #endif
@@ -76,7 +76,7 @@ root.HCanh = function (THREE, canvas, MODELS, mucDau = "cao") {
     #if KI==2
     uniform vec4 uLong,uAnh;uniform float uLse;
     #endif
-    uniform vec3 uLp,uLc,uFc,uTi,uH0,uSa,uSu;uniform float uKe;uniform vec4 uMc;uniform float uE,uMir,uFa,uDim,uT,uMood,uLoe,uCt,uGn;varying vec3 vN,vC,vE,vW,vO;varying vec2 vG;
+    uniform vec3 uLp,uLc,uFc,uTi,uH0,uSa,uSu;uniform float uKe;uniform vec4 uMc;uniform float uE,uMir,uFa,uDim,uT,uMood,uLoe,uCt,uGn;varying vec3 vN,vC,vE,vW,vO;varying vec2 vG;varying float vT;
     #ifndef KI
     #define KI 0
     #endif
@@ -98,9 +98,9 @@ root.HCanh = function (THREE, canvas, MODELS, mucDau = "cao") {
     #elif KI==2
       if(uCt>.5&&uMir<.5){float f=n3(vO*vec3(60.,60.,17.));N=go(N,f,.0022);al*=.88+.24*f;}
     #endif
-      float d=dot(N,L),sh=uMir>.5?1.:bong(w0,N),k=(smoothstep(-.10,.18,d)*.62+smoothstep(.40,.56,d)*.38)*mix(.12,1.,sh); vec3 am=mix(vec3(.12,.36,.40),vec3(.26,.34,.58),N.y*.5+.5); vec3 c=al*(am*1.25+vec3(1.5,1.38,1.12)*k)*uSa+al*uLoe*(.4+.6*max(N.y,0.))*vec3(1.3,1.2,1.6);
+      float d=dot(N,L),sh=uMir>.5?1.:bong(w0,N),k=(smoothstep(-.10,.18,d)*.62+smoothstep(.40,.56,d)*.38)*mix(.12,1.,sh); vec3 am=mix(vec3(.12,.36,.40),vec3(.26,.34,.58),N.y*.5+.5); float ao=1.-vT; am*=ao; k*=.45+.55*ao; al*=.72+.28*ao; vec3 c=al*(am*1.25+vec3(1.5,1.38,1.12)*k)*uSa+al*uLoe*(.4+.6*max(N.y,0.))*vec3(1.3,1.2,1.6);
       vec3 q=uLp-w0; float a=1./(1.+dot(q,q)*.07); c+=(al+.008)*uLc*a*(.35+.65*max(dot(N,normalize(q)),0.))*2.; vec3 Hf=normalize(L+V); c+=vec3(.9,.95,1.)*pow(max(dot(N,Hf),0.),mix(10.,90.,bo))*bo*bo*.55*mix(.3,1.,sh);
-      float nv=max(dot(N,V),0.),r=pow(1.-nv,2.6); c+=vec3(.22,.46,.72)*uSa*r*vG.y*(.55+.45*N.y)*smoothstep(-.6,.3,N.y); c+=uLc*a*r*.35;
+      float nv=max(dot(N,V),0.),r=pow(1.-nv,2.6)*(.35+.65*ao); c+=vec3(.22,.46,.72)*uSa*r*vG.y*(.55+.45*N.y)*smoothstep(-.6,.3,N.y); c+=uLc*a*r*.35;
     #if KI==2
       c+=vec3(.55,.80,1.)*pow(1.-nv,4.)*(.25+.75*smoothstep(-.2,.9,dot(-V,normalize(vec3(.36,.1,-.86)))))*.32*mix(.4,1.,sh);
     #endif
@@ -130,14 +130,15 @@ root.HCanh = function (THREE, canvas, MODELS, mucDau = "cao") {
   const b64 = s => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
   function setG(g, pos, nor, c0, c1, idx) { g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("normal", nor); g.setAttribute("aC", c0); g.setAttribute("aE", c1[0]); g.setAttribute("aG", c1[1]); if (idx) g.setIndex(new THREE.BufferAttribute(idx, 1)); return g; }
   function build(kind, o_ = {}) {
-    const D = MODELS[kind], bytes = b64(D.buf), dv = new DataView(bytes.buffer), J = {}, m = mat({ ki: { cua: 1, meo: 2, rong: 3 }[kind], ...o_, defines: { CHE: kind === "meo" ? "0." : ".55" } });
+    const D = MODELS[kind], bytes = D.f === 2 ? null : b64(D.buf), dv = bytes && new DataView(bytes.buffer), J = {}, m = mat({ ki: { cua: 1, meo: 2, rong: 3 }[kind], ...o_, defines: { CHE: kind === "meo" ? "0." : ".55" } });
     const L = D.nodes.map(n => {
       const o = new THREE.Object3D(); o.name = n.n; o.position.set(...n.t); o.rotation.order = "ZYX"; o.rotation.set(...n.r); o.scale.set(...n.s); J[n.n] = o;
-      if (n.m) { const [vo, vn, io, inn] = n.m, p = new Float32Array(vn * 3), no = new Int8Array(vn * 3), c = new Uint8Array(vn * 3), e = new Uint8Array(vn * 3), g = new Uint8Array(vn * 2);
+      if (n.m && D.f === 2) { const me = new THREE.Mesh(root.HLuoi.giai(THREE, setG, D, n.m), m); me.frustumCulled = false; me.name = n.n + "_m"; o.add(me); o.userData.me = me; }
+      else if (n.m) { const [vo, vn, io, inn] = n.m, p = new Float32Array(vn * 3), no = new Int8Array(vn * 3), c = new Uint8Array(vn * 3), e = new Uint8Array(vn * 3), g = new Uint8Array(vn * 2);
         for (let i = 0; i < vn; i++) { const q = vo + i * 24; for (let k = 0; k < 3; k++) { p[i * 3 + k] = dv.getFloat32(q + k * 4, true); no[i * 3 + k] = dv.getInt8(q + 12 + k); c[i * 3 + k] = bytes[q + 16 + k]; e[i * 3 + k] = bytes[q + 20 + k]; } g[i * 2] = bytes[q + 19]; g[i * 2 + 1] = bytes[q + 23]; }
         const B = (a, s) => new THREE.BufferAttribute(a, s, true), me = new THREE.Mesh(setG(new THREE.BufferGeometry(), p, B(no, 3), B(c, 3), [B(e, 3), B(g, 2)], new Uint16Array(bytes.buffer.slice(io, io + inn * 2))), m); me.frustumCulled = false; me.name = n.n + "_m"; o.add(me); o.userData.me = me; }
       return o; });
-    D.nodes.forEach((n, i) => { if (n.p >= 0) L[n.p].add(L[i]); }); return { J, mat: m, roots: D.nodes.map((n, i) => n.p < 0 ? L[i] : null).filter(Boolean) };
+    D.nodes.forEach((n, i) => { if (n.p >= 0) L[n.p].add(L[i]); }); return { D, J, mat: m, roots: D.nodes.map((n, i) => n.p < 0 ? L[i] : null).filter(Boolean) };
   }
 
   /* ------------------------------------------------------------ sen, lá, đèn quanh hồ */
@@ -192,51 +193,40 @@ root.HCanh = function (THREE, canvas, MODELS, mucDau = "cao") {
   let PK = null; function taoMeo(o_) {
   const meo = build("meo", o_), mg = new THREE.Group(); mg.add(...meo.roots); mg.scale.setScalar(1.25); mg.rotation.order = "ZYX"; goc.add(mg); const MJ = meo.J, KX = KM.dung(meo, mg), MP = { ...SIT }, MV = {}; let blink = 3, runPh = 0, ma = 0;
   const applyCat = () => KX.dat(MP, KX.du);
-  /** nội suy giữa các mốc [thời điểm 0..1, tư thế, 1 nếu bật nhanh]; khoá nào thiếu thì lấy theo mốc trước */
-  const mocs = (u, L) => { let a = L[0], b = a, i = 1; const P = { ...a[1] }; for (; i < L.length; i++) { b = L[i]; if (u < b[0]) break; Object.assign(P, b[1]); a = b; } if (i >= L.length) return P; const w = (u - a[0]) / (b[0] - a[0]), e = b[2] ? out(w) : ease(w); for (const k in b[1]) P[k] = lerp(P[k] ?? SIT[k], b[1][k], e); return P; };
+  // các động tác đi, phi, cào, nện, trảm, lướt, né, bắn, đứng, ngồi: khoá đặt trong Blender, xem blender3d/chuyendong.py
+  const DT = root.HLuoi.mau;
   /** soi gương tư thế: đổi bên phải thành bên trái */
   const guong = P => { const Q = { ...P }; for (const k of "fpqhrg") { const a = P[k + 1], b = P[k + 2]; if (b === undefined) delete Q[k + 1]; else Q[k + 1] = b; if (a === undefined) delete Q[k + 2]; else Q[k + 2] = a; } for (const k of ["roll", "yaw", "bz", "turn", "tilt", "lan", "quay"]) if (P[k]) Q[k] = -P[k]; return Q; };
-  // nhát cào thường: vặn người lấy đà, xoay hông quét tay ngang qua trước mặt, tay kia chống
-  const P_CAO = [[0, { pitch: .34, yaw: .38, roll: .10, bx: -.12, bz: .38, sq: 1.0, f1: -2.35, p1: .35, q1: .95, r1: .82, f2: -.78, p2: .30, q2: 0, r2: .95, h1: .10, h2: -.62, g1: .96, g2: .9, z: -.03 }], [.20, { yaw: .56, bz: .52, roll: .18, sq: 1.05, f1: -2.55, q1: 1.15, r1: .9 }], [.40, { pitch: .62, yaw: -.42, roll: -.16, bx: .12, bz: -.50, sq: .98, f1: -2.05, p1: 0, q1: -.55, r1: 1.05, f2: -1.05, p2: .5, h1: .45, h2: -.95, g2: .84, z: -.05 }, 1], [.62, { yaw: -.55, bz: -.58, f1: -1.35, q1: -.95, r1: .92 }], [1, { pitch: .44, yaw: -.12, bz: -.12, roll: -.04, bx: 0, f1: -.9, q1: -.15, r1: .92, f2: -.7, p2: .3 }]];
-  // cú nện: lộn một vòng trên không, ưỡn lưng giơ hai tay rồi bổ xuống
-  const P_NEN = [[0, { pitch: -.10, sq: .92, bx: .25, f1: -1.7, p1: .3, f2: -1.7, p2: .3, r1: .7, r2: .7, h1: -.3, h2: -.3, g1: .7, g2: .7, z: 0 }], [.24, { pitch: -.22, sq: 1.14, bx: -.45, f1: -3.0, p1: .32, f2: -3.0, p2: .32, r1: 1, r2: 1, h1: -.1, h2: .1, g1: .72, g2: .72, z: .05 }], [.40, { pitch: .92, sq: .93, bx: .42, f1: -2.05, p1: -.05, f2: -2.05, p2: -.05, r1: 1.04, r2: 1.04, h1: .1, h2: -.75, g1: .92, g2: .78, z: -.06 }, 1], [.66, { pitch: .98, sq: .88, bx: .48, f1: -1.75, f2: -1.75, z: -.10 }], [1, { pitch: .55, sq: .98, bx: .05, f1: -.95, p1: .3, f2: -.95, p2: .3, r1: .95, r2: .95, h1: -.1, h2: -.55, z: -.02 }]];
-  // trảm nguyệt: thu mình rồi xoay tròn một vòng, vuốt dang thẳng quét nửa mặt hồ
-  const P_TRAM = [[0, { pitch: .62, yaw: .7, bz: .45, sq: .86, bx: .2, f1: -1.6, q1: .9, r1: .7, f2: -1.5, q2: .4, r2: .7, h1: -.2, h2: -.8, g1: .74, g2: .74, z: -.10 }], [.26, { pitch: .34, yaw: 0, bz: -.25, sq: 1.08, bx: -.12, f1: -1.9, q1: 1.30, r1: 1.08, f2: -1.9, q2: 1.30, r2: 1.08, h1: .5, h2: -.35, g1: .98, g2: .8, z: .12 }, 1], [.55, { pitch: .46, yaw: -.3, bz: -.5, f1: -1.9, q1: .2, f2: -1.6, q2: 1.45, h1: .75, h2: -.95, g2: .8, z: -.06 }], [1, { pitch: .5, yaw: -.1, bz: -.1, bx: 0, f1: -1.0, q1: 0, r1: .95, f2: -.9, q2: .2, r2: .95, h1: .2, h2: -.5, z: 0 }]];
-  // lướt cào: lao ngang mặt nước, xoáy như mũi khoan với vuốt duỗi thẳng phía trước
-  const P_LUOT = [[0, { pitch: 1.20, sq: 1.12, bx: -.20, f1: -2.85, p1: .10, q1: .16, f2: -2.85, p2: .10, q2: .16, r1: 1, r2: 1, h1: .3, h2: .5, g1: 1, g2: 1, z: .10 }], [.36, { pitch: 1.26, sq: 1.18, bx: -.28, f1: -2.95, q1: .05, f2: -2.95, q2: .05, r1: 1.08, r2: 1.08, h1: .34, h2: .42, z: .16 }, 1], [.62, { pitch: .95, sq: 1.02, bx: -.05, f1: -2.3, q1: .8, f2: -2.3, q2: .8, h1: -.2, h2: .2, g1: .85, g2: .85, z: .02 }], [1, { pitch: .6, sq: .94, bx: 0, f1: -1.0, p1: .4, q1: .2, f2: -.8, p2: .4, q2: .2, r1: .95, r2: .95, h1: -.2, h2: -.6, z: -.03 }]];
-  const P_NE = [[0, { pitch: .85, sq: .90, bx: .2, f1: -2.0, f2: -2.0, p1: .1, p2: .1, h1: .2, h2: .4, g1: .85, g2: .85, z: 0 }], [.22, { pitch: 1.22, sq: 1.20, bx: -.26, f1: -2.82, p1: .10, f2: -2.70, p2: .10, r1: 1.06, r2: 1.06, h1: .38, h2: .56, g1: 1.06, g2: 1.06, z: .10 }, 1], [.70, { pitch: 1.12, sq: 1.12, bx: -.16, h1: .55, h2: .75, z: .08 }], [1, { pitch: .78, sq: .92, bx: .18, f1: -1.7, f2: -1.45, r1: .95, r2: .95, h1: -.8, h2: -.5, g1: .8, g2: .8, z: 0 }]];
-  const P_BAN = [[0, { pitch: .06, sq: .95, bx: -.15, f1: -1.35, f2: -1.35, p1: -.05, p2: -.05, r1: .52, r2: .52, h1: .12, h2: -.4, g2: .92 }], [.30, { pitch: .42, sq: 1.04, bx: .16, f1: -2.0, f2: -2.0, p1: -.10, p2: -.10, r1: 1.08, r2: 1.08, h1: .45, h2: -.72, g2: .86 }, 1], [.6, { pitch: .30, sq: 1, bx: .02, r1: .95, r2: .95 }], [1, { pitch: .22, r1: .85, r2: .85, f1: -1.4, f2: -1.4 }]];
   /** cột sống tự uốn theo thế người khi tư thế dàn sẵn không nói rõ: nhoài thì ưỡn, ngả ra sau thì gập, giơ tay cao thì ưỡn ngực */
   const uonTheo = P => clamp(-.26 * clamp((P.pitch - .4) / .8) + .34 * clamp((-P.pitch - .25) / .6) - (P.pitch < .55 ? .32 * clamp((-(P.f1 + P.f2) / 2 - 2.35) / .6) : 0), -.42, .42);
   function catPose(m, dt, o = {}) {
     const P = { ...SIT }, t = uT.value, st = o.st || m.st, u = m.d ? clamp(m.t / m.d) : 0, air = m.z > .15; let k = 16, quay = 0, lan = 0, nhac = 0; blink -= dt; if (blink < 0) blink = random() < .22 ? .3 : 2 + 3 * random(); const sp = clamp(m.spd / 9.6), re = o.ngay ? 0 : clamp(wrap(m.a - ma) * 2.2, -1, 1);
     if (st === "di" && !air) {
       if (sp > .12) {      // chân co lên khi đưa tới, duỗi thẳng khi đạp; càng nhanh càng thành phi: lưng gập rồi duỗi, có lúc cả bốn chân rời mặt nước
-        runPh += dt * (7 + 13.5 * sp); const a = runPh, g = ease((sp - .4) / .35), pt = lerp(.70, .98, g), A = lerp(.50, .92, g), L = lerp(PI, .55, g), H = lerp(PI * .5, PI + .35, g), H2 = H + lerp(PI, .5, g), B = lerp(.02, .34, g), be = B * sin(a - .25), co = x => 1 - lerp(.20, .34, g) * max(0, -cos(x)), nh = lerp(.02, .17, g) * (.5 + .5 * cos(2 * a + .5));
-        Object.assign(P, { pitch: pt - .5 * be, bx: be - .10 * g, roll: .20 * re * sp, bz: lerp(.10 * sin(a), 0, g), z: lerp(-.03, .02, g) + nh, sq: 1 - .06 * sin(a - .25) * g, e: 1, hk: .92, nod: .05 * sin(a + 1) * (1 + g), ear: .2 + .45 * sp, fly: .32 + .40 * sp, amp: .20, turn: .25 * re });
-        const v = -pt + .5 * be - .06; P.f1 = v - be + A * sin(a); P.f2 = v - be + A * sin(a + L); P.h1 = v + .10 + A * sin(a + H); P.h2 = v + .10 + A * sin(a + H2); P.r1 = co(a); P.r2 = co(a + L); P.g1 = co(a + H); P.g2 = co(a + H2); k = 34;
-      } else Object.assign(P, { pitch: .15 + .02 * sin(t * 2.6), sq: .98 + .012 * sin(t * 2.6), f1: -.38, p1: .22, f2: -.30, p2: .22, e: .25, ear: .2 + (sin(t * 1.3) > .985 ? .5 : 0), brow: .45, eye: .95, turn: .10 * sin(t * .9), tilt: .05 * sin(t * .63), bz: .05 * sin(t * .9), amp: .16 });
+        runPh += dt * (6.5 + 15 * sp); const a = runPh / TAU, g = ease((sp - .42) / .3), D_ = DT("kieu", a, {}, true), F_ = DT("phi", a, {}, true); for (const q in F_) P[q] = lerp(D_[q], F_[q], g);      // chậm thì đi nước kiệu, nhanh thì phi; nhịp chân khớp với tốc độ nên bàn chân không trượt
+        Object.assign(P, { e: 1, hk: .92, fly: .32 + .40 * sp, amp: .20, turn: .25 * re, roll: P.roll + .20 * re * sp }); k = lerp(40, 76, g);
+      } else { runPh = 0; DT("nghi", t / 5.2, P, true); Object.assign(P, { p1: .22, p2: .22, e: .25, brow: .45, eye: .95, amp: .16 }); }
       if (m.nap) { const g = clamp(m.giu / (A.tuGiu || .55)); Object.assign(P, { f1: -1.15 - .3 * g, p1: .1, q1: .30 - .22 * g, r1: .80, f2: -1.15 - .3 * g, p2: .1, q2: .30 - .22 * g, r2: .80, brow: 1, sq: P.sq * (1 - .08 * g), ear: .7, bx: -.10 * g }); if (sp < .12) P.pitch = -.06 + .02 * sin(t * 44) * g; else { P.f1 -= .5; P.f2 -= .5; } }
     } else if (st === "di") {      // nhảy: rướn lên, co mình ở đỉnh, dang tay khi rơi rồi duỗi chân đón nước
       const len = clamp((m.vz - 1) / 5), roi = clamp((-m.vz - 2) / 9), gan = m.vz < 0 ? 1 - clamp((m.z - .3) / 1.3) : 0; Object.assign(P, { pitch: lerp(.40, .62, len) - .12 * roi, sq: 1 + .14 * len + .06 * roi, bx: lerp(.16, -.26, len) - .22 * roi, f1: lerp(-1.75, -2.5, len) + .2 * roi, p1: lerp(.30, .12, len) + .55 * roi, f2: lerp(-1.6, -2.35, len) + .2 * roi, p2: lerp(.30, .12, len) + .55 * roi, q1: .25 * roi, q2: .25 * roi, r1: lerp(.82, 1, max(len, roi)), r2: lerp(.82, 1, max(len, roi)), e: 1, h1: lerp(-.85, .32, len) + .35 * roi, h2: lerp(-.65, .10, len) + .25 * roi, g1: lerp(.70, 1, max(len, gan)), g2: lerp(.70, .92, max(len, gan)), fly: lerp(.62, .8, len), amp: .24, ear: lerp(.2, .6, len) + .15 * roi, nod: -.08, eye: 1 + .08 * roi }); if (m.nap) Object.assign(P, { f1: -1.9, f2: -1.9, p1: .1, p2: .1, q1: .1, q2: .1, r1: .8, r2: .8, brow: 1 }); k = 20;
-    } else if (st === "ne") { Object.assign(P, mocs(m.d ? u : .4, P_NE), { e: 1, fly: .92, ear: 1, brow: .8, amp: .14 }); k = 46; }
+    } else if (st === "ne") { Object.assign(P, DT("ne", m.d ? u : .4), { e: 1, fly: .92, ear: 1, brow: .8, amp: .14 }); k = 46; }
     else if (st === "cao") {
-      k = 54; Object.assign(P, { brow: 1, ear: .9, mouth: .75, eye: .85, e: 1, fly: .55, amp: .18, vuot: 1 }); if (m.combo === 4) { Object.assign(P, mocs(u, P_LUOT), { fly: .95, mouth: 1, ear: 1 }); lan = -TAU * ease(u / .52); nhac = .42 * sin(PI * clamp(u / .6)); } else if (m.combo === 3) { Object.assign(P, mocs(u, P_TRAM), { mouth: 1, fly: .75 }); quay = -TAU * ease((u - .04) / .5); }
-      else if (m.combo === 2) { Object.assign(P, mocs(u, P_NEN), { mouth: 1 }); nhac = air ? 0 : .85 * sin(PI * clamp(u / .42)); } else { const Q = mocs(u, P_CAO); Object.assign(P, m.combo ? guong(Q) : Q); } if (air) { P.h1 += .35; P.h2 += .75; P.g1 = min(P.g1, .85); P.g2 = min(P.g2, .72); P.fly = max(P.fly, .7); }
+      k = 54; Object.assign(P, { brow: 1, ear: .9, mouth: .75, eye: .85, e: 1, fly: .55, amp: .18, vuot: 1 }); if (m.combo === 4) { Object.assign(P, DT("luot", u), { fly: .95, mouth: 1, ear: 1 }); lan = -TAU * ease(u / .52); nhac = .42 * sin(PI * clamp(u / .6)); } else if (m.combo === 3) { Object.assign(P, DT("tram", u), { mouth: 1, fly: .75 }); quay = -TAU * ease((u - .04) / .5); }
+      else if (m.combo === 2) { Object.assign(P, DT("nen", u), { mouth: 1 }); nhac = air ? 0 : .85 * sin(PI * clamp(u / .42)); } else { const Q = DT("cao", u); Object.assign(P, m.combo ? guong(Q) : Q); } if (air) { P.h1 += .35; P.h2 += .75; P.g1 = min(P.g1, .85); P.g2 = min(P.g2, .72); P.fly = max(P.fly, .7); }
     } else if (st === "bo") { const q = m.t < T.BO.cho; k = 44; Object.assign(P, q ? { pitch: -.15, sq: .90, bx: .35, f1: -1.5, p1: .5, f2: -1.5, p2: .5, r1: .72, r2: .72, e: 1, h1: -.5, h2: -.5, g1: .62, g2: .62, fly: .35, ear: .8, brow: 1 } : { pitch: 2.32, sq: 1.16, bx: -.24, f1: -2.72, p1: .14, f2: -2.72, p2: .14, r1: 1.08, r2: 1.08, e: 1, h1: -.10, h2: .22, g1: 1.04, g2: .9, fly: .9, ear: 1, brow: 1, mouth: 1, hk: .66, amp: .14, vuot: 1 }); }
-    else if (st === "ban") { Object.assign(P, mocs(u, P_BAN), { e: .85, mouth: 1, ear: .9, brow: 1, fly: .15 }); k = 46; }
+    else if (st === "ban") { Object.assign(P, DT("ban", u), { e: .85, mouth: 1, ear: .9, brow: 1, fly: .15 }); k = 46; }
     else if (st === "dau") { const g = ease((m.t - .05) / .2); Object.assign(P, { pitch: lerp(-.25, -.70, g), sq: .96, bx: lerp(.45, .16, g), roll: .10 * sin(t * 17), f1: lerp(-1.3, -2.25, g), p1: .5, q1: .45, f2: lerp(-1.3, -2.5, g), p2: .4, q2: .45, r1: .88, r2: .94, e: 1, h1: -.9 + .18 * sin(t * 19), h2: -.45 - .18 * sin(t * 19), g1: .86, g2: .92, eye: .1, mouth: .8, ear: 1, fly: .7, amp: .3, puff: 1.9 }); k = 34; }
     else if (st === "nga") { Object.assign(P, { pitch: 1.34, roll: .30, z: -.15, sq: .98, bx: .10, f1: -2.75, q1: .55, p1: .1, f2: -2.55, q2: .9, p2: .2, r1: .96, r2: .88, e: 1, h1: .14, h2: -.35, g1: 1, g2: .84, eye: .07, ear: .85, hk: 1.02, nod: .16 + .015 * sin(t * 1.7), tilt: .52, turn: .2, amp: .04, fly: 1.14 }); k = 7; }
     else if (st === "tuluc") { const g = o.u || 0; Object.assign(P, { pitch: .30, sq: .90 + .015 * sin(t * 50) * g, bx: .12 - .2 * g, f1: -.55, p1: .30, q1: .2, r1: .86, f2: -.55, p2: .30, q2: .2, r2: .86, e: .75, h1: -.2, h2: -.5, g1: .78, g2: .78, brow: 1, eye: .75, ear: .8, puff: 1 + g }); }
     else if (st === "chuong") Object.assign(P, { pitch: .40, z: rnd(.012), sq: 1.04, bx: .06, f1: -2.0, p1: -.1, f2: -2.0, p2: -.1, r1: 1.04, r2: 1.04, e: .92, h1: .62, h2: -.62, g2: .88, mouth: 1, ear: 1, brow: 1, eye: .8, puff: 1.9 });
-    else if (st === "ngoi") Object.assign(P, { sq: 1 + .010 * sin(t * 2), nod: -.12 + .05 * sin(t), eye: 1, tilt: .12 * sin(t * .8), bz: .06 * sin(t * .8), amp: .15 });
+    else if (st === "ngoi") { DT("ngoi", t / 6.4, P, true); Object.assign(P, { eye: 1, amp: .15 }); }
     if (o.p) { Object.assign(P, o.p); if (o.p.bx === undefined && (o.p.pitch !== undefined || o.p.f1 !== undefined)) P.bx = uonTheo(P); } if (o.k) k = o.k;
     if (!o.ngay && MV.air && !air && st === "di") { MV.sq = -2.6; MV.z = -1.1; MV.nod = 2.2; } MV.air = air && st !== "ngoi";      // vừa chạm nước: nhún xuống rồi bật lại
     const e = o.ngay ? 1 : 1 - exp(-dt * k), w = k * 1.42; for (const q in P) { if (q === "spin" || q === "lan" || q === "quay" || q === "nhac") continue; if (KM.LOXO.has(q)) { if (o.ngay) { MP[q] = P[q]; MV[q] = 0; } else KM.loXo(MP, MV, q, P[q], w, dt); } else MP[q] += (P[q] - MP[q]) * (q === "puff" && !o.ngay ? 1 - exp(-dt * 6) : e); }
     const sp2 = o.spin != null ? o.spin : st === "di" && air && m.nhay === 2 ? min(TAU, (12 - m.vz) / 14 * TAU) : st === "cao" && m.combo === 2 ? ease((u - .02) / .36) * TAU : st === "bo" && m.t < T.BO.cho * 1.2 ? ease(m.t / (T.BO.cho * 1.2)) * TAU : 0, tron_ = v => abs(v) >= TAU - .01 ? 0 : v; MP.spin = tron_(sp2); MP.lan = tron_(o.lan ?? lan); MP.quay = tron_(o.quay ?? quay); MP.nhac = o.nhac ?? nhac;
     ma = o.ngay ? m.a : turn(ma, m.a, dt * 22); mg.position.set(m.x, m.y, m.z); mg.rotation.z = ma; KX.buoc(dt, MP, { a: ma, t, song: 3 + 6 * sp + (st === "cao" ? 6 : 0), chop: blink < .12 ? abs(blink - .06) / .06 : 1 }); applyCat(); const f = m.iv > 0 && st !== "ne" && st !== "dau" && !o.st && Math.floor(t * 16) % 2; { const d = st === "dau" && m.t < .1; meo.mat.uniforms.uFa.value = d ? .8 : f ? .26 : 0; if (d) meo.mat.uniforms.uFc.value.set(1, 1, 1); else meo.mat.uniforms.uFc.value.set(.16, .62, .52); } if (!o_ && PK) PK.buoc(dt, t, MP);
   }
-  return { mg, J: MJ, P: MP, mat: meo.mat, dang: catPose, lai: applyCat, luoi: (() => { const L = []; mg.traverse(e => { if (e.isMesh) L.push(e); }); return L; })() };
+  return { mg, J: MJ, P: MP, mat: meo.mat, dang: catPose, lai: applyCat, chuot: KX.chuot, luoi: (() => { const L = []; mg.traverse(e => { if (e.isMesh) L.push(e); }); return L; })() };
   }
   const MEO = taoMeo(), { mg, J: MJ, P: MP, dang: catPose, lai: meoLai } = MEO; PK = root.HPhuKien.dung(THREE, { setG, mat, petals, ringP }, MJ, MEO.mat.uniforms); const uDo = { value: new THREE.Vector4(1, .10, .14, 1) }, AM = taoMeo({ lo: { value: new THREE.Vector4(.012, .006, .014, 1) }, anh: uDo }); AM.mg.visible = false; { const e = mat({ ki: 2, defines: { CHE: "0.", MATDO: 1 } }); e.uniforms = AM.mat.uniforms; for (const s of [1, -1]) AM.J["Mat" + s].traverse(o => { if (o.isMesh) o.material = e; }); }      // tròng mắt phát sáng đỏ
 
@@ -268,7 +258,7 @@ root.HCanh = function (THREE, canvas, MODELS, mucDau = "cao") {
     if (CB.fl === 1 && CB.no <= 0 && !o.ngay) { CB.no = .12; CV_.tilt = (CV_.tilt || 0) - .7; CV_.z = (CV_.z || 0) - 1.1; CV_.roll = (CV_.roll || 0) + rnd(.6); } CB.no -= dt;      // trúng đòn thì giật mình
     for (const [q, w] of [["z", z], ["tilt", tl], ["roll", rl], ["tw", tw], ["dx", dx], ["dy", dy], ["choai", choai]]) if (o.ngay) { CB[q] = w; CV_[q] = 0; } else KM.loXo(CB, CV_, q, w, bk * 1.55, dt, .62);
     CB.sq = D(CB.sq, sq, 14, dt); CB.core = D(CB.core, core, 10, dt); CB.E = D(CB.E, E, 8, dt); CB.fl = max(0, CB.fl - dt * 7);
-    const ca = cos(b.a), sa = sin(b.a); cg.position.set(b.x + (CB.dx * ca - CB.dy * sa) * CS, b.y + (CB.dx * sa + CB.dy * ca) * CS, b.z + CB.z); cg.rotation.set(CB.tilt + (o.lat || 0), CB.roll, b.a + CB.tw); cg.updateMatrix(); _m.copy(cg.matrix).invert(); CK.bep(CB.sq); CJ.LoiGian.scale.setScalar(CB.core); cua.mat.uniforms.uE.value = CB.E * .34; cua.mat.uniforms.uFa.value = CB.fl * .20;
+    const ca = cos(b.a), sa = sin(b.a); cg.position.set(b.x + (CB.dx * ca - CB.dy * sa) * CS, b.y + (CB.dx * sa + CB.dy * ca) * CS, b.z + CB.z); cg.rotation.set(CB.tilt + (o.lat || 0), CB.roll, b.a + CB.tw); cg.updateMatrix(); _m.copy(cg.matrix).invert(); CK.bep(CB.sq * (o.ngay || o.sq ? 1 : root.HLuoi.nhip(CB.nhip ||= {}, st, 0, dt, 3.6)[0])); CJ.LoiGian.scale.setScalar(CB.core); cua.mat.uniforms.uE.value = CB.E * .34; cua.mat.uniforms.uFa.value = CB.fl * .20;
     for (const s of [-1, 1]) { const w = W[s]; if (w.the) { _d.set(...w).applyMatrix4(_m); w[0] = _d.x; w[1] = _d.y; w[2] = _d.z; } MO[s] = D(MO[s], O[s], 16, dt); CK.tay(s, w[0], w[1], w[2], MO[s], o.ngay ? 0 : kr * 1.3, dt); }
     CK.chan({ x: b.x, y: b.y, a: b.a + CB.tw * .5, dt, t, ngay: o.ngay, bay, choai: CB.choai, cuon: clamp(abs(o.lat || 0) - .35), sau: min(0, b.z + 1) });
   } let T_in = 0;

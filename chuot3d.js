@@ -15,7 +15,7 @@ root.HChuot3d = function (G) {
     if (!bo) { o.setIndex(g.index); return o; } const J = []; for (let i = 0; i < I.length; i += 3) if (![0, 1, 2].some(k => bo(c.getX(I[i + k]), c.getY(I[i + k]), c.getZ(I[i + k])))) J.push(I[i], I[i + 1], I[i + 2]); o.setIndex(J); return o;
   }
   const J = MEO.J, long_ = (r, g, b) => { const m = max(r, g, b); return m < .13 ? LONG : KEM; }, tay_ = r => { const t = clamp((r - .078) / .07); return tr(LONG, HONG, t); };
-  const DAU = (() => {
+  G.datTen("ty"); const DAU = (() => {
     const B = nan(), da = (x, y, z, nx, ny, nz) => { const d = ease((nz + .30 + (y < -.35 ? .25 : 0)) / .5), v = n2(x * 5 + 3, y * 5 + z * 4) * .18; return tr(KEM, tr(LONG, SAM, clamp(v + .55 * ease((nz - .55) / .4) * (abs(x) < .20 ? 1 : .4))), d); };
     B.them(cau(26), { s: [.42, .39, .345], p: [0, .03, .215], c: da, g: .5, v: 1 }); B.them(cau(20), { s: [.245, .33, .19], p: [0, -.30, .115], c: da, g: .5, v: 1 }); B.them(cau(16), { s: [.125, .16, .108], p: [0, -.555, .130], c: da, g: .5, v: 1 });
     for (const s of [1, -1]) { B.them(cau(14), { s: [.155, .17, .135], p: [s * .165, -.27, .055], c: (x, y, z, nx, ny, nz) => tr(KEM, LONG, ease((nz - .1) / .5)), g: .5, v: 1 }); B.them(hop(.048, .026, .105), { p: [s * .026, -.605, .008], r: [.12, 0, 0], c: [1, .97, .86], e: [.05, .05, .04], g: 1 }); for (let i = 0; i < 3; i++) B.them(ong([[s * .09, -.575, .135 - .03 * i], [s * .26, -.57, .175 - .055 * i], [s * .46, -.50, .20 - .10 * i]], u => .0065 * (1 - u * .7), 6, 4), { c: [.98, .94, .86], e: [.05, .05, .04] }); }
@@ -25,10 +25,9 @@ root.HChuot3d = function (G) {
   })();
   const TAI = nan().them(cau(22), { s: [.235, .042, .235], p: [0, .005, .185], c: (x, y, z, nx, ny) => ny > -.2 ? LONG : tr(LONG, SAM, .5), g: .4, v: 1 }).them(cau(20), { s: [.172, .030, .172], p: [0, -.026, .185], c: HONG, e: [.05, .015, .015], g: .5, v: .8 }).xong();
   const MAT = s => nan().them(cau(18), { s: .122, c: (x, y, z) => z < -.035 ? tr([.62, .30, .12], [.16, .08, .06], clamp((z + .11) / .08)) : [.075, .045, .055], e: (x, y, z) => z < -.05 && y < 0 ? [.10, .035, .005] : [0, 0, 0], g: 1, v: .5 }).them(cau(10), { s: .034, p: [s * .032, -.100, .050], c: [1, 1, 1], e: [.62, .60, .55] }).them(cau(8), { s: .016, p: [-s * .035, -.110, -.030], c: [1, 1, 1], e: [.35, .33, .30] }).xong();
-  const DUOI = i => { const r = k => .050 * (1 - k / 11 * .72); return nan().them(ong([[0, 0, -.01], [0, 0, .06], [0, 0, .128]], u => r(i + u), 4, 10), { c: (x, y, z) => floor(z * 26 + .5) % 2 ? HONG : tr(HONG, SAM, .16), g: .6, v: .7 }).xong(); };
-  const G_CHUOT = new Map(), G_MEO = new Map(); for (const e of MEO.luoi) {
-    G_MEO.set(e, e.geometry); const n = e.name.replace(/_m$/, ""), g = e.geometry, i = /^DuoiKhop(\d+)$/.exec(n), s = /-1$/.test(n) ? -1 : 1;
-    G_CHUOT.set(e, n === "MacLien_Than" ? doiMau(g, long_, r => r > .8) : n === "Dau" ? DAU : n.startsWith("Tai") ? TAI : n.startsWith("Mat") ? MAT(s) : i ? DUOI(+i[1]) : n === "BupSen" || n === "Mong" ? RONG : n.startsWith("BanChan") || n.startsWith("ChanSau") ? doiMau(g, () => HONG) : n === "MiengGoc" ? g : /^(CanhTay|CangTay|CangSau)$/.test(n) ? doiMau(g, tay_) : doiMau(g, () => LONG));
+  G.datTen(""); const DC = MEO.chuot(), G_CHUOT = new Map(), G_MEO = new Map(); for (const e of MEO.luoi) {
+    G_MEO.set(e, e.geometry); const n = e.name.replace(/_m$/, ""), g = e.geometry, s = /-1$/.test(n) ? -1 : 1;
+    G_CHUOT.set(e, n === "Da" ? DC.da : n === "DuoiDa" ? DC.duoi : n === "Dau" ? DAU : n.startsWith("Tai") ? TAI : n.startsWith("Mat") ? MAT(s) : n === "BupSen" || n === "Mong" ? RONG : n === "MiengGoc" ? g : doiMau(g, () => LONG));
   }
   // khăn đỏ ở cổ, cuộn sổ rách đeo sau lưng
   const DO = nut(J.Nguc), dayK = nut(DO, .10, -.24, .60); { const B = nan(); B.them(vanh(.262, .060, 30), { p: [0, -.02, .655], r: [.12, 0, 0], s: [1, 1.06, 1.1], c: SON, e: [.05, .005, .005], g: .4 }); B.them(cau(10), { s: [.075, .06, .07], p: [.09, -.285, .625], c: SON, e: [.05, .005, .005] });
