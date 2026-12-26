@@ -72,7 +72,7 @@
     const kho = {}, dang = { dau: "", co: "" };
     return {
       /** deo: { dau, co } là id của món đang đeo, để trống là không đeo gì */
-      mac(deo) { for (const c of ["dau", "co"]) { const id = (deo && deo[c]) || ""; if (dang[c] === id) continue; if (dang[c]) kho[dang[c]].visible = false; dang[c] = id; if (!id) continue; if (!kho[id]) { kho[id] = LAM[id](); (c === "dau" ? J.Dau : J.MacLien_Than).add(kho[id]); } kho[id].visible = true; } },
+      mac(deo) { for (const c of ["dau", "co"]) { const id = (deo && deo[c]) || ""; if (dang[c] === id) continue; if (dang[c]) kho[dang[c]].visible = false; dang[c] = id; if (!id) continue; if (!kho[id]) { kho[id] = LAM[id](); (c === "dau" ? J.Dau : J.Co || J.MacLien_Than).add(kho[id]); } kho[id].visible = true; } },
       buoc(dt, t, p) { for (const c of ["dau", "co"]) { const f = buoc[dang[c]]; if (f) f(dt, t, p); } }, get dang() { return { ...dang }; }, m };
   }
   const api = { DS, theo, chuan, dung }; if (typeof module !== "undefined") module.exports = api; else root.HPhuKien = api;

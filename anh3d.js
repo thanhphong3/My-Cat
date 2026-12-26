@@ -30,18 +30,22 @@ root.HAnh3d = function (G) {
   /* ------------------------------------------------------------ tư thế */
   const M = { st: "di", t: 9, d: 0, combo: 0, spd: 0, vz: 0, nhay: 0, iv: 0, nap: false, giu: 0 }, S = { x: 0, y: 0, z: 0, st: "", w: 0, ve: 9, fl: 0, zc: 0, mt: 0 };
   const TH = {
-    rinh: { pitch: .62, z: -.02, sq: .80, f1: -.85, p1: .42, f2: -2.55, p2: .95, e: .95, h1: -.55, h2: .45, brow: 1, eye: .9, ear: .9, mouth: .3, fly: .4, amp: .28, hk: .95 },
+    rinh: { pitch: .62, z: -.02, sq: .80, f1: -.85, p1: .42, f2: -2.55, p2: .95, e: .95, h1: -.55, h2: .45, brow: 1, eye: .9, ear: .9, mouth: .3, fly: .4, amp: .28, hk: .95, vuot: 1 },
     thu: { pitch: -.06, sq: .92, f1: -1.72, p1: -.72, f2: -1.72, p2: -.72, e: .4, h1: .28, h2: .28, brow: 1, eye: .7, ear: .6, nod: .10, amp: .08 },
-    nem: { pitch: -.16, sq: 1.14, f1: -2.9, p1: .85, f2: -2.7, p2: .85, e: .7, h1: .3, h2: -.2, brow: 1, eye: .9, ear: .9, mouth: .5, fly: .5 },
-    gam: { pitch: -.22, sq: 1.16, f1: -.7, p1: 1.15, f2: -.7, p2: 1.15, e: .7, h1: .3, h2: .3, brow: 1, eye: 1.12, ear: 1, mouth: 1, puff: 1.9, fly: .4, amp: .3 },
-    bay: { pitch: .18, sq: 1.10, f1: -1.35, p1: 1.25, f2: -1.35, p2: 1.25, e: 1, h1: -.15, h2: .2, brow: 1, eye: 1.05, ear: .9, mouth: .4, fly: .85, puff: 1.6, amp: .34 },
+    nem: { vuot: 1, pitch: -.16, sq: 1.14, f1: -2.9, p1: .85, f2: -2.7, p2: .85, e: .7, h1: .3, h2: -.2, brow: 1, eye: .9, ear: .9, mouth: .5, fly: .5 },
+    gam: { vuot: 1, pitch: -.22, sq: 1.16, f1: -.7, p1: 1.15, f2: -.7, p2: 1.15, e: .7, h1: .3, h2: .3, brow: 1, eye: 1.12, ear: 1, mouth: 1, puff: 1.9, fly: .4, amp: .3 },
+    bay: { vuot: 1, pitch: .18, sq: 1.10, f1: -1.35, p1: 1.25, f2: -1.35, p2: 1.25, e: 1, h1: -.15, h2: .2, brow: 1, eye: 1.05, ear: .9, mouth: .4, fly: .85, puff: 1.6, amp: .34 },
     lao: { pitch: .42, roll: 0, nod: .5, eye: .35, ear: 1, mouth: .5, sq: .9, e: .5, f1: -.35, p1: .2, f2: -.3, p2: .2, amp: .3 },
     met: { pitch: .50, nod: .28, eye: .6, ear: .85, mouth: .7, brow: .6, e: .4, f1: -.55, p1: .22, f2: -.5, p2: .22, sq: .9 },
     quy: { pitch: .5, sq: .86, f1: -.62, p1: .12, f2: -1.6, p2: .9, e: .8, h1: -.9, h2: .7, eye: .08, brow: .8, ear: .5, nod: -.2 },
+    dung: { pitch: -.34, sq: 1.14, bx: -.42, f1: -3.0, p1: .42, q1: .20, r1: 1.05, f2: -3.0, p2: .42, q2: .20, r2: 1.05, e: 1, h1: .10, h2: -.22, g1: 1.04, g2: 1, z: .06, brow: 1, eye: 1.12, ear: 1, mouth: .9, fly: .25, puff: 1.7, amp: .28, vuot: 1 },
     diu: { eye: 1, brow: .3, nod: .02, pitch: .1 } };
   let ngay_ = false; const dat = (dt, m, o) => { Object.assign(M, { st: "di", t: 9, d: 0, combo: 0, spd: 0, vz: 0 }, m); AM.dang(M, dt, ngay_ ? { ...o, ngay: true } : o); };
-  /** nhát chém: giữ tay ở tư thế giơ cho tới lúc đòn nổ ra, rồi quét thật nhanh */
-  const chem = (b, dt, k, nang, tay, daChem) => dat(dt, { x: b.x, y: b.y, z: b.z + (nang && !daChem ? .35 * ease(k) : 0), a: b.a, st: "cao", combo: nang ? 4 : tay, d: 1, t: daChem ? .32 + min(.6, daChem * 3.2) : nang ? .02 + .08 * k : .28 * min(1, k * 1.6) });
+  /** nhát chém: hạ thấp người rình, vặn mình giơ vuốt rồi giữ nguyên cho tới lúc đòn nổ ra, sau đó quét thật nhanh. Nhát nặng thì chồm đứng hẳn lên hai chân sau, giơ cao hai vuốt rồi bổ cả người xuống */
+  const chem = (b, dt, k, nang, tay, daChem) => {
+    const o = { x: b.x, y: b.y, z: b.z, a: b.a }, r = .03 * sin(uT.value * 60) * ease((k - .6) / .3); if (daChem) return dat(dt, { ...o, st: "cao", combo: nang ? 2 : tay, d: 1, t: nang ? .27 + min(.62, daChem * 2.6) : .27 + min(.36, daChem * 3.4) + .5 * clamp((daChem - .12) / .5) });
+    if (k < (nang ? .22 : .16)) return dat(dt, o, { p: { ...TH.rinh, pitch: .72, sq: .74, bx: .25, vuot: 1 }, k: 24 }); if (nang) return dat(dt, o, { p: { ...TH.dung, roll: r, f1: -3.0 + r, f2: -3.0 - r, bz: r }, k: 17 }); dat(dt, { ...o, st: "cao", combo: tay, d: 1, t: .20 }, { p: { bx: -.30, pitch: .16, sq: 1.06, mouth: .5, roll: (tay ? -.24 : .24) + r }, k: 22 });
+  };
   function dang(dt, A) {
     const b = A.b, t = uT.value, k = clamp(b.k || 0), vz = dt > 1e-5 ? (b.z - S.z) / dt : 0, vx = dt > 1e-5 ? (b.x - S.x) / dt : 0, vy = dt > 1e-5 ? (b.y - S.y) / dt : 0, o = { x: b.x, y: b.y, z: b.z, a: b.a, spd: min(9.6, b.spd || 0), vz }; if (b.st !== S.st) { S.st = b.st; S.w = 0; } S.w += dt; S.x = b.x; S.y = b.y; S.z = b.z; S.ve += dt; if (b.vungT > 0) b.vungT -= dt; const st = b.st;
     if (st === "nghi" || st === "yen") { if (b.vungT > 0) chem(b, dt, 1, false, 1, .3 - b.vungT + .01); else { const l = hypot(vx, vy); if (l > 1.2 && dt > 1e-5) { const q = clamp(wrap(ang(vx, vy) - b.a), -1.05, 1.05); dat(dt, { ...o, a: b.a + q, spd: min(7, l) }, { p: { turn: -q * .75, brow: 1, eye: .9, ear: .5 } }); } else dat(dt, { ...o, spd: 0 }, { p: { ...TH.rinh, pitch: .36, sq: .9 + .02 * sin(t * 3), f2: -1.1, p2: .5 } }); } }
