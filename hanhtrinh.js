@@ -71,7 +71,9 @@
     manh: { moc: [0, 4.4, 9, 14.2], loi: [[0.5, 4, "Bàn tay gỗ rụt lên, bỏ lại đủ mười hai mảnh."], [5, 8.7, "Ghép xong vẫn thủng một lỗ, vừa khít hai cái răng của Tý."], [9.3, 10.9, "Nó gặp may thôi!", 1], [11.3, 13.9, "Chỉ có lũ chuột con là lẽo đẽo theo sau."]] },
     quan: { moc: [0, 4.6, 9, 14.2], loi: [[0.5, 4.2, "Quan Mèo đổ kềnh. Lễ vật của bao nhiêu đám cưới lăn ra khắp phố."], [5, 8.6, "Đám cưới đi qua, khỏi phải dâng gì cho ai."], [9.3, 10.4, "Ai làm đổ quan thế?", 1], [10.5, 11.2, "Tao!", 1], [11.6, 13, "Chắc tại gió.", 1]] } };
   for (const id of GIAP.co()) { const c = GIAP.CHUONG[id]; Object.assign(MO, c.mo); Object.assign(HAU, c.hau, c.phim); }
-  for (const B of [MO, HAU, PHIM]) for (const q in B) if (B[q].moc) B[q].dai = B[q].moc[B[q].moc.length - 1];
+  const KET = GIAP.KET, KE = KET ? (typeof module !== "undefined" ? require("./phimke.js") : root.HPhimKe).KE : {};      // KE: phim dài kể lại đêm đó, ghi như MO; khoá là id của con giáp, thêm ket1 và ket2
+  if (KET) { Object.assign(MO, KET.mo_); Object.assign(HAU, KET.hau_); }
+  for (const B of [MO, HAU, PHIM, KE]) for (const q in B) if (B[q].moc) B[q].dai = B[q].moc[B[q].moc.length - 1];
   /* Tý nghe được đòn sắp tới và luôn nói đúng. don: lời nó báo; xao: lời cả phố đáp, giai đoạn sau thì bớt chắc hơn */
   const NGHE = { don: {
     manh: { dap: "Nó sắp đập xuống!", vet: "Nó sắp vét ngang!", denroi: "Đèn sắp rụng!", chup: "Nó sắp chụp liền mấy phát!" },
@@ -81,13 +83,13 @@
   /* Các chương đã chơi được. id trùng với id trong GIAP (vai.js); xong, chon: khoá nhớ tiến độ và chặng đang chọn; cap0: cấp tuyệt chiêu lúc mới vào */
   let DUONG = { ty: { id: "ty", so: 1, ten: "Tý", vai: "chuot", cap0: 0, chuong: TY, xong: "chuot.xong", chon: "chuot.chang", ko: true }, mao: { id: "mao", so: 4, ten: "Mặc Liên", vai: "meo", cap0: 1, chuong: CHUONG, xong: "hanh.xong", chon: "hanh.chuong", ko: false } };
   for (const id of GIAP.co()) { const c = GIAP.CHUONG[id], so = GIAP.IDS.indexOf(id) + (id === "suu" || id === "dan" ? 2 : 3); DUONG[id] = { id, so, ten: c.ten, vai: c.vai, cap0: 0, chuong: c.chuong, xong: id + ".xong", chon: id + ".chang", ko: true }; }
-  DUONG = Object.fromEntries(Object.entries(DUONG).sort((a, b) => a[1].so - b[1].so)); const N = CHUONG.length, daMo = (n, f, D) => D.chuong.slice(0, n).some(f), MEO = DUONG.mao;
+  DUONG = Object.fromEntries(Object.entries(DUONG).sort((a, b) => a[1].so - b[1].so)); if (KET) DUONG.ket = { id: "ket", so: "✦", ten: KET.ten, vai: "meo", cap0: 3, chuong: KET.chuong, xong: "ket.xong", chon: "ket.chang", ko: true, ket: true }; /* hồi kết, mở khi mười hai chương kia đã xong */ const N = CHUONG.length, daMo = (n, f, D) => D.chuong.slice(0, n).some(f), MEO = DUONG.mao;
   /** các chiêu chưa học được khi mới xong n chặng của một chương; không nói rõ chương nào thì là chương của mèo */
   const khoa = (n, D = MEO) => D.chuong.slice(n).filter(c => c.mo.chieu).map(c => c.mo.chieu), cap = (n, D = MEO) => Math.max(D.cap0, ...D.chuong.slice(0, n).map(c => c.mo.cap || D.cap0)), giap = (n, D = MEO) => daMo(n, c => c.mo.giap, D);
   /** tuỳ chọn cho Arena khi đánh chặng i, đã xong n chặng */
-  const tran = (i, n, D = MEO) => ({ khoa: khoa(n, D), cap: cap(n, D), giap: giap(n, D), so: D.chuong[i].so, vai: D.vai, ko: D.ko, giai: n >= D.chuong.length });
+  const tran = (i, n, D = MEO) => ({ khoa: khoa(n, D), cap: cap(n, D), giap: giap(n, D), so: D.chuong[i].so, vai: D.vai, ko: D.ko, giai: !!D.ket || n >= D.chuong.length });
   /* Liên chiến: ngắn là hai trận đủ cỡ, dài là cả tám boss đã bớt máu, chỉ trận cuối có hồi kết */
   const LIEN = { ngan: ["cua", "rong"], dai: ["cua", "rong", "coc", "ly", "buom", "roi", "rua", "anh"] };
   const lien = (dai, i) => dai ? { ko: i < 7, so: { mau: i < 7 ? .5 : .7, dmg: .9 } } : {}, noi = (dai, i) => dai ? [1 + .5 * i, .22] : [1.8, .4];      // noi: [hệ số xếp hạng, phần máu được hồi]
-  const api = { CHUONG, TY, DUONG, PHIM, MO, HAU, NGHE, N, khoa, cap, giap, tran, LIEN, lien, noi };   if (typeof module !== "undefined") module.exports = api; else root.HHanh = api;
+  const api = { CHUONG, TY, DUONG, PHIM, MO, HAU, KE, NGHE, /** những chương chưa xong còn chắn trước hồi kết */ conThieu: xong => Object.values(DUONG).filter(D => !D.ket && xong(D) < D.chuong.length), N, khoa, cap, giap, tran, LIEN, lien, noi };   if (typeof module !== "undefined") module.exports = api; else root.HHanh = api;
 })(typeof self !== "undefined" ? self : this);

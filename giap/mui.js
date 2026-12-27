@@ -106,7 +106,7 @@
     },
     phim: { dedoi: { moc: [0, 4.6, 9.4, 14.8, 20, 25.2, 30], loi: [
       [.5, 4.2, "Một bước. Hai bước. Ba bước."], [5, 8.8, "Thôi, ngươi qua trước đi.", 1], [9.8, 12, "Việc này có hại ai không?", 1], [12.4, 14.4, "Mùi đứng đợi."],
-      [15.3, 19.4, "Đêm đó nó cũng im y như vậy.", 1], [20.5, 24.8, "Cánh sen thứ tám nở. Còn bốn cánh nữa."], [25.6, 27.6, "Đầu cầu bên kia có ai đứng chờ."], [27.8, 29.6, "Qua đi.", 1]] } },
+      [15.3, 19.4, "Đêm đó nó cũng im y như vậy.", 1], [20.5, 24.8, "Cánh sen thứ tám nở. Còn năm cánh nữa."], [25.6, 27.6, "Đầu cầu bên kia có ai đứng chờ."], [27.8, 29.6, "Qua đi.", 1]] } },
     ketq: { khungcui: "Chỉ rối hết rồi", sugia: "Chưa ai qua được cầu", dedoi: "Lùi ba bước" },
     thanhtich: [{ id: "mui", ten: "Nhường một bước", ta: "Đi hết chương Mùi trong Hành trình", sao: 200, dat: r => r.thang && r.quai === "dedoi" }],
     hinh: [["p", [[6, 12], [10, 23], [18, 27], [23, 20], [18, 21], [13, 15]], "#8a7458", 1], ["p", [[10, 6], [22, 4], [16, -2]], "#d8c4a4", 1], ["d", 0, 4, 13, "#f3e8d4"], ["d", 0, -8, 8.5, "#f7efe0"], ["p", [[-4, -14], [4, -14], [0, -25]], "#e2d2b4"], ["p", [[0, 17], [13, 8], [12, -2], [0, -4]], "#4a4048"], ["d", 6, 4, 4.4, "#ffcf6a", 1], ["p", [[3.6, 5], [8.4, 5], [8.4, 3], [3.6, 3]], "#2a1c18", 1], ["m", 0, -9, 3, "#5a4038"]],
@@ -147,7 +147,7 @@
       "Chỉ rối thành một búi, khung cửi đứng im.": "The thread is one big knot, and the loom is still.", "Cho ta xin nắm lông độn vai áo.": "May I have some wool for the shoulders?", "Lông đen lông trắng trộn vào nhau, không phân ra được.": "Black hair and white hair fall together and can't be told apart.",
       "Hai đầu cầu đều có dê. Sứ giả gấp tờ lệnh lại.": "There's a goat at each end. The messenger folds his order.", "Đêm đó vì sao ngươi chặn ta?": "Why did you stop me that night?", "Già có hỏi người ta một câu.": "I had asked someone a question.",
       "Một bước. Hai bước. Ba bước.": "One step. Two steps. Three.", "Thôi, ngươi qua trước đi.": "All right. You go first.", "Việc này có hại ai không?": "Will this hurt anyone?", "Mùi đứng đợi.": "Mui waits.", "Đêm đó nó cũng im y như vậy.": "It was just as quiet that night.",
-      "Cánh sen thứ tám nở. Còn bốn cánh nữa.": "The eighth lotus petal opens. Four more to go.", "Đầu cầu bên kia có ai đứng chờ.": "Someone is waiting at the far end.", "Qua đi.": "Go on across.",
+      "Cánh sen thứ tám nở. Còn năm cánh nữa.": "The eighth lotus petal opens. Five more to go.", "Đầu cầu bên kia có ai đứng chờ.": "Someone is waiting at the far end.", "Qua đi.": "Go on across.",
       "Chỉ rối hết rồi": "All tangled up", "Chưa ai qua được cầu": "No one crossed the bridge", "Lùi ba bước": "Three steps back", "Nhường một bước": "After You", "Đi hết chương Mùi trong Hành trình": "Finish Mui's chapter in Journey" },
   });
 })(typeof self !== "undefined" ? self : this);

@@ -134,6 +134,7 @@ kbd.w{border-radius:9px;padding:0 .6em;background:var(--kem);font-size:12px}kbd.
 #huongdan{grid-area:huong;justify-self:end;justify-content:flex-end;display:flex;flex-wrap:wrap;gap:6px 11px;font-size:clamp(13px,1.7vmin,16px);max-width:none;align-items:center;text-shadow:0 0 6px #0b0e1c,0 1px 12px #0b0e1c}#huongdan span{display:inline-flex;align-items:center;gap:6px}#huongdan kbd{text-shadow:none;font-size:12px}#mo:not([data-m=tran]) #huongdan{display:none}
 body:not(.choi) #goc{top:12px;right:12px;bottom:auto;left:auto}body.sanh #tieng,body.sanh #full{display:none}
 #boqua{position:fixed;z-index:4;right:max(16px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));min-height:44px;padding:0 24px;font-size:15px;opacity:.85}
+@media (orientation:landscape) and (max-height:480px){#boqua{right:auto;bottom:auto;left:max(16px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top))}}
 #goc{position:fixed;z-index:3;bottom:8px;left:8px;display:flex;gap:6px}
 #goc button{width:44px;height:44px;border-radius:50%;background:#0b0e1c99;display:grid;place-items:center}
 #goc svg{width:20px;height:20px;fill:none;stroke:var(--kem);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -145,7 +146,7 @@ body:not(.choi) #goc{top:12px;right:12px;bottom:auto;left:auto}body.sanh #tieng,
 @keyframes goi{to{transform:scale(1.08)}}
 body.cham.choi #pad{display:flex}
 body.cham.td.choi.tay #pad{--u:clamp(80px,25vmin,112px);display:block;position:fixed;width:0;height:0;right:calc(var(--u)*.98);bottom:calc(var(--u)*.9)}body.cham.td.choi.tay #pad button{position:absolute;width:calc(var(--u)*.74);left:calc(var(--u)*var(--x));bottom:calc(var(--u)*var(--y));transform:translate(-50%,50%)}body.cham.td.choi.tay #pad .pJ{--x:0;--y:0;width:var(--u)}#pad .pL{--x:-1.03;--y:-.18}#pad .pK{--x:-.80;--y:.67}#pad .pN{--x:.02;--y:1.04}#pad .pU{--x:-.68;--y:1.60}body.cham.td.tay #pad .pN{display:block}body.td.tay #pad button:not(.goi){opacity:.92}
-body.cham.td.choi.du #pad .pU{display:block}body.cham.td:not(.tay) #pad .pU{position:absolute;right:0;bottom:calc(100% + 8px)}
+body.cham.td.choi.du #pad .pU{display:block}body.motk #can,body.motk:not(.chok) #pad,body.cham.td.choi.tay.motk #pad button:not(.pK){display:none!important}body.cham.td.choi.tay.motk #pad{right:50%}body.cham.td.choi.tay.motk #pad .pK{left:0;bottom:0;width:calc(var(--u)*1.1)}body.cham.td:not(.tay) #pad .pU{position:absolute;right:0;bottom:calc(100% + 8px)}
 @media(orientation:portrait){body.choi:has(#hop.bang:not([hidden])) #goc{top:8px!important}body.cham.choi{justify-content:space-evenly}#goc{bottom:auto;top:8px;left:auto;right:8px}#hop{position:fixed;z-index:2}
  body.choi:not(.td) #san{width:min(100vw,75vh);aspect-ratio:5/4}
  body.cham.td.choi{justify-content:flex-start}body.td.choi #goc{top:var(--day,172px)}body.cham.td.choi #san{height:calc(100vh - 210px);height:calc(100dvh - 210px)}
@@ -241,6 +242,8 @@ body.cham.td.choi.du #pad .pU{display:block}body.cham.td:not(.tay) #pad .pU{posi
 <script src="giap/dau.js"></script>
 <script src="giap/tuat.js"></script>
 <script src="giap/hoi.js"></script>
+<script src="ket.js"></script>
+<script src="phimke.js"></script>
 <script src="chieu.js"></script>
 <script src="nhac.js"></script>
 <script src="sim.js"></script>
@@ -273,6 +276,8 @@ body.cham.td.choi.du #pad .pU{display:block}body.cham.td:not(.tay) #pad .pU{posi
 <script src="giap/dau3d.js"></script>
 <script src="giap/tuat3d.js"></script>
 <script src="giap/hoi3d.js"></script>
+<script src="ket3d.js"></script>
+<script src="phimke3d.js"></script>
 <script src="hoi3d.js"></script>
 <script src="dienket.js"></script>
 <script src="dienhoi.js"></script>

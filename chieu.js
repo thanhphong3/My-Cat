@@ -26,7 +26,7 @@
     quan: [["tat", "Tát", 1], ["vo", "Vồ", 1], ["kieu", "Kiệu húc", 1], ["trong", "Gõ bụng"], ["an", "Mở bụng ăn lễ"], ["phao", "Pháo cưới"]],
     so: [["trang", "Quạt trang giấy"], ["an", "Đóng dấu", 1], ["muc", "Vẩy mực"], ["gap", "Gập bìa", 1], ["doi", "Lời dối"], ["loctrang", "Lốc giấy"]],
   };
-  { const G = typeof module !== "undefined" ? require("./giap.js") : root.HGiap; for (const q in G.QUAI) DON[q] = G.QUAI[q].don; }
+  { const G = typeof module !== "undefined" ? require("./giap.js") : root.HGiap; for (const q in G.QUAI) if (!G.QUAI[q].ket) DON[q] = G.QUAI[q].don; }
   const TOC = [["cham", "Chậm một nửa", .5], ["vua", "Hơi chậm", .75], ["that", "Như thật", 1]];
   /** đang tập đòn này thì chiêu nào làm được */
   const lamDuoc = (id, quai, don) => id !== "ne" && id !== "tram" && id !== "phandon" ? true : don === "yen" ? false : id !== "phandon" || !don || DON[quai].some(d => d[0] === don && d[2]);

@@ -97,7 +97,7 @@
     },
     phim: { phienxu: { moc: [0, 4.8, 10, 14.4, 19.4, 24, 28, 32.4], loi: [
       [.5, 2.4, "Đêm đó ngươi thấy gì?", 1], [2.8, 4.6, "Dạ... em ngủ.", 1], [5.3, 7.2, "Còn chỗ thứ tư là của ai?", 1], [7.8, 9.6, "Chỗ đó của tôi.", 1], [10.5, 14, "Em đâu có ngủ. Em thấy hai người đi qua cổng.", 1],
-      [14.9, 19, "Một bạn mắt sưng húp. Một người trùm khăn, đi không ra tiếng.", 1], [19.9, 23.6, "Nói xong nó ngủ. Ngáy to tới mức lò cũng tắt."], [24.5, 27.6, "Cánh sen thứ mười hai nở."], [28.5, 32, "Trên bàn có con chuột nó vừa nặn, còn ướt."]] } },
+      [14.9, 19, "Một bạn mắt sưng húp. Một người trùm khăn, đi không ra tiếng.", 1], [19.9, 23.6, "Nói xong nó ngủ. Ngáy to tới mức lò cũng tắt."], [24.5, 27.6, "Cánh sen thứ mười hai nở. Còn một cánh nữa."], [28.5, 32, "Trên bàn có con chuột nó vừa nặn, còn ướt."]] } },
     ketq: { lonung: "Gốm chín đều rồi", daurau: "Ba cây bút rơi", phienxu: "Nói xong là ngủ" },
     thanhtich: [{ id: "hoi", ten: "Ngủ ngon", ta: "Đi hết chương Hợi trong Hành trình", sao: 200, dat: r => r.thang && r.quai === "phienxu" }],
     hinh: [["p", [[-6, 12], [-17, 20], [-17, 6]], "#e07f8c", 1], ["d", 0, 0, 16, "#f6b3b8"], ["d", 0, -5, 7, "#e98a96"], ["d", 2.6, -5, 1.6, "#8a3f4c", 1], ["m", 7.5, 4, 2.6, "#1c1520", 1], ["p", [[-9, 13], [9, 13], [6, 16], [-6, 16]], "#b5623f"]],
@@ -146,7 +146,7 @@
       "Lò ợ một cục khói tròn, rồi cháy hiu hiu.": "The kiln burps a round puff of smoke and burns low.", "Gốm chín rồi. Đi ngủ đi, heo con.": "The pots are done. Go to bed, piglet.", "Dạ. Mà nhắm mắt lại là em thấy cái cổng.": "Yes. But when I shut my eyes, I see the gate.",
       "Ba cây bút rơi. Ba quyển sổ úp xuống đất.": "Three pens drop. Three books land face down.", "Ngủ ngon mà sao mắt thâm quầng vậy?": "You slept well? Then why the dark rings?", "Dạ... tại lò sáng quá.": "Um... the kiln was too bright.",
       "Đêm đó ngươi thấy gì?": "What did you see?", "Dạ... em ngủ.": "Um... I was asleep.", "Còn chỗ thứ tư là của ai?": "Whose is the fourth seat?", "Chỗ đó của tôi.": "That one is mine.", "Em đâu có ngủ. Em thấy hai người đi qua cổng.": "I wasn't asleep. I saw two people pass the gate.",
-      "Một bạn mắt sưng húp. Một người trùm khăn, đi không ra tiếng.": "A friend with swollen eyes. And someone in a scarf, whose steps made no sound.", "Nói xong nó ngủ. Ngáy to tới mức lò cũng tắt.": "Then it sleeps. It snores so loudly the kiln goes out.", "Cánh sen thứ mười hai nở.": "The twelfth lotus petal opens.", "Trên bàn có con chuột nó vừa nặn, còn ướt.": "On the table is the mouse it just shaped, still wet.",
+      "Một bạn mắt sưng húp. Một người trùm khăn, đi không ra tiếng.": "A friend with swollen eyes. And someone in a scarf, whose steps made no sound.", "Nói xong nó ngủ. Ngáy to tới mức lò cũng tắt.": "Then it sleeps. It snores so loudly the kiln goes out.", "Cánh sen thứ mười hai nở. Còn một cánh nữa.": "The twelfth lotus petal opens. One more to go.", "Trên bàn có con chuột nó vừa nặn, còn ướt.": "On the table is the mouse it just shaped, still wet.",
       "Gốm chín đều rồi": "The pots are done", "Ba cây bút rơi": "Three pens dropped", "Nói xong là ngủ": "Said it, then slept", "Ngủ ngon": "Sleep Tight", "Đi hết chương Hợi trong Hành trình": "Finish Hoi's chapter in Journey" },
   });
   /** chỗ đứng của ông thứ i trong ba ông đầu rau */

@@ -110,7 +110,7 @@
     },
     phim: { canhcong: { moc: [0, 5.2, 10, 15, 20.2, 25.2, 30], loi: [
       [.5, 2.6, "Tớ về thăm bà một lát.", 1], [2.9, 5, "Về mau nha. Tớ đợi.", 1], [5.7, 7.4, "Ai mở cổng?", 1], [7.7, 9.6, "Bạn tôi chưa về.", 1], [10.5, 14.4, "Cái đuôi vẫy chậm dần, rồi thôi. Rêu mọc lên."],
-      [15.6, 19.6, "Rồi có người từ ngoài đường đi vào, qua cánh cổng mở."], [20.8, 24, "Sao cậu về trễ vậy?", 1], [25.7, 29.4, "Cánh sen thứ mười một nở. Còn một cánh nữa."]] } },
+      [15.6, 19.6, "Rồi có người từ ngoài đường đi vào, qua cánh cổng mở."], [20.8, 24, "Sao cậu về trễ vậy?", 1], [25.7, 29.4, "Cánh sen thứ mười một nở. Còn hai cánh nữa."]] } },
     ketq: { babi: "Ba cái bị trống không", duoctroi: "Thừng đứt hết rồi", canhcong: "Cổng vẫn mở" },
     thanhtich: [{ id: "tuat", ten: "Đợi tới cùng", ta: "Đi hết chương Tuất trong Hành trình", sao: 200, dat: r => r.thang && r.quai === "canhcong" }],
     hinh: [["p", [[-7, 9], [-17, 21], [-18, 2], [-13, -2]], "#6f8791", 1], ["d", 0, 1, 14.5, "#b9c9cc"], ["p", [[-14, 5], [14, 5], [10, 15], [0, 17], [-10, 15]], "#7fa35c"], ["p", [[-8, -2], [8, -2], [7, -14], [-7, -14]], "#e2eae8"], ["d", 0, -4, 3.6, "#1c1520"], ["m", 7, 3, 3.1, "#1c1520", 1]],
@@ -157,7 +157,7 @@
       "Ba cái bị xẹp lép. Tụi nhỏ xúm lại quanh cổng.": "Three flat sacks. The kids crowd around the gate.", "Đêm đó ta thấy một đứa ra cổng. Nó đâu có lạc.": "I saw one leave that night. That one wasn't lost.", "Dạ. Bạn mình đó. Bạn đi chút rồi về.": "No, sir. That's my friend. Back in a bit.",
       "Ba sợi thừng đứt. Cả đội quân ngồi bệt xuống đường.": "Three ropes snap. The whole squad sits down hard.", "Khai một câu rồi nghỉ. Sao cứng đầu vậy?": "Say one word and rest. Why so stubborn?", "Mình đi rồi thì ai mở cổng cho bạn?": "If I go, who opens the gate for my friend?",
       "Tớ về thăm bà một lát.": "I'm off to see Granny. Won't be long.", "Về mau nha. Tớ đợi.": "Hurry back. I'll wait.", "Ai mở cổng?": "Who opened the gate?", "Bạn tôi chưa về.": "My friend's not back yet.", "Cái đuôi vẫy chậm dần, rồi thôi. Rêu mọc lên.": "The tail wags slower, then stops. Moss grows.",
-      "Rồi có người từ ngoài đường đi vào, qua cánh cổng mở.": "Then someone walks in from the road, through the open gate.", "Sao cậu về trễ vậy?": "What took you so long?", "Cánh sen thứ mười một nở. Còn một cánh nữa.": "The eleventh lotus petal opens. One more to go.",
+      "Rồi có người từ ngoài đường đi vào, qua cánh cổng mở.": "Then someone walks in from the road, through the open gate.", "Sao cậu về trễ vậy?": "What took you so long?", "Cánh sen thứ mười một nở. Còn hai cánh nữa.": "The eleventh lotus petal opens. Two more to go.",
       "Ba cái bị trống không": "Three empty sacks", "Thừng đứt hết rồi": "Every rope is cut", "Cổng vẫn mở": "The gate is still open", "Đợi tới cùng": "Waited It Out", "Đi hết chương Tuất trong Hành trình": "Finish Tuat's chapter in Journey" },
   });
 })(typeof self !== "undefined" ? self : this);

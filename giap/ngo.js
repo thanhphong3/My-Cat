@@ -104,7 +104,7 @@
     },
     phim: { coxe: { moc: [0, 4.6, 9.4, 14.8, 20, 25.2, 30], loi: [
       [.5, 4.2, "Ngọ đứng lại. Cỗ xe dừng cách mũi nó một gang tay."], [5, 8.8, "Tôi có hoảng đâu. Tôi lùi xe mà.", 1], [9.8, 12, "Một quãng thôi à? Dễ ợt.", 1], [12.4, 14.4, "Rồi không ai bảo thôi."],
-      [15.3, 19.4, "Bên kia sáng lắm. Tôi thấy rồi.", 1], [20.5, 24.8, "Cánh sen thứ bảy nở. Còn năm cánh nữa."], [25.5, 27.6, "Giữa trưa, bóng ai nằm yên dưới chân nấy."], [27.8, 29.6, "Vậy mà có một cái chạy đi."]] } },
+      [15.3, 19.4, "Bên kia sáng lắm. Tôi thấy rồi.", 1], [20.5, 24.8, "Cánh sen thứ bảy nở. Còn sáu cánh nữa."], [25.5, 27.6, "Giữa trưa, bóng ai nằm yên dưới chân nấy."], [27.8, 29.6, "Vậy mà có một cái chạy đi."]] } },
     ketq: { nguasat: "Ngựa Sắt nguội rồi", khiengkieu: "Kiệu đổ, cười lăn", coxe: "Đứng lại được rồi" },
     thanhtich: [{ id: "ngo", ten: "Đứng yên một lúc", ta: "Đi hết chương Ngọ trong Hành trình", sao: 200, dat: r => r.thang && r.quai === "coxe" }],
     hinh: [["p", [[-8, 15], [-15, 27], [-3, 19]], "#9c5230", 1], ["p", [[-6, 22], [6, 22], [13, 10], [5, 12], [0, 6], [-5, 12], [-13, 10]], "#ffd98a"], ["d", 0, 4, 13, "#b4663c"], ["d", 0, -9, 9, "#c98a5c"], ["d", 0, -15, 6.5, "#e9cfae"], ["p", [[-2.5, 12], [2.5, 12], [1.5, -8], [-1.5, -8]], "#fff1d6"], ["d", 3, -15, 1.5, "#3a2420", 1], ["m", 8, 3, 3.6, "#2a1814", 1]],
@@ -148,7 +148,7 @@
       "Ngựa Sắt nguội hẳn, khói thôi bay.": "The Iron Horse is cold now, and the smoke is gone.", "Không phải ông ấy. Thôi, tôi đợi tiếp.": "It's not him. All right, I'll keep waiting.", "Ngọ chạy quanh nó thêm một vòng, cho nó đỡ buồn.": "Ngo runs one more lap around it, to keep it company.",
       "Bốn anh té chồng lên nhau, cười lăn trên cỏ.": "The four fall in a heap, laughing in the grass.", "Tới đâu rồi mấy anh?": "Where are we now, boys?", "Không ai dám thưa là mới đi được có mấy bước.": "Nobody dares say they've only gone a few steps.",
       "Ngọ đứng lại. Cỗ xe dừng cách mũi nó một gang tay.": "Ngo stands still. The cart stops a hand's width from its nose.", "Tôi có hoảng đâu. Tôi lùi xe mà.": "I didn't panic. I was backing up.", "Một quãng thôi à? Dễ ợt.": "Just a little way? Easy.", "Rồi không ai bảo thôi.": "Then no one said stop.", "Bên kia sáng lắm. Tôi thấy rồi.": "It's so bright over there. I saw it.",
-      "Cánh sen thứ bảy nở. Còn năm cánh nữa.": "The seventh lotus petal opens. Five more to go.", "Giữa trưa, bóng ai nằm yên dưới chân nấy.": "At noon, shadows stay under their owners.", "Vậy mà có một cái chạy đi.": "Yet one of them runs off.",
+      "Cánh sen thứ bảy nở. Còn sáu cánh nữa.": "The seventh lotus petal opens. Six more to go.", "Giữa trưa, bóng ai nằm yên dưới chân nấy.": "At noon, shadows stay under their owners.", "Vậy mà có một cái chạy đi.": "Yet one of them runs off.",
       "Ngựa Sắt nguội rồi": "The Iron Horse has cooled", "Kiệu đổ, cười lăn": "Down in a laughing heap", "Đứng lại được rồi": "Standing still at last", "Đứng yên một lúc": "Stand Still a While", "Đi hết chương Ngọ trong Hành trình": "Finish Ngo's chapter in Journey" },
   });
 })(typeof self !== "undefined" ? self : this);

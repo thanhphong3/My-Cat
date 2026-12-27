@@ -25,7 +25,9 @@ Esc, or a click on the scene, closes an open panel.
 - **Chapter 1: Ty**, the rat, in three stages. It gnaws fast (every ninth bite tears off a big chunk), sends mice instead of lotuses, and dives under the water to dodge. It always calls the next attack out loud, and it is always right, though nobody in the street believes it. Snatch twelve scraps of paper back from a wooden hand, choke Lord Cat while it eats, and catch Heaven's Ledger lying: the red circle it calls deadly is the only safe place. The chapter ends with a short film.
 - **Chapter 4: Ink Lotus**, the cat, in eight stages. The cat begins with a few basic moves, and each opponent you beat teaches one more: the dive, Dash Claw, the Moon slash, the parry, the two stronger ultimates and a stone shell that blocks the first hit. Finishing it unlocks a coat.
 
-The other ten chapters have three stages each. Every animal starts under a curse that changes the controls, and the curse lifts when the chapter ends. Each chapter has its own land, three opponents, an ultimate, an intro and an ending for every fight, and a closing film of about 30 seconds.
+The other ten chapters have three stages each. Every animal starts under a curse that changes the controls, and the curse lifts when the chapter ends. Each chapter has its own land, three opponents, an ultimate, an intro and an ending for every fight, a closing film of about 30 seconds, and then a longer film retelling that night through the animal's eyes. Each long film is drawn in a different Vietnamese folk style, such as Dong Ho prints, water puppets, broken-china mosaic and lacquer. You can watch any film again from the Journey stage box.
+
+Finish all twelve chapters and the ending opens: four last stages, playable, and two more long films.
 
 | Chapter | You play | Where | What the curse does | Opponents |
 | --- | --- | --- | --- | --- |
@@ -179,6 +181,8 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 - `sim.js`, `tudo.js`, `nangcap.js`, `thanhtich.js`: fight, upgrade and achievement rules, no DOM
 - `vai.js`: the animals you can play: speed, bites or claws, dodge, and what each one calls its moves, no DOM
 - `hanhtrinh.js`: Journey chapters and stages, story, film captions and unlocks, and the Boss Rush line-ups, no DOM
+- `ket.js`, `ket3d.js`: the four stages of the ending: rules (no DOM), then models, lands and films
+- `phimke.js`, `phimke3d.js`: the fourteen long films: captions, shot times and the second the bell rings (no DOM), then the staging of every shot
 - `chuot.js`: rules of the rat chapter's three fights, no DOM
 - `chuot3d.js`: the rat, its mice and the city under the banyan tree
 - `hoichuot3d.js`: the wooden hand, Lord Cat, Heaven's Ledger and the chapter's closing film
@@ -206,7 +210,7 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 - `hoi3d.js`: the five lake spirits: models, poses, effects and camera shots
 - `tuyet3d.js`: the three ultimate cinematics
 - `canhvat.js`: scenery and weather
-- `hau3d.js`: post-processing (bloom, moon rays, depth of field, colour)
+- `hau3d.js`: post-processing (bloom, moon rays, depth of field, colour) and the eleven picture styles of the long films
 - `chieu.js`: the move list and every boss attack, used by the move list and the Practice Room, no DOM
 - `nhac.js`: boss themes and roars, synthesised in a worker, no DOM
 - `chu.js`: English and Vietnamese text
@@ -242,7 +246,9 @@ Trận nào cũng khép lại bằng một hồi kết dàn dựng. Mỗi đối
 - **Chương 1: Tý**, chuột, ba chặng. Gặm nhanh, cứ chín miếng thì mẻ một mảng to; sai chuột con thay cho ném sen; lặn xuống nước để né. Tý luôn nói trước đòn sắp tới và luôn nói đúng, chỉ là cả phố không ai tin. Giành lại mười hai mảnh sổ từ bàn tay gỗ, cho Quan Mèo nghẹn lúc nó đang ăn, rồi bắt Sổ Trời nói dối: vòng đỏ nó bảo là chết mới là chỗ an toàn. Hết chương có một đoạn phim ngắn.
 - **Chương 4: Mặc Liên**, mèo, tám chặng. Lúc đầu mèo chỉ biết vài chiêu, thắng ai thì học thêm một chiêu của người đó. Xong cả tám chặng được một bộ lông riêng.
 
-Mười chương còn lại, mỗi chương ba chặng. Con nào cũng mang một cái án làm đổi cách điều khiển, hết chương thì được gỡ. Mỗi chương có vùng đất, ba đối thủ và tuyệt chiêu riêng, trận nào cũng có phim mở và phim kết, cuối chương có một đoạn phim chừng 30 giây.
+Mười chương còn lại, mỗi chương ba chặng. Con nào cũng mang một cái án làm đổi cách điều khiển, hết chương thì được gỡ. Mỗi chương có vùng đất, ba đối thủ và tuyệt chiêu riêng, trận nào cũng có phim mở và phim kết, cuối chương có một đoạn phim chừng 30 giây, rồi tới một phim dài kể lại đêm đó qua mắt con giáp ấy. Mỗi phim dài vẽ theo một lối dân gian khác nhau: tranh Đông Hồ, rối nước, khảm sành, sơn mài... Phim nào cũng xem lại được trong khung chặng của Hành trình.
+
+Xong đủ mười hai chương thì hồi kết mở ra: bốn chặng cuối chơi được và hai phim dài nữa.
 
 | Chương | Nhập vai | Ở đâu | Án | Đối thủ |
 | --- | --- | --- | --- | --- |

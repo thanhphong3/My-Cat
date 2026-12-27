@@ -361,7 +361,7 @@ Mười một cánh sen đã nở. Cánh thứ tư vẫn khép.
 Mỗi chương có hai loại phim:
 
 - **Phim kết trong game, khoảng 30 giây.** Dựng ngay bằng cảnh 3D của game: con giáp nhận lỗi, cánh sen nở, cái bóng đi ngang. Chương 1 đã có.
-- **Phim kể lại đêm đó, 2 đến 4 phút.** Đây là loại phim cuối chương như bên Black Myth: Wukong. Kịch bản ở dưới, làm lúc nào có sức thì ghép vào sau phim kết.
+- **Phim kể lại đêm đó, 2 đến 4 phút.** Đây là loại phim cuối chương như bên Black Myth: Wukong. Kịch bản ở dưới. Cả mười bốn phim đã dựng trong game bằng cảnh 3D phủ lên một lớp kiểu tranh, chạy ngay sau phim kết của chương, mỗi phim chừng 30 giây (phim 4 mười giây, hai phim kết 40 tới 47 giây). Lời và mốc cảnh ở `phimke.js`, hình ở `phimke3d.js`, kiểu tranh ở `hau3d.js`.
 
 Luật chung của phim kể lại:
 
@@ -641,6 +641,8 @@ Tên các con giáp khác trong tiếng Anh cũng bỏ dấu: Suu, Dan, Thin, Ng
 - Không gọi "Cô Sáu", vì trùng tên một nữ anh hùng có thật. Không dùng cụm "con giáp thứ mười ba", vì trong tiếng lóng nó có nghĩa khác.
 
 ## 12. Dựng một chương trong game
+
+Hồi kết ở mục 6 cũng đã chơi được, bốn chặng: đi kiện Trời, cung trăng, Đêm Vô Tận, trong chùa. Luật ở `ket.js`, hình ở `ket3d.js`, bài thử ở `thu_ket.js`.
 
 Rút ra từ lúc làm chương Tý. Một chương mới cần:
 
