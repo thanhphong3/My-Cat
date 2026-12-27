@@ -23,7 +23,7 @@ root.HDienMo = function (G) {
   const khongMeo = () => { Object.assign(m, { x: 0, y: -70, z: 0, st: "di", spd: 0 }); mg.visible = false; }, ngoi = (x, y, a, p = {}) => meoO(x, y, 0, a, { st: "ngoi", p }), giau = () => { Object.assign(b, { x: 0, y: 60, z: -30, st: "nghi" }); };
   /** đặt boss của hai chương sau; với chương Tý thì ghi thẳng vào con đó */
   const boss = (x, y, z, a, st = "nghi", o = {}) => { if (!A.D || !A.D.hang) { NB.bo(x, { y, z, a, st, ...o }); return; } const moi = b.st !== st; Object.assign(b, { x, y, z, a, ha: a, st, k: 0, fired: false, n: 0, s: 1, go: 0, toc: 0, pha: 1, mk: null, nh: 0, ...o }); b.t = o.t ?? (moi ? 0 : (b.t || 0) + dt); HN.dang(ngayT ? 0 : dt, A); };
-  const keu = (v = 1) => tieng("keu", v), pm = (mood, o = {}) => Object.assign(KK.pm, { mood, trang: 0, mua: 0, den: 0 }, o), bo_ = (x = 0, y = 5) => { if (random() < .35) hat(x + rnd(9), y + rnd(7), .3 + 4 * random(), rnd(.3), rnd(.3), .25, C.ngoc, .11, 2.2, 0, 0); };
+  const keu = (v = 1) => tieng("keu", v), pm = (mood, o = {}) => Object.assign(KK.pm, { mood, trang: 0, mua: 0, den: 0, sang: 0, ngay: 0 }, o), bo_ = (x = 0, y = 5) => { if (random() < .35) hat(x + rnd(9), y + rnd(7), .3 + 4 * random(), rnd(.3), rnd(.3), .25, C.ngoc, .11, 2.2, 0, 0); };
   const m_ = (key, p, l, fov, o = {}) => may(Q + key, p, l, fov, { net: .2, ...o }), b_ = (key, a, c, k, o = {}) => bayM(Q + key, a, c, k, { net: .2, ...o });
 
   const CANH = {
@@ -156,6 +156,7 @@ root.HDienMo = function (G) {
   HN.GP.noiPhim({ manh, den, dat_, den1, tr, hep, khongMeo, ngoi, giau, boss, keu, pm, bo_, m_, b_, DENMEO, mDen, roi, CON, ROI, meoO, xoayM, cot, khi, hatNguoc, gam, ease, out, doan, tieng, A: () => A, dt: () => dt });      // phim của mười chương con giáp nằm ở giap/*3d.js
   /** dựng khung hình ở giây thứ T_ của phim; arena.phimL: "MO" là phim mở trận, "HAU" là phim kết */
   function ve(d, arena, T_) {
+    if (arena.quai === "chua" && !arena.phimL) { const c = HN.GP.layChuong("chua"), { L, moc, k } = c.nhaPhim(arena), T1 = arena.gd === "tha" || arena.gd === "mo" ? arena.kt : 0; an(); A = arena; m = A.m; b = A.b; dt = d; t = uT.value; A.congPhim = null; let i = moc.findIndex((x, j) => T1 < moc[j + 1]); if (i < 0) i = L.length - 1; t0 = moc[i]; u = max(0, T1 - t0); ngayT = Q !== k + i; Q = k + i; DA.truyen(d, A, T1, () => L[i]({ u, t, dt, A, m, b, Q })); if (arena.gd !== "tha") c.nanTruoc(d, A); return; }
     const ket = arena.phimL === "HAU", L = (ket ? HAU : CANH)[arena.quai] || HN.GP.phim(arena.quai, ket), P = root.HHanh && root.HHanh[ket ? "HAU" : "MO"][arena.quai], q = arena.quai + (ket ? "k" : ""); if (!L || !P) return; an(); A = arena; m = A.m; b = A.b; dt = d; t = uT.value; A.congPhim = null; let i = P.moc.findIndex((x, j) => T_ < P.moc[j + 1]); if (i < 0) i = L.length - 1; t0 = P.moc[i]; u = max(0, T_ - t0); ngayT = Q !== q + i; Q = q + i; if (ngayT) { b.t = 0; } DA.truyen(d, A, T_, () => L[i]({ u, t, dt, A, m, b, Q }));
   }
   function an() { for (const e of MANH) e.visible = false; for (const e of ROI) if (e) e.visible = false; DENMEO.visible = NUT.visible = false; for (const e of DEN) e.material.uniforms.uDim.value = 1; } function xoa() { an(); Q = ""; }

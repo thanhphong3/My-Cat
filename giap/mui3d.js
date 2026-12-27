@@ -134,7 +134,7 @@ root.HGiap.ve.mui = K => {
 
   // trong phim người chơi là con trắng, chỉ khi hai con đã nhập làm một mới thành dê khoang
   for (const T of [mo, hau]) for (const k in T) T[k] = T[k].map(f => o => { mauVai(0); f(o); });
-  return { vai, canh: F, quai: { khungcui: nang, sugia, dedoi }, on, no, dan: { thoi: { k: THOI, s: 1.15, xoay: "theo", q: 1.6, c: CHI }, soi: { k: SOI, s: 1.3, xoay: "nhao", q: .8, c: DA1 } }, roi: { kim: { k: KIM, h: 15, s: .9, mu: 2.4, quay: 0 } }, gioVao: {}, mo, hau,
+  return { mauVai, vai, canh: F, quai: { khungcui: nang, sugia, dedoi }, on, no, dan: { thoi: { k: THOI, s: 1.15, xoay: "theo", q: 1.6, c: CHI }, soi: { k: SOI, s: 1.3, xoay: "nhao", q: .8, c: DA1 } }, roi: { kim: { k: KIM, h: 15, s: .9, mu: 2.4, quay: 0 } }, gioVao: {}, mo, hau,
     kin(h, w, A) { if (!h.cau) return; const t = uT.value; beam(h.x - 3.2, h.y, 0, h.x - 3.2, h.y, 5, .10 + .04 * sin(t * 8), C.kim); beam(h.x + 3.2, h.y, 0, h.x + 3.2, h.y, 5, .10 + .04 * sin(t * 8), C.kim); if (random() < .4) quad(1, h.x, h.y, .12, .6, 6.4, .6, C.kim, .35, true); } };
 };
 })(typeof self !== "undefined" ? self : this);
