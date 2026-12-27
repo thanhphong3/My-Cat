@@ -153,9 +153,10 @@ root.HDienMo = function (G) {
 
   /* phim kết nằm ở dienhau.js, dùng chung đồ nghề với phim mở trận */
   const HAU = root.HDienHau(G, { manh, den, dat_, den1, tr, hep, khongMeo, ngoi, giau, boss, keu, pm, bo_, m_, b_, DENMEO, mDen, CON, ROI, mRoi, meoO, xoayM, cot, khi, hatNguoc, cuaO, gam, ease, out, doan, rongP, rnd });
+  HN.GP.noiPhim({ manh, den, dat_, den1, tr, hep, khongMeo, ngoi, giau, boss, keu, pm, bo_, m_, b_, DENMEO, mDen, roi, CON, ROI, meoO, xoayM, cot, khi, hatNguoc, gam, ease, out, doan, tieng, A: () => A, dt: () => dt });      // phim của mười chương con giáp nằm ở giap/*3d.js
   /** dựng khung hình ở giây thứ T_ của phim; arena.phimL: "MO" là phim mở trận, "HAU" là phim kết */
   function ve(d, arena, T_) {
-    const ket = arena.phimL === "HAU", L = (ket ? HAU : CANH)[arena.quai], P = root.HHanh && root.HHanh[ket ? "HAU" : "MO"][arena.quai], q = arena.quai + (ket ? "k" : ""); if (!L || !P) return; an(); A = arena; m = A.m; b = A.b; dt = d; t = uT.value; A.congPhim = null; let i = P.moc.findIndex((x, j) => T_ < P.moc[j + 1]); if (i < 0) i = L.length - 1; t0 = P.moc[i]; u = max(0, T_ - t0); ngayT = Q !== q + i; Q = q + i; if (ngayT) { b.t = 0; } DA.truyen(d, A, T_, () => L[i]({ u, t, dt, A, m, b, Q }));
+    const ket = arena.phimL === "HAU", L = (ket ? HAU : CANH)[arena.quai] || HN.GP.phim(arena.quai, ket), P = root.HHanh && root.HHanh[ket ? "HAU" : "MO"][arena.quai], q = arena.quai + (ket ? "k" : ""); if (!L || !P) return; an(); A = arena; m = A.m; b = A.b; dt = d; t = uT.value; A.congPhim = null; let i = P.moc.findIndex((x, j) => T_ < P.moc[j + 1]); if (i < 0) i = L.length - 1; t0 = P.moc[i]; u = max(0, T_ - t0); ngayT = Q !== q + i; Q = q + i; if (ngayT) { b.t = 0; } DA.truyen(d, A, T_, () => L[i]({ u, t, dt, A, m, b, Q }));
   }
   function an() { for (const e of MANH) e.visible = false; for (const e of ROI) if (e) e.visible = false; DENMEO.visible = NUT.visible = false; for (const e of DEN) e.material.uniforms.uDim.value = 1; } function xoa() { an(); Q = ""; }
   return { ve, an, xoa, CANH, HAU };

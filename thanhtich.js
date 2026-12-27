@@ -32,6 +32,7 @@
     { id: "hanh8", ten: "Hạt sao nảy mầm", ta: "Xong cả tám chặng của Mặc Liên", sao: 400, dat: r => r.thang && r.hanh >= 8 },
     { id: "ty", ten: "Có một người tin", ta: "Đi hết chương Tý trong Hành trình", sao: 200, dat: r => r.thang && r.quai === "so" },
     { id: "vong", ten: "Nói dối cũng không lại", ta: "Đứng đúng vòng đỏ của Sổ Trời 3 lần trong một trận", sao: 100, dat: r => !!r.dem && r.quai === "so" && (r.dem.that || 0) >= 3 },
+    ...(typeof module !== "undefined" ? require("./giap.js") : root.HGiap).co().flatMap(id => (typeof module !== "undefined" ? require("./giap.js") : root.HGiap).CHUONG[id].thanhtich),
     { id: "lien8", ten: "Cả hồ trong một đêm", ta: "Thắng Liên chiến đủ tám boss", sao: 400, dat: r => r.thang && !!r.lien8 },
     { id: "bua", ten: "Được cái này, mất cái kia", ta: "Thắng một trận khi đeo hai lá bùa", sao: 80, dat: r => r.thang && !r.tu && r.bua >= 2 },
     { id: "dem5", ten: "Thức tới nửa đêm", ta: "Tới tầng 5 trong Đêm Vô Tận", sao: 120, dat: r => r.dvt && r.tang >= 5 },

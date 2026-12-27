@@ -76,7 +76,7 @@ root.HKhopMeo = function (THREE, { setG }) {
       const lx = (k, v, dich, w, zt) => { const O = { q: V_[k] }, U = { q: V_[v] }; loXo(O, U, "q", dich, w, dt, zt); V_[k] = O.q; V_[v] = U.q; }; lx("n", "vn", clamp(wa * .045, -.34, .34), 15, .42); lx("d", "vd", clamp(wp * .03 - vz * .020, -.26, .26), 14, .42); lx("t", "vt", clamp(vz * .035 - wp * .05, -.5, .45), 20, .38);
       D_.dn[0] = -V_.n; D_.dd[0] = V_.d; const e = 1 - exp(-dt * 30); for (let i = N_DUOI - 1; i > 0; i--) { D_.dn[i] += (D_.dn[i - 1] - D_.dn[i]) * e; D_.dd[i] += (D_.dd[i - 1] - D_.dd[i]) * e; } D_.tai = V_.t; D_.taiN = V_.n; return D_;
     }
-    return { dat, buoc, du: D_, chuot: () => ({ da: daMoi("chuot"), duoi: HL.giai(THREE, setG, D0, D0.da.duoichuot, true) }) };
+    return { dat, buoc, du: D_, saoDa: k => ({ da: daMoi(k), duoi: HL.giai(THREE, setG, D0, D0.da.duoi, true), D0 }), chuot: () => ({ da: daMoi("chuot"), duoi: HL.giai(THREE, setG, D0, D0.da.duoichuot, true) }) };
   }
   return { SIT, LOXO, loXo, dung };
 };

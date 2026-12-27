@@ -6,7 +6,7 @@
    buom Dạ Điệp   : rắc bụi phấn, bay theo hình xoắn ốc. Khi hoá thành bốn con thì chỉ con có đèn sáng là thật.
    tudo.js đọc bảng DS: mỗi con có dau, parts, focus, trung (trả về false là đòn không ăn), biPhan, don (một bước của từng đòn), xoa (dọn đòn dở). */
 (function (root) {
-  const { quat, duong, doc } = typeof module !== "undefined" ? require("./anh.js") : root.HAnh, CHUOT = typeof module !== "undefined" ? require("./chuot.js") : root.HChuot;
+  const { quat, duong, doc } = typeof module !== "undefined" ? require("./anh.js") : root.HAnh, CHUOT = typeof module !== "undefined" ? require("./chuot.js") : root.HChuot, GIAP = typeof module !== "undefined" ? require("./giap.js") : root.HGiap;
   const TAU = Math.PI * 2, clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, u) => a + (b - a) * u, hyp = Math.hypot, wrap = a => { a = (a + Math.PI) % TAU; return (a < 0 ? a + TAU : a) - Math.PI; }, dir = a => [Math.sin(a), -Math.cos(a)], ang = (x, y) => Math.atan2(x, -y), turn = (a, b, m) => a + clamp(wrap(b - a), -m, m);
   const RA = 21, vong4 = w => 4 * w * (1 - w);
   const ke = (A, k, d = {}) => A.emit("hoi", { k, x: A.b.x, y: A.b.y, z: A.b.z + A.D.than, a: A.b.a, ...d });
@@ -177,7 +177,7 @@
     }
   };
 
-  const DS = { coc, ly, roi, rua, buom, ...CHUOT({ clamp, lerp, wrap, dir, ang, turn, giu, di, nghi, met, ke, ban, dam, tam, duong, quat, RA, vong4 }) };
+  const KIT = { clamp, lerp, wrap, dir, ang, turn, giu, di, nghi, met, ke, ban, dam, tam, duong, quat, quanh, RA, vong4 }, DS = { coc, ly, roi, rua, buom, ...CHUOT(KIT), ...GIAP.dung(KIT) };
   for (const id in DS) { const D = DS[id]; D.id = id; if (!D.focus) D.focus = A => ({ x: A.b.x, y: A.b.y, z: A.b.z + D.than }); }
 
   function dau(A) { const m = A.m, b = A.b; m.y = -5; Object.assign(b, { x: 0, y: 6.5, z: A.D.bay || 0, a: 0, ha: 0, vx: 0, vy: 0, vz: 0, doi: 0, vong: 1, toc: 0, xoay: 0 }); A.kiem = []; A.ao = []; if (A.D.khoi) A.D.khoi(A); }
@@ -205,6 +205,6 @@
     p.x += p.vx * bd; p.y += p.vy * bd; p.a = ang(p.vx, p.vy); if (hyp(p.x, p.y) > RA + 6) p.L = 0;
     if (hyp(m.x - p.x, m.y - p.y) < p.r + .4 && Math.abs(m.z + .6 - p.z) < .95) { if (A.dangPhan) { p.phan = true; p.t = 0; return "phan"; } if (!p.trungM && (A.hurtCat(p.dmg, p.x - p.vx, p.y - p.vy, p.kieu) || m.iv > 0)) { p.trungM = true; if (!p.ve) p.L = 0; } }
   }
-  const api = { DS, dau, buoc, doi, xoa, biPhan, dan, ke };
+  const api = { GIAP, DS, dau, buoc, doi, xoa, biPhan, dan, ke };
   if (typeof module !== "undefined") module.exports = api; else root.HHoi = api;
 })(typeof self !== "undefined" ? self : this);

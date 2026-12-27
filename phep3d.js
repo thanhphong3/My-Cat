@@ -25,7 +25,7 @@ root.HPhep = function (G) {
   const goc0 = { cua: cua.mat.uniforms.uTi.value.clone(), rong: rg.mat.uniforms.uTi.value.clone(), anh: AM.mat.uniforms.uTi.value.clone(), ...Object.fromEntries(Object.keys(HN.tatCa).map(k => [k, new THREE.Vector3(1, 1, 1)])) }, NHUOM = { da: [.86, .92, 1.08], nang: [1.35, .72, .70], nhanh: [.78, 1.16, 1.02], cuong: [1.45, .66, .60], sao: [.92, .82, 1.35], can: [1.12, 1.02, .74] };
   /** màu boss: màu gốc, nhuộm theo lời nguyền, đỏ lên khi cháy, xanh lại khi đóng băng */
   function nhuom(A, b) {
-    const M = A.quai === "cua" ? [cua.mat] : A.quai === "anh" ? [AM.mat] : A.D ? HN.mats(A.quai) : [rg.mat, ...DOTS.map(d => d.m)], g = goc0[A.quai], n = A.dvt && A.dvt.nguyen[0] && NHUOM[A.dvt.nguyen[0].id] || [1, 1, 1], ch = clamp(b.chay || 0) * (.85 + .15 * sin(uT.value * 17)); for (const m of M) { const u = m.uniforms; u.uTi.value.set(g.x * n[0] * (1 + .55 * ch), g.y * n[1] * (1 + .10 * ch), g.z * n[2] * (1 - .25 * ch)); if (bangT > 0) { u.uFc.value.set(.62, .90, 1); u.uFa.value = max(u.uFa.value, .46 * bangT); } else u.uFc.value.set(1, 1, 1); }
+    const M = A.quai === "cua" ? [cua.mat] : A.quai === "anh" ? [AM.mat] : A.D ? HN.mats(A.quai) : [rg.mat, ...DOTS.map(d => d.m)], g = goc0[A.quai] ||= new THREE.Vector3(1, 1, 1), n = A.dvt && A.dvt.nguyen[0] && NHUOM[A.dvt.nguyen[0].id] || [1, 1, 1], ch = clamp(b.chay || 0) * (.85 + .15 * sin(uT.value * 17)); for (const m of M) { const u = m.uniforms; u.uTi.value.set(g.x * n[0] * (1 + .55 * ch), g.y * n[1] * (1 + .10 * ch), g.z * n[2] * (1 - .25 * ch)); if (bangT > 0) { u.uFc.value.set(.62, .90, 1); u.uFa.value = max(u.uFa.value, .46 * bangT); } else u.uFc.value.set(1, 1, 1); }
   }
 
   /* ------------------------------------------------------------ đọc sự kiện */

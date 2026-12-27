@@ -128,6 +128,8 @@ Số chương của mèo là 4. Ghế bí mật là ghế thứ tư. Manh mối 
 
 ### Chương 2. Sửu: "Đi vòng cho mát"
 
+*Đã có trong game.*
+
 Trâu cày một vòng tròn trên ruộng bậc thang, cày sâu tới mức nước đọng thành hồ. Nó vẫn đi tìm tiếng chuông, vì đêm đó nó nghe tiếng chuông ra tiếng mẹ gọi.
 
 - **Sổ Trời ghi:** cõng hạt sao đi lạc. **Thật ra:** biết đường thẳng mà cố ý đi vòng cho chậm.
@@ -145,6 +147,8 @@ Trâu cày một vòng tròn trên ruộng bậc thang, cày sâu tới mức n�
 - **Về ở quanh hồ:** Tý cãi nhau với trâu xem ai tới trước. Dì Sáu mở hàng bùa ở bến.
 
 ### Chương 3. Dần: "Đứng sau lưng tao"
+
+*Đã có trong game.*
 
 Con đường núi dẫn lên cổng Trời, giờ tối nhất trong đêm. Dưới chân núi có một ngôi làng nhỏ đóng cửa im ỉm vì sợ cọp.
 
@@ -172,6 +176,8 @@ Con đường núi dẫn lên cổng Trời, giờ tối nhất trong đêm. Dư
 
 ### Chương 5. Thìn: "Mây đẹp ghê"
 
+*Đã có trong game.*
+
 Vịnh đá đầy sương, và sương là rồng. Đầu chương người chơi chỉ là một cụm sương có hai con mắt.
 
 - **Sổ Trời ghi:** làm oai che kín trời. **Thật ra:** kéo mây giấu chuyện trời sáng trễ. Bạn vừa xin là gật, quên hỏi vì sao.
@@ -190,6 +196,8 @@ Vịnh đá đầy sương, và sương là rồng. Đầu chương người ch�
 
 ### Chương 6. Tỵ: "Vậy là giữ, không phải là thương"
 
+*Đã có trong game.*
+
 Dì Sáu bán bùa ở bến đá, trùm khăn, nắng chín giờ. Người chơi đã mua bùa của dì từ chương 2. Hoá ra lần này mình là dì, và dưới tấm khăn là một con rắn.
 
 - **Sổ Trời ghi:** biệt tích. **Thật ra:** can bạn không được nên đi báo Trời, rồi trốn.
@@ -206,6 +214,8 @@ Dì Sáu bán bùa ở bến đá, trùm khăn, nắng chín giờ. Người ch�
 - **Bóng mèo:** đi ngang sạp bùa. Rắn đẩy ra một miếng bùa, không lấy tiền.
 
 ### Chương 7. Ngọ: "Một quãng thôi"
+
+*Đã có trong game.*
 
 Trưa đứng bóng trên đồng cỏ. Con ngựa kéo theo một vệt nắng chạy vòng quanh thế giới, không dừng được. Đây là chương sáng nhất truyện.
 
@@ -224,6 +234,8 @@ Trưa đứng bóng trên đồng cỏ. Con ngựa kéo theo một vệt nắng 
 
 ### Chương 8. Mùi: "Qua sau đi"
 
+*Đã có trong game.*
+
 Cây cầu đá bắc giữa hai vách núi. Dê đen và dê trắng húc nhau giữa cầu từ đêm đó tới giờ, vì không bên nào chịu lùi. Hai con là một.
 
 - **Sổ Trời ghi:** gàn bướng chặn cầu. **Thật ra:** không cho sứ giả của Trời qua. Dê có hỏi "việc này có hại ai không", bạn không trả lời, và dê vẫn gật.
@@ -240,6 +252,8 @@ Cây cầu đá bắc giữa hai vách núi. Dê đen và dê trắng húc nhau 
 - **Bóng mèo:** đứng ở đầu cầu bên kia, chờ dê cho qua. Dê tránh sang một bên.
 
 ### Chương 9. Thân: "Có mặt!"
+
+*Đã có trong game.*
 
 Khu rừng nhái lại mọi âm thanh. Khỉ nói bằng giọng của tất cả mọi người, trừ giọng của nó.
 
@@ -258,6 +272,8 @@ Khu rừng nhái lại mọi âm thanh. Khỉ nói bằng giọng của tất c�
 
 ### Chương 10. Dậu: "Khoan gáy"
 
+*Đã có trong game.*
+
 Phố đèn lồng lúc chạng vạng, chợ đêm lúc nào cũng sắp mở. Gà bán đồng hồ hỏng, mỗi cái chỉ một giờ khác nhau.
 
 - **Sổ Trời ghi:** ngủ quên không gáy. **Thật ra:** nghe bạn xin nên nín.
@@ -275,6 +291,8 @@ Phố đèn lồng lúc chạng vạng, chợ đêm lúc nào cũng sắp mở. 
 
 ### Chương 11. Tuất: "Tớ đợi"
 
+*Đã có trong game.*
+
 Cổng làng vừa sập tối. Con chó đá ngồi canh, rêu phủ kín lưng.
 
 - **Sổ Trời ghi:** quên khoá cổng. **Thật ra:** mở cổng cho bạn đi, hứa đợi, rồi đợi tới hoá đá.
@@ -290,6 +308,8 @@ Cổng làng vừa sập tối. Con chó đá ngồi canh, rêu phủ kín lưng
 - **Người chơi biết thêm:** tối đó mèo xách hộp bánh: "Tớ về thăm bà một lát." Bà ấy là người ở trong chùa.
 
 ### Chương 12. Hợi: "Em ngủ mà"
+
+*Đã có trong game.*
 
 Làng gốm, lò nung cháy suốt đêm. Heo nặn hình nhân đất để có người thức cùng.
 

@@ -34,9 +34,9 @@ root.HChuot3d = function (G) {
     B.them(tru(.092, .092, .66, 18).translate(0, 0, -.33), { p: [0, .355, .47], r: [0, 1.02, 0], c: (x, y, z, nx, ny, nz) => { const q = n2(x * 26, z * 26); return q > .62 ? tr(GIAY, [.62, .44, .30], .5) : GIAY; }, e: [.03, .025, .015], g: .3 }); for (const s of [1, -1]) { const d = s * .36, x = d * sin(1.02), z = .47 + d * cos(1.02); B.them(tru(.050, .050, .09, 12).translate(0, 0, -.045), { p: [x, .355, z], r: [0, 1.02, 0], c: [.50, .24, .16], g: .9 }); B.them(cau(10), { s: .062, p: [x * 1.14, .355, .47 + (z - .47) * 1.14], c: VANG, e: [.12, .07, .01], g: 1 }); B.them(vanh(.097, .016, 18), { p: [x * .45, .355, .47 + (z - .47) * .45], r: [0, 1.02, 0], c: SON, g: .6 }); }
     B.them(tam((u, w) => { const x = (w - .5) * .30, y = .40 + .05 * sin(u * 5 + x * 6) + .05 * u; return [x + .20, y, .38 - .20 * u - .035 * (floor(w * 9) % 2) * u]; }, 6, 18), { c: GIAY, e: [.03, .025, .015] }); luoi(DO, B.xong(), MEO.mat);      // một góc giấy thò ra, mép bị gặm nham nhở
     luoi(dayK, nan().them(tam((u, w) => [(w - .5) * (.12 + .05 * u), -.05 - .02 * sin(u * 4), -.26 * u], 8, 4), { c: SON, e: [.05, .005, .005] }).xong(), MEO.mat); }
-  DO.visible = false; let vai = "meo", ma = null; const MG0 = J.MiengGoc.position.clone();
+  DO.visible = false; let vai = "meo", ma = null, GP = null; const MG0 = J.MiengGoc.position.clone();
   /** mặc da "meo" hoặc "chuot"; maG: các lưới bóng mờ vẽ theo thân mèo */
-  function mac(v, maG) { ma = maG || ma; if (v === vai) return; vai = v; const c = v === "chuot", M = c ? G_CHUOT : G_MEO; MEO.luoi.forEach((e, i) => { e.geometry = M.get(e) || e.geometry; if (ma && ma[i]) ma[i].geometry = e.geometry; }); DO.visible = c; mg.scale.setScalar(c ? 1.08 : 1.25); if (c) J.MiengGoc.position.set(0, -.50, .02); else J.MiengGoc.position.copy(MG0); }
+  function mac(v, maG) { ma = maG || ma; if (v === vai) return; vai = v; const R = GP && GP.mac(v), c = v === "chuot", M = R ? R.M : c ? G_CHUOT : G_MEO; MEO.luoi.forEach((e, i) => { e.geometry = M.get(e) || e.geometry; if (ma && ma[i]) ma[i].geometry = e.geometry; }); DO.visible = c; mg.scale.setScalar(R ? R.co : c ? 1.08 : 1.25); if (R) J.MiengGoc.position.copy(R.moi); else if (c) J.MiengGoc.position.set(0, -.50, .02); else J.MiengGoc.position.copy(MG0); }
 
   /* ------------------------------------------------------------ đàn chuột con */
   const mC = chat(), O = new THREE.Object3D(); O.rotation.order = "ZYX"; const kho = (g, n, m = mC, cha = goc) => { const e = new THREE.InstancedMesh(g, m, n); e.count = 0; e.frustumCulled = false; e.visible = false; cha.add(e); return { e, n: 0, max: n }; }, ve = (k, x, y, z, rx, ry, rz, s = 1) => { if (k.n >= k.max) return; O.position.set(x, y, z); O.rotation.set(rx, ry, rz); Array.isArray(s) ? O.scale.set(...s) : O.scale.setScalar(s); O.updateMatrix(); k.e.setMatrixAt(k.n++, O.matrix); };
@@ -120,6 +120,6 @@ root.HChuot3d = function (G) {
     }
     if (no >= 0 && !k.nv) { k.nv = true; quad(2, f.x, f.y, f.z, 1, 13, .3, C.trang, 1, false, 2); quad(1, f.x, f.y, .3, 1, 20, .6, C.kim, 1, true); quad(3, f.x, f.y, f.z, 1, 12, .8, C.kim, 1, false, 2); burst(f.x, f.y, f.z, 80, C.kim, { v: 15, s: .3, l: 1.1 }); splash(f.x, f.y, 3); vong(f.x, f.y, 1, 11, 2.6, .8, C.nuoc); chan(f.x, f.y, f.z, .10, .8, 1.2); K.sh = 1.5; flash.a = .22; }
   }
-  return { mac, phep, tuyet, get vai() { return vai; }, dau, cuoi, phong, get hang() { return hang; }, thanh, con, nguoi, xem, dan: dan_, kho, ve, mC, mau: { LONG, SAM, KEM, HONG, GIAY, SON, VANG, MUC }, G_CON: DAN };
+  return { mac, noi(g) { GP = g; }, goc: G_MEO, phep, tuyet, get vai() { return vai; }, dau, cuoi, phong, get hang() { return hang; }, thanh, con, nguoi, xem, dan: dan_, kho, ve, mC, mau: { LONG, SAM, KEM, HONG, GIAY, SON, VANG, MUC }, G_CON: DAN };
 };
 })(typeof self !== "undefined" ? self : this);

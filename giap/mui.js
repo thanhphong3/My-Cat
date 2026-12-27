@@ -1,0 +1,153 @@
+/* Chương 8, Mùi: "Qua sau đi". Dê đen và dê trắng húc nhau giữa cầu từ đêm đó tới giờ. Hai con là một.
+   Vai: điều khiển một con, con kia đứng đối diện qua tâm cầu và luôn làm ngược lại: con này tiến thì con kia lùi. K gọi con kia húc tới, hai con húc sát nhịp nhau thì đau gấp rưỡi.
+   Lời nguyền: hai con không đứng cùng một phía được. Hết chương thì nhập làm một, con kia chỉ chạy ra khi được gọi. */
+(function (root) {
+  const G = typeof module !== "undefined" ? require("../giap.js") : root.HGiap, hyp = Math.hypot, { H } = G;
+  /** m.dg: con dê kia { x, y, z, a, st: theo | huc | ve, t }. Trận cuối con kia là đối thủ nên không có */
+  const coDoi = A => A.quai !== "dedoi", kep = (A, m) => { if (A.t - (m.kepB ?? -9) > 5) { m.kepB = A.t; G.K.ke(A, "kep", { x: A.b.x, y: A.b.y }); } A.dem.kep = (A.dem.kep || 0) + 1; };
+  const trung = (A, dmg, the, o) => { const P = A.parts(), p = P[0], f = A.focus; if (!p) return false; A.stop = .05; A.hurtBoss(dmg * p.m, the, f.x, f.y, f.z, { nang: true, k: "goi", loai: "sen", sen: 3, ...o }); return true; };
+  G.them({
+    id: "mui", vai: "de", ten: "Mùi", mau: "#e9d9c0",
+    V: { ten: "Dê", con: "Mùi", v: 9.5, nhay: [13, 11], ne: { v: 17, d: .42, iv: .34, cho: .42 }, gam: 0,
+      cao: [{ d: .32, h: .12, dmg: 13, the: 2.6 }, { d: .32, h: .12, dmg: 13, the: 2.6 }, { d: .50, h: .20, dmg: 29, the: 7, nang: true }, { d: .46, h: .15, dmg: 66, the: 15, nang: true }, { d: .42, h: .13, dmg: 31, the: 7, nang: true }],
+      dau(A, m) { m.den = false; m.dg = coDoi(A) ? { x: -m.x, y: -m.y, z: 0, a: 0, st: "theo", t: 0 } : null; m.kepT = m.jT = -9; },
+      phim(A, m, k, free, inp) {
+        const { ang, dir } = G.K, f = A.focus, d = m.dg;
+        if (k === "L") { if (m.cdNe > 0 || !(free || m.st === "cao")) return false; const il = hyp(inp.x, inp.y), a = il > .2 ? ang(inp.x, inp.y) : m.a + Math.PI, [x, y] = dir(a); H.ne(A, "nhaydoc", this.ne.d, this.ne.iv, this.ne.cho, { z0: m.z }); m.vx = x * this.ne.v; m.vy = y * this.ne.v; m.vz = 0; return true; }
+        if (k === "K" && d) { if (!free || m.cdBan > 0) return false; if (d.st !== "theo") return true; if (A.giai) { const [x, y] = dir(m.a + 1.2); d.x = m.x + x; d.y = m.y + y; } d.st = "huc"; d.t = 0; d.manh = 1; m.cdBan = .34; m.a = ang(f.x - m.x, f.y - m.y); A.emit("ban", false); return true; }
+        if (k === "K2" && free && m.cdBan <= 0) { m.sen -= A.giaSen; m.a = ang(f.x - m.x, f.y - m.y); H.vao(A, "cung", .95, { iv: Math.max(m.iv, .3), cdBan: 1, vz: 0 }); if (d) { if (A.giai) { d.x = m.x - Math.sin(m.a) * -2; d.y = m.y - Math.cos(m.a) * 2; } d.st = "huc"; d.t = 0; d.manh = 2; } A.emit("ban", true); return true; }
+        return false;
+      },
+      st: {
+        /** nhảy vách: một cú bật dài qua đầu mọi thứ */
+        nhaydoc(A, m, dt) { const u = Math.min(1, m.t / m.d); m.x += m.vx * dt; m.y += m.vy * dt; m.z = Math.max(0, (m.z0 || 0) * (1 - u) + 1.9 * 4 * u * (1 - u)); if (u >= 1) { m.z = 0; m.vz = 0; m.nhay = 0; m.vx *= .35; m.vy *= .35; H.xong(A); } },
+        /** hai con cùng húc vào một chỗ */
+        cung(A, m, dt) { const { dir, ang, turn, RA } = G.K, f = A.focus, v = 10 + 26 * Math.min(1, m.t * 2.4); m.a = turn(m.a, ang(f.x - m.x, f.y - m.y), 4 * dt); const [x, y] = dir(m.a); m.vx = x * v; m.vy = y * v; m.x += m.vx * dt; m.y += m.vy * dt; m.z = 0; if (H.quanh(A, 1.5, m.dg ? 48 : 84, m.dg ? 10 : 15, { k: "cung", loai: "chuong", sen: 0 })) { m.jT = A.t; if (A.t - m.kepT < .8) { kep(A, m); trung(A, 40, 8, { loai: "chuong", chi: true }); } m.iv = Math.max(m.iv, .35); m.vx = -x * 7; m.vy = -y * 7; m.vz = 5; m.z = .02; H.xong(A); return; } if (m.t >= m.d || hyp(m.x, m.y) > RA - .3) { m.vx *= .3; m.vy *= .3; H.xong(A); } },
+      },
+      /** húc ngay sau khi con kia vừa húc trúng thì đau gấp rưỡi */
+      danh(A, T, i) { const m = A.m; m.jT = A.t; if (m.dg && A.t - m.kepT < .9) { kep(A, m); return 1.5; } return 1; },
+      sau(A, m, dt) {
+        const d = m.dg; if (!d) return; const { ang, turn, dir, giu } = G.K, f = A.focus; d.t += dt; const vx = d.x, vy = d.y;
+        if (d.st === "huc") { const l = hyp(f.x - d.x, f.y - d.y) || 1, v = 12 + 24 * Math.min(1, d.t * 3); d.a = ang(f.x - d.x, f.y - d.y); d.x += (f.x - d.x) / l * Math.min(l, v * dt); d.y += (f.y - d.y) / l * Math.min(l, v * dt); d.z = Math.max(0, .5 * Math.sin(Math.min(1, d.t * 2) * Math.PI)); if (l < (A.D.r || 1.6) + 1.1) { const g = A.t - m.jT < .9; if (f.z < 4.5 && trung(A, (d.manh > 1 ? 46 : 19) * (g ? 1.5 : 1), d.manh > 1 ? 9 : 4, { loai: d.manh > 1 ? "chuong" : "sen", chi: g })) { m.kepT = A.t; if (g) kep(A, m); } d.st = "ve"; d.t = 0; } else if (d.t > 1.5) { d.st = "ve"; d.t = 0; } }
+        else { const q = A.giai ? { x: m.x, y: m.y } : giu({ x: -m.x, y: -m.y }, 19.5), k = 1 - Math.exp(-dt * (d.st === "ve" ? 5 : 11)); d.x += (q.x - d.x) * k; d.y += (q.y - d.y) * k; d.z = A.giai ? 0 : m.z; if (d.st === "ve" && (d.t > .45 || hyp(q.x - d.x, q.y - d.y) < .8)) { d.st = "theo"; d.t = 0; } const s = hyp(d.x - vx, d.y - vy) / Math.max(dt, 1e-4); d.a = turn(d.a, s > 2 && d.st === "theo" ? ang(d.x - vx, d.y - vy) : ang(f.x - d.x, f.y - d.y), 12 * dt); }
+        d.spd = Math.min(24, hyp(d.x - vx, d.y - vy) / Math.max(dt, 1e-4));
+      },
+      /** tung tuyệt chiêu thì hai con đổi vai: màu lông và chỗ đứng */
+      u(A, m) { if (A.capNo >= 1 && m.hp > 0) { m.den = !m.den; const d = m.dg; if (d && !A.giai) { const x = m.x, y = m.y; m.x = d.x; m.y = d.y; d.x = x; d.y = y; m.z = 0; } } return false; },
+      chu: { "Mặc Liên": "Mùi", "Mặc Liên kiệt sức": "Mùi kiệt sức", "Cào": "Húc", "Ném sen": "Gọi dê", "Né": "Nhảy vách", "cào": "húc", "né": "nhảy vách",
+        "Chạm chỗ trống rồi kéo để chạy. J cào, K ném sen (giữ để tung chưởng), L né, ⤒ nhảy.": "Chạm chỗ trống rồi kéo để chạy. J húc, K gọi con kia húc (giữ để húc chung), L nhảy vách, ⤒ nhảy.", "Tay cầm: cần trái chạy, A nhảy, X cào, Y ném sen, B né, RT tuyệt chiêu.": "Tay cầm: cần trái chạy, A nhảy, X húc, Y gọi con kia, B nhảy vách, RT tuyệt chiêu.",
+        "Bạn tự chạy, nhảy, né và cào khắp mặt hồ.": "Bạn dắt một con dê, con kia luôn làm ngược lại. Kẹp đối thủ vào giữa mà húc.", "ném sen, giữ để tung chưởng": "gọi con kia húc, giữ để húc chung một chỗ",
+        "CHƯỞNG SEN!": "HÚC CHUNG MỘT CHỖ!", "TRẢM NGUYỆT!": "HÚC TRẢ!", "NÉ CHUẨN! CÀO NGAY!": "NHẢY CHUẨN! HÚC NGAY!", "NÉ CHUẨN!": "NHẢY CHUẨN!", "PHẢN ĐÒN!": "CHẠM SỪNG!", "LIÊN HOA PHÁO": "HAI CON ĐỔI VAI", "VẠN LIÊN TINH TRẢM": "ĐEN TRẮNG CHẠM ĐẦU",
+        "Chạm J ba lần để cào thành chuỗi": "Chạm J ba lần để húc liền ba cú", "Bấm J ba lần để cào thành chuỗi": "Bấm J ba lần để húc liền ba cú", "Chạm L khi vùng đỏ sắp đầy để né chuẩn": "Chạm L khi vùng đỏ sắp đầy để nhảy vách", "Bấm L khi vùng đỏ sắp đầy để né chuẩn": "Bấm L khi vùng đỏ sắp đầy để nhảy vách",
+        "Giữ K rồi thả để tung chưởng sen": "Giữ K rồi thả cho hai con húc chung một chỗ", "Để dành đủ 2, 3 vạch nộ, tuyệt chiêu mạnh hơn": "Để dành đủ hai vạch nộ, tuyệt chiêu mạnh hơn", "Né rồi chạm J ngay để lướt cào": "Nhảy vách xong chạm J ngay để húc tới", "Né rồi bấm J ngay để lướt cào": "Nhảy vách xong bấm J ngay để húc tới",
+        "Nhảy, cào ba nhát rồi chạm J lần nữa để bổ nhào": "Nhảy, húc ba cú rồi chạm J lần nữa để bổ xuống", "Nhảy, cào ba nhát rồi bấm J lần nữa để bổ nhào": "Nhảy, húc ba cú rồi bấm J lần nữa để bổ xuống",
+        "Cào liên hoàn": "Húc liên hoàn", "Ba nhát liền tay, nhát thứ ba đau nhất.": "Ba cú liền nhau, cú thứ ba đau nhất.", "Tung chưởng": "Húc chung một chỗ", "Giữ rồi thả, tốn một phần thanh sen. Phá được nhiều chiêu riêng của boss.": "Giữ rồi thả cho hai con cùng lao vào. Tốn một phần thanh sen, trúng cùng lúc thì đau thêm.",
+        "Lướt cào": "Húc tới", "Né rồi cào khi còn đang lướt. Áp sát rất nhanh.": "Nhảy vách xong húc ngay thì dê bật tới rất nhanh.", "Nhảy, cào ba nhát trên không, cào lần nữa để lao xuống.": "Nhảy, húc ba cú trên không, húc lần nữa để bổ xuống.", "Trảm nguyệt": "Húc trả", "Né chuẩn rồi cào ngay. Nhát cào đau nhất của mèo.": "Nhảy chuẩn rồi húc ngay. Cú húc đau nhất của dê.",
+        "Phản đòn|chiêu": "Chạm sừng", "Vung nhát cào đầu tiên đúng lúc đòn cận chiến giáng tới. Không mất máu, boss mau choáng.": "Húc đúng lúc đòn cận chiến giáng tới. Không mất máu, boss mau choáng.", "Né chuẩn|chiêu": "Nhảy chuẩn", "Né đúng lúc đòn chạm tới. Thời gian chậm lại, được thêm sen và nộ.": "Nhảy vách đúng lúc đòn chạm tới. Thời gian chậm lại, được thêm sen và nộ.",
+        "Đầy một vạch nộ là dùng được. Để dành hai, ba vạch thì mạnh hơn nhiều.": "Đầy một vạch nộ là hai con đổi vai cho nhau. Để dành hai vạch thì cả cầu rung lên." } },
+    nguyen: "Hai con dê không đứng cùng một phía được. Con này tiến thì con kia lùi.", tamCo: ["Hai con đổi vai cho nhau rồi cùng xông vào. Đầy một vạch nộ rồi bấm nút tuyệt chiêu.", "Đủ hai vạch nộ thì đen trắng chạm đầu, rung cả cây cầu."],
+    quai: {
+      khungcui: { ten: "Khung Cửi Nàng Bân", phu: "Cái áo may hoài không xong", ta: "Sợi chỉ cột vào chân cả hai con dê. Chạy vòng quanh khung cửi thì con kia cũng chạy vòng theo, chỉ rối hết vào nhau.", mau: "#8fc4ff", chuan: [105, 2.2], don: [["thoi", "Phóng thoi"], ["phach", "Dập khổ dệt", 1], ["kim", "Mưa kim"], ["ret", "Gió rét"], ["chi", "Cột chỉ"]] },
+      sugia: { ten: "Sứ Giả Nhà Trời", phu: "Vẫn cầm tờ lệnh đêm đó", ta: "Ông ra đòn đều như đếm nhịp, chỉ muốn qua cầu cho xong việc. Đứng chặn một đầu cầu, con kia sẽ chặn đầu còn lại.", mau: "#ffcf6a", chuan: [110, 2.3], don: [["dau", "Đóng dấu", 1], ["lenh", "Trải tờ lệnh"], ["buoc", "Bước đúng phép", 1], ["trong", "Trống canh"], ["qua", "Đòi qua cầu"]] },
+      dedoi: { ten: "Dê Đen và Dê Trắng", phu: "Không ai chịu lùi", ta: "Càng húc cầu càng nứt. Lúc nó đứng nhìn chằm chằm thì đừng húc, bước lùi ba bước.", mau: "#d9c7ff", chuan: [115, 2.4], don: [["lao", "Húc thẳng", 1], ["hat", "Hất sừng", 1], ["bo", "Nhảy vách", 1], ["da", "Đá sỏi"], ["nhin", "Nhìn chằm chằm"]] },
+    },
+    boss(K, M, H) {
+      const { met, ke, dir, giu, clamp, turn, wrap } = K, ret = M.gio({ T: .8, S: 2.2, F: -8.5, r: 24, go: .6, theo: .9, dmg: 13, met: .8 });
+      return {
+        khungcui: { hp: 4000, than: 1.9, r: 2, day: 2.4, R: 7, co: 2, than0: { x: 0, y: 7, z: 8 }, xoa(A) { A.b.chi = null; },
+          chon: (A, D, p) => [["thoi", 2.4], ["phach", D < 8 ? 3 : 1.2], ["kim", p > 1 ? 2.2 : 1.2], ["ret", 1.6], ["chi", 3.2]],
+          don: { nghi: M.rinh({ giu: 6, v: 5.4, nhay: .5, nhip: .6 }), thoi: M.dan({ kieu: "thoi", dot: p => 2 + p, q: p => 1 + p, goc: .34, v: 14, dmg: 11, nhip: .44, r: .52 }), phach: M.quat({ T: .85, T2: .55, r: 6.6, go: 1.2, dmg: 15, n: p => p, met: 1.1, gan: 4.5 }), kim: M.mua({ T: .5, n: p => 5 + 3 * p, r: 1.5, src: "kim", dmg: 11 }), ret(A, dt, c) { ret(A, dt, c); giu(A.m, K.RA); },
+            /** cột chỉ vào chân hai con dê. Chạy vòng quanh khung cửi đủ một vòng hơn thì chỉ rối, khung cửi kẹt cứng */
+            chi(A, dt, c) {
+              const b = A.b, m = A.m, T = .8 * c.N, S = 6; b.k = clamp(c.u / T); if (!b.chi) { b.chi = { g: 0, th: Math.atan2(m.y - b.y, m.x - b.x), n: 0, w: 0 }; ke(A, "bao", { don: "chi", loai: "loc" }); } const C = b.chi; C.w = b.k; const e = 1 - Math.exp(-dt * 2.4); b.x -= b.x * e; b.y -= b.y * e; b.z += (0 - b.z) * Math.min(1, 10 * dt); b.ha = b.a = turn(b.a, c.to, 3 * dt); const th = Math.atan2(m.y - b.y, m.x - b.x); if (c.u < T) { C.th = th; return; }
+              if (!b.fired) { b.fired = true; ke(A, "ra", { don: "chi", loai: "loc" }); } C.g += wrap(th - C.th); C.th = th; if (Math.abs(C.g) > (A.giai ? 6 : 7.4)) { A.dem.roi = (A.dem.roi || 0) + 1; ke(A, "roichi"); A.hurtBoss(66, 22, b.x, b.y, 1.9, { nang: true, k: "phandon", chi: true, sen: 16 }); if (b.st === "chi") A.set("loang", 3.4); return; }
+              if (c.u > T + .5 + C.n * 1.25 && C.n < 4) { C.n++; const a = c.to + (A.rnd() - .5) * .3; K.duong(A, b.x, b.y, a, 22, .75, .9, 12, { src: "thoi" }); } if (c.u > T + S) { b.chi = null; const st = b.st; A.hurtCat(15, b.x, b.y, "chi"); if (b.st === st) met(A, .8); }
+            } } },
+        sugia: { hp: 4300, than: 1.55, r: 1.6, day: 2.2, R: 7, co: 1, than0: { x: 0, y: 7, z: 9 },
+          chon: (A, D, p) => [["dau", 2.2], ["lenh", 2], ["buoc", D > 7 ? 2.8 : 1.4], ["trong", p > 1 ? 2 : 1], ["qua", 3.4]],
+          don: { nghi: M.rinh({ giu: 5.5, v: 6.4, quay: 3 }), dau: M.dam({ T0: .5, T: .85, r: 3.2, h: 5, dmg: 17, n: p => p, met: 1.2 }), lenh: M.net({ T: .6, kieu: "hang", n: p => 5 + 2 * p, src: "lenh", w: .85, dmg: 13, nhip: .3, Tb: 1.1 }), buoc: M.lao({ T: 1, T2: .7, v: 20, w: 1.7, dmg: 16, n: p => 1 + p, met: 1.1, lui: 0 }), trong: M.song({ T: .8, n: p => 2 + p, nhip: .7, dmg: 13, met: 1 }),
+            /** đi qua cầu: hai đầu cầu ở hai mép nam bắc. Đứng chặn được một đầu thì con kia chặn đầu còn lại, ông đành dừng */
+            qua(A, dt, c) {
+              const b = A.b, m = A.m, T = 3.7 * c.N; b.k = clamp(c.u / T); if (!b.vk) { const s = m.y > 0 ? 1 : -1; b.vk = [s, -s].map((q, i) => { const h = { id: ++A.id, k: "kin", x: 0, y: 14.5 * q, r: 3.4, t: 0, T, that: i === 0, cau: true, by: true }; A.h.push(h); return h; }); ke(A, "bao", { don: "qua", loai: "goi", vong: b.vk }); }
+              const e = 1 - Math.exp(-dt * 1.6); b.x -= b.x * e; b.y -= b.y * e; b.ha = b.a = turn(b.a, b.vk[0].y > 0 ? Math.PI : 0, 4 * dt); b.toc = c.u > T * .6 ? 1 : 0; if (c.u < T) return; for (const h of b.vk) h.L = h.t + .4; const chan = b.vk.find(h => hyp(m.x - h.x, m.y - h.y) < h.r + .3);
+              if (chan) { A.dem.chan = (A.dem.chan || 0) + 1; A.score += 500; ke(A, "chancau", { x: b.x, y: b.y }); A.hurtBoss(66, 24, b.x, b.y, 1.6, { nang: true, k: "phandon", chi: true, sen: 16 }); if (b.st === "qua") A.set("loang", 3.4); return; } b.fired = true; ke(A, "ra", { don: "qua", loai: "song", cuoi: true }); const st = b.st; A.hurtCat(20, b.x, b.y, "qua"); if (b.st === st) met(A, .7);
+            } } },
+        dedoi: { hp: 4400, than: 1.2, r: 1.5, day: 2, R: 7, co: 1, than0: { x: 0, y: 7, z: 7 }, khoi(A) { A.b.phaCu = 1; A.b.den = true; },
+          /** hết hồi thì đổi vai: lông đen thành trắng, trắng thành đen */
+          moi(A) { const b = A.b; if (b.pha !== b.phaCu) { b.phaCu = b.pha; b.den = !b.den; A.m.den = !b.den; ke(A, "doivai"); } else if (A.mode === "danh") b.den = !A.m.den; },
+          trung(A, dmg, o) { const b = A.b; if (b.st !== "nhin" || !b.fired || o.loai === "tuyet") return dmg; A.dem.cung = (A.dem.cung || 0) + 1; ke(A, "chamtran", { x: b.x, y: b.y }); A.set("lao"); return dmg * .35; },
+          chon: (A, D, p) => [["lao", D > 6 ? 3 : 1.8], ["hat", D < 7 ? 3 : 1], ["bo", 2], ["da", p > 1 ? 2 : 1], ["nhin", 3]],
+          don: { nghi: M.rinh({ giu: 5.6, v: 8.6, ngang: 2.6 }), lao: M.lao({ T: .85, T2: .55, v: 26, w: 1.5, dmg: 17, n: p => p, met: 1.2, tuong: 1.6 }), hat: M.quat({ T: .75, T2: .48, r: 5.4, go: 1.1, dmg: 14, n: p => p, met: 1 }), bo: M.dam({ T0: .35, T: .8, r: 3, h: 6.4, dmg: 16, n: p => p }), da: M.dan({ kieu: "soi", dot: p => 1 + p, q: p => 3 + p, goc: .26, v: 13, dmg: 9 }),
+            /** nó đứng nhìn chằm chằm rồi tiến tới. Bước lùi đủ ba bước thì nó mất đà; húc vào thì nó húc lại */
+            nhin(A, dt, c) {
+              const b = A.b, m = A.m, T = .55 * c.N, S = 3.9; b.k = clamp(c.u / T); if (!b.mo) { b.mo = true; b.lui = 0; b.buoc = 0; ke(A, "bao", { don: "nhin", loai: "nhin" }); } b.ha = b.a = turn(b.a, c.to, 6 * dt); if (c.u < T) return; if (!b.fired) { b.fired = true; ke(A, "ra", { don: "nhin", loai: "nhin" }); } if (c.D > 3) { K.di(b, b.a, 3.4 * dt); b.toc = 1; }
+              const xa = m.vx * c.tx + m.vy * c.ty; if (xa > 3 && m.st !== "cao") b.lui += Math.min(xa, 10) * dt; if (b.lui > 2.5 * (b.buoc + 1)) { b.buoc++; ke(A, "buoclui", { x: m.x, y: m.y, n: b.buoc }); if (b.buoc >= 3) { A.dem.nhuong = (A.dem.nhuong || 0) + 1; ke(A, "nhuong"); A.hurtBoss(70, 24, b.x, b.y, 1.2, { nang: true, k: "phandon", chi: true, sen: 16, loai: "tuyet" }); if (b.st === "nhin") A.set("loang", 3.4); return; } } if (c.u > T + S) A.set("lao");
+            } } },
+      };
+    },
+    chuong: [
+      { quai: "khungcui", mo: { cap: 1 }, so: { mau: 1, dmg: .8 },
+        truoc: ["Trên cầu đá, dê đen và dê trắng húc nhau từ đêm đó tới giờ. Không con nào nhớ là ai húc trước.", "Sổ Trời ghi: gàn bướng chặn cầu. Mùi vuốt râu: tại già chặn cầu. Gió rét ở đâu thổi tới, có tiếng thoi lách cách."],
+        sau: ["Chỉ rối thành một búi. Nàng Bân ngồi gỡ, hỏi xin nắm lông dê độn vai áo cho chồng, may hoài chưa xong.", "Hai con dê đứng cho nàng chải. Một con đen, một con trắng, mà lông rụng xuống trộn vào nhau không phân ra được."] },
+      { quai: "sugia", mo: { cap: 2 }, so: { mau: 1, dmg: .9 },
+        truoc: ["Sứ giả tới đầu cầu, cầm tờ lệnh đêm đó, mực đã phai. Ông xin qua cho kịp giờ. Mùi nói: qua sau đi.", "Ông giở sách ra coi phép qua cầu rồi bắt đầu từ bước thứ nhất. Ông không giận, chỉ là chưa ai bảo ông thôi."],
+        sau: ["Hai con đứng hai đầu cầu. Sứ giả gấp tờ lệnh lại, hỏi cho đúng phép: vì sao đêm đó chặn ta?", "Già có hỏi người nhờ một câu, Mùi đáp, rồi thôi không nói tiếp. Ông ghi vào sổ: có hỏi. Bỏ trống dòng dưới."] },
+      { quai: "dedoi", mo: { sen: 8 }, so: { mau: 1, dmg: 1 },
+        truoc: ["Trên cầu còn lại hai con dê. Con đen nói ngươi lùi đi. Con trắng nói ngươi lùi đi. Hai giọng y như nhau.", "Một con đêm đó đã gật. Một con đêm đó muốn hỏi lại. Đá dưới chân bắt đầu nứt."],
+        sau: ["Mùi bước lùi ba bước. Con kia mất đà, ngã vào đúng chỗ Mùi vừa đứng, rồi trên cầu chỉ còn một con dê khoang.", "Nó hỏi lại câu đêm đó, hỏi vào chỗ trống trước mặt. Lần này nó đứng đợi. Đợi tới lúc nắng tắt trên cầu."] }],
+    mo: {
+      khungcui: { moc: [0, 4.6, 8.8, 12.8, 17], loi: [[.5, 4.2, "Hai con dê gặp nhau giữa cầu. Không con nào chịu lùi."], [5, 8.4, "Tại già chặn cầu.", 1], [9.2, 12.4, "Gió rét thổi qua, có tiếng thoi lách cách."], [13.2, 16.5, "Đứng yên cho ta đo cái áo.", 1]] },
+      sugia: { moc: [0, 4.6, 8.8, 12.8, 17], loi: [[.5, 4.2, "Sứ giả tới đầu cầu, đúng giờ, không sớm một khắc."], [5, 8.4, "Có lệnh. Cho ta qua.", 1], [9.2, 12.4, "Qua sau đi.", 1], [13.2, 16.5, "Ông giở sách ra coi phép qua cầu."]] },
+      dedoi: { moc: [0, 4.6, 8.8, 12.8, 17], loi: [[.5, 4.2, "Trên cầu chỉ còn dê đen với dê trắng."], [5, 8.2, "Ngươi lùi đi.", 1], [9, 12.2, "Ngươi lùi đi.", 1], [13.2, 16.5, "Đá dưới chân bắt đầu nứt."]] },
+    },
+    hau: {
+      khungcui: { moc: [0, 4.6, 9, 13.8], loi: [[.5, 4.2, "Chỉ rối thành một búi, khung cửi đứng im."], [5, 8.6, "Cho ta xin nắm lông độn vai áo.", 1], [9.6, 13.3, "Lông đen lông trắng trộn vào nhau, không phân ra được."]] },
+      sugia: { moc: [0, 4.6, 9, 13.8], loi: [[.5, 4.2, "Hai đầu cầu đều có dê. Sứ giả gấp tờ lệnh lại."], [5, 8.6, "Đêm đó vì sao ngươi chặn ta?", 1], [9.6, 13.3, "Già có hỏi người ta một câu.", 1]] },
+    },
+    phim: { dedoi: { moc: [0, 4.6, 9.4, 14.8, 20, 25.2, 30], loi: [
+      [.5, 4.2, "Một bước. Hai bước. Ba bước."], [5, 8.8, "Thôi, ngươi qua trước đi.", 1], [9.8, 12, "Việc này có hại ai không?", 1], [12.4, 14.4, "Mùi đứng đợi."],
+      [15.3, 19.4, "Đêm đó nó cũng im y như vậy.", 1], [20.5, 24.8, "Cánh sen thứ tám nở. Còn bốn cánh nữa."], [25.6, 27.6, "Đầu cầu bên kia có ai đứng chờ."], [27.8, 29.6, "Qua đi.", 1]] } },
+    ketq: { khungcui: "Chỉ rối hết rồi", sugia: "Chưa ai qua được cầu", dedoi: "Lùi ba bước" },
+    thanhtich: [{ id: "mui", ten: "Nhường một bước", ta: "Đi hết chương Mùi trong Hành trình", sao: 200, dat: r => r.thang && r.quai === "dedoi" }],
+    hinh: [["p", [[6, 12], [10, 23], [18, 27], [23, 20], [18, 21], [13, 15]], "#8a7458", 1], ["p", [[10, 6], [22, 4], [16, -2]], "#d8c4a4", 1], ["d", 0, 4, 13, "#f3e8d4"], ["d", 0, -8, 8.5, "#f7efe0"], ["p", [[-4, -14], [4, -14], [0, -25]], "#e2d2b4"], ["p", [[0, 17], [13, 8], [12, -2], [0, -4]], "#4a4048"], ["d", 6, 4, 4.4, "#ffcf6a", 1], ["p", [[3.6, 5], [8.4, 5], [8.4, 3], [3.6, 3]], "#2a1c18", 1], ["m", 0, -9, 3, "#5a4038"]],
+    su: { kep: { tieng: [["trungnang", .8, 1.3]], giai: "KẸP GIỮA!" }, "bao.chi": { tieng: [["ban", .7, 1.4]], nhac: "Chạy vòng quanh khung cửi!" }, roichi: { tieng: [["choang", .9, 1.2], ["hoanhao", .8, 1.1]], giai: "RỐI CHỈ!" },
+      "bao.qua": { tieng: [["canhbao", .5, .8]], nhac: "Đứng chặn một đầu cầu!" }, chancau: { tieng: [["songda", .9, .8], ["hoanhao", .8, .9]], giai: "CHẶN ĐƯỢC CẦU!" }, "ra.dau": { tieng: [["damda", 1, .7]] },
+      "bao.nhin": { tieng: [["laotoi", .5, .5]], nhac: "Đừng húc! Lùi ba bước" }, buoclui: { tieng: [["dap", .6, 1]] }, nhuong: { tieng: [["truot", .9, .8], ["hoanhao", .9, .8]], giai: "NHƯỜNG!" }, chamtran: { tieng: [["trungnang", 1, .7]], bao: "NÓ HÚC LẠI!", xau: true }, doivai: { tieng: [["hien", .9, .8]], bao: "ĐỔI VAI!" }, "vai.cung": { tieng: [["laotoi", .8, .8]] } },
+    nhac: { khungcui: "ly", sugia: "quan", dedoi: "coc" },
+    en: {
+      "Mùi": "Mui", "Dê": "Goat", "Mùi kiệt sức": "Mui is worn out", "Gọi dê": "Call twin", "Nhảy vách": "Cliff hop", "nhảy vách": "cliff hop",
+      "Chạm chỗ trống rồi kéo để chạy. J húc, K gọi con kia húc (giữ để húc chung), L nhảy vách, ⤒ nhảy.": "Touch an empty spot and drag to run. J butts, K calls the other goat (hold to butt together), L cliff hops, ⤒ jumps.", "Tay cầm: cần trái chạy, A nhảy, X húc, Y gọi con kia, B nhảy vách, RT tuyệt chiêu.": "Gamepad: left stick runs, A jumps, X butts, Y calls the other goat, B cliff hops, RT ultimate.",
+      "Bạn dắt một con dê, con kia luôn làm ngược lại. Kẹp đối thủ vào giữa mà húc.": "You lead one goat and the other always does the opposite. Catch the boss between them.", "gọi con kia húc, giữ để húc chung một chỗ": "call the other goat, hold to butt together",
+      "HÚC CHUNG MỘT CHỖ!": "BOTH AT ONCE!", "NHẢY CHUẨN! HÚC NGAY!": "PERFECT HOP! BUTT NOW!", "NHẢY CHUẨN!": "PERFECT HOP!", "CHẠM SỪNG!": "HORN CLASH!", "HAI CON ĐỔI VAI": "TRADING PLACES", "ĐEN TRẮNG CHẠM ĐẦU": "BLACK MEETS WHITE",
+      "Chạm L khi vùng đỏ sắp đầy để nhảy vách": "Tap L as the red zone fills to cliff hop", "Bấm L khi vùng đỏ sắp đầy để nhảy vách": "Press L as the red zone fills to cliff hop", "Giữ K rồi thả cho hai con húc chung một chỗ": "Hold K, then let go and both goats butt the same spot",
+      "Nhảy vách xong chạm J ngay để húc tới": "Cliff hop, then tap J to butt forward", "Nhảy vách xong bấm J ngay để húc tới": "Cliff hop, then press J to butt forward", "Nhảy, húc ba cú rồi chạm J lần nữa để bổ xuống": "Jump, butt three times, then tap J again to dive", "Nhảy, húc ba cú rồi bấm J lần nữa để bổ xuống": "Jump, butt three times, then press J again to dive",
+      "Húc chung một chỗ": "Butt together", "Giữ rồi thả cho hai con cùng lao vào. Tốn một phần thanh sen, trúng cùng lúc thì đau thêm.": "Hold and let go to send both goats in. Costs some lotus, and hurts more if they land together.", "Nhảy vách xong húc ngay thì dê bật tới rất nhanh.": "Butt right after a cliff hop and the goat springs forward.", "Nhảy, húc ba cú trên không, húc lần nữa để bổ xuống.": "Jump, butt three times in the air, then once more to dive.", "Nhảy chuẩn rồi húc ngay. Cú húc đau nhất của dê.": "Butt right after a perfect hop. The goat's hardest hit.",
+      "Chạm sừng": "Horn clash", "Nhảy chuẩn": "Perfect hop", "Nhảy vách đúng lúc đòn chạm tới. Thời gian chậm lại, được thêm sen và nộ.": "Hop just as a hit lands. Time slows, and you gain lotus and rage.", "Đầy một vạch nộ là hai con đổi vai cho nhau. Để dành hai vạch thì cả cầu rung lên.": "One full rage bar lets the goats trade places. Save two and the whole bridge shakes.",
+      "Hai con dê không đứng cùng một phía được. Con này tiến thì con kia lùi.": "The two goats can never stand on the same side. When one steps forward, the other steps back.", "Hai con đổi vai cho nhau rồi cùng xông vào. Đầy một vạch nộ rồi bấm nút tuyệt chiêu.": "The goats trade places and charge in. Fill one rage bar, then press the ultimate button.", "Đủ hai vạch nộ thì đen trắng chạm đầu, rung cả cây cầu.": "With two full bars, black meets white and the whole bridge shakes.",
+      "KẸP GIỮA!": "CAUGHT BETWEEN!", "Chạy vòng quanh khung cửi!": "Run circles around the loom!", "RỐI CHỈ!": "ALL TANGLED!", "Đứng chặn một đầu cầu!": "Block one end of the bridge!", "CHẶN ĐƯỢC CẦU!": "BRIDGE BLOCKED!", "Đừng húc! Lùi ba bước": "Don't butt! Take three steps back", "NHƯỜNG!": "YOU FIRST!", "NÓ HÚC LẠI!": "IT BUTTS BACK!", "ĐỔI VAI!": "ROLES SWAPPED!",
+      "Khung Cửi Nàng Bân": "Lady Ban's Loom", "Cái áo may hoài không xong": "The coat that's never done", "Sợi chỉ cột vào chân cả hai con dê. Chạy vòng quanh khung cửi thì con kia cũng chạy vòng theo, chỉ rối hết vào nhau.": "Its thread is tied to both goats. Run circles around the loom and the other goat circles too, until everything tangles.",
+      "Sứ Giả Nhà Trời": "Heaven's Messenger", "Vẫn cầm tờ lệnh đêm đó": "Still holding that night's order", "Ông ra đòn đều như đếm nhịp, chỉ muốn qua cầu cho xong việc. Đứng chặn một đầu cầu, con kia sẽ chặn đầu còn lại.": "He strikes like a metronome and only wants to cross and be done. Block one end of the bridge and the other goat blocks the far one.",
+      "Dê Đen và Dê Trắng": "Black Goat, White Goat", "Không ai chịu lùi": "Neither will step back", "Càng húc cầu càng nứt. Lúc nó đứng nhìn chằm chằm thì đừng húc, bước lùi ba bước.": "The more you butt, the more the bridge cracks. When it stops and stares, don't butt. Take three steps back.",
+      "Phóng thoi": "Flying shuttle", "Dập khổ dệt": "Batten slam", "Mưa kim": "Needle rain", "Gió rét": "Cold wind", "Cột chỉ": "Tying thread", "Đóng dấu": "Stamp", "Trải tờ lệnh": "Unrolled order", "Bước đúng phép": "Proper steps", "Trống canh": "Watch drum", "Đòi qua cầu": "Crossing", "Đá sỏi": "Kicked stones", "Nhìn chằm chằm": "Hard stare",
+      "Trên cầu đá, dê đen và dê trắng húc nhau từ đêm đó tới giờ. Không con nào nhớ là ai húc trước.": "On the stone bridge, a black goat and a white goat have been butting heads since that night. Neither remembers who started.",
+      "Sổ Trời ghi: gàn bướng chặn cầu. Mùi vuốt râu: tại già chặn cầu. Gió rét ở đâu thổi tới, có tiếng thoi lách cách.": "Heaven's Ledger says: stubbornly blocked the bridge. Mui strokes its beard: I did block it. A cold wind blows in, with a clacking shuttle.",
+      "Chỉ rối thành một búi. Nàng Bân ngồi gỡ, hỏi xin nắm lông dê độn vai áo cho chồng, may hoài chưa xong.": "The thread is one big knot. Lady Ban sits untangling it and asks for some goat hair to pad her husband's coat, still not done.",
+      "Hai con dê đứng cho nàng chải. Một con đen, một con trắng, mà lông rụng xuống trộn vào nhau không phân ra được.": "Both goats stand and let her comb them. One is black and one is white, yet the hair that falls can't be told apart.",
+      "Sứ giả tới đầu cầu, cầm tờ lệnh đêm đó, mực đã phai. Ông xin qua cho kịp giờ. Mùi nói: qua sau đi.": "The messenger reaches the bridge with that night's order, its ink faded. He asks to cross on time. Mui says: come back later.",
+      "Ông giở sách ra coi phép qua cầu rồi bắt đầu từ bước thứ nhất. Ông không giận, chỉ là chưa ai bảo ông thôi.": "He opens his book, checks the rules for crossing and begins at step one. He isn't angry. No one ever told him he could stop.",
+      "Hai con đứng hai đầu cầu. Sứ giả gấp tờ lệnh lại, hỏi cho đúng phép: vì sao đêm đó chặn ta?": "A goat stands at each end. The messenger folds his order and asks, as the rules require: why did you stop me that night?",
+      "Già có hỏi người nhờ một câu, Mùi đáp, rồi thôi không nói tiếp. Ông ghi vào sổ: có hỏi. Bỏ trống dòng dưới.": "I asked the one who sent me a question, says Mui, and says no more. He writes down: it asked. He leaves the next line blank.",
+      "Trên cầu còn lại hai con dê. Con đen nói ngươi lùi đi. Con trắng nói ngươi lùi đi. Hai giọng y như nhau.": "Only two goats are left on the bridge. You step back, says the black one. You step back, says the white one. Same voice.",
+      "Một con đêm đó đã gật. Một con đêm đó muốn hỏi lại. Đá dưới chân bắt đầu nứt.": "One of them nodded that night. One of them wanted to ask again. The stone beneath them starts to crack.",
+      "Mùi bước lùi ba bước. Con kia mất đà, ngã vào đúng chỗ Mùi vừa đứng, rồi trên cầu chỉ còn một con dê khoang.": "Mui takes three steps back. The other stumbles into the very spot Mui left, and then there is just one goat, half black and half white.",
+      "Nó hỏi lại câu đêm đó, hỏi vào chỗ trống trước mặt. Lần này nó đứng đợi. Đợi tới lúc nắng tắt trên cầu.": "It asks that night's question again, to the empty space in front of it. This time it waits. It waits until the sun leaves the bridge.",
+      "Hai con dê gặp nhau giữa cầu. Không con nào chịu lùi.": "Two goats meet mid-bridge. Neither will step back.", "Tại già chặn cầu.": "I'm the one who blocked the bridge.", "Gió rét thổi qua, có tiếng thoi lách cách.": "A cold wind blows, and a shuttle clacks.", "Đứng yên cho ta đo cái áo.": "Hold still while I measure this coat.",
+      "Sứ giả tới đầu cầu, đúng giờ, không sớm một khắc.": "The messenger arrives exactly on time, not a moment early.", "Có lệnh. Cho ta qua.": "I have orders. Let me pass.", "Qua sau đi.": "Come back later.", "Ông giở sách ra coi phép qua cầu.": "He opens his book to check the rules for crossing.",
+      "Trên cầu chỉ còn dê đen với dê trắng.": "Only the black goat and the white goat are left.", "Ngươi lùi đi.": "You step back.", "Đá dưới chân bắt đầu nứt.": "The stone beneath them starts to crack.",
+      "Chỉ rối thành một búi, khung cửi đứng im.": "The thread is one big knot, and the loom is still.", "Cho ta xin nắm lông độn vai áo.": "May I have some wool for the shoulders?", "Lông đen lông trắng trộn vào nhau, không phân ra được.": "Black hair and white hair fall together and can't be told apart.",
+      "Hai đầu cầu đều có dê. Sứ giả gấp tờ lệnh lại.": "There's a goat at each end. The messenger folds his order.", "Đêm đó vì sao ngươi chặn ta?": "Why did you stop me that night?", "Già có hỏi người ta một câu.": "I had asked someone a question.",
+      "Một bước. Hai bước. Ba bước.": "One step. Two steps. Three.", "Thôi, ngươi qua trước đi.": "All right. You go first.", "Việc này có hại ai không?": "Will this hurt anyone?", "Mùi đứng đợi.": "Mui waits.", "Đêm đó nó cũng im y như vậy.": "It was just as quiet that night.",
+      "Cánh sen thứ tám nở. Còn bốn cánh nữa.": "The eighth lotus petal opens. Four more to go.", "Đầu cầu bên kia có ai đứng chờ.": "Someone is waiting at the far end.", "Qua đi.": "Go on across.",
+      "Chỉ rối hết rồi": "All tangled up", "Chưa ai qua được cầu": "No one crossed the bridge", "Lùi ba bước": "Three steps back", "Nhường một bước": "After You", "Đi hết chương Mùi trong Hành trình": "Finish Mui's chapter in Journey" },
+  });
+})(typeof self !== "undefined" ? self : this);
