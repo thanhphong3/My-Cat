@@ -92,7 +92,7 @@
     },
     phim: { dongho: { moc: [0, 4.8, 9.6, 15.4, 20.2, 25, 30], loi: [
       [.5, 2.8, "Kim chỉ giờ Mão. Cả phố nín thở."], [3.2, 4.6, "Ò... o.", 1], [5.3, 9, "Tôi đâu có ngủ quên. Tôi nín.", 1], [10, 12.6, "Một cái bóng tai nhọn in trên giấy đèn."], [12.9, 15, "Mai khoan gáy nha.", 1],
-      [16, 19.6, "Gáy là bà ấy đi mất.", 1], [20.7, 24.6, "Cánh sen thứ mười nở. Còn hai cánh nữa."], [25.5, 27.7, "Trên chùa giữa hồ, ngọn đèn lay một cái."], [28, 29.6, "Tôi gáy nhỏ thôi mà.", 1]] } },
+      [16, 19.6, "Gáy là bà ấy đi mất.", 1], [20.7, 24.6, "Cánh sen thứ mười nở. Còn ba cánh nữa."], [25.5, 27.7, "Trên chùa giữa hồ, ngọn đèn lay một cái."], [28, 29.6, "Tôi gáy nhỏ thôi mà.", 1]] } },
     ketq: { denkeo: "Phố đi chậm lại", ngutinh: "Tiếng gáy giả tắt rồi", dongho: "Gáy được một tiếng nhỏ" },
     thanhtich: [{ id: "dau", ten: "Một tiếng nhỏ thôi", ta: "Đi hết chương Dậu trong Hành trình", sao: 200, dat: r => r.thang && r.quai === "dongho" }],
     hinh: [["p", [[-8, 8], [-10, 19], [-4, 15], [0, 23], [4, 15], [10, 19], [8, 8]], "#e23a30"], ["p", [[-13, 0], [13, 0], [18, -20], [0, -15], [-18, -20]], "#e08a34"], ["d", 0, 0, 14, "#f6c452"], ["d", -2.6, -11, 3.4, "#e23a30"], ["d", 2.6, -11, 3.4, "#e23a30"], ["p", [[-5.5, 0], [5.5, 0], [0, -9]], "#c96a1e"], ["m", 7, 4, 3.2, "#1c1520", 1]],
@@ -139,7 +139,7 @@
       "Đèn quay chậm lại. Mấy cái bóng thong thả đi qua.": "The lantern slows. The shadows stroll by.", "Gáy một tiếng cho phố vui đi, Dậu!": "Give us a crow, Dau! Cheer up the street!", "Dậu vươn cổ, hít một hơi dài, rồi ngậm miệng lại.": "Dau stretches up, takes a long breath, and shuts its beak.",
       "Bộ lông trắng rơi ra. Bên trong là con cá mập ú.": "The white feathers fall off. Inside is one very round fish.", "Có giọng thật mà sao để không vậy?": "You've got a real voice. Why waste it?", "Có đứa dặn tôi khoan gáy.": "Someone asked me to hold off.", "Khoan tới chừng nào?": "Hold off until when?",
       "Kim chỉ giờ Mão. Cả phố nín thở.": "The hand points to dawn. The street holds its breath.", "Ò... o.": "Cock... a-doo.", "Tôi đâu có ngủ quên. Tôi nín.": "I didn't oversleep. I held it in.", "Một cái bóng tai nhọn in trên giấy đèn.": "A shadow with pointed ears on the lantern paper.", "Mai khoan gáy nha.": "Don't crow tomorrow. Please.",
-      "Gáy là bà ấy đi mất.": "If I crow, she's gone.", "Cánh sen thứ mười nở. Còn hai cánh nữa.": "The tenth lotus petal opens. Two more to go.", "Trên chùa giữa hồ, ngọn đèn lay một cái.": "In the temple on the lake, a lamp gives a sway.", "Tôi gáy nhỏ thôi mà.": "It was only a little crow.",
+      "Gáy là bà ấy đi mất.": "If I crow, she's gone.", "Cánh sen thứ mười nở. Còn ba cánh nữa.": "The tenth lotus petal opens. Three more to go.", "Trên chùa giữa hồ, ngọn đèn lay một cái.": "In the temple on the lake, a lamp gives a sway.", "Tôi gáy nhỏ thôi mà.": "It was only a little crow.",
       "Phố đi chậm lại": "The street slows down", "Tiếng gáy giả tắt rồi": "The fake crow is silenced", "Gáy được một tiếng nhỏ": "One small crow", "Một tiếng nhỏ thôi": "Just a Little One", "Đi hết chương Dậu trong Hành trình": "Finish Dau's chapter in Journey" },
   });
 })(typeof self !== "undefined" ? self : this);
