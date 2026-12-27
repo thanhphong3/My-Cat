@@ -206,7 +206,7 @@ root.HGiap.ve.chua = K => {
   /* ---------------------------------------------------------------- trong chùa: cửa mở, ngồi xuống, giữ, rồi buổi sáng. Đồng hồ là A.kt, đoạn là A.gd (ket.js) */
   const uong = (x, y, z) => { if (random() < .35) hat(x + rnd(.02), y + rnd(.02), z, rnd(.03), rnd(.03), .28, [.9, .88, .84], .10, 1.3, 0); };
   const MO_ = { moc: [0, 5, 8.2, 12, 14.6, 17.5], L: [
-    ({ u }) => { const X = P(), A = X.A(); X.pm(0); nha(A, { cua: ease((u - .8) / 2.4) }); ba({ cuiDau: .25 }); if (X.den1(.8)) X.tieng("cuago", .5, .7); X.vaiDung(0, -6.3 + .9 * X.tr(3, 5), PI, { ear: .2 }); m_f("a", [.5, -9.6, 1.5], [0, 0, 1.4], 48); },
+    ({ u }) => { const X = P(), A = X.A(); X.pm(0); nha(A, { cua: ease((u - .8) / 2.4) }); ba({ cuiDau: .25 }); if (X.den1(.8)) X.tieng("dap", .35, .45); X.vaiDung(0, -6.3 + .9 * X.tr(3, 5), PI, { ear: .2 }); m_f("a", [.5, -9.6, 1.5], [0, 0, 1.4], 48); },
     ({ u }) => { const X = P(); X.pm(0); nha(X.A(), { cua: 1 }); X.khongMeo(); K.noiQuai(u < 2.4 ? X.noi(uT.value, .6) : 0); ba({ cuiDau: .28 * (1 - X.tr(0, .7)) }); uong(.42, .50, .72); X.b_("a", [-.9, -1.9, 1.35, .5, 1.9, 1.18, 42], [-.6, -1.5, 1.32, .52, 1.9, 1.22, 37], u / 3.2, { net: .3 }); },
     ({ u }) => { const X = P(); X.pm(0); nha(X.A(), { cua: 1 }); X.khongMeo(); ba({}); uong(.42, .50, .72); uong(-.02, .42, .72); uong(.40, .78, .88); X.b_("a", [-1.4, -.8, 1.65, -.2, .66, .62, 40], [-.7, -.55, 1.35, -.2, .66, .62, 34], ease(u / 3.8), { net: .5 }); },
     ({ u }) => { const X = P(); X.pm(0); nha(X.A(), { cua: 1 }); X.khongMeo(); K.noiQuai(u > .2 && u < 2.2 ? X.noi(uT.value, .5) : 0); ba({ cuiDau: .10 }); uong(.42, .50, .72); X.b_("a", [1.7, -1.3, 1.3, .6, 1.95, 1.24, 37], [1.6, -1.1, 1.3, .6, 1.95, 1.24, 35], u / 2.6, { net: .3 }); },
