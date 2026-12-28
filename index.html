@@ -185,6 +185,16 @@ body.cham.td.choi.du #pad .pU{display:block}body.motk #can,body.motk:not(.chok) 
 @media(max-width:700px) and (max-height:430px) and (orientation:landscape){.len,.mnut .phan{display:none}#day{grid-template-columns:minmax(0,1fr) 170px minmax(0,1fr)}#mo .mnut{padding-inline:12px;gap:0 8px}.mnut .hinh{width:34px}#mo .mnut b{font-size:15px}}@media(max-width:600px) and (max-height:430px) and (orientation:landscape){.nu,#che svg{display:none}#che button{grid-template-columns:minmax(0,1fr);justify-items:center;padding-inline:4px}#kho button{padding:0}#mo .mnut{padding-inline:9px;gap:0 6px}.mnut .hinh{width:28px}#mo .mnut b{font-size:14px}}@media(max-height:350px) and (orientation:landscape){#ta{display:none}.ct{min-height:0}#quai .lon .hinh{width:38px}#quai .con button,.con .hinh{width:42px}.con{gap:5px 0}}
 @media(prefers-reduced-motion:reduce){#pad button.goi svg{animation:none}#mo::before,#mo::after,.len{transition:none}}
 #duong{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding-inline:6px}#duong[hidden]{display:none}#duong button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:42px;padding:3px 2px 5px;font-size:clamp(11px,1.65vmin,14px);line-height:1.1;letter-spacing:0;white-space:normal;text-align:center}#duong small{font-size:10px;font-weight:700;opacity:.75;line-height:1.1}#duong .co small{color:#5dffcf;opacity:1}#duong .co small::after{content:" ✓"}#duong .co[aria-pressed=true] small{color:inherit}
+#duong.vong{position:relative;display:block;width:min(100%,236px,44vh);aspect-ratio:1;margin:6px auto 2px;padding:0}
+#duong.vong::before{content:"";position:absolute;inset:12%;border-radius:50%;border:1px dashed #fff1d63a}
+#duong.vong button{position:absolute;left:calc(50% + 38% * sin(var(--a,0deg)));top:calc(50% - 38% * cos(var(--a,0deg)));width:40px;height:40px;min-height:0;margin:-20px 0 0 -20px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 34% 28%,#fffc 0,var(--mau,#c9b6ff) 44%,color-mix(in srgb,var(--mau,#c9b6ff) 62%,#0b0e1c) 100%);border:2px solid #fff1d6aa;box-shadow:0 0 0 2px #0b0e1c,0 4px 10px #0009;color:#0b0e1c;text-shadow:0 1px 0 #fff6;font-size:11px;font-weight:800;letter-spacing:0;line-height:1;transition:transform .15s,box-shadow .15s,opacity .2s}
+#duong.vong button::before{display:none}
+#duong.vong button.tam{left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;background:radial-gradient(circle at 34% 28%,#fff8 0,#ffd98a 40%,#3a2a0a 100%);border-color:#ffd98a;color:#3a2a0a;font-size:18px}
+#duong.vong button[aria-pressed=true]{transform:scale(1.2);box-shadow:0 0 0 2px #fff1d6,0 0 18px var(--mau,#c9b6ff);z-index:1}
+#duong.vong button:disabled{opacity:.4;filter:grayscale(.8)}#duong.vong button.tam:disabled{opacity:.55}
+#duong.vong .co::after{content:"";position:absolute;right:-3px;top:-3px;width:12px;height:12px;border-radius:50%;background:#5dffcf;box-shadow:0 0 0 2px #0b0e1c}
+#duong.vong button:focus-visible{outline:2px solid #fff1d6;outline-offset:3px}
+@media (max-height:430px) and (orientation:landscape){#duong.vong{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:auto;aspect-ratio:auto;margin:0}#duong.vong::before{display:none}#duong.vong button,#duong.vong button.tam{position:static;left:auto;top:auto;width:auto;height:auto;min-height:36px;margin:0;border-radius:9px;font-size:12px;transform:none}#duong.vong button[aria-pressed=true]{transform:scale(1.06)}}
 </style>
 </head>
 <body class="sanh">
@@ -203,7 +213,7 @@ body.cham.td.choi.du #pad .pU{display:block}body.motk #can,body.motk:not(.chok) 
       </div>
       <div class="ct">
         <div id="tt" aria-live="polite"><p id="tenquai">Abyss Shell</p><p id="phuquai"></p><p id="ta"></p></div>
-        <div id="duong" role="group" data-ia="Chọn chương" aria-label="Pick a chapter" hidden></div>
+        <div id="duong" class="vong" role="group" data-ia="Chọn chương" aria-label="Pick a chapter" hidden></div>
         <div id="hanh" role="group" data-ia="Chọn chặng" aria-label="Pick a stage" hidden></div>
       </div>
       <p class="an" id="n2" data-i="Độ khó">Difficulty</p>
