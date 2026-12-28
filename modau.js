@@ -14,14 +14,14 @@
   /** env: { store, T, lang(), doiNgu(k), batTieng(), tieng(), xong() } */
   function mo(env) {
     const { store, T } = env, el = (t, c, chu) => { const e = document.createElement(t); if (c) e.className = c; if (chu) e.textContent = chu; return e; };
-    const o = el("div"), v = el("video"), nen = el("div", "md-nen"), p = el("p", "md-loi"), tua = el("div", "md-tua"), batDau = el("div", "md-cho"), nut = el("button", "xien chinh md-nut"), ngu = el("div", "md-ngu"), ten = el("h1");
+    const o = el("div"), bo = el("button", "xien nhe md-bo"), v = el("video"), nen = el("div", "md-nen"), p = el("p", "md-loi"), tua = el("div", "md-tua"), batDau = el("div", "md-cho"), nut = el("button", "xien chinh md-nut"), ngu = el("div", "md-ngu"), ten = el("h1");
     o.id = "modau"; v.src = TEP; v.preload = "auto"; v.playsInline = true; v.setAttribute("playsinline", ""); v.disablePictureInPicture = true; p.setAttribute("aria-live", "polite");
-    const veChu = () => { ten.textContent = tua.textContent = env.lang() === "vi" ? "Hạt Sao" : "Star Seed"; nut.textContent = T("Chạm để bắt đầu"); for (const b of ngu.children) b.setAttribute("aria-pressed", String(b.lang === env.lang())); };
+    const veChu = () => { ten.textContent = tua.textContent = env.lang() === "vi" ? "Hạt Sao" : "Star Seed"; nut.textContent = T("Chạm để bắt đầu"); bo.textContent = T("Bỏ qua"); for (const b of ngu.children) b.setAttribute("aria-pressed", String(b.lang === env.lang())); };
     for (const [k, t] of [["en", "English"], ["vi", "Tiếng Việt"]]) { const b = el("button", "xien nhe", t); b.lang = k; b.onclick = () => { env.doiNgu(k); veChu(); }; ngu.append(b); }
-    batDau.append(ten, nut, ngu); o.append(v, nen, p, tua, batDau); document.body.append(o); veChu();
+    batDau.append(ten, nut, ngu); o.append(v, nen, p, tua, batDau, bo); document.body.append(o); veChu();
     let t0 = 0, cau = -1, het = false, gia = false, dungLuc = 0, raf = 0;
-    const ket = () => {
-      if (het) return; het = true; cancelAnimationFrame(raf); clearInterval(dong); document.removeEventListener("visibilitychange", an); v.pause(); store.set("ftue", "1"); HMoDau.dang = false; o.classList.add("tan"); setTimeout(() => o.remove(), 700); env.xong();
+    const ket = boQua => {
+      if (het) return; het = true; cancelAnimationFrame(raf); clearInterval(dong); document.removeEventListener("visibilitychange", an); v.pause(); store.set("ftue", boQua ? "3" : "1"); HMoDau.dang = false; o.classList.add("tan"); setTimeout(() => o.remove(), 700); env.xong();
     };
     const bayGio = () => gia ? (performance.now() - t0) / 1000 : v.currentTime;
     const ve = () => { if (het) return; const t = bayGio(), i = LOI.findIndex(([a, b]) => t >= a && t < b); if (i !== cau) { cau = i; p.classList.toggle("co", i >= 0); if (i >= 0) p.textContent = T(LOI[i][2]); } tua.classList.toggle("co", t >= TUA[0] && t < TUA[1]); if (gia && t >= DAI) ket(); };
@@ -31,7 +31,8 @@
     const an = () => { if (document.hidden) { v.pause(); dungLuc = performance.now(); } else { if (gia) t0 += performance.now() - dungLuc; else v.play().catch(() => {}); } };
     nut.onclick = () => {
       env.batTieng(); batDau.remove(); o.classList.add("chieu"); v.muted = !env.tieng(); dong = setInterval(ve, 100); document.addEventListener("visibilitychange", an);
-      v.addEventListener("ended", ket); v.addEventListener("error", keChu);
+      v.addEventListener("ended", () => ket());
+      bo.onclick = () => ket(true); v.addEventListener("error", keChu);
       if (v.error) keChu(); else v.play().catch(() => { v.muted = true; v.play().catch(keChu); });
     };
     HMoDau.dang = true; nut.focus({ preventScroll: true });

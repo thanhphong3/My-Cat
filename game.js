@@ -607,7 +607,7 @@ const SEN_THU = ["", "nhất", "hai", "ba", "tư", "năm", "sáu", "bảy", "tá
 const chuongSau = D => { const L = Object.values(HT.DUONG), S = L[L.indexOf(D) + 1]; return S && S.ket ? ketMo() ? S : HT.conThieu(soXong)[0] : S; }, hocMo = m => !!(m.chieu || m.cap);      // chiêu và cấp tuyệt chiêu có sẵn từ đầu nên bảng thắng chỉ báo cánh sen, vỏ đá, bộ lông
 const doan = L => { const d = el("div", null, "tr"); L.forEach(x => d.append(el("p", x))); return d; }, sangChuong = i => { const D = duong(); store.set(D.chon, Math.min(D.chuong.length - 1, i)); home(); }, doiDuong = id => { store.set("hanh.vai", id); home(); };
 /** bấm vào một chương hay một chặng ở bảng chọn: đóng bảng rồi vào luôn phim mở trận */
-function vaoNgay() { if (screen !== "mo" || !view || !ready() || tran !== "hanh") return; if (store.get("ftue") === "1") store.set("ftue", "2"); audioStart(); moMenu(""); begin(); }
+function vaoNgay() { if (screen !== "mo" || !view || !ready() || tran !== "hanh") return; if (store.get("ftue") === "1") store.set("ftue", "2"); audioStart(); moMenu(""); }
 /* ---- bảng nâng cấp */
 const SAO = '<svg class="sao" viewBox="-12 -12 24 24" aria-hidden="true"><path fill="#ffcf6a" d="M0-11L3-3L11 0L3 3L0 11L-3 3L-11 0L-3-3Z"/></svg>';
 /** hình từng lá bùa, vẽ trên mảnh giấy đỏ */
@@ -718,13 +718,13 @@ function showWin() {
 }
 function chonTran(t) { if (no3d && t !== "nhip") return; const doi = quaiOf(t) !== quaiOf(tran); tran = t; store.set("tran", t); if (doi && view) view.reset(); record(); taiPhim(); tick(); fit(); }
 /* ---- chào người mới: phim mở đầu rồi giới thiệu chương đầu, xem modau.js */
-function theChao(ten, loi, mai) { boChao(); const d = el("div"); d.id = "chao"; d.setAttribute("role", "status"); const b = el("button", T("Đã hiểu"), "xien nhe"); b.onclick = () => { play("chon"); boChao(); if (mai) mai(); }; d.append(el("b", ten), el("p", loi), b); document.body.append(d); }
+function theChao(ten, loi, mai) { boChao(); const d = el("div"); d.id = "chao"; d.setAttribute("role", "status"); const b = el("button", T("Đã hiểu"), "xien nhe"), bo = el("button", T("Bỏ qua hướng dẫn"), "xien nhe"); b.onclick = () => { play("chon"); boChao(); if (mai) mai(); }; bo.onclick = () => { play("chon"); store.set("ftue", "3"); boChao(); record(); }; d.append(el("b", ten), el("p", loi), el("div", null, "chao-hang")); d.lastChild.append(b, bo); document.body.append(d); }
 const boChao = () => { const d = $("chao"); if (d) d.remove(); };
 /** gọi mỗi lần vẽ lại menu */
 function chaoMenu() {
   const f = store.get("ftue"); if (screen !== "mo" || HMoDau.dang) return;
-  if (f === "1") theChao(CH.chuong(HT.DUONG.ty), T("Vòng mười hai con giáp mở dần từng chương. Chạm vào Tý để bắt đầu đêm đầu tiên."));
-  else if (f === "2" && (soXong(HT.DUONG.ty) > 0 || store.get("day.ty"))) theChao(T(tv("Mèo của bạn")), T("Đánh xong có mảnh sao. Mở mục này để nâng cấp và đổi đồ; bánh răng ở góc là Cài đặt."), () => store.set("ftue", "3"));
+  if (f === "1") theChao(CH.chuong(HT.DUONG.ty), T("Chạm Tý để bắt đầu đêm đầu tiên."));
+  else if (f === "2" && (soXong(HT.DUONG.ty) > 0 || store.get("day.ty"))) theChao(T(tv("Mèo của bạn")), T("Đánh xong có mảnh sao. Mở Mèo của bạn để nâng cấp."), () => store.set("ftue", "3"));
 }
 function chaoMoi() {
   if (window.HS_TEST || store.get("ftue")) return; if (!HMoDau.chuaChoi(store)) { store.set("ftue", "3"); return; }
