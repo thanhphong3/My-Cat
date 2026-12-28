@@ -17,7 +17,7 @@ root.HKhopMeo = function (THREE, { setG }) {
   const TB = [1.20, -.10, -.18, -.24, -.28, -.26, -.16, .02, .16, .24, .28], N_DUOI = 11, LT = .235, LS = .245, VAI = [.118, -.185, .5], HONG = [.175, .085, .225], CHAN = V(0, .06, .30);
   function dung(meo, mg) {
     const J = meo.J, T = J.MacLien_Than, xoay = J.MeoXoay, D0 = meo.D, HL = root.HLuoi, daMoi = k => HL.da(THREE, setG, D0, D0.da[k], D0.xuong, D0.goc), khop = () => new THREE.Object3D(), luoi = (g, cha, ten) => { const o = new THREE.Object3D(), me = new THREE.Mesh(g, meo.mat); me.frustumCulled = false; me.name = ten; o.add(me); o.userData.me = me; cha.add(o); return o; };
-    const meT = luoi(daMoi("meo"), T, "Da").userData.me, G_VUOT = HL.giai(THREE, setG, D0, D0.da.vuot);
+    const meT = luoi(HL.nhan("meo.da", daMoi("meo"), true), T, "Da").userData.me, G_VUOT = HL.giai(THREE, setG, D0, D0.da.vuot);
     const nguc = J.Nguc = new THREE.Object3D(); nguc.rotation.order = "ZYX"; T.add(nguc); nguc.add(J.Dau); const co = J.Co = new THREE.Object3D(); nguc.add(co); const C = {};      // Co: chỗ đeo đồ ở cổ
     for (const s of [1, -1]) { nguc.add(J["BanChan" + s]); C[s] = { t: khop(), d: khop(), u: khop(), c: khop(), m: luoi(G_VUOT, nguc, "Mong") }; C[s].m.visible = false; }
     // da liền: phần thân nắn theo cột sống, tay chân theo xương (HLuoi.boc). MX: ma trận mười hai xương, tính trong khung thân
@@ -61,7 +61,7 @@ root.HKhopMeo = function (THREE, { setG }) {
       nanDuoi(p.puff);
     }
     // đuôi: một ống liền, mỗi đỉnh nằm giữa hai đốt gần nhất
-    const meD = luoi(HL.giai(THREE, setG, D0, D0.da.duoi, true), J.Duoi, "DuoiDa").userData.me, MD = Array.from({ length: N_DUOI }, () => new THREE.Matrix4()), DOT = .118;
+    const meD = luoi(HL.nhan("meo.duoi", HL.giai(THREE, setG, D0, D0.da.duoi, true)), J.Duoi, "DuoiDa").userData.me, MD = Array.from({ length: N_DUOI }, () => new THREE.Matrix4()), DOT = .118;
     function nanDuoi(puff) {
       const g = meD.geometry, U = g.userData, pa = g.attributes.position.array, na = g.attributes.normal.array; U.p0 = U.p0 || pa.slice(); U.n0 = U.n0 || na.slice(); const { p0, n0 } = U;
       for (let i = 0; i < pa.length; i += 3) { const z = p0[i + 2], a = z / DOT - .5, k = clamp(Math.floor(a), 0, N_DUOI - 2), t = ease(clamp(a - k)), f = 1 + (puff - 1) * sin(PI * clamp((z / DOT + .4) / N_DUOI)) ** .6, A = MD[k].elements, B = MD[k + 1].elements, x = p0[i] * f, y = p0[i + 1] * f, zA = z - k * DOT, zB = zA - DOT, u = n0[i], v = n0[i + 1], w = n0[i + 2]; for (let e = 0; e < 3; e++) { pa[i + e] = (1 - t) * (A[e] * x + A[e + 4] * y + A[e + 8] * zA + A[e + 12]) + t * (B[e] * x + B[e + 4] * y + B[e + 8] * zB + B[e + 12]); na[i + e] = (1 - t) * (A[e] * u + A[e + 4] * v + A[e + 8] * w) + t * (B[e] * u + B[e + 4] * v + B[e + 8] * w); } }
@@ -76,7 +76,7 @@ root.HKhopMeo = function (THREE, { setG }) {
       const lx = (k, v, dich, w, zt) => { const O = { q: V_[k] }, U = { q: V_[v] }; loXo(O, U, "q", dich, w, dt, zt); V_[k] = O.q; V_[v] = U.q; }; lx("n", "vn", clamp(wa * .045, -.34, .34), 15, .42); lx("d", "vd", clamp(wp * .03 - vz * .020, -.26, .26), 14, .42); lx("t", "vt", clamp(vz * .035 - wp * .05, -.5, .45), 20, .38);
       D_.dn[0] = -V_.n; D_.dd[0] = V_.d; const e = 1 - exp(-dt * 30); for (let i = N_DUOI - 1; i > 0; i--) { D_.dn[i] += (D_.dn[i - 1] - D_.dn[i]) * e; D_.dd[i] += (D_.dd[i - 1] - D_.dd[i]) * e; } D_.tai = V_.t; D_.taiN = V_.n; return D_;
     }
-    return { dat, buoc, du: D_, saoDa: k => ({ da: daMoi(k), duoi: HL.giai(THREE, setG, D0, D0.da.duoi, true), D0 }), chuot: () => ({ da: daMoi("chuot"), duoi: HL.giai(THREE, setG, D0, D0.da.duoichuot, true) }) };
+    return { dat, buoc, du: D_, saoDa: k => ({ da: daMoi(k), duoi: HL.giai(THREE, setG, D0, D0.da.duoi, true), D0 }), chuot: () => ({ da: HL.nhan("ty.da", daMoi("chuot"), true), duoi: HL.nhan("ty.duoi", HL.giai(THREE, setG, D0, D0.da.duoichuot, true)) }) };
   }
   return { SIT, LOXO, loXo, dung };
 };

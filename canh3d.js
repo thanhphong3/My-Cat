@@ -14,7 +14,7 @@ root.HCanh = function (THREE, canvas, MODELS, mucDau = "cao") {
   const uT = { value: 0 }, uMood = { value: 0 }, uLoe = { value: 0 }, uSet = { value: new THREE.Vector2(1, 0) }, uSang = { value: 0 }, uH0 = { value: V3(.12, .42, .50) }, uH1 = { value: V3(.055, .17, .30) }, uH2 = { value: V3(.03, .05, .14) }, uMua = { value: 0 }, uNg = { value: 0 };      // uNg: trăng máu trong trận Nguyệt Ảnh
   const uSM = { value: new THREE.Matrix4() }, tSM = { value: null }, uBg = { value: 0 }, uCt = { value: 1 }, uSa = { value: V3(1, 1, 1) }, uPx = { value: 600 };
   const SKY = `
-    uniform vec3 uH0,uH1,uH2;uniform float uMood,uLoe,uSang,uNg,uHang;uniform vec2 uSet;
+    uniform vec3 uH0,uH1,uH2;uniform float uMood,uLoe,uSang,uNg,uHang,uNgay;uniform vec2 uSet;
     float h1(float n){return fract(sin(n*127.1)*43758.5453);} float n1(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(h1(i),h1(i+1.),f);}
     float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
     float n2(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
@@ -25,10 +25,10 @@ root.HCanh = function (THREE, canvas, MODELS, mucDau = "cao") {
       float a=atan(d.z,d.x); if(st>0.){ float em=(1.-uMood*.9)*(1.-uSang)*(1.-uHang); vec2 g=vec2(a*46.,asin(clamp(d.y,-1.,1.))*52.);vec2 i=floor(g),f=fract(g)-.5;float r=h2(i);vec2 o=(vec2(h2(i+7.),h2(i+13.))-.5)*.7;c+=vec3(.75,.92,1.)*step(.86,r)*smoothstep(.10,.0,length(f-o))*(.45+.55*sin(uT*2.+r*90.))*smoothstep(.05,.3,y)*(1.-disc)*em*(r>.97?1.7:1.);
         float b=dot(d,normalize(vec3(.62,-.42,.66))),ng=exp(-b*b*26.); c+=(vec3(.10,.17,.30)*fb(d.xy*7.+d.z*5.)+vec3(.26,.18,.30)*pow(fb(d.zy*9.+2.),3.)*1.6)*ng*em*smoothstep(.06,.4,y);
         float sk=floor(uT/11.),sp=fract(uT/11.)*11.; if(sp<1.1){vec2 p=vec2(a,asin(clamp(d.y,-1.,1.))),s0=vec2(-1.2-1.6*h1(sk),.42+.3*h1(sk+5.)),sd=normalize(vec2(h1(sk+9.)>.5?1.:-1.,-.42)),e=p-s0-sd*sp*.75;float l=-dot(e,sd),w=abs(e.x*sd.y-e.y*sd.x);c+=vec3(.8,.95,1.)*step(0.,l)*smoothstep(.30,0.,l)*smoothstep(.0045,.0,w)*sin(sp/1.1*3.1416)*em*1.6;}
-        if(y>.01){ vec2 q=d.xz/(d.y+.17)*1.05+vec2(uT*.012,uT*.006)*(1.+uMood*2.5);float f0=fb(q),f1=fb(q+vec2(.13,-.30)*.75),cv=mix(.53,.30,uMood),de=smoothstep(cv,cv+.32,f0),li=clamp((f0-f1)*2.6+.42,0.,1.); vec3 cc=mix(uH2*1.25+uH1*.4,uH1*1.55+uH0*.18+vec3(.10,.12,.12)*mm,li)+vec3(.55,.52,.42)*pow(max(m,0.),26.)*.55*mm*(1.-de*.5)+uSang*uH0*.45*li; cc+=uLoe*(uH0*1.6+.25)*f0*f0*2.2; c=mix(c,cc,de*smoothstep(.01,.17,y)*(.88-.45*disc*(1.-uMood))*(1.-.92*uNg*smoothstep(dk-.03,dk,m))); }
+        if(y>.01){ vec2 q=d.xz/(d.y+.17)*1.05+vec2(uT*.012,uT*.006)*(1.+uMood*2.5);float f0=fb(q),f1=fb(q+vec2(.13,-.30)*.75),cv=mix(.53,.30,uMood),de=smoothstep(cv,cv+.32,f0),li=clamp((f0-f1)*2.6+.42,0.,1.); vec3 cc=mix(uH2*1.25+uH1*.4,uH1*1.55+uH0*.18+vec3(.10,.12,.12)*mm,li)+vec3(.55,.52,.42)*pow(max(m,0.),26.)*.55*mm*(1.-de*.5)+uSang*uH0*.45*li; cc+=uLoe*(uH0*1.6+.25)*f0*f0*2.2; if(uNgay>0.){ vec2 q2=vec2(a*2.6+uT*.004,y*7.5/(y+.42)); float g0=fb(q2*1.25+vec2(3.1,.7)),g1=fb(q2*1.25+vec2(3.0,.95)),dm=smoothstep(.44,.60,g0-.10*smoothstep(.25,.65,y))*smoothstep(.02,.12,y); vec3 tm=mix(uH1*.55+uH0*.45,mix(uH0,vec3(1.),.62)*1.12+.05,clamp((g0-g1)*4.2+.62,0.,1.)); c=mix(c,tm,dm*uNgay*.94); de*=1.-uNgay*.92; } c=mix(c,cc,de*smoothstep(.01,.17,y)*(.88-.45*disc*(1.-uMood))*(1.-.92*uNg*smoothstep(dk-.03,dk,m))); }
         if(uLoe>.02&&d.y>0.&&d.y<.52){ float w=a-uSet.x;w=abs(mod(w+3.14159,6.28318)-3.14159+(n1(d.y*15.+uSet.y)-.5)*.17+(n1(d.y*60.+uSet.y*3.)-.5)*.045);c+=(vec3(1.)*smoothstep(.0055,.0,w)*2.6+(uH0+.2)*smoothstep(.10,.0,w)*.8)*uLoe*smoothstep(.52,.36,d.y); } }
       float k1=.092+.030*sin(a*3.+.6)+.020*sin(a*7.+2.1)+.012*sin(a*16.+.4)+.005*sin(a*37.),k2=.050+.018*sin(a*5.+4.)+.014*sin(a*11.+1.)+.008*sin(a*23.+3.)+.004*sin(a*51.);
-      c=mix(c,uH0*vec3(.52,.56,.62)*(1.+uLoe*.5),smoothstep(.003,-.003,d.y-k1)); c=mix(c,uH0*vec3(.30,.33,.40)*(1.+uLoe*.4),smoothstep(.003,-.003,d.y-k2)); c+=uH0*vec3(.42,.40,.34)*exp(-y*26.); return c; }`, uTROI = { uT, uMood, uLoe, uSang, uNg, uSet, uH0, uH1, uH2, uHang };
+      c=mix(c,mix(uH0*vec3(.52,.56,.62),uH0*.62+uH1*.30,uNgay)*(1.+uLoe*.5),smoothstep(.003,-.003,d.y-k1)); c=mix(c,mix(uH0*vec3(.30,.33,.40),uH0*.50+uH1*.24,uNgay)*(1.+uLoe*.4),smoothstep(.003,-.003,d.y-k2)); c+=uH0*vec3(.42,.40,.34)*exp(-y*26.); return c; }`, uNgay = { value: 0 }, uTROI = { uNgay, uT, uMood, uLoe, uSang, uNg, uSet, uH0, uH1, uH2, uHang };
   const BONG = "uniform sampler2D tSM;uniform mat4 uSM;uniform float uBg;float ign(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}float bong(vec3 w,vec3 n){if(uBg<.5)return 1.;vec3 p=(uSM*vec4(w+n*.10,1.)).xyz*.5+.5;vec2 b=abs(p.xy-.5);float e=smoothstep(.42,.49,max(b.x,b.y));if(e>=1.||p.z>1.)return 1.;float s=0.,r=ign(gl_FragCoord.xy)*6.2832;for(int i=0;i<9;i++){float f=float(i),a=r+f*2.39996,d=sqrt((f+.5)/9.)*.0032;s+=step(p.z-.0011,texture2D(tSM,p.xy+vec2(cos(a),sin(a))*d).r);}return mix(s/9.,1.,e);}";
   const RIP = Array.from({ length: 16 }, () => new THREE.Vector4(0, 0, -99, 0)); let ripI = 0;
   const S3 = new THREE.Scene(), scSky = new THREE.Group(), scCh = new THREE.Group(), scW = new THREE.Group(), scFx = new THREE.Group(), goc = new THREE.Group(), gfx = new THREE.Group(), gMk = new THREE.Group(); S3.add(scSky, scCh, scW, scFx); goc.rotation.x = gfx.rotation.x = -PI / 2; scCh.add(goc); scFx.add(gfx); gfx.add(gMk);
@@ -51,12 +51,12 @@ root.HCanh = function (THREE, canvas, MODELS, mucDau = "cao") {
 
   /* ------------------------------------------------------------ vật liệu vẽ kiểu hoạt hình cho mô hình */
   // KI: 1 đá, 2 lông mèo, 3 giấy đèn lồng; LAY: lá đung đưa; NOI: bập bềnh trên nước
-  const uMir = { value: 0 }, uKe = { value: 0 }, uMc = { value: new THREE.Vector4() }, CHUNG = { uKe, uMc, uLp, uLc, uMir, uT, uMood, uLoe, uH0, uSa, tSM, uSM, uBg, uCt };
+  const uMir = { value: 0 }, uKe = { value: 0 }, uMc = { value: new THREE.Vector4() }, uAl = { value: V3(.12, .36, .40) }, uAh = { value: V3(.26, .34, .58) }, uMt = { value: V3(1.5, 1.38, 1.12) }, CHUNG = { uAl, uAh, uMt, uH1, uKe, uMc, uLp, uLc, uMir, uT, uMood, uLoe, uH0, uSa, tSM, uSM, uBg, uCt };
   const VS = `
     #ifdef UON
     uniform vec2 uUon;
     #endif
-    attribute vec3 aC,aE;attribute vec2 aG;attribute float aT;uniform float uT,uMood,uMir;varying vec3 vN,vC,vE,vW,vO;varying vec2 vG;varying float vT;void main(){mat4 m=modelMatrix;vec3 po=position;vG=aG;vO=position;vT=aT;
+    attribute vec3 aC,aE,aR;attribute vec2 aG,aL;attribute float aT;uniform float uT,uMood,uMir;varying vec3 vN,vC,vE,vW,vO;varying vec2 vG;varying float vT,vP;flat varying float vL;void main(){mat4 m=modelMatrix;vec3 po=position;vG=aG;vO=aL.x>.5&&dot(aR,aR)>0.?aR:position;vT=aT;vL=aL.x;vP=aL.y/255.;
     #ifdef LAY
     float sw=aG.y*aG.y*(.26+.5*uMood);po.x+=sin(uT*(1.1+uMood)+po.z*.6+po.y)*sw;po.y+=cos(uT*(.9+uMood)+po.z*.5+po.x)*sw*.8;vG.y=.35;
     #endif
@@ -71,18 +71,23 @@ root.HCanh = function (THREE, canvas, MODELS, mucDau = "cao") {
     #ifdef NOI
     w.y+=sin(uT*1.3+instanceMatrix[3].x*1.7)*.05*(1.-2.*uMir);
     #endif
-    vW=w.xyz;vN=mat3(m)*no;vC=aC*aC;vE=aE*aE;gl_Position=projectionMatrix*viewMatrix*w;}`;
+    vW=w.xyz;vN=mat3(m)*no;vC=aC*aC;vE=vL==9.?aE:aE*aE;gl_Position=projectionMatrix*viewMatrix*w;}`;
   const FS = `
     #if KI==2
     uniform vec4 uLong,uAnh;uniform float uLse;
     #endif
-    uniform vec3 uLp,uLc,uFc,uTi,uH0,uSa,uSu;uniform float uKe;uniform vec4 uMc;uniform float uE,uMir,uFa,uDim,uT,uMood,uLoe,uCt,uGn;varying vec3 vN,vC,vE,vW,vO;varying vec2 vG;varying float vT;
+    uniform vec3 uLp,uLc,uFc,uTi,uH0,uSa,uSu;uniform float uKe;uniform vec4 uMc;uniform float uE,uMir,uFa,uDim,uT,uMood,uLoe,uCt,uGn;uniform vec3 uAl,uAh,uMt,uH1;varying vec3 vN,vC,vE,vW,vO;varying vec2 vG;varying float vT,vP;flat varying float vL;
     #ifndef KI
     #define KI 0
     #endif
     ${BONG}
     float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));} float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
-    vec3 go(vec3 N,float h,float k){vec3 sx=dFdx(vW),sy=dFdy(vW),r1=cross(sy,N),r2=cross(N,sx);float dt=dot(sx,r1);vec3 g=sign(dt)*(dFdx(h)*r1+dFdy(h)*r2);return normalize(abs(dt)*N-k*g);}
+    vec3 go(vec3 N,float h,float k){vec3 sx=dFdx(vW),sy=dFdy(vW),r1=cross(sy,N),r2=cross(N,sx);float dt=dot(sx,r1);vec3 g=sign(dt)*(dFdx(h)*r1+dFdy(h)*r2);vec3 q=abs(dt)*N-k*g;float l=length(q);return l>1e-12?q/l:N;}
+    vec3 h33(vec3 p){return fract(sin(vec3(dot(p,vec3(127.1,311.7,74.7)),dot(p,vec3(269.5,183.3,246.1)),dot(p,vec3(113.5,271.9,124.6))))*43758.5453);}
+    /* ô Voronoi: x khoảng cách tới mép ô, y số riêng của ô */
+    vec2 ovo(vec3 p){vec3 i=floor(p-.5),f=p-i;float a=9.,b=9.,id=0.;for(int k=0;k<8;k++){vec3 g=vec3(float(k&1),float((k>>1)&1),float(k>>2)),h=h33(i+g);float d=length(g+.2+h*.6-f);if(d<a){b=a;a=d;id=h.x;}else b=min(b,d);}return vec2(b-a,id);}
+    /* bầu trời giả cho mặt bóng soi vào */
+    vec3 soiTroi(vec3 R){float y=R.y;return mix(uH0*.22+vec3(.03,.035,.045),mix(uH0*1.15+.10,uH1*1.1+.05,smoothstep(.12,.8,y)),smoothstep(-.10,.16,y))+uSa*vec3(1.,.92,.74)*(pow(max(dot(R,normalize(vec3(.30,.62,-.30))),0.),24.)*1.3+pow(max(dot(R,normalize(vec3(-.6,.35,.5))),0.),10.)*.22);}
     void main(){ if(uMir>.5&&vW.y>0.)discard; vec3 N=normalize(vN),V=normalize(cameraPosition-vW),w0=vW;float ds=length(cameraPosition-vW);if(uGn>0.&&(uMir<.5||uGn>5.)&&(ds-uGn)/1.8<ign(gl_FragCoord.xy))discard;
     #ifndef CHE
     #define CHE 1.5
@@ -98,20 +103,49 @@ root.HCanh = function (THREE, canvas, MODELS, mucDau = "cao") {
     #elif KI==2
       if(uCt>.5&&uMir<.5){float f=n3(vO*vec3(60.,60.,17.));N=go(N,f,.0022);al*=.88+.24*f;}
     #endif
-      float d=dot(N,L),sh=uMir>.5?1.:bong(w0,N),k=(smoothstep(-.10,.18,d)*.62+smoothstep(.40,.56,d)*.38)*mix(.12,1.,sh); vec3 am=mix(vec3(.12,.36,.40),vec3(.26,.34,.58),N.y*.5+.5); float ao=1.-vT; am*=ao; k*=.45+.55*ao; al*=.72+.28*ao; vec3 c=al*(am*1.25+vec3(1.5,1.38,1.12)*k)*uSa+al*uLoe*(.4+.6*max(N.y,0.))*vec3(1.3,1.2,1.6);
+      /* chất liệu từng khối, ghi trong Blender: 1 lông, 2 vải, 3 gỗ, 4 kim loại, 5 đá, 6 lá, 7 da, 8 men sứ, 9 mắt, 10 đất nung, 11 vảy, 12 hồn ma, 13 rơm, 14 cỏ, 15 giấy đèn, 20 đất cỏ, 21 đất nện, 22 đá lát, 24 đồi rừng */
+      int lp=int(vL+.5); float ct=uCt>.5&&uMir<.5?1.:0.,g0=ct*smoothstep(30.,9.,ds),g1=ct*smoothstep(12.,3.,ds),bao=0.,xuyen=0.,guong=0.,dai=0.; vec3 x=vO; vec3 eP=vE;
+      if(lp==9){ vec2 e=(vE.xy-.5)*2.; float rr=length(e*vec2(1.,.94)),nz=vE.z; float ir=length((e-vec2(0.,-.04))/vec2(.80,.88)),kp=vP*3.; float pu=kp<.5?length((e-vec2(0.,-.02))/vec2(.46,.54)):kp<1.5?length(e/vec2(.17,.74)):kp<2.5?length(e/vec2(.62,.24)):length((e-vec2(0.,-.02))/vec2(.26,.30));
+        vec3 ig=al*mix(1.9,.42,smoothstep(-.75,.75,e.y)); float a=atan(e.y,e.x); ig*=.86+.22*sin(a*17.+sin(a*5.)*2.)*smoothstep(.3,.8,ir); ig+=al*1.1*smoothstep(.75,.0,length(e-vec2(0.,-.52))/vec2(.62,.40).x); ig=mix(ig,al*.10,smoothstep(.80,.98,ir)); ig=mix(ig,vec3(.006,.004,.010),smoothstep(1.06,.90,pu));
+        vec3 tr=mix(vec3(.92,.91,.90),vec3(.50,.50,.58),smoothstep(-.1,.9,e.y)); al=mix(ig,tr,smoothstep(.97,1.03,ir)); al=mix(al,vec3(.012,.008,.012),smoothstep(.93,1.,rr)); float sg=smoothstep(.235,.185,length((e-vec2(-.30,.36))/vec2(.9,1.1)))+.75*smoothstep(.11,.075,length(e-vec2(.34,-.36)))+.35*smoothstep(.07,.04,length(e-vec2(.10,.52)));
+        eP=vec3(.0)+min(sg,1.)*vec3(.115,.112,.105)+al*.018*(1.-smoothstep(.95,1.,rr)); bo=.96; bao=.45; guong=.05; }
+      else if(lp==1){ float w=n3(x*4.5),s=n3(x*vec3(74.,34.,30.)+w*3.),s2=n3(x*vec3(150.,64.,56.)+w*5.),h=s*.62+s2*.38*g1,p2=n3(x*7.+3.); al*=mix(1.,.62+.62*h+.16*p2,g0); N=go(N,h,.0052*g0); bao=.30; bo*=.55; xuyen=.10; }
+      else if(lp==2){ float h=n3(x*vec3(6.,6.,1.5)),w=sin((x.x+x.y)*260.)*sin(x.z*260.); al*=.86+.24*h; al*=1.+.13*w*g1*smoothstep(5.,2.,ds); N=go(N,h,.030*g0); bao=.18; bo*=.5; dai=.5; }
+      else if(lp==3){ vec3 q=vP<.33?x:vP<.66?x.xzy:x.yzx; float a=n3(vec3(q.xy*5.,q.z*.7)),b=n3(vec3(q.xy*46.,q.z*2.4)),v=abs(fract(a*6.+q.z*.15)-.5)*2.; al*=mix(1.,(.62+.40*smoothstep(.05,.7,v))*(.80+.36*b),max(g0,.35*ct)); N=go(N,smoothstep(.0,.35,v)*.7+b*.4,.0075*g0); bo*=.85; }
+      else if(lp==4){ float s=n3(x*vec3(8.,8.,90.)),b=n3(x*5.); al*=.82+.30*b; N=go(N,b*.6+s*.18*g1,.010*g0); guong=.95; bo=mix(.72,.95,vP)-.12*s*g1; }
+      else if(lp==5){ float a=n3(x*2.6),b=n3(x*7.7+4.),c0=n3(x*23.),h=a*.5+b*.33+c0*.17*g0,cr=abs(n3(x*3.3+9.)-.5),ne=mix(1.,smoothstep(.0,.035,cr),.65*ct); al*=mix(1.,(.52+.92*h)*mix(.50,1.,ne),ct); al=mix(al,al*vec3(.50,1.05,.52)+vec3(.0,.010,.0),vP*smoothstep(.25,.85,N.y)*smoothstep(.40,.62,a*.6+b*.4)); N=go(N,h+ne*.16,.055*ct*smoothstep(90.,25.,ds)); bo*=.6; }
+      else if(lp==6||lp==14){ float a=n3(w0*.8),b=n3(x*9.); al*=(.70+.55*a)*mix(1.,.72+.56*b,g0); al=mix(al,al*vec3(1.28,1.10,.62),smoothstep(.5,.85,a)*.6); xuyen=lp==14?.75:.55; bao=.30; bo*=.6; if(lp==6)N=go(N,b,.03*g0); }
+      else if(lp==7){ bao=.36; xuyen=.22; float a=n3(x*26.); al*=1.-.05*a*g1; bo=mix(bo,.42,.5); }
+      else if(lp==8){ float a=n3(x*6.); al*=.94+.10*a; N=go(N,a,.006*g0); guong=.34; bo=.97; bao=.12; }
+      else if(lp==10){ float a=n3(x*vec3(5.,5.,9.)),b=n3(x*31.),s=sin(x.z*58.+n3(x*3.)*7.)*.5+.5; al*=mix(1.,.70+.34*a+.18*b+.12*s,ct); N=go(N,a*.6+b*.25+s*.34,.018*g0); bao=.14; bo*=.7; }
+      else if(lp==11){ vec2 o=ovo(x*mix(7.,26.,vP)); float e=smoothstep(.0,.22,o.x); float e2=smoothstep(.0,.5,o.x); al*=mix(1.,mix(.74,1.04,e)*(.93+.12*o.y),max(g0,.3*ct)); N=go(N,e2,mix(.012,.0045,vP)*g0); bo=mix(bo*.8,.90,e); guong=.08*e; bao=.18; }
+      else if(lp==12){ bao=.7; xuyen=.4; }
+      else if(lp==13){ float a=n3(x*vec3(44.,44.,5.)),b=n3(x*vec3(12.,12.,2.)); al*=mix(1.,.50+.50*a+.36*b,max(g0,.4*ct)); N=go(N,a+b*.6,.016*g0); bao=.22; bo*=.4; }
+      else if(lp==15){ float a=n3(x*vec3(30.,30.,6.)); al*=.90+.16*a; xuyen=.5; bao=.3; }
+      else if(lp==20){ vec2 q=w0.xz; float a=n3(vec3(q*.35,1.)),b=n3(vec3(q*1.7,2.)),c0=n3(vec3(q.x*21.,q.y*9.,3.)),d0=n3(vec3(q.x*11.+40.,q.y*26.,4.)),h=c0*.5+d0*.5; al*=mix(1.,(.60+.42*a+.28*b)*mix(1.,.62+.76*h,g0),ct); al=mix(al,al*vec3(1.32,1.12,.60),smoothstep(.52,.8,b)*.45); al=mix(al,al*vec3(.62,.92,.72),smoothstep(.52,.8,a)*.55); N=go(N,h*.5+b*.5,.055*g0); bo=.10; bao=.2; }
+      else if(lp==21||lp==23){ vec2 q=w0.xz; float a=n3(vec3(q*.42,1.)),b=n3(vec3(q*2.3,2.)),c0=n3(vec3(q*9.,3.)); vec2 o=ovo(vec3(q*3.4,.5)); float st=smoothstep(.62,.80,o.y)*smoothstep(.05,.22,o.x)*step(20.5,vL); al*=mix(1.,(.64+.36*a+.30*b)*mix(1.,.80+.42*c0,g0),ct); al=mix(al,al*1.35+.012,st*.6*g0); N=go(N,b*.45+c0*.22+st*.5,.045*g0); bo=.14; bao=.12; }
+      else if(lp==22){ vec2 q=w0.xz; float a=n3(vec3(q*.6,1.)),b=n3(vec3(q*4.,2.)),c0=n3(vec3(q*17.,3.)); al*=mix(1.,.62+.34*a+.26*b+.22*c0*g0,ct); al=mix(al,al*vec3(.62,.98,.56),smoothstep(.56,.8,a)*.42); N=go(N,b*.5+c0*.3,.022*g0); bo=.34; }
+      else if(lp==24){ float a=n3(w0*.55),b=n3(w0*1.6),c0=n3(w0*.13); al*=mix(1.,.50+.42*a+.32*b+.26*c0,ct); al=mix(al,al*vec3(1.3,1.12,.66),smoothstep(.5,.8,c0)*.5); N=go(N,a+b*.45,.95*ct*smoothstep(150.,40.,ds)); bo=.05; bao=.25; }
+      vec3 al0=al; float d0=dot(N,L),d=(d0+bao)/(1.+bao),sh=uMir>.5?1.:bong(w0,N),k=(smoothstep(-.10,.18,d)*.62+smoothstep(.40,.56,d)*.38)*mix(.12,1.,sh); if(lp>0)k=mix(k,smoothstep(-.06,.92,d)*1.04*mix(.12,1.,sh),.55); vec3 am=mix(uAl,uAh,N.y*.5+.5); float ao=1.-vT; am*=ao; k*=.45+.55*ao; al*=.72+.28*ao; vec3 c=al*(am*1.25+uMt*k)*uSa*(1.-guong*.62)+al*uLoe*(.4+.6*max(N.y,0.))*vec3(1.3,1.2,1.6);
       vec3 q=uLp-w0; float a=1./(1.+dot(q,q)*.07); c+=(al+.008)*uLc*a*(.35+.65*max(dot(N,normalize(q)),0.))*2.; vec3 Hf=normalize(L+V); c+=vec3(.9,.95,1.)*pow(max(dot(N,Hf),0.),mix(10.,90.,bo))*bo*bo*.55*mix(.3,1.,sh);
       float nv=max(dot(N,V),0.),r=pow(1.-nv,2.6)*(.35+.65*ao); c+=vec3(.22,.46,.72)*uSa*r*vG.y*(.55+.45*N.y)*smoothstep(-.6,.3,N.y); c+=uLc*a*r*.35;
+      if(lp>0){ if(guong>.0){vec3 Rf=reflect(-V,N),st=soiTroi(Rf);float fr=.10+.90*pow(1.-nv,4.);c+=guong>.8?(al*1.5+.02)*st*mix(.55,1.,ao)*mix(.6,1.,sh):st*guong*fr*mix(.5,1.,ao)*2.;}
+        if(xuyen>0.){float nn=max(-d0,0.)*.8+pow(max(dot(-V,L),0.),3.)*.8;c+=(lp==7||lp==1?al*vec3(1.5,.55,.36):al*vec3(1.2,1.25,.62))*nn*xuyen*uSa*uMt*mix(.35,1.,sh)*ao;}
+        if(lp==7||lp==1)c+=al*uSa*vec3(.62,.16,.08)*exp(-d*d*22.)*(lp==7?.55:.20)*ao*mix(.4,1.,sh);
+        if(dai>0.)c+=al*uSa*r*dai*1.3;
+        if(lp==12)c+=(al*1.6+uH0*.2)*pow(1.-nv,1.7)*1.5;
+        c+=al*uSa*uMt*r*.55*smoothstep(-.2,.5,N.y)*mix(.4,1.,sh); }
     #if KI==2
       c+=vec3(.55,.80,1.)*pow(1.-nv,4.)*(.25+.75*smoothstep(-.2,.9,dot(-V,normalize(vec3(.36,.1,-.86)))))*.32*mix(.4,1.,sh);
     #endif
-      vec3 em=vE*8.*uE;
+      vec3 em=eP*8.*(lp==9?1.:uE); if(lp==15)em*=.55+.75*pow(nv,1.3);
     #if KI==2
       if(uLse>0.&&lo>.1){float s=n3(vO*9.+vec3(0.,uT*.25,0.));em+=(uLong.rgb*2.2*pow(s,2.)*uLse+vec3(.75,.80,1.)*smoothstep(.80,.92,n3(vO*26.))*(.5+.5*sin(uT*3.+vO.x*40.))*step(.2,uLse)*.8)*lo;}
     #endif
     #if KI==2
       if(uAnh.w>0.){float g=dot(em,vec3(.42));em=uAnh.rgb*g*2.1+vec3(1.,.55,.4)*max(g-1.3,0.)*.4;
     #ifdef MATDO
-      em+=vec3(1.,.10,.06)*smoothstep(.10,.42,dot(vC,vec3(.33)))*1.15*uAnh.w*step(.6,uAnh.r);
+      em+=vec3(1.,.10,.06)*smoothstep(.10,.42,dot(lp==9?mix(al0,vC,.12)*1.6:vC,vec3(.33)))*1.15*uAnh.w*step(.6,uAnh.r);
     #endif
       c=c*mix(vec3(1.),vec3(.62,.15,.21)*(1.-.7*smoothstep(.03,.25,g)),uAnh.w)+uAnh.rgb*(pow(1.-nv,3.8)*(.16+.42*n3(vO*5.+vec3(0.,0.,-uT*1.6)))+pow(1.-nv,9.)*.75)*uAnh.w;}
     #endif
@@ -133,7 +167,7 @@ root.HCanh = function (THREE, canvas, MODELS, mucDau = "cao") {
     const D = MODELS[kind], bytes = D.f === 2 ? null : b64(D.buf), dv = bytes && new DataView(bytes.buffer), J = {}, m = mat({ ki: { cua: 1, meo: 2, rong: 3 }[kind], ...o_, defines: { CHE: kind === "meo" ? "0." : ".55" } });
     const L = D.nodes.map(n => {
       const o = new THREE.Object3D(); o.name = n.n; o.position.set(...n.t); o.rotation.order = "ZYX"; o.rotation.set(...n.r); o.scale.set(...n.s); J[n.n] = o;
-      if (n.m && D.f === 2) { const me = new THREE.Mesh(root.HLuoi.giai(THREE, setG, D, n.m), m); me.frustumCulled = false; me.name = n.n + "_m"; o.add(me); o.userData.me = me; }
+      if (n.m && D.f === 2) { const me = new THREE.Mesh(root.HLuoi.ten(kind + "." + n.n, root.HLuoi.giai(THREE, setG, D, n.m)), m); me.frustumCulled = false; me.name = n.n + "_m"; o.add(me); o.userData.me = me; }
       else if (n.m) { const [vo, vn, io, inn] = n.m, p = new Float32Array(vn * 3), no = new Int8Array(vn * 3), c = new Uint8Array(vn * 3), e = new Uint8Array(vn * 3), g = new Uint8Array(vn * 2);
         for (let i = 0; i < vn; i++) { const q = vo + i * 24; for (let k = 0; k < 3; k++) { p[i * 3 + k] = dv.getFloat32(q + k * 4, true); no[i * 3 + k] = dv.getInt8(q + 12 + k); c[i * 3 + k] = bytes[q + 16 + k]; e[i * 3 + k] = bytes[q + 20 + k]; } g[i * 2] = bytes[q + 19]; g[i * 2 + 1] = bytes[q + 23]; }
         const B = (a, s) => new THREE.BufferAttribute(a, s, true), me = new THREE.Mesh(setG(new THREE.BufferGeometry(), p, B(no, 3), B(c, 3), [B(e, 3), B(g, 2)], new Uint16Array(bytes.buffer.slice(io, io + inn * 2))), m); me.frustumCulled = false; me.name = n.n + "_m"; o.add(me); o.userData.me = me; }
@@ -148,8 +182,8 @@ root.HCanh = function (THREE, canvas, MODELS, mucDau = "cao") {
   }
   const ringP = (n, L, w, bend, tilt, r0, c, e, off = 0) => Array.from({ length: n }, (_, i) => [L, w, bend, tilt, TAU * (i + off) / n, r0, c, e]);
   const senGeo = (c, e, c2, e2) => petals([...ringP(8, 1, .30, .22, 1.02, .10, c, e), ...ringP(8, .86, .27, .10, .66, .08, c2, e2, .5), ...ringP(6, .62, .2, .02, .32, .05, c, e)]);
-  const G_SEN = [senGeo([.95, .45, .44], [.30, .10, .09], [.98, .70, .55], [.28, .14, .08]), senGeo([.98, .86, .62], [.30, .20, .08], [.95, .52, .46], [.28, .10, .08])], G_LA = petals(ringP(9, 1, .42, 0, PI / 2 - .04, .02, [.16, .46, .38], [0, .02, .02])), G_NGOC = senGeo([.25, .8, .68], [.18, .62, .52], [.4, .95, .85], [.2, .7, .6]);
-  const env = new THREE.Group(); goc.add(env); const mEnv = mat({ gan: 3.6 }), dum = new THREE.Object3D(), sr = (() => { let s = 5; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+  const TEN_ = root.HLuoi.ten, G_SEN = [senGeo([.95, .45, .44], [.30, .10, .09], [.98, .70, .55], [.28, .14, .08]), senGeo([.98, .86, .62], [.30, .20, .08], [.95, .52, .46], [.28, .10, .08])], G_LA = petals(ringP(9, 1, .42, 0, PI / 2 - .04, .02, [.16, .46, .38], [0, .02, .02])), G_NGOC = senGeo([.25, .8, .68], [.18, .62, .52], [.4, .95, .85], [.2, .7, .6]);
+  TEN_("ho.sen0", G_SEN[0]); TEN_("ho.sen1", G_SEN[1]); TEN_("ho.lasen", G_LA); const env = new THREE.Group(); goc.add(env); const mEnv = mat({ gan: 3.6 }), dum = new THREE.Object3D(), sr = (() => { let s = 5; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
   function scatter(g, n, f) { const im = new THREE.InstancedMesh(g, mEnv, n); for (let i = 0; i < n; i++) { f(i, dum); dum.updateMatrix(); im.setMatrixAt(i, dum.matrix); } im.frustumCulled = false; env.add(im); return im; }
   const spots = Array.from({ length: 150 }, (_, i) => { const a = sr() * TAU, r = i < 46 ? RA + 1.6 + sr() * 1.6 : RA + 3.5 + sr() ** .7 * 44, aa = i < 46 ? TAU * (i + sr() * .5) / 46 : a; return [cos(aa) * r, sin(aa) * r, .55 + sr() * (i < 46 ? .7 : 1.5), sr() * TAU]; });
   scatter(G_LA, 150, (i, d) => { const [x, y, s, r] = spots[i]; d.position.set(x + (sr() - .5) * 1.4, y + (sr() - .5) * 1.4, .05); d.rotation.set(0, 0, r); d.scale.setScalar(s * 1.5); });
@@ -396,7 +430,7 @@ root.HCanh = function (THREE, canvas, MODELS, mucDau = "cao") {
   const chop = (a = 1) => { uLoe.value = KK.giam ? .25 : a; KK.set2 = .16; const s = K.x - K.lx, c_ = K.y - K.ly; uSet.value.set(Math.atan2(c_, -s) + rnd(.55), random() * 90); nghe("sam", a); };
   function khongKhi(dt, mode) {
     const q = A.quai, ph = A.b.pha, trong = mode === "" && A.mode !== "vao"; let mood = trong ? A.tu && A.mode !== "tuyet" ? [.12, .5, .85][ph - 1] : [0, .55, 1][ph - 1] : mode === "nen" || mode === "chan" || mode === "phuc" ? .10 : 0; if (q === "anh") mood = trong ? [.42, .72, 1][ph - 1] : A.mode === "vao" ? .3 : .16; uNg.value = damp(uNg.value, mode === "truyen" ? KK.pm.trang : q === "anh" && mode !== "noi" && mode !== "phuc" && !(A.mode === "win" || mode === "thang") ? 1 : 0, 2.2, dt); if (A.mode === "win" || mode === "thang") mood = 0; const pm = mode === "truyen" ? KK.pm : null; if (pm) mood = pm.mood; const sang = pm ? pm.sang || 0 : A.quai === "chua" ? A.mode === "win" ? 1 : 0 : !(A.D && A.D.hang) && (mode === "thang" || (A.mode === "win" && mode !== "noi" && mode !== "phuc")) ? 1 : 0;
-    KK.mood = damp(KK.mood, mood, 1.1, dt); KK.sang = damp(KK.sang, sang, .7, dt); uMood.value = KK.mood; { const n = !!(pm && pm.sang && trX()); if (n) uHang.value = 0; else if (KK.nang) uHang.value = PHONG && !(trX() && trX().trang) ? 1 : 0; KK.nang = n; if (pm && pm.ngay) KK.sang = pm.sang; if (A.quai === "chua" && A.mode === "win") KK.sang = 1; } uSang.value = trX() ? max(trX().sang || 0, KK.nang ? KK.sang : 0) : KK.sang; uH0.value.copy(pha3(q, 0)); uH1.value.copy(pha3(q, 1)); uH2.value.copy(pha3(q, 2)); tong(q, 2, uSa.value); tong(q, 0, HU.uBt.value); tong(q, 1, HU.uBs.value);
+    KK.mood = damp(KK.mood, mood, 1.1, dt); KK.sang = damp(KK.sang, sang, .7, dt); uMood.value = KK.mood; { const n = !!(pm && pm.sang && trX()); if (n) uHang.value = 0; else if (KK.nang) uHang.value = PHONG && !(trX() && trX().trang) ? 1 : 0; KK.nang = n; if (pm && pm.ngay) KK.sang = pm.sang; if (A.quai === "chua" && A.mode === "win") KK.sang = 1; } uSang.value = trX() ? max(trX().sang || 0, KK.nang ? KK.sang : 0) : KK.sang; uH0.value.copy(pha3(q, 0)); uH1.value.copy(pha3(q, 1)); uH2.value.copy(pha3(q, 2)); { const x = trX(), S = x && x.sl || [[.12, .36, .40], [.26, .34, .58], [1.5, 1.38, 1.12]]; uNgay.value = x && !KK.nang ? (x.ngay || 0) * (1 - KK.mood * .6) : 0; uAl.value.set(...S[0]); uAh.value.set(...S[1]); uMt.value.set(...S[2]); } tong(q, 2, uSa.value); tong(q, 0, HU.uBt.value); tong(q, 1, HU.uBs.value);
     if (KK.mood > (q === "anh" ? .8 : .4) && trong && (KK.set -= dt * (ph === 3 ? 1.6 : 1)) < 0) { KK.set = 3 + random() * 5; chop(.7 + random() * .5); } if (KK.set2 > 0 && (KK.set2 -= dt) <= 0 && uLoe.value > .1) uLoe.value *= 1.35; uLoe.value *= exp(-dt * 5.5);
     cv.capNhat(dt, { mua: pm ? pm.mua : q === "cua" ? clamp((KK.mood - .3) * 1.4) : q === "coc" ? clamp((KK.mood - .15) * 1.3) : A.D ? 0 : q === "anh" ? 0 : clamp((KK.mood - .85) * 2), den: pm ? pm.den : q === "rong" || q === "roi" ? 1 - KK.mood * .5 : KK.sang, tan: A.D ? HN.MAU[q] : q === "cua" ? [.80, .35, 1] : q === "anh" ? [1, .16, .20] : [1, .45, .12], mat: Qd.mat }); uMua.value = cv.mua;
   }

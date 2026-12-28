@@ -27,6 +27,7 @@ function chung(K) {
 /* ================================================================ đường lên Trời */
 root.HGiap.ve.ket = K => {
   const { THREE, C, nan, tru, cau, hop, vanh, ong, tam, nut, luoi, nen, chat, kho, ve, bi, non, loang, loft, canh, tr, n2, h2, sin, cos, PI, TAU, abs, max, min, hypot, floor, random, rnd, clamp, lerp, ease, ang, uT, glow, hat, quad, burst, beam, splash, SON, VANG, KEM, MUC, X } = K, KK = K.K, KC = chung(K), CH = root.HChu;
+  K.datTen("ketcanh");
   const NGOC = [.62, .74, .80], NGOC2 = [.46, .58, .70], MAY = [.74, .78, .96], MAY2 = [.42, .46, .74], RONG_ = 5.7;
   const F = canh({ trang: true, sang: .10, bui: [.78, .84, 1], em: [[.42, .44, .74], [.16, .17, .42], [.045, .05, .17]], do: [[.42, .44, .74], [.16, .17, .42], [.045, .05, .17]], tong: [[.97, .98, 1.10], [1.05, 1.02, .98], [1.0, 1.0, 1.12]], su: [24, 100, .5],
     dat(x, y) { const e = abs(x); if (e < RONG_ + 1) return [.20, .25, .42]; return tr(MAY2, MAY, clamp(n2(x * .35 + 60, y * .35 + 60) * 1.5 - .2)); } });
@@ -106,6 +107,7 @@ root.HGiap.ve.ket = K => {
 /* ================================================================ cung trăng: cối thuốc, gốc đa, chú Cuội, Thỏ Ngọc */
 root.HGiap.ve.trang = K => {
   const { THREE, C, nan, tru, cau, hop, vanh, ong, tam, nut, luoi, kho, ve, bi, non, loft, nguoi, canh, tr, n2, h2, sin, cos, PI, TAU, abs, max, min, hypot, random, rnd, clamp, lerp, ease, ang, dir, uT, glow, hat, quad, burst, splash, MUC, KEM, X } = K, KK = K.K, KC = chung(K);
+  K.datTen("trcanh");
   const DAT = [.66, .70, .82], DAT2 = [.44, .47, .62], HO_ = []; for (let i = 0; i < 46; i++) { const a = h2(i, 1) * TAU, r = 5 + 46 * h2(i, 2); HO_.push([cos(a) * r, sin(a) * r, .7 + 2.6 * h2(i, 3) * (r > 22 ? 1.8 : .8)]); }
   const F = canh({ trang: false, sang: .06, bui: [.86, .88, 1], em: [[.10, .12, .26], [.04, .045, .13], [.012, .014, .05]], do: [[.13, .13, .32], [.05, .05, .16], [.014, .014, .06]], tong: [[.94, .97, 1.12], [1.06, 1.03, .98], [1.0, 1.02, 1.12]], su: [20, 80, .5],
     dat(x, y, r) { let c = tr(DAT2, DAT, clamp(n2(x * .4 + 50, y * .4 + 50) * 1.3 + .1 * n2(x * 3 + 9, y * 3 + 9))); for (const [a, b, q] of HO_) { const d = hypot(x - a, y - b) / q; if (d < 1.12) c = d > .86 ? tr(c, [.86, .89, .98], .7) : tr(c, [.30, .32, .46], .55 * (1 - d * .5)); } return c; } });

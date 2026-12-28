@@ -25,7 +25,7 @@ root.HChuot3d = function (G) {
   })();
   const TAI = nan().them(cau(22), { s: [.235, .042, .235], p: [0, .005, .185], c: (x, y, z, nx, ny) => ny > -.2 ? LONG : tr(LONG, SAM, .5), g: .4, v: 1 }).them(cau(20), { s: [.172, .030, .172], p: [0, -.026, .185], c: HONG, e: [.05, .015, .015], g: .5, v: .8 }).xong();
   const MAT = s => nan().them(cau(18), { s: .122, c: (x, y, z) => z < -.035 ? tr([.62, .30, .12], [.16, .08, .06], clamp((z + .11) / .08)) : [.075, .045, .055], e: (x, y, z) => z < -.05 && y < 0 ? [.10, .035, .005] : [0, 0, 0], g: 1, v: .5 }).them(cau(10), { s: .034, p: [s * .032, -.100, .050], c: [1, 1, 1], e: [.62, .60, .55] }).them(cau(8), { s: .016, p: [-s * .035, -.110, -.030], c: [1, 1, 1], e: [.35, .33, .30] }).xong();
-  G.datTen(""); const DC = MEO.chuot(), G_CHUOT = new Map(), G_MEO = new Map(); for (const e of MEO.luoi) {
+  G.datTen("tyx"); const DC = MEO.chuot(), G_CHUOT = new Map(), G_MEO = new Map(); for (const e of MEO.luoi) {
     G_MEO.set(e, e.geometry); const n = e.name.replace(/_m$/, ""), g = e.geometry, s = /-1$/.test(n) ? -1 : 1;
     G_CHUOT.set(e, n === "Da" ? DC.da : n === "DuoiDa" ? DC.duoi : n === "Dau" ? DAU : n.startsWith("Tai") ? TAI : n.startsWith("Mat") ? MAT(s) : n === "BupSen" || n === "Mong" ? RONG : n === "MiengGoc" ? g : doiMau(g, () => LONG));
   }
@@ -36,7 +36,7 @@ root.HChuot3d = function (G) {
     luoi(dayK, nan().them(tam((u, w) => [(w - .5) * (.12 + .05 * u), -.05 - .02 * sin(u * 4), -.26 * u], 8, 4), { c: SON, e: [.05, .005, .005] }).xong(), MEO.mat); }
   DO.visible = false; let vai = "meo", ma = null, GP = null; const MG0 = J.MiengGoc.position.clone();
   /** mặc da "meo" hoặc "chuot"; maG: các lưới bóng mờ vẽ theo thân mèo */
-  function mac(v, maG) { ma = maG || ma; if (v === vai) return; vai = v; const R = GP && GP.mac(v), c = v === "chuot", M = R ? R.M : c ? G_CHUOT : G_MEO; MEO.luoi.forEach((e, i) => { e.geometry = M.get(e) || e.geometry; if (ma && ma[i]) ma[i].geometry = e.geometry; }); DO.visible = c; mg.scale.setScalar(R ? R.co : c ? 1.08 : 1.25); if (R) J.MiengGoc.position.copy(R.moi); else if (c) J.MiengGoc.position.set(0, -.50, .02); else J.MiengGoc.position.copy(MG0); }
+  function mac(v, maG) { ma = maG || ma; if (v === "chuot") root.HLuoi.nap("ty"); if (v === vai) return; vai = v; const R = GP && GP.mac(v), c = v === "chuot", M = R ? R.M : c ? G_CHUOT : G_MEO; MEO.luoi.forEach((e, i) => { e.geometry = M.get(e) || e.geometry; if (ma && ma[i]) ma[i].geometry = e.geometry; }); DO.visible = c; mg.scale.setScalar(R ? R.co : c ? 1.08 : 1.25); if (R) J.MiengGoc.position.copy(R.moi); else if (c) J.MiengGoc.position.set(0, -.50, .02); else J.MiengGoc.position.copy(MG0); }
 
   /* ------------------------------------------------------------ đàn chuột con */
   const mC = chat(), O = new THREE.Object3D(); O.rotation.order = "ZYX"; const kho = (g, n, m = mC, cha = goc) => { const e = new THREE.InstancedMesh(g, m, n); e.count = 0; e.frustumCulled = false; e.visible = false; cha.add(e); return { e, n: 0, max: n }; }, ve = (k, x, y, z, rx, ry, rz, s = 1) => { if (k.n >= k.max) return; O.position.set(x, y, z); O.rotation.set(rx, ry, rz); Array.isArray(s) ? O.scale.set(...s) : O.scale.setScalar(s); O.updateMatrix(); k.e.setMatrixAt(k.n++, O.matrix); };
