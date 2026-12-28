@@ -8,19 +8,19 @@ A 3D action game that runs in the browser. The twelve zodiac animals have been s
 
 The main screen stays almost empty so you can see the lake, the cat and the opponent you picked. It has four buttons:
 
-- **Pick a fight** opens a panel with Journey, Boss Rush, Endless Night, Practice Room, the eight opponents, the mode and the difficulty. The scene moves aside so you can still see the opponent.
+- **Pick a fight** opens Journey: the twelve chapters on a zodiac wheel laid over a bronze drum face, each with its own animal, then the stage and the difficulty. A gold tick marks a finished chapter; the lotus in the middle is the Finale. The scene moves aside so you can still see the cat.
 - **Fight** starts whatever is picked.
 - **Your cat** opens upgrades and talismans, the wardrobe, the move list and achievements.
 - **Settings** (the sliders button) has the language, sound, graphics, full screen and screen shake.
 
-Esc, or a click on the scene, closes an open panel.
+Esc, or a click on the scene, closes an open panel. If the 3D scene cannot start on your device, Pick a fight shows only the auto-run fight with Abyss Shell.
 
 ## Modes
 
 - **Auto-run**: a choreographed duel. The cat moves by itself; hit J, K, L as each ring closes.
 - **Free roam**: run, jump, dodge and claw anywhere on the lake.
 
-**Journey** (free roam) is the place to start. Each chapter puts you in the body of one zodiac animal, with its own moves, land and opponents. Choose the chapter under **Pick a fight**, with Journey selected.
+**Journey** (free roam) is the place to start. Each chapter puts you in the body of one zodiac animal, with its own moves, land and opponents. Choose the chapter on the wheel under **Pick a fight**.
 
 - **Chapter 1: Ty**, the rat, in three stages. It gnaws fast (every ninth bite tears off a big chunk), sends mice instead of lotuses, and dives under the water to dodge. It always calls the next attack out loud, and it is always right, though nobody in the street believes it. Snatch twelve scraps of paper back from a wooden hand, choke Lord Cat while it eats, and catch Heaven's Ledger lying: the red circle it calls deadly is the only safe place. The chapter ends with a short film.
 - **Chapter 4: Ink Lotus**, the cat, in eight stages. The cat begins with a few basic moves, and each opponent you beat teaches one more: the dive, Dash Claw, the Moon slash, the parry, the two stronger ultimates and a stone shell that blocks the first hit. Finishing it unlocks a coat.
@@ -178,6 +178,7 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 ## Files
 
 - `game.js`: menu, HUD, sound, input
+- `congiap.js`: SVG art for the chapter wheel (the twelve animals, the lotus and the drum face)
 - `sim.js`, `tudo.js`, `nangcap.js`, `thanhtich.js`: fight, upgrade and achievement rules, no DOM
 - `vai.js`: the animals you can play: speed, bites or claws, dodge, and what each one calls its moves, no DOM
 - `hanhtrinh.js`: Journey chapters and stages, story, film captions and unlocks, and the Boss Rush line-ups, no DOM
