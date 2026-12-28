@@ -134,6 +134,7 @@ kbd.w{border-radius:9px;padding:0 .6em;background:var(--kem);font-size:12px}kbd.
 #huongdan{grid-area:huong;justify-self:end;justify-content:flex-end;display:flex;flex-wrap:wrap;gap:6px 11px;font-size:clamp(13px,1.7vmin,16px);max-width:none;align-items:center;text-shadow:0 0 6px #0b0e1c,0 1px 12px #0b0e1c}#huongdan span{display:inline-flex;align-items:center;gap:6px}#huongdan kbd{text-shadow:none;font-size:12px}#mo:not([data-m=tran]) #huongdan{display:none}
 body:not(.choi) #goc{top:12px;right:12px;bottom:auto;left:auto}body.sanh #tieng,body.sanh #full{display:none}
 #boqua{position:fixed;z-index:4;right:max(16px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));min-height:44px;padding:0 24px;font-size:15px;opacity:.85}
+#bohd{position:fixed;z-index:4;right:max(16px,env(safe-area-inset-right));top:72px;min-height:44px;padding:0 20px;font-size:15px;opacity:.85}
 #goc{position:fixed;z-index:3;bottom:8px;left:8px;display:flex;gap:6px}
 #goc button{width:44px;height:44px;border-radius:50%;background:#0b0e1c99;display:grid;place-items:center}
 #goc svg{width:20px;height:20px;fill:none;stroke:var(--kem);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -225,6 +226,7 @@ body.cham.td.choi.du #pad .pU{display:block}body.cham.td:not(.tay) #pad .pU{posi
 </main>
 <div id="goc"><button id="tieng" aria-label="Mute"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="song" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button><button id="dung" data-ia="Nút tạm dừng" aria-label="Pause" hidden><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button><button id="cai" data-ia="Cài đặt" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button><button id="full" data-ia="Toàn màn hình" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
 <button class="xien nhe" id="boqua" data-i="Bỏ qua" hidden>Skip</button>
+<button class="xien nhe" id="bohd" data-i="Bỏ qua hướng dẫn" hidden>Skip tutorial</button>
 <div id="can" data-ia="Cần di chuyển" aria-label="Movement stick"><i></i></div>
 <div id="pad"></div>
 <script src="chu.js"></script>
