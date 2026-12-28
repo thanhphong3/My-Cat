@@ -209,7 +209,7 @@
     "Hạt sao rơi xuống, vỡ làm tám. Thời gian cũng vỡ theo.": "The seed fell and broke into eight. And time broke with it.",
     "Mười hai con giáp bị đày xuống trần, mỗi con mang theo một lỗi của mình.": "The twelve were sent down to earth, each carrying a mistake of their own.",
     "Đêm đầu tiên thuộc về Tý.": "The first night belongs to Ty.",
-    "Chạm Tý để bắt đầu đêm đầu tiên.": "Tap Ty to begin the first night.", "Bỏ qua hướng dẫn": "Skip tutorial",
+    "Chạm Tý để bắt đầu đêm đầu tiên.": "Tap Ty to begin the first night.", "Bỏ qua tập chiêu": "Skip lesson", "Bỏ qua hướng dẫn": "Skip tutorial",
     "Đánh xong có mảnh sao. Mở Mèo của bạn để nâng cấp.": "Win fights for star shards. Open Your cat to upgrade.",
     "Tập chiêu": "Move practice", "Bấm": "Press", "Giữ phím": "Hold", "Giữ nút": "Hold the button", "Chạm nút": "Tap the button", "GIỮ...": "HOLD...", "THẢ RA!": "RELEASE!",
     "Sức mạnh trong người trỗi dậy": "The power within awakens",
