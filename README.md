@@ -8,12 +8,12 @@ A 3D action game that runs in the browser. The twelve zodiac animals have been s
 
 The main screen stays almost empty so you can see the lake, the cat and the opponent you picked. It has four buttons:
 
-- **Pick a fight** opens a panel with Journey, Boss Rush, Endless Night, Practice Room, the eight opponents, the mode and the difficulty. The scene moves aside so you can still see the opponent.
+- **Pick a fight** opens Journey: the twelve chapters, their stages and the difficulty. The scene moves aside so you can still see the cat.
 - **Fight** starts whatever is picked.
 - **Your cat** opens upgrades and talismans, the wardrobe, the move list and achievements.
 - **Settings** (the sliders button) has the language, sound, graphics, full screen and screen shake.
 
-Esc, or a click on the scene, closes an open panel.
+Esc, or a click on the scene, closes an open panel. If the 3D scene cannot start on your device, Pick a fight shows only the auto-run fight with Abyss Shell.
 
 ## Modes
 
