@@ -72,6 +72,28 @@
       { id: "b_ao", pha: 2, mau: .17, nhip: [NE(2.1, "LÁCH!"), HAT, NEN] },
       { id: "b_xoan", pha: 3, mau: .19, nhip: [NHAY(1.9), BAT(.4), LAO] },
     ],
+    // chương Tý (chuột): nhãn nút theo cách đánh của chuột; phần nhìn nằm trong dienchuot.js
+    manh: [
+      { id: "m_dap", pha: 1, mau: .16, nhip: [NE(1.6, "LẶN!"), LIEN("GẶM!")] },
+      { id: "m_vet", pha: 1, mau: .17, nhip: [NHAY(1.7), HAT, NEN] },
+      { id: "m_xu", pha: 2, mau: .17, nhip: [TRA(1.5), TRA(.1), TRA(.1), CHUONG("SAI CHUỘT!")] },
+      { id: "m_chup", pha: 2, mau: .16, nhip: [GAT(1.5), GAT(.12), GAT(.12), DAM] },
+      { id: "m_den", pha: 3, mau: .19, nhip: [NE(2.0), BAT(.4), LAO] },
+    ],
+    quan: [
+      { id: "q_tat", pha: 1, mau: .16, nhip: [GAT(1.5), GAT(.12), GAT(.12), DAM] },
+      { id: "q_vo", pha: 1, mau: .17, nhip: [NHAY(1.7), HAT, NEN] },
+      { id: "q_kieu", pha: 2, mau: .17, nhip: [NE(1.8), LIEN("GẶM!")] },
+      { id: "q_an", pha: 2, mau: .16, nhip: [GIU(1.7), CHUONG("SAI CHUỘT!")] },
+      { id: "q_phao", pha: 3, mau: .19, nhip: [NE(1.8, "LẶN!"), BAT(.4), LAO] },
+    ],
+    so: [
+      { id: "s_trang", pha: 1, mau: .16, nhip: [TRA(1.5), TRA(.1), TRA(.1), CHUONG("SAI CHUỘT!")] },
+      { id: "s_an", pha: 1, mau: .17, nhip: [NHAY(1.8), LIEN("GẶM!")] },
+      { id: "s_muc", pha: 2, mau: .17, nhip: [NE(1.6), NHAY(.3), HAT, NEN] },
+      { id: "s_gap", pha: 2, mau: .16, nhip: [GAT(1.5), GAT(.12), GAT(.12), DAM] },
+      { id: "s_doi", pha: 3, mau: .19, nhip: [L("CHẠY VÀO VÒNG!", 2.2, 1.1, 1.5, { hut: .12 }), BAT(.4), LAO] },
+    ],
   };
   const PHA = [null, null, { id: "pha2", nhip: [{ vao: 4.4 }] }, { id: "pha3", nhip: [{ vao: 3.6 }, nhip("hold", "K", "THỨC TỈNH", .9, 0, 2.6, [], { tru: 0, tiep: true, truot: 1.4 })] }];
   /* hồi kết: mỗi đối thủ một kiểu dứt điểm và một chuỗi nút riêng; trượt thì làm lại đúng nhịp đó. Phần nhìn của Giáp Uyên ở dienanh.js, bảy con còn lại ở dienket.js.
@@ -94,6 +116,12 @@
     rua: [CK("L", "NHẢY LÊN GƯƠM!", 2.4, 1.0, 1.5, [], { cham: [[.05, .4, .5]] }), CK("J", "BẮT GƯƠM!", .3, .9, 1.2, [[.1, 1, 1]]), TICH(.8, .6), CK("J", "CHÉM ĐÔI MẶT HỒ!", .7, 1.0, 8.6, [[.34, 4, 2], [3.6, 1, 2]], { cham: [[0, .3, .5]] })],
     // đạp đèn lồng mà lên, cuốn thành lốc, rồi khoan từ mặt trăng xuống
     buom: [CK("L", "BẬT LÊN!", 2.3, 1.0, .9), CK("J", "ĐẠP ĐÈN!", .2, .8, .9, [[.45, 1, 1]]), CK("J", "ĐẠP ĐÈN!", .15, .75, .9, [[.45, 1, 1]]), DON("L", "CUỐN LÊN!", .7, .8, [[.1, 2, 2]]), CK("K", "XUYÊN TÂM!", .8, 1.0, 8.4, [[.3, 3, 2], [2.6, 1, 2]], CHAM)],
+    // chương Tý: giật mảnh sổ khỏi tay gỗ
+    manh: [DON("J", "GIẬT MẢNH!", 2.4, 1.0, [[.1, 1, 2]]), CK("L", "LẶN!", .6, .9, 1.0), CK("J", "GẶM CỔ TAY!", .5, .9, 1.9, [...mua(.2, 6, .18, .4), [1.5, 2, 2]]), CK("K", "CẢ ĐÀN LÊN!", .8, 1.0, 8.4, [[.3, 3, 2], [3.2, 1, 2]], CHAM)],
+    // nhồi cả đàn vào cái bụng rỗng cho tới khi nó nứt ra
+    quan: [TICH(2.6, .6), CK("K", "CHUI VÀO BỤNG!", .5, .9, 1.7, [[.55, 1, 1], [1.1, 1, 1]]), CK("L", "LẶN RA!", .6, .9, 1.2), CK("K", "PHÁ BỤNG!", .8, 1.0, 8.4, [[.12, 3, 2], [3.2, 1, 2]], CHAM)],
+    // chạy vào vòng đỏ, trèo lên bìa, gặm gáy sách rồi đóng sổ lại
+    so: [CK("L", "CHẠY VÀO VÒNG!", 2.4, 1.1, 1.4), CK("L", "NHẢY LÊN BÌA!", .4, .9, 1.1), CK("J", "GẶM GÁY SÁCH!", .4, .9, 2.0, [...mua(.2, 7, .17, .4), [1.6, 2, 2]]), TICH(.8, .6), CK("J", "ĐÓNG SỔ!", .7, 1.0, 8.6, [[.34, 4, 2], [3.4, 1, 2]], { cham: [[0, .3, .5]] })],
   };
   const KETHOI = Object.fromEntries(Object.entries(KET).map(([q, n]) => [q, { id: "ket", nhip: n }])), ketCua = quai => KETHOI[quai], NANG = n => n.don.reduce((x, d) => x + d[1], 0);
   const DIEM = { perfect: [1000, 1.12], great: [700, 1], good: [400, .86] }, CHU = { perfect: "HOÀN HẢO!", great: "TUYỆT!", good: "ĐƯỢC!" };
