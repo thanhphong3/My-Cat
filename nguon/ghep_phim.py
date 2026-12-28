@@ -1,0 +1,12 @@
+"""blender -b --factory-startup --python ghep_phim.py -- FRAME_INTRO FRAME_TRAN_CHIEN THU_MUC_RA : noi hai day anh, chuyen canh mo dan 10 hinh."""
+import bpy, numpy as np, os, shutil, sys
+a, b, out = sys.argv[sys.argv.index("--") + 1:]; X = 10; os.makedirs(out, exist_ok=True)
+A, B_ = (sorted(f for f in os.listdir(d) if f.startswith("f_")) for d in (a, b)); n = len(A)
+def px(p):
+    i = bpy.data.images.load(p); v = np.empty(len(i.pixels), np.float32); i.pixels.foreach_get(v); s = tuple(i.size); bpy.data.images.remove(i); return v, s
+for i in range(n - X): shutil.copyfile(f"{a}/{A[i]}", f"{out}/f_{i+1:04d}.png")
+for i in range(X, len(B_)): shutil.copyfile(f"{b}/{B_[i]}", f"{out}/f_{n-X+i+1:04d}.png")
+for k in range(X):
+    (p, s), (q, _) = px(f"{a}/{A[n-X+k]}"), px(f"{b}/{B_[k]}"); t = (k + 1) / (X + 1); t = t * t * (3 - 2 * t)
+    im = bpy.data.images.new("m", *s); im.pixels.foreach_set(p * (1 - t) + q * t); im.filepath_raw = f"{out}/f_{n-X+k+1:04d}.png"; im.file_format = "PNG"; im.save()
+print("GHEP", len(os.listdir(out)))
