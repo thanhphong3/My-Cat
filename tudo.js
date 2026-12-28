@@ -173,7 +173,7 @@
     step(dt, inp = { x: 0, y: 0 }) {
       if (this.mode === "over" || this.mode === "win" || this.mode === "cho") return; if (this.tap) { dt *= this.tap.toc || 1; if (this.mode === "danh") this.stepTap(dt); } this.t += dt; this.mt += dt;
       if (this.mode === "tuyet") { this.stepTuyet(dt); return; }
-      if (this.tu) { if (this.mode === "vao") { if (this.mt > VAO) { this.mode = "danh"; this.emit("vaotran"); } } else { this.tu.step(dt); if ((this.chuoiT -= dt) <= 0) this.chuoi = 0; } return; }
+      if (this.tu) { if (this.mode === "vao") { if (this.mt > VAO) { this.mode = "danh"; this.emit("vaotran"); } } else { this.tu.step(dt); if (this.m.dg && this.V.sau) this.V.sau(this, this.m, dt); if ((this.chuoiT -= dt) <= 0) this.chuoi = 0; } return; }
       if (this.stop > 0) { this.stop -= dt; dt *= .06; }
       let bd = dt; if (this.slow > 0) { this.slow -= dt; bd = dt * .22; } if (this.b.bang > 0 && this.slow <= 0) { this.b.bang -= dt; bd = 0; }
       if (this.mode === "danh") { const d = this.dem; d.tg += bd; d.td += dt; d.pdS += this.pd / this.cPd * dt; }

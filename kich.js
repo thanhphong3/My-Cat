@@ -172,5 +172,8 @@
     dong() { this.clear(); this.gd = "nghi"; this.nhanh = 1; this.dung = 0; this.muonNo = false; this.tong = 0; if (this.hoi && this.hoi.id === "ket") this.da = []; }
     get rank() { const c = this.count, n = c.perfect + c.great + c.good; const x = c.miss / this.A.he; if (this.A.dem.hoisinh) return "C"; return x === 0 && c.perfect >= .6 * n ? "S" : x <= 2 ? "A" : x <= 5 ? "B" : "C"; }
   }
-  const api = { Kich, HOI, PHA, KETHOI, ketCua, VAO }; if (typeof module !== "undefined") module.exports = api; else root.HKich = api;
+  /* ---- boss các chương con giáp: mỗi tệp kichban/<chương>.js gọi them() cho từng đối thủ của mình. Cách viết: kichban/README.md */
+  const KB = {}, do_ = { J, K, L, mua, nhip, NE, NHAY, BAT, LACH, LIEN, HAT, TRA, GAT, CHUONG, XOAY, DAM, GIU, CHEM, LAO, NEN, CK, TICH, DON, CHAM };
+  function them(quai, c) { KB[quai] = c; HOI[quai] = c.hoi; KETHOI[quai] = { id: "ket", nhip: c.ket }; if (c.en) Object.assign((typeof module !== "undefined" ? require("./chu.js") : root.HChu).EN, c.en); }
+  const api = { Kich, HOI, PHA, KETHOI, ketCua, VAO, KB, them, ...do_ }; if (typeof module !== "undefined") { module.exports = api; const fs = require("fs"), path = require("path"), D = path.join(__dirname, "kichban"); if (fs.existsSync(D)) for (const f of fs.readdirSync(D)) if (f.endsWith(".js")) require(path.join(D, f)); } else root.HKich = api;
 })(typeof self !== "undefined" ? self : this);

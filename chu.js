@@ -4,7 +4,7 @@
     "Hạt Sao": "Star Seed", "Mặc Liên": "Ink Lotus", "Giáp Uyên": "Abyss Shell", "Đăng Long": "Lantern Dragon", "Hộ thần đáy hồ": "Guardian of the lake bed", "Rồng đèn lồng": "Spirit of the forgotten festival",
     // menu
     "Chọn trận": "Pick a fight", "Mèo của bạn": "Your cat", "Đóng": "Close", "Kiểu chơi": "Ways to play", "Đấu một đối thủ": "Fight one opponent", "Nâng cấp và bùa": "Upgrades and talismans", "Âm thanh": "Sound", "Tiếng Việt": "Tiếng Việt",
-    "Chế độ": "Mode", "Tự chạy": "Auto-run", "Tự do": "Free roam", "Mèo tự di chuyển. Bạn bấm đúng nút khi vòng tròn khép lại.": "The cat moves for you. Hit each button as its ring closes.", "Bạn tự chạy, nhảy, né và cào khắp mặt hồ.": "You run, jump, dodge and claw anywhere on the lake.",
+    "Chế độ": "Mode", "Nhân vật tự di chuyển. Bạn bấm đúng nút khi vòng tròn khép lại.": "Your character moves for you. Hit each button as its ring closes.", "Tự chạy": "Auto-run", "Tự do": "Free roam", "Mèo tự di chuyển. Bạn bấm đúng nút khi vòng tròn khép lại.": "The cat moves for you. Hit each button as its ring closes.", "Bạn tự chạy, nhảy, né và cào khắp mặt hồ.": "You run, jump, dodge and claw anywhere on the lake.",
     "Đối thủ": "Opponent", "Cua đá già hơn cả hồ sen. Nhắm lõi sáng mà đánh.": "A stone crab older than the lake. Strike its glowing core.", "Rồng kết từ đèn lồng bị bỏ quên. Đánh trả đèn lửa về phía nó.": "Festival lanterns nobody came to see. Swat its fire back at it.",
     "Độ khó": "Difficulty", "Dễ": "Easy", "Thường": "Normal", "Khó": "Hard", "Vào trận": "Fight", "Xem cảnh hạt sao nở trước": "Watch the star seed bloom first", "Chưa có kỷ lục": "No record yet", "Kỷ lục": "Best",
     "Đang tải": "Loading", "Tải lỗi, bấm để thử lại": "Loading failed, press to retry", "Máy này chưa mở được cảnh 3D, nên chỉ chơi được trận tự chạy với Giáp Uyên.": "3D could not start on this device, so only the auto-run fight with Abyss Shell is available.",
@@ -212,6 +212,8 @@
     "Vòng mười hai con giáp mở dần từng chương. Chạm vào Tý để bắt đầu đêm đầu tiên.": "The zodiac wheel opens one chapter at a time. Tap Ty to begin the first night.",
     "Đánh xong có mảnh sao. Mở mục này để nâng cấp và đổi đồ; bánh răng ở góc là Cài đặt.": "Fights earn star shards. Spend them on upgrades and outfits here; the gear in the corner is Settings.",
     "Tập chiêu": "Move practice", "Bấm": "Press", "Giữ phím": "Hold", "Giữ nút": "Hold the button", "Chạm nút": "Tap the button", "GIỮ...": "HOLD...", "THẢ RA!": "RELEASE!",
+    "Sức mạnh trong người trỗi dậy": "The power within awakens",
+    "Gian lận: mở 12 con giáp": "Cheat: unlock all 12 animals",
     "XONG BÀI! ĐÁNH THẬT THÔI": "LESSON DONE! NOW FOR REAL", "Đã nhận": "Earned", "Thắng thì nhận được": "Win to earn"
   });
   const CO_DAU = /[À-ỹĐđ]/, api = { EN, lang: "en", thieu: new Set(),

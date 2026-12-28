@@ -215,6 +215,8 @@ body.cham.td.choi.du #pad .pU{display:block}body.motk #can,body.motk:not(.chok) 
 @media(prefers-reduced-motion:reduce){#modau .md-nut,#duong.vong button.moi{animation:none}.md-tua{transform:none;transition:opacity .35s}}
 @media(orientation:portrait) and (max-width:640px){#duong.vong{width:min(100%,380px,43vh)}}
 @media (max-height:430px) and (orientation:landscape){#btran .ct{display:contents}#btran #duong.vong{grid-column:1;grid-row:2/7;align-self:center;width:min(100%,66vh)}#btran #tt,#btran #hanh,#btran #kho{grid-column:2}#btran{align-content:start}}
+/* hai nút kiểu chơi nằm ngay dưới lời tả để không bị khuất dưới vòng con giáp, nên bỏ hình và câu chú cho gọn */
+#btran #che small,#btran #che svg{display:none}#btran #che button{grid-template-columns:minmax(0,1fr);justify-items:center;min-height:44px;padding-block:6px}
 </style>
 </head>
 <body class="sanh">
@@ -233,6 +235,8 @@ body.cham.td.choi.du #pad .pU{display:block}body.motk #can,body.motk:not(.chok) 
       </div>
       <div class="ct">
         <div id="tt" aria-live="polite"><p id="tenquai">Abyss Shell</p><p id="phuquai"></p><p id="ta"></p></div>
+        <p class="an" id="n1" data-i="Chế độ">Mode</p>
+        <div id="che" role="group" aria-labelledby="n1"><button class="xien" data-c="tu" aria-pressed="false"><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="45" fill="none" stroke="#ff7a6b" stroke-width="5" stroke-dasharray="212 71" transform="rotate(-90)"/><g fill="#1f8f7b" stroke="#0b0e1c" stroke-width="2.5" id="hoaj"><path d="M0-12C13-20 11-29 0-36C-11-29-13-20 0-12Z"/><path transform="rotate(60)" d="M0-12C13-20 11-29 0-36C-11-29-13-20 0-12Z"/><path transform="rotate(120)" d="M0-12C13-20 11-29 0-36C-11-29-13-20 0-12Z"/><path transform="rotate(180)" d="M0-12C13-20 11-29 0-36C-11-29-13-20 0-12Z"/><path transform="rotate(240)" d="M0-12C13-20 11-29 0-36C-11-29-13-20 0-12Z"/><path transform="rotate(300)" d="M0-12C13-20 11-29 0-36C-11-29-13-20 0-12Z"/></g><circle r="18" fill="#0b0e1c" stroke="#3ff0c8" stroke-width="3"/><path d="M4-9V4a5.5 5.5 0 0 1-11 0" fill="none" stroke="#fff1d6" stroke-width="4.5" stroke-linecap="round"/></svg><b data-i="Tự chạy">Auto-run</b><small data-i="Nhân vật tự di chuyển. Bạn bấm đúng nút khi vòng tròn khép lại.">Your character moves for you. Hit each button as its ring closes.</small></button><button class="xien" data-c="do" aria-pressed="true"><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="31" fill="#0b0e1c"/><g fill="#5a9be6" stroke="#0b0e1c" stroke-width="2.5"><path d="M0-49L13-32H-13Z"/><path transform="rotate(90)" d="M0-49L13-32H-13Z"/><path transform="rotate(180)" d="M0-49L13-32H-13Z"/><path transform="rotate(270)" d="M0-49L13-32H-13Z"/></g><g fill="#fff1d6"><ellipse cy="9" rx="13" ry="10.5"/><circle cx="-15" cy="-4" r="5.4"/><circle cx="-5.5" cy="-12" r="5.6"/><circle cx="5.5" cy="-12" r="5.6"/><circle cx="15" cy="-4" r="5.4"/></g></svg><b data-i="Tự do">Free roam</b><small data-i="Bạn tự chạy, nhảy, né và cào khắp mặt hồ.">You run, jump, dodge and claw anywhere on the lake.</small></button></div>
         <div id="duong" class="vong" role="group" data-ia="Chọn chương" aria-label="Pick a chapter" hidden></div>
         <div id="hanh" role="group" data-ia="Chọn chặng" aria-label="Pick a stage" hidden></div>
       </div>
@@ -274,9 +278,21 @@ body.cham.td.choi.du #pad .pU{display:block}body.motk #can,body.motk:not(.chok) 
 <script src="nhac.js"></script>
 <script src="sim.js"></script>
 <script src="kich.js"></script>
+<script src="kichban/ty.js"></script>
+<script src="kichban/suu.js"></script>
+<script src="kichban/dan.js"></script>
+<script src="kichban/thin.js"></script>
+<script src="kichban/ti.js"></script>
+<script src="kichban/ngo.js"></script>
+<script src="kichban/mui.js"></script>
+<script src="kichban/than.js"></script>
+<script src="kichban/dau.js"></script>
+<script src="kichban/tuat.js"></script>
+<script src="kichban/hoi.js"></script>
 <script src="anh.js"></script>
 <script src="chuot.js"></script>
 <script src="hoi.js"></script>
+
 <script src="tudo.js"></script>
 <script src="phuc.js"></script>
 <script src="phukien.js"></script>

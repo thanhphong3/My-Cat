@@ -15,11 +15,12 @@ root.HDienHoi = function (G) {
     ly: { R: 1.6, H: .85, Z: 0, X: 2.4, M: .85, xa: 4.9, khi: 2.3, nz: 1.55 }, buom: { R: 1.0, H: -.1, Z: 2.1, X: 2.2, M: 0, xa: 5.2, khi: 2.4, nz: 2.0 },
     coc: { R: 2.0, H: 1.4, Z: 0, X: 2.8, M: 1.75, xa: 6.3, khi: 3.3, nz: 1.85 }, rua: { R: 2.8, H: 1.5, Z: 0, X: 3.4, M: 1.6, xa: 7.6, khi: 3.9, nz: 2.1 } };
   let A, m, b, s = {}, dt = 0, t = 0, BO = null, pid = 0; const Ka = () => KT[A.quai], anh = () => A.quai === "anh", mau = () => anh() ? C.do : HN.MAU[A.quai] || C.kim;
-  function khung(o) { A = o.A; m = o.m; b = o.b; if (o.s) s = o.s; dt = o.dt; t = o.t; A.h = []; A.p = []; pid = 0; b.cong = null; if (A.kiem) A.kiem = []; if (A.ao) A.ao = []; if (A.bong) A.bong = []; }
+  function khung(o) { A = o.A; m = o.m; b = o.b; if (o.s) s = o.s; dt = o.dt; t = o.t; nap(A.quai); A.h = []; A.p = []; pid = 0; b.cong = null; if (A.kiem) A.kiem = []; if (A.ao) A.ao = []; if (A.bong) A.bong = []; }
   function ap(ngay) { const o = BO; if (!o) return; if (anh()) { if (o.p || o.ms) AN.dat(ngay ? 0 : dt, { x: b.x, y: b.y, z: b.z, a: b.a, st: o.ms || "di", combo: o.combo || 0, d: o.d || 0, t: o.mt ?? 9, spd: o.spd || 0 }, { p: o.p, spin: o.spin, k: o.kk, ngay }, b); else ngay ? AN.ngay(A) : AN.dang(dt, A); } else ngay ? HN.ngay(A) : HN.dang(dt, A); }
   /** đặt boss: x, y, z là vị trí; st, k, fired, n… giống như trong luật của con đó; lat: ngửa ra sau; p, ms: tư thế mèo (chỉ Nguyệt Ảnh) */
   function bo(x, o = {}) {
     const st = o.st || "nghi", moi = b.st !== st, a = o.a ?? -PH; Object.assign(b, { x, y: o.y || 0, z: o.z ?? Ka().Z, a, ha: o.ha ?? a, st, k: o.k || 0, fired: !!o.fired, n: o.n || 0, s: o.s || 1, nang: !!o.nang, mo: !!o.mo, luoi: o.luoi || 0, matGuom: !!o.matGuom, mk: o.mk || null, xoay: o.xoay || 0, phong: o.phong || 1, ngua: o.lat || 0, vat: o.vat || 0, lan: false, lao: !!o.lao, an: 0, bang: 0, spd: o.spd || 0 });
+    if (A.D && A.D.giap) { b.ngoi = b.tay = b.cuiDau = b.nam = b.dut = b.dap = b.danh = undefined; b.loai = o.loai || ""; Object.assign(b, o.b); }
     b.t = o.t ?? (moi ? 0 : b.t + dt); if (o.di) b.wf = (b.wf || 0) + o.di * dt; BO = o; ap(false);
   }
   const ngay = () => ap(true), ke = (k, d = {}) => { const e = { k, x: b.x, y: b.y, z: b.z + Ka().H, a: b.a, ...d }; (anh() ? AN : HN).on(e, A); }, keu = (v = 1) => tieng("keu", v), song = (x, y, r) => A.h.push({ k: "vong", x, y, r, R: 40 });
@@ -29,6 +30,7 @@ root.HDienHoi = function (G) {
   function dan(x, y, z, a, phan = false, k = 1) {
     const q = A.quai; pid++; if (anh()) { AN.dao({ id: 3 + pid, x, y, z, a, t: 1, qua: phan ? 2 : 1, phan, co: k }); return; }
     if (q === "rua") { guom(x, y, z, a, k); return; }
+    if (KB_(q)) { const p = { id: pid, kieu: Ka().dan, x, y, z, a, vx: cos(a), vy: sin(a), t: 1, r: .5 * k, phan }; if (!(HN.CB.dan(p, A) || HN.GP.dan(p, A))) { glow(x, y, z, 1.9 * k, phan ? C.ngoc : mau(), .9); hat(x, y, z, 0, 0, 0, phan ? C.ngoc : mau(), .3 * k, .3, 0); } return; }
     const kieu = { coc: "bong", ly: "vay", roi: "quat", buom: "gio" }[q]; if (q === "ly") { for (const [i, j] of [[0, 0], [.55, .35], [-.55, .3], [.2, -.45]]) HN.dan({ id: pid++, kieu, x: x + j * .6, y: y + i, z: z + j, a, t: 1, r: .45, phan }, A); return; }
     HN.dan({ id: pid, kieu, x, y, z, a, t: 1, r: 1.05 * k, phan }, A);
   }
@@ -49,7 +51,7 @@ root.HDienHoi = function (G) {
     roi(w) { const u = out(w / .9); bo(4, { st: w < .9 ? "xoay" : w > 1.3 ? "gam" : "nghi", k: 1, fired: w < .9, z: -4 * (1 - u), a: -PH + 14 * (1 - u) }); if (qua(2.12)) ke("nhu"); if (qua(3.0)) { ke("chao"); keu(); } for (const x of [3.45, 3.85, 4.1]) if (qua(x)) { ke("trong"); tieng("trong", .8, x > 4 ? .85 : 1.1); } },
     rua(w) { const u = out(w / 1.3); bo(4.8, { matGuom: w < 1.5, st: w > 1.5 ? "gam" : "nghi", z: -6 * (1 - u) }); if (w < 1.3) { if (random() < .6) splash(4.8 + rnd(3), rnd(3), 1.4); K.sh = max(K.sh, .3); } if (qua(2.2)) ke("nhu"); if (qua(2.5)) nuocVo(4.8, 0, .7); if (qua(3.65)) { ke("guom0", { x: b.x }); keu(); } },
     buom(w) { const u = ease(w / 1.35), g = 7.5 * (1 - u), r = 5 * (1 - u); bo(4.4 + sin(g) * r, { st: w > 1.4 ? "gam" : "nghi", y: r * cos(g) * .8, z: lerp(8, 2.3, u), a: u < .96 ? -PH - g * .7 : -PH }); if (qua(3.5)) { ke("xoe"); keu(); } if (random() < .7) hat(b.x + rnd(1.4), b.y + rnd(1.4), b.z, 0, 0, -1, PHAN, .18, 1.4, 0, .2); } };
-  function raMat(w) { RA_[A.quai](w); const k = Ka(), X = { anh: 4, coc: 4.6, ly: 4.6, roi: 4, rua: 4.8, buom: 4.4 }[A.quai]; if (w < 1.15) xoayM("m1", [X - .4, 0, k.Z + k.M + 1.1], -1.0 + .3 * w, k.xa * 1.75, .5, 66, { net: .05, nghieng: .07 }); else { const v = w - 1.15; xoayM("m1b", [X - k.R * .3, 0, k.Z + k.M], -PH + .5 - .16 * v, k.xa * 1.05 - .35 * v, max(.45, k.Z + k.M - .8), 54, { net: .25, nghieng: -.05 }); } }
+  function raMat(w) { RA_[A.quai](w); const k = Ka(), X = { anh: 4, coc: 4.6, ly: 4.6, roi: 4, rua: 4.8, buom: 4.4 }[A.quai] ?? 4.4; if (w < 1.15) xoayM("m1", [X - .4, 0, k.Z + k.M + 1.1], -1.0 + .3 * w, k.xa * 1.75, .5, 66, { net: .05, nghieng: .07 }); else { const v = w - 1.15; xoayM("m1b", [X - k.R * .3, 0, k.Z + k.M], -PH + .5 - .16 * v, k.xa * 1.05 - .35 * v, max(.45, k.Z + k.M - .8), 54, { net: .25, nghieng: -.05 }); } }
 
   /* ------------------------------------------------------------ nhịp dùng chung */
   /** cận mặt boss lúc nó lấy đà */
@@ -232,6 +234,15 @@ root.HDienHoi = function (G) {
 
   // hồi kết của bảy đối thủ (trừ Giáp Uyên) nằm trong dienket.js
   const KET = root.HDienKet(G, { bo, guom, mon, truocTrang, giau, ke, keu, mau: () => A && A.D || anh() ? mau() : C.lua, mayGam, AN });
+
+  /* ---- boss các chương: đồ nghề đưa cho kịch bản, dựng lần đầu khi gặp đối thủ */
+  const KB_ = q => root.HKich.KB[q];
+  const S_ = { ...X_, C, K, KK, quad, burst, splash, ripple, glow, hat, beam: G.beam, slash, chan, bongMa, chop, flash, vong, tieng, lay, DEN, LOC: G.LOC, sin, cos, PI, TAU, PH, hypot, random, abs, min, max, floor, clamp, lerp, ang, dir, ease, out, vaoN, doan, rnd, tron,
+    bo, ke, keu, song, dan, mau, canMat, truocTrang, giau, mayGam, Ka, ne, lien, hat_, tra, chuong, xoay, gat, dam, giu, chem, laoX, xe, nuocXe, ...KET.tro };
+  Object.defineProperties(S_, { A: { get: () => A }, m: { get: () => m }, b: { get: () => b }, s: { get: () => s }, t: { get: () => t }, dt: { get: () => dt }, m0: { get: () => X_.m0 } });
+  /** boss chưa viết cảnh ra mắt riêng: đáp xuống rồi gầm */
+  const raChung = w => { const u = vaoN(w / .9); bo(4.4, u < 1 ? { z: Ka().Z + 9 * (1 - u) } : { st: w > 1.3 ? "gam" : "nghi" }); if (qua(2.95)) nuocVo(4.4, 0, .6); if (qua(3.5)) keu(); };
+  function nap(q) { const kb = KB_(q); if (!kb || KT[q]) return; KT[q] = kb.kt; const c = kb.canh(S_); Object.assign(CANH, c.hoi); KET.KET[q] = c.ket; RA_[q] = c.ra || raChung; }
 
   return { bo, ke, keu, K: Ka, mau, loe: () => { AN.fl = HN.fl = 1; }, khung, ngay, treo, nam, giau, dung, mayGam, tam, ket, raMat, KET, CANH };
 };

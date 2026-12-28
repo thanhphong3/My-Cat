@@ -227,6 +227,8 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 
 Game hành động 3D chạy trên trình duyệt. Mười hai con giáp bị đày xuống trần, mỗi con một lỗi, và trong Hành trình bạn lần lượt nhập vai từng con đi chuộc lỗi. Đã có đủ mười hai chương, từ chuột Tý ở kinh thành chuột dưới gốc đa tới heo Hợi bên lò gốm đang đỏ lửa. Dài nhất là chương của mèo Mặc Liên ở hồ sen, đấu cua đá Giáp Uyên, rồng đèn lồng Đăng Long, Nguyệt Ảnh (cái bóng của chính mình dưới trăng máu) và năm đối thủ của hội hồ sen. Có hai chế độ: **Tự chạy** (trận đấu dàn dựng như phim, bấm J, K, L theo nhịp) và **Tự do** (tự di chuyển). Đổi ngôn ngữ trong Cài đặt.
 
+**Tự chạy trong Hành trình** (chọn ở bảng Chọn trận, cả mười hai chương, vẫn tính tiến độ chặng): nhân vật tự di chuyển, bạn bấm đúng nút khi vòng tròn khép lại. Mỗi boss có kịch bản điện ảnh và kịch bản hạ gục riêng: chương Mặc Liên ở `kich.js`, các chương con giáp ở `kichban/` (cách viết: `kichban/README.md`), thử bằng `node thu_kich.js`. Hồi kết không có chế độ này.
+
 Màn hình chính để trống cho thấy cảnh, chỉ có bốn nút: **Chọn trận** (Hành trình, Liên chiến, Đêm Vô Tận, Phòng tập, tám đối thủ, chế độ và độ khó), **Vào trận**, **Mèo của bạn** (nâng cấp và bùa, tủ đồ, bảng chiêu, thành tích) và nút **Cài đặt** (ngôn ngữ, âm thanh, hình ảnh, toàn màn hình). Bấm Esc hoặc bấm ra cảnh để đóng bảng đang mở.
 
 Cả hai chế độ đều có đủ tám đối thủ và **Liên chiến** (đánh Giáp Uyên rồi Đăng Long liền nhau, mang theo máu, nộ và điểm). Riêng Tự do có thêm Đêm Vô Tận.

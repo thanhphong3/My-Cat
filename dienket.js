@@ -271,6 +271,6 @@ root.HDienKet = function (G, H) {
     }];
   }
 
-  return { KET, khung, an() { for (const e of TUONG) e.visible = false; } };
+  return { KET, khung, an() { for (const e of TUONG) e.visible = false; }, tro: { truot, dauKet: dau, o_, ngoi, phao, hoaMua, chot, den, tuong, loc, mh, KHOAN, BAM } };
 };
 })(typeof self !== "undefined" ? self : this);
