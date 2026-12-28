@@ -8,7 +8,7 @@ module.exports = {
     // bốn nhát đúng nhịp: trục đèn kẹt
     { const A = vao("denkeo"); A.set("nghi", 60); let n = 0; for (let i = 0; i < 900 && !A.ev.h_khop; i++) { A.b.x = 0; A.b.y = 0; A.m.x = 0; A.m.y = -3; A.m.iv = 1; if (A.b.st === "nghi") A.b.t = 0; if (A.m.nhipT < dt * 1.5) { A.press("J"); n++; } A.step(dt, che); } ok(A.ev.h_khop === 1 && A.b.st === "loang" && n < 8, "ket truc den " + [n, A.b.st]); }
     // gáy: chưa xong chương thì không có gì xảy ra; xong rồi thì ra tuyệt chiêu
-    { const A = vao("denkeo"), h = A.b.hp; A.m.no = 100; A.press("U"); A.step(dt, che); ok(A.mode === "danh" && A.b.hp === h && A.ev.v_nin === 1 && A.m.no >= 100, "nin " + A.mode); const B = vao("denkeo", { giai: true }); B.m.no = 100; B.press("U"); ok(B.mode === "tuyet", "giai roi thi gay duoc"); }
+    { const A = vao("denkeo"), h = A.b.hp; A.m.no = 100; A.press("U"); ok(A.mode === "tuyet", "chua giai van gay tuyet chieu duoc " + A.mode); const B = vao("denkeo", { giai: true }); B.m.no = 100; B.press("U"); ok(B.mode === "tuyet", "giai roi thi gay duoc"); }
     // Ngư Tinh: mổ đúng nhịp lúc nó ngửa cổ thì nghẹn; để nó gáy thì tắt đèn và lệch nhịp
     { const A = vao("ngutinh"); A.set("gay"); chay(A, .5, a => { a.m.iv = 1; }); A.m.dungJ = true; A.hurtBoss(10, 1, A.b.x, A.b.y, 1); ok(A.b.st === "loang" && A.tatDen === 0, "nghen " + A.b.st); const B = vao("ngutinh"); B.set("gay"); chay(B, 1.6, a => { a.m.iv = 1; }); ok(B.tatDen === 1 && B.ev.h_tatden === 1, "tat den " + B.tatDen); }
     // Đồng Hồ Câm: đúng giờ Mão bấm U thì nó đổ, sai giờ thì không; máu cuối chỉ tiếng gáy mới dứt được

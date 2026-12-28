@@ -86,10 +86,12 @@
   DUONG = Object.fromEntries(Object.entries(DUONG).sort((a, b) => a[1].so - b[1].so)); if (KET) DUONG.ket = { id: "ket", so: "✦", ten: KET.ten, vai: "meo", cap0: 3, chuong: KET.chuong, xong: "ket.xong", chon: "ket.chang", ko: true, ket: true }; /* hồi kết, mở khi mười hai chương kia đã xong */ const N = CHUONG.length, daMo = (n, f, D) => D.chuong.slice(0, n).some(f), MEO = DUONG.mao;
   /** các chiêu chưa học được khi mới xong n chặng của một chương; không nói rõ chương nào thì là chương của mèo */
   const khoa = (n, D = MEO) => D.chuong.slice(n).filter(c => c.mo.chieu).map(c => c.mo.chieu), cap = (n, D = MEO) => Math.max(D.cap0, ...D.chuong.slice(0, n).map(c => c.mo.cap || D.cap0)), giap = (n, D = MEO) => daMo(n, c => c.mo.giap, D);
-  /** tuỳ chọn cho Arena khi đánh chặng i, đã xong n chặng */
-  const tran = (i, n, D = MEO) => ({ khoa: khoa(n, D), cap: cap(n, D), giap: giap(n, D), so: D.chuong[i].so, vai: D.vai, ko: D.ko, giai: !!D.ket || n >= D.chuong.length });
+  /** tuỳ chọn cho Arena khi đánh chặng i, đã xong n chặng. Nhập vai con nào là có đủ chiêu, đủ ba cấp tuyệt chiêu ngay từ chặng đầu */
+  const tran = (i, n, D = MEO) => ({ khoa: [], cap: 3, giap: D.chuong.some(c => c.mo.giap), so: D.chuong[i].so, vai: D.vai, ko: D.ko, giai: !!D.ket || n >= D.chuong.length });
   /* Liên chiến: ngắn là hai trận đủ cỡ, dài là cả tám boss đã bớt máu, chỉ trận cuối có hồi kết */
   const LIEN = { ngan: ["cua", "rong"], dai: ["cua", "rong", "coc", "ly", "buom", "roi", "rua", "anh"] };
   const lien = (dai, i) => dai ? { ko: i < 7, so: { mau: i < 7 ? .5 : .7, dmg: .9 } } : {}, noi = (dai, i) => dai ? [1 + .5 * i, .22] : [1.8, .4];      // noi: [hệ số xếp hạng, phần máu được hồi]
-  const api = { CHUONG, TY, DUONG, PHIM, MO, HAU, KE, NGHE, /** những chương chưa xong còn chắn trước hồi kết */ conThieu: xong => Object.values(DUONG).filter(D => !D.ket && xong(D) < D.chuong.length), N, khoa, cap, giap, tran, LIEN, lien, noi };   if (typeof module !== "undefined") module.exports = api; else root.HHanh = api;
+  /** chương đã mở: chơi lần lượt từ Tý, xong hết chương trước mới mở chương sau, đủ mười hai mới mở hồi kết. Chương nào đã chơi dở từ trước thì vẫn mở. xong(D): số chặng đã qua */
+  const moDuoc = (D, xong) => xong(D) > 0 || Object.values(DUONG).every(E => E.ket || (!D.ket && E.so >= D.so) || xong(E) >= E.chuong.length);
+  const api = { moDuoc, CHUONG, TY, DUONG, PHIM, MO, HAU, KE, NGHE, /** những chương chưa xong còn chắn trước hồi kết */ conThieu: xong => Object.values(DUONG).filter(D => !D.ket && xong(D) < D.chuong.length), N, khoa, cap, giap, tran, LIEN, lien, noi };   if (typeof module !== "undefined") module.exports = api; else root.HHanh = api;
 })(typeof self !== "undefined" ? self : this);

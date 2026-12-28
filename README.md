@@ -184,6 +184,8 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 - `hanhtrinh.js`: Journey chapters and stages, story, film captions and unlocks, and the Boss Rush line-ups, no DOM
 - `ket.js`, `ket3d.js`: the four stages of the ending: rules (no DOM), then models, lands and films
 - `phimke.js`, `phimke3d.js`: the fourteen long films: captions, shot times and the second the bell rings (no DOM), then the staging of every shot
+- `daychieu.js`: the move lesson on the first stage of each chapter, no DOM
+- `modau.js`, `data/modau.mp4`: first launch: tap to begin, then the opening film (rendered by `blender3d/mo_dau2.py` with `su_thi.py`, graded by `mo_dau2_hau.py`, sound by `am_mo_dau2.py`, all outside this folder)
 - `chuot.js`: rules of the rat chapter's three fights, no DOM
 - `chuot3d.js`: the rat, its mice and the city under the banyan tree
 - `hoichuot3d.js`: the wooden hand, Lord Cat, Heaven's Ledger and the chapter's closing film
@@ -216,7 +218,7 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 - `nhac.js`: boss themes and roars, synthesised in a worker, no DOM
 - `chu.js`: English and Vietnamese text
 - `data/`: film frames, models and sound
-- `thu_*.js`: rule tests, for example `node thu_tudo.js 8`, `node thu_tudo.js 8 rong` for one boss, `node thu_tuchay.js 12 coc` for one auto-run boss, `node thu_dem.js` for Endless Night, `node thu_chieu.js` for the Practice Room, `node thu_hanh.js` for Journey, talismans and the long Boss Rush, `node thu_chuot.js 8 quan` for the rat chapter, `node thu_giap.js 4 dan` for one of the other ten chapters, `node thu_phukien.js` for the accessories, or `node thu_nhac.js` for the music
+- `thu_*.js`: rule tests, for example `node thu_tudo.js 8`, `node thu_tudo.js 8 rong` for one boss, `node thu_tuchay.js 12 coc` for one auto-run boss, `node thu_dem.js` for Endless Night, `node thu_chieu.js` for the Practice Room, `node thu_hanh.js` for Journey, talismans and the long Boss Rush, `node thu_chuot.js 8 quan` for the rat chapter, `node thu_giap.js 4 dan` for one of the other ten chapters, `node thu_phukien.js` for the accessories, `node thu_day.js` for the move lessons and chapter unlocking, or `node thu_nhac.js` for the music
 
 ---
 
@@ -242,12 +244,14 @@ Trận nào cũng khép lại bằng một hồi kết dàn dựng. Mỗi đối
 
 **Đêm Vô Tận**: gặp đủ tám đối thủ, thắng một tầng thì chọn một phúc sen, boss mạnh dần, gục là hết đêm. Có 19 phúc để ghép thành lối đánh riêng, boss mang lời nguyền từ tầng 2, cứ năm tầng gặp một trùm. Chọn **Đêm nay** thì ai chơi cùng ngày cũng gặp cùng một đêm, nâng cấp tạm tắt cho công bằng, và chép được kết quả để khoe.
 
-**Hành trình**: nên chơi đầu tiên. Mỗi chương bạn nhập vai một con giáp, có chiêu, vùng đất và đối thủ riêng. Vào **Chọn trận**, bấm Hành trình rồi chọn chương ở ngay dưới.
+**Hành trình**: nên chơi đầu tiên. Mỗi chương bạn nhập vai một con giáp, có chiêu, vùng đất và đối thủ riêng. Vào **Chọn trận** rồi chạm vào một con giáp trên vòng: phim mở trận chiếu ngay, xong là đánh. Lần đầu xem phim nào cũng không bỏ qua được; xem rồi thì có nút Bỏ qua.
+
+Lần đầu vào game có màn **Chạm để bắt đầu**, phim mở đầu kể cả truyện, rồi vòng chương mở ra với một mình Tý. Chặng đầu của mỗi chương (chế độ tự di chuyển) có phần **tập chiêu**: thử lần lượt mọi chiêu, kể cả ba cấp tuyệt chiêu, xong thì đánh tiếp như thường.
 
 - **Chương 1: Tý**, chuột, ba chặng. Gặm nhanh, cứ chín miếng thì mẻ một mảng to; sai chuột con thay cho ném sen; lặn xuống nước để né. Tý luôn nói trước đòn sắp tới và luôn nói đúng, chỉ là cả phố không ai tin. Giành lại mười hai mảnh sổ từ bàn tay gỗ, cho Quan Mèo nghẹn lúc nó đang ăn, rồi bắt Sổ Trời nói dối: vòng đỏ nó bảo là chết mới là chỗ an toàn. Hết chương có một đoạn phim ngắn.
-- **Chương 4: Mặc Liên**, mèo, tám chặng. Lúc đầu mèo chỉ biết vài chiêu, thắng ai thì học thêm một chiêu của người đó. Xong cả tám chặng được một bộ lông riêng.
+- **Chương 4: Mặc Liên**, mèo, tám chặng. Mèo có đủ chiêu và ba cấp tuyệt chiêu ngay từ đầu. Xong cả tám chặng được một bộ lông riêng.
 
-Mười chương còn lại, mỗi chương ba chặng. Con nào cũng mang một cái án làm đổi cách điều khiển, hết chương thì được gỡ. Mỗi chương có vùng đất, ba đối thủ và tuyệt chiêu riêng, trận nào cũng có phim mở và phim kết, cuối chương có một đoạn phim chừng 30 giây, rồi tới một phim dài kể lại đêm đó qua mắt con giáp ấy. Mỗi phim dài vẽ theo một lối dân gian khác nhau: tranh Đông Hồ, rối nước, khảm sành, sơn mài... Phim nào cũng xem lại được trong khung chặng của Hành trình.
+Mười chương còn lại, mỗi chương ba chặng. Con nào cũng mang một cái án làm đổi cách điều khiển, hết chương thì được gỡ. Mỗi chương có vùng đất, ba đối thủ và tuyệt chiêu riêng, trận nào cũng có phim mở và phim kết, cuối chương có một đoạn phim chừng 30 giây, rồi tới một phim dài kể lại đêm đó qua mắt con giáp ấy. Mỗi phim dài vẽ theo một lối dân gian khác nhau: tranh Đông Hồ, rối nước, khảm sành, sơn mài...
 
 Xong đủ mười hai chương thì hồi kết mở ra: bốn chặng cuối chơi được và hai phim dài nữa.
 
@@ -259,12 +263,12 @@ Xong đủ mười hai chương thì hồi kết mở ra: bốn chặng cuối c
 | 6: Tỵ | rắn | chợ trên bến đá | phải mặc da người khác, mỗi lớp da đánh một kiểu | Rắn Tre, Chằn Tinh, Những Lớp Da Cũ |
 | 7: Ngọ | ngựa | đồng cỏ giữa trưa | chạy hoài không dừng được, chỉ bẻ lái | Ngựa Sắt, Tốp Khiêng Kiệu Trẻ, Cỗ Xe Không Người Cầm |
 | 8: Mùi | hai con dê | cầu đá giữa hai vách núi | con này tiến thì con kia lùi | Khung Cửi Nàng Bân, Sứ Giả Nhà Trời, Dê Đen và Dê Trắng |
-| 9: Thân | khỉ | rừng vọng tiếng | không có chiêu riêng, chỉ nhại lại đối thủ | Gánh Hát Mặt Nạ, Mộc Tinh, Tiếng Vọng |
+| 9: Thân | khỉ | rừng vọng tiếng | đánh bằng chiêu nhại, đối thủ ra đòn nào thì nhại lại đòn đó | Gánh Hát Mặt Nạ, Mộc Tinh, Tiếng Vọng |
 | 10: Dậu | gà | phố đèn lồng chập tối | tuyệt chiêu không ra tiếng; mổ đúng nhịp thì mạnh hơn | Đèn Kéo Quân, Ngư Tinh, Đồng Hồ Câm |
 | 11: Tuất | chó | cổng làng vừa tối | rời cổng thì chân hoá đá | Ông Ba Bị, Đuốc Quân Trời, Cánh Cổng |
 | 12: Hợi | heo | làng gốm | mí mắt cứ sụp, phải bấm kịp để tỉnh | Lò Nung, Ba Ông Đầu Rau, Phiên Xử Bằng Đất |
 
-Chơi chương nào trước cũng được. Xong một chương thì có nút sang chương kế tiếp.
+Các chương mở lần lượt theo thứ tự mười hai con giáp, bắt đầu từ Tý; xong chương này thì chương sau mở. Ai đã chơi dở một chương thì chương đó vẫn mở.
 
 **Liên chiến**: hai trận liền, hoặc cả tám boss liền nhau, mỗi con bớt máu. Hạng cao nhất hiện ngay trên ảnh từng đối thủ.
 

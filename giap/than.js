@@ -10,7 +10,7 @@
     id: "than", vai: "khi", ten: "Thân", mau: "#e8b04a",
     V: { ten: "Khỉ", con: "Thân", v: 9.7, nhay: [13.4, 11.6], ne: { v: 24, d: .27, iv: .28, cho: .4 }, gam: 0,
       cao: [{ d: .29, h: .11, dmg: 12, the: 2.4 }, { d: .29, h: .11, dmg: 12, the: 2.4 }, { d: .46, h: .18, dmg: 26, the: 6, nang: true }, { d: .46, h: .15, dmg: 64, the: 15, nang: true }, { d: .40, h: .12, dmg: 30, the: 7, nang: true }],
-      dau(A, m) { m.hoc = A.giai ? { J: "quat", K: "dan", L: "bien" } : {}; m.hocSt = ""; m.roi = []; m.vongT = -9; m.stC = ""; },
+      dau(A, m) { m.hoc = { J: "quat", K: "dan", L: "bien" }; m.hocSt = ""; m.roi = []; m.vongT = -9; m.stC = ""; },
       phim(A, m, k, free, inp) {
         const { ang, dir, giu } = G.K, f = A.focus, b = A.b, h = m.hoc || {}, il = hyp(inp.x, inp.y), a0 = ang(f.x - m.x, f.y - m.y);
         if (A.quai === "ganhhat" && b.st === "hatdoi" && b.cau && !b.dap) { b.dap = k === "K2" ? "K" : k; m.a = a0; H.vao(A, "hat", .3); return true; }      // hát đối: đang được hỏi thì nút nào cũng là câu trả lời

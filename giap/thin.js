@@ -1,11 +1,11 @@
 /* Chương 5, Thìn: "Mây đẹp ghê". Vịnh đá đầy sương, và sương là rồng.
-   Vai: bay là là, không chạm nước. Lời nguyền: tan xác, chưa có đuôi thì chưa quất được. Chặng 1 chỉ là cụm sương, phải mượn đá mượn sóng (A.da); chặng 2 có mấy khúc thân, quạt thổi là rơi, phải bay đi nhặt (A.khuc); chặng 3 đủ mình.
+   Vai: bay là là, không chạm nước. Vào trận đủ mình. Chặng 1 có thêm đá quanh hồ, đứng gần thì J ném đá (A.da); khúc thân bị quạt thổi rơi thì bay đi nhặt (A.khuc).
    A.than: số khúc thân đang có, quyết định sức quất. Xong chương thì lúc nào cũng đủ, khúc nào rơi tự bay về. Câu nào cũng viết kèm bản tiếng Anh bằng hàm _. */
 (function (root) {
   const G = typeof module !== "undefined" ? require("../giap.js") : root.HGiap, hyp = Math.hypot, { H } = G, E = {}, _ = (vi, en) => (E[vi] = en, vi), H0 = .28;
-  /** thân được bao nhiêu khúc ở trận này */
-  const du = A => A.giai || A.quai === "manmay" ? 8 : A.quai === "thuongluong" ? 0 : 6;
-  const kt = A => { if (A.than !== undefined) return; A.than = du(A); A.khuc = []; A.che = 0; A.moc = 0; A.duT = 0; A.da = A.than ? [] : [0, 1, 2, 3, 4, 5].map(i => { const a = i * 1.047 + .4, r = i % 2 ? 7.5 : 12; return { i, x: Math.cos(a) * r, y: Math.sin(a) * r, cho: 0, t: i }; }); };
+  /** thân được bao nhiêu khúc khi vào trận: đủ tám ngay từ chặng đầu */
+  const du = () => 8;
+  const kt = A => { if (A.than !== undefined) return; A.than = du(A); A.khuc = []; A.che = 0; A.moc = 0; A.duT = 0; A.da = A.quai !== "thuongluong" ? [] : [0, 1, 2, 3, 4, 5].map(i => { const a = i * 1.047 + .4, r = i % 2 ? 7.5 : 12; return { i, x: Math.cos(a) * r, y: Math.sin(a) * r, cho: 0, t: i }; }); };
   /** quạt thổi văng n khúc thân, khúc bay theo hướng (x, y) rồi trôi trên mặt nước, để lâu thì tan */
   const vang = (A, n, x, y) => { kt(A); for (let i = 0; i < n && A.than > 1; i++) { A.than--; const a = G.K.ang(x, y) + (A.rnd() - .5) * 1.5, v = 9 + 6 * A.rnd(), [p, q] = G.K.dir(a); A.khuc.push({ id: ++A.id, x: A.m.x, y: A.m.y, z: 1.2, vx: p * v, vy: q * v, vz: 5, t: 0, L: 8.5, a }); A.dem.vang = (A.dem.vang || 0) + 1; G.K.ke(A, "vangthan", { x: A.m.x, y: A.m.y, z: 1 }); } };
   G.them({
@@ -16,7 +16,7 @@
       dau(A, m) { kt(A); m.z = H0; },
       phim(A, m, k, free, inp, il) {
         kt(A); const f = A.focus;
-        if (k === "J" && !A.than && free && m.z < 1.2) { let g = null, d0 = 3.6; for (const o of A.da) if (o.cho <= 0) { const d = hyp(o.x - m.x, o.y - m.y); if (d < d0) { d0 = d; g = o; } } if (g) { m.a = G.K.ang(f.x - m.x, f.y - m.y); H.vao(A, "muon", .40, { hon: g, daNem: false }); return true; } return false; }
+        if (k === "J" && A.da.length && free && m.z < 1.2) { let g = null, d0 = 3.6; for (const o of A.da) if (o.cho <= 0) { const d = hyp(o.x - m.x, o.y - m.y); if (d < d0) { d0 = d; g = o; } } if (g) { m.a = G.K.ang(f.x - m.x, f.y - m.y); H.vao(A, "muon", .40, { hon: g, daNem: false }); return true; } }
         if (k === "K") { if (!free || m.cdBan > 0) return false; H.theNem(A, false, .26); if (!A.than) H.nem(A, { kieu: "song", dmg: 11, the: 2, v: 17, z: .3 }); else for (const s of [0, -.13, .13]) H.nem(A, { kieu: "mua", dmg: 4.2, the: .6, v: 25, lech: s, z: 1.1 }); return true; }
         if (k === "K2") { if (!free || m.cdBan > 0) return false; m.sen -= A.giaSen; H.vao(A, "may", .52, { cdBan: 1, daKeo: false }); A.emit("ban", true); return true; }
         return false;

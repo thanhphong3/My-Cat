@@ -198,6 +198,22 @@
     ,"Cánh sen thứ nhất nở. Còn mười một cánh nữa.": "The first petal opens. Eleven more to go." ,"Bạn chú là ai?": "Who is your friend?" ,"Để nó tự kể.": "Let them tell it." ,"Nó sắp đập xuống!": "It's going to slam!" ,"Nó sắp vét ngang!": "It's going to sweep!" ,"Đèn sắp rụng!": "The lanterns will fall!" ,"Nó sắp chụp liền mấy phát!": "It's going to grab, and grab again!" ,"Nó sắp tát!": "He's going to slap!" ,"Nó sắp vồ!": "He's going to pounce!" ,"Kiệu sắp húc tới!": "The palanquin's coming!" ,"Nó sắp gõ bụng!": "He's going to drum!" ,"Nó sắp mở bụng ra ăn!": "His belly's going to open!" ,"Pháo cưới sắp nổ!": "Firecrackers next!" ,"Nó sắp quạt giấy!": "Pages coming!"
     ,"Nó sắp đóng dấu!": "It's going to stamp!" ,"Nó sắp vẩy mực!": "Ink next!" ,"Nó sắp gập bìa!": "It's going to snap shut!" ,"Nó sắp nói dối!": "It's about to lie!" ,"Giấy sắp cuốn thành lốc!": "A paper whirlwind next!" ,"Xạo!": "Liar!" ,"Lại bịa!": "Making it up again!" ,"Ai mà tin!": "As if!" ,"Nói điêu!": "Nonsense!" ,"Trùng hợp thôi!": "Just a coincidence!" ,"Hên xui!": "Lucky guess!" ,"Đoán mò!": "Guesswork!" ,"Ơ…": "Huh…" ,"Đúng thật à?": "Was that right?" ,"Hay là…": "Maybe…" ,"Tao nói rồi mà!": "I told you!"
   };
+  Object.assign(EN, {
+    "Chạm để bắt đầu": "Tap to begin", "Bấm nhanh một cái để đánh từ xa.": "A quick press attacks from a distance.", "Bấm một lần để nhảy, lần nữa giữa không để nhảy tiếp.": "Press once to jump, again in mid-air to jump once more.", "Đầy bấy nhiêu vạch nộ thì bấm một cái là tung.": "With that many rage bars full, one press unleashes it.", "Đã hiểu": "Got it",
+    "Ngày xưa, mặt trời là một hạt sao.": "Long ago, the sun was a seed of starlight.",
+    "Đêm đêm, mười hai con giáp chuyền tay nhau ủ nó, để sáng ra trời lại sáng.": "Each night the twelve zodiac animals passed it from hand to hand and kept it warm, so that morning would come.",
+    "Cho tới một đêm Trung Thu, có kẻ giữ trời lại.": "Until one Mid-Autumn night, when someone held the sky back.",
+    "Thiên Lôi kéo cả đạo quân trời xuống đòi lại bình minh.": "The Thunder God marched all of heaven's army down to take the dawn back.",
+    "Một con cọp bước ra, chặn giữa cầu thang.": "One tiger stepped out and stood in the middle of the stairs.",
+    "Rồi chuông chùa đánh một tiếng.": "Then the temple bell rang once.",
+    "Hạt sao rơi xuống, vỡ làm tám. Thời gian cũng vỡ theo.": "The seed fell and broke into eight. And time broke with it.",
+    "Mười hai con giáp bị đày xuống trần, mỗi con mang theo một lỗi của mình.": "The twelve were sent down to earth, each carrying a mistake of their own.",
+    "Đêm đầu tiên thuộc về Tý.": "The first night belongs to Ty.",
+    "Vòng mười hai con giáp mở dần từng chương. Chạm vào Tý để bắt đầu đêm đầu tiên.": "The zodiac wheel opens one chapter at a time. Tap Ty to begin the first night.",
+    "Đánh xong có mảnh sao. Mở mục này để nâng cấp và đổi đồ; bánh răng ở góc là Cài đặt.": "Fights earn star shards. Spend them on upgrades and outfits here; the gear in the corner is Settings.",
+    "Tập chiêu": "Move practice", "Bấm": "Press", "Giữ phím": "Hold", "Giữ nút": "Hold the button", "Chạm nút": "Tap the button", "GIỮ...": "HOLD...", "THẢ RA!": "RELEASE!",
+    "XONG BÀI! ĐÁNH THẬT THÔI": "LESSON DONE! NOW FOR REAL", "Đã nhận": "Earned", "Thắng thì nhận được": "Win to earn"
+  });
   const CO_DAU = /[À-ỹĐđ]/, api = { EN, lang: "en", thieu: new Set(),
     t(s) { if (typeof s !== "string") return s; if (api.lang === "vi") return s === "Nút tạm dừng" ? "Tạm dừng" : s.split("|")[0]; const r = EN[s]; if (r !== undefined) return r; if (CO_DAU.test(s)) api.thieu.add(s); return s; },
     so: n => n.toLocaleString(api.lang === "vi" ? "vi-VN" : "en-US"), chuoi: n => api.lang === "vi" ? `chuỗi x${n}` : `streak x${n}`, sao: n => api.lang === "vi" ? `${api.so(n)} mảnh sao` : `${api.so(n)} star shards`, tich: (n, t) => api.lang === "vi" ? `Đã đạt ${n} trên ${t}` : `${n} of ${t} earned`, nhanSao: n => api.lang === "vi" ? `Nhận ${n} mảnh sao` : `${n} star shards earned`, mat: n => api.lang === "vi" ? `mất ${n} máu` : `${n} health lost`, tai: p => api.lang === "vi" ? `Đang tải ${p}%` : `Loading ${p}%`, EN,

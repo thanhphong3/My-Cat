@@ -24,8 +24,8 @@
       sau(A, m) { if (m.st === "di" && m.z > .3 && m.vz < -4.4) m.vz = -4.4; },
       chiu(A, dmg) { const m = A.m; if (m.st !== "xoe" || m.iv > 0) return dmg; m.hp = Math.max(A.tap ? 1 : 0, m.hp - Math.max(1, Math.round(dmg * A.L.dmg * A.dau * .4))); if (m.hp <= 0) { m.hp = 1; return dmg; } A.dem.do = (A.dem.do || 0) + 1; m.iv = .35; A.stop = .05; A.emit("vaichieu", "do"); return false; },
       danh(A) { const m = A.m; if (!m.dungJ) return .8; A.emit("vaichieu", "dung"); m.sen = Math.min(100, m.sen + 2); if (m.khop > 0 && m.khop % 4 === 0 && A.D && A.D.khop) A.D.khop(A); return 1.9; },
-      /** gáy: chưa hết chương thì mọi thứ lặng đi một nhịp rồi thôi */
-      u(A, m) { if (A.giai) return false; if (A.D && A.D.gay && A.D.gay(A)) return true; if (A.capNo < 1 || m.cdGay > 0) return true; m.cdGay = 4; m.ninT = .9; A.slow = Math.max(A.slow, .45); A.emit("vaichieu", "nin"); return true; },
+      /** đang chờ đúng một tiếng gáy (Đồng Hồ Câm) thì nút tuyệt chiêu là gáy, còn lại là tuyệt chiêu như mọi con */
+      u(A, m) { if (A.giai) return false; return !!(A.D && A.D.gay && A.D.gay(A)); },
       chu: { "Mặc Liên": "Dậu", "Mặc Liên kiệt sức": "Dậu kiệt sức", "Cào": "Mổ", "Ném sen": "Phóng lông", "Né": "Xoè cánh", "cào": "mổ", "né": "xoè cánh",
         "Chạm chỗ trống rồi kéo để chạy. J cào, K ném sen (giữ để tung chưởng), L né, ⤒ nhảy.": "Chạm chỗ trống rồi kéo để chạy. J mổ, K phóng lông (giữ ba nhịp rồi thả), L xoè cánh đỡ, ⤒ nhảy.", "Tay cầm: cần trái chạy, A nhảy, X cào, Y ném sen, B né, RT tuyệt chiêu.": "Tay cầm: cần trái chạy, A nhảy, X mổ, Y phóng lông, B xoè cánh, RT tuyệt chiêu.",
         "Bạn tự chạy, nhảy, né và cào khắp mặt hồ.": "Gà đánh theo nhịp phố. Bấm đúng lúc vòng sáng dưới chân khép lại thì đau gấp đôi.", "ném sen, giữ để tung chưởng": "phóng lông, giữ ba nhịp rồi thả",
