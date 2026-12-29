@@ -67,7 +67,7 @@
     boss(K, M, H) {
       const { met, ke, dir, clamp, turn, giu } = K, NUT = ["J", "K", "L"];
       return {
-        ganhhat: { hp: 4000, than: 1.5, r: 1.6, day: 2.1, R: 7, co: 1, than0: { x: 0, y: 7, z: 8 }, xoa(A) { A.b.cau = null; A.b.dap = null; },
+        ganhhat: { hp: 4000, dau: { de: 1, thuong: .83 }, than: 1.5, r: 1.6, day: 2.1, R: 7, co: 1, than0: { x: 0, y: 7, z: 8 }, xoa(A) { A.b.cau = null; A.b.dap = null; },
           chon: (A, D, p) => [["mua", D < 8 ? 3 : 1.4], ["quat", 2.4], ["trong", p > 1 ? 2 : 1], ["bien", D > 6 ? 2.4 : 1.4], ["hatdoi", 3]],
           don: { nghi: M.rinh({ giu: 5.4, v: 7, ngang: 2 }), mua: M.quat({ T: .8, T2: .5, r: 6.2, go: 1.2, dmg: 14, n: p => 1 + p, met: 1.1 }), quat: M.dan({ kieu: "quatgiay", dot: p => 1 + p, q: p => 2 + p, goc: .30, v: 13, dmg: 10, r: .55 }), trong: M.song({ T: .8, n: p => 1 + p, nhip: .7, dmg: 12, met: .9 }), bien: M.an({ T: .66, r: 4.4, dmg: 14, n: p => Math.min(2, p) }),
             /** hát đối: giơ mặt nạ màu gì thì đáp bằng nút màu đó, ba câu. Đáp sai hay chậm thì bị chê */
@@ -88,7 +88,7 @@
               if (b.tha >= 3) { A.dem.tha = (A.dem.tha || 0) + 1; ke(A, "hetgiong"); A.hurtBoss(66, 24, b.x, b.y, 2.4, { nang: true, k: "phandon", chi: true, sen: 16 }); if (b.st === "tieng") A.set("loang", 3.4); return; }
               if (c.u > T + .8 + b.nre * 1.5 && b.nre < 3) { b.nre++; K.dam(A, m.x, m.y, 1.6, 1.05, 9, "re", 0, 3); } if (c.u > T + S) { ke(A, "hitgiong"); const st = b.st; A.hurtCat(15, b.x, b.y, "tieng"); if (b.st === st) met(A, .7); }
             } } },
-        tiengvong: { hp: 4300, than: 1.1, r: 1.4, day: 1.9, R: 7, co: 1, than0: { x: 0, y: 7, z: 7 }, khoi(A) { A.b.nhoN = ""; A.b.nhoL = 0; },
+        tiengvong: { hp: 4300, dau: { de: 1, thuong: .55 }, than: 1.1, r: 1.4, day: 1.9, R: 7, co: 1, than0: { x: 0, y: 7, z: 7 }, khoi(A) { A.b.nhoN = ""; A.b.nhoL = 0; },
           /** ngoài lúc nhại theo: đánh hoài một nút thì nó thuộc, đòn nhẹ đi. Lúc nhại theo: nút nào vừa trúng thì phải đổi nút khác */
           trung(A, dmg, o) {
             const b = A.b; if (!o || o.loai === "tuyet" || o.k === "phandon") return dmg; const n = /^(sen|chuong)$/.test(o.loai) ? "K" : "J";

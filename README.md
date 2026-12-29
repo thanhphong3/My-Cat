@@ -10,7 +10,7 @@ The main screen stays almost empty so you can see the lake, the cat and the oppo
 
 - **Pick a fight** opens Journey: the twelve chapters on a zodiac wheel laid over a bronze drum face, each with its own animal, then the stage and the difficulty. A gold tick marks a finished chapter; the lotus in the middle is the Finale. The scene moves aside so you can still see the cat.
 - **Fight** starts whatever is picked.
-- **Your cat** opens upgrades and talismans, the wardrobe, the move list and achievements.
+- **Your gear** opens upgrades and talismans, the wardrobe, the move list and achievements.
 - **Settings** (the sliders button) has the language, sound, graphics, full screen and screen shake.
 
 Esc, or a click on the scene, closes an open panel. If the 3D scene cannot start on your device, Pick a fight shows only the auto-run fight with Abyss Shell.
@@ -23,9 +23,9 @@ Esc, or a click on the scene, closes an open panel. If the 3D scene cannot start
 **Journey** (free roam) is the place to start. Each chapter puts you in the body of one zodiac animal, with its own moves, land and opponents. Choose the chapter on the wheel under **Pick a fight**.
 
 - **Chapter 1: Ty**, the rat, in three stages. It gnaws fast (every ninth bite tears off a big chunk), sends mice instead of lotuses, and dives under the water to dodge. It always calls the next attack out loud, and it is always right, though nobody in the street believes it. Snatch twelve scraps of paper back from a wooden hand, choke Lord Cat while it eats, and catch Heaven's Ledger lying: the red circle it calls deadly is the only safe place. The chapter ends with a short film.
-- **Chapter 4: Ink Lotus**, the cat, in eight stages. The cat begins with a few basic moves, and each opponent you beat teaches one more: the dive, Dash Claw, the Moon slash, the parry, the two stronger ultimates and a stone shell that blocks the first hit. Finishing it unlocks a coat.
+- **Chapter 4: Ink Lotus**, the cat, in eight stages. The cat has every move and all three ultimate tiers from the start. Finishing all eight stages unlocks a coat.
 
-The other ten chapters have three stages each. Every animal starts under a curse that changes the controls, and the curse lifts when the chapter ends. Each chapter has its own land, three opponents, an ultimate, an intro and an ending for every fight, a closing film of about 30 seconds, and then a longer film retelling that night through the animal's eyes. Each long film is drawn in a different Vietnamese folk style, such as Dong Ho prints, water puppets, broken-china mosaic and lacquer. You can watch any film again from the Journey stage box.
+The other ten chapters have three stages each. Every animal starts under a curse that changes the controls, and the curse lifts when the chapter ends. Each chapter has its own land, three opponents, an ultimate, an intro and an ending for every fight, a closing film of about 30 seconds, and then a longer film retelling that night through the animal's eyes. Each long film is drawn in a different Vietnamese folk style, such as Dong Ho prints, water puppets, broken-china mosaic and lacquer. Every film can be skipped, and you can watch any of them again from the Journey stage box. Before and during a fight the game shows the current curse and a tip for that opponent; both are also on the pause and defeat screens. Talismans work only in the Cat chapter and the ending.
 
 Finish all twelve chapters and the ending opens: four last stages, playable, and two more long films.
 
@@ -44,15 +44,9 @@ Finish all twelve chapters and the ending opens: four last stages, playable, and
 
 You can play the chapters in any order. Finishing one offers you the next.
 
-Both modes let you fight all eight opponents, or **Boss Rush**, which is Abyss Shell and the Lantern Dragon in one night. Your health, ultimate gauge and score carry over, and only part of your health comes back in between. In free roam, Boss Rush can also be all eight bosses in a row, each with less health.
+Each opponent's picture shows your best rank for the chosen mode and difficulty. The **Endless Night**, **Boss Rush** and Practice Room rules are still in the code, but they are not on the menu at the moment.
 
-Each opponent's picture shows your best rank for the chosen mode and difficulty.
-
-**Endless Night** is free roam only. It is described below.
-
-**Practice Room**: pick an opponent (every Journey opponent is here too), one attack to repeat, a phase and a speed. You cannot be defeated, your gauges refill, and a checklist walks you through all eight moves.
-
-**Move list**, under **Your cat** and in the pause screen, shows every move with the buttons of whatever you are playing on.
+**Move list**, under **Your gear** and in the pause screen, shows every move with the buttons of whatever you are playing on.
 
 English or Vietnamese, picked from your browser and switchable in Settings. Works with keyboard, mouse, touch or gamepad.
 
@@ -146,6 +140,8 @@ A dive also clears dust, and scales, fans and bubbles can be clawed back.
 
 ## Endless Night
 
+Not on the menu at the moment.
+
 One night, as many floors as you can clear. All eight opponents turn up, never the same one twice in a row, and they keep getting stronger. One defeat ends the night.
 
 - **Lotus blessings**: after each floor, pick one of three. There are 19, such as claws that burn, lightning on every fifth hit, a shadow cat that repeats your heavy claws, or perfect dodges that freeze the boss. Most have three levels, and four are duos that need two other blessings first.
@@ -161,11 +157,11 @@ One night, as many floors as you can clear. All eight opponents turn up, never t
 Winning, or clearing floors in Endless Night, earns star shards. Spend them on:
 
 - **Upgrades**: health, claws, palm, ultimate charge, dodge and healing.
-- **Talismans**: eight charms that change how you fight, each with a drawback. The Lotus Beads throw three lotuses at once but take away the charged palm, for example. Equip up to two. They work in free roam and are off in Tonight.
-- **Coats**: five more looks for the cat, each with its own claw colour. They change nothing in the fight. Three also need a floor reached in Endless Night.
-- **Accessories**: four things for the head (leaf hat, lotus crown, moon pin, dragon horns) and four for the neck (checkered scarf, golden bell, pearl necklace, night cape). Wear one of each. They are only for looks. Hover or tap to try one on. Coats and accessories share the **Wardrobe** button under **Your cat**.
+- **Talismans**: eight charms that change how you fight, each with a drawback. The Lotus Beads throw three lotuses at once but take away the charged palm, for example. Equip up to two. They belong to the cat: they work only in the Cat chapter and the ending, when you control the fight.
+- **Coats**: five more looks for the cat, each with its own claw colour. They change nothing in the fight. Three also need 3, 5 or 10 finished chapters.
+- **Accessories**: four things for the head (leaf hat, lotus crown, moon pin, dragon horns) and four for the neck (checkered scarf, golden bell, pearl necklace, night cape). Wear one of each. They are only for looks. Hover or tap to try one on. Coats and accessories share the **Wardrobe** button under **Your gear**.
 
-**Achievements**: 46 goals, such as winning untouched or landing a 50-hit combo. Each one pays star shards once.
+**Achievements**: 44 goals, such as winning untouched or landing a 50-hit combo. Each one pays star shards once.
 
 **Music**: all eight opponents have their own theme in Vietnamese folk colours (zither, monochord, bamboo flute, fiddle, drums and gongs). The Lantern Dragon gets a lion-dance drum line, Abyss Shell a limping march in seven. Each has three layers that join in as the boss gets angrier. The themes and five of the roars are calculated on your device when the fight starts, so they add nothing to the download.
 
@@ -229,9 +225,9 @@ Game hành động 3D chạy trên trình duyệt. Mười hai con giáp bị đ
 
 **Tự chạy trong Hành trình** (chọn ở bảng Chọn trận, cả mười hai chương, vẫn tính tiến độ chặng): nhân vật tự di chuyển, bạn bấm đúng nút khi vòng tròn khép lại. Mỗi boss có kịch bản điện ảnh và kịch bản hạ gục riêng: chương Mặc Liên ở `kich.js`, các chương con giáp ở `kichban/` (cách viết: `kichban/README.md`), thử bằng `node thu_kich.js`. Hồi kết không có chế độ này.
 
-Màn hình chính để trống cho thấy cảnh, chỉ có bốn nút: **Chọn trận** (Hành trình, Liên chiến, Đêm Vô Tận, Phòng tập, tám đối thủ, chế độ và độ khó), **Vào trận**, **Mèo của bạn** (nâng cấp và bùa, tủ đồ, bảng chiêu, thành tích) và nút **Cài đặt** (ngôn ngữ, âm thanh, hình ảnh, toàn màn hình). Bấm Esc hoặc bấm ra cảnh để đóng bảng đang mở.
+Màn hình chính để trống cho thấy cảnh, chỉ có bốn nút: **Chọn trận** (Hành trình, chế độ và độ khó), **Vào trận**, **Hành trang** (nâng cấp và bùa, tủ đồ, bảng chiêu, thành tích) và nút **Cài đặt** (ngôn ngữ, âm thanh, hình ảnh, toàn màn hình). Bấm Esc hoặc bấm ra cảnh để đóng bảng đang mở.
 
-Cả hai chế độ đều có đủ tám đối thủ và **Liên chiến** (đánh Giáp Uyên rồi Đăng Long liền nhau, mang theo máu, nộ và điểm). Riêng Tự do có thêm Đêm Vô Tận.
+Luật của **Đêm Vô Tận**, **Liên chiến** và Phòng tập vẫn còn trong mã nguồn nhưng hiện không có trên menu.
 
 Trận nào cũng khép lại bằng một hồi kết dàn dựng. Mỗi đối thủ bị dứt điểm một kiểu, với chuỗi nút riêng: Giáp Uyên đấu chưởng; Đăng Long bị cưỡi lên lưng, cào dọc sống lưng rồi nện đầu xuống hồ; Nguyệt Ảnh đấu tay đôi và thua đúng một nhát trong im lặng; Cóc Tía nuốt bom sen, phồng lên rồi bị đá bay như bóng xì hơi; Kim Lý bị rượt trên mặt nước, đá hất lên và sút qua Vũ Môn; Chú Tễu đấu trống năm tiếng rồi bị hồi trống cuối hất tung lên trời; Kim Quy bị cướp gươm và gươm sáng chém đôi mặt hồ; Dạ Điệp bị đạp đèn đuổi theo, cuốn vào lốc rồi khoan xuyên từ mặt trăng xuống. Trượt nhịp nào thì chỉ làm lại nhịp đó. Đánh xong, Giáp Uyên chìm xuống hồ, còn những con khác đều dịu lại và làm hoà với mèo. Ở Đêm Vô Tận, chỉ tầng trùm mới có hồi kết; các tầng khác hạ gục nhanh để giữ nhịp.
 
@@ -247,7 +243,7 @@ Trận nào cũng khép lại bằng một hồi kết dàn dựng. Mỗi đối
 
 **Đêm Vô Tận**: gặp đủ tám đối thủ, thắng một tầng thì chọn một phúc sen, boss mạnh dần, gục là hết đêm. Có 19 phúc để ghép thành lối đánh riêng, boss mang lời nguyền từ tầng 2, cứ năm tầng gặp một trùm. Chọn **Đêm nay** thì ai chơi cùng ngày cũng gặp cùng một đêm, nâng cấp tạm tắt cho công bằng, và chép được kết quả để khoe.
 
-**Hành trình**: nên chơi đầu tiên. Mỗi chương bạn nhập vai một con giáp, có chiêu, vùng đất và đối thủ riêng. Vào **Chọn trận** rồi chạm vào một con giáp trên vòng: phim mở trận chiếu ngay, xong là đánh. Lần đầu xem phim nào cũng không bỏ qua được; xem rồi thì có nút Bỏ qua.
+**Hành trình**: nên chơi đầu tiên. Mỗi chương bạn nhập vai một con giáp, có chiêu, vùng đất và đối thủ riêng. Vào **Chọn trận**, chạm vào một con giáp trên vòng, chọn chặng và độ khó rồi bấm **Vào trận**. Phim nào cũng có nút Bỏ qua. Đầu trận, lúc tạm dừng và lúc gục đều có mẹo đánh và lời nguyền của chương. Bùa chỉ có tác dụng ở chương Mão và hồi kết.
 
 Lần đầu vào game có màn **Chạm để bắt đầu**, phim mở đầu kể cả truyện, rồi vòng chương mở ra với một mình Tý. Chặng đầu của mỗi chương (chế độ tự di chuyển) có phần **tập chiêu**: thử lần lượt mọi chiêu, kể cả ba cấp tuyệt chiêu, xong thì đánh tiếp như thường.
 
@@ -273,9 +269,7 @@ Xong đủ mười hai chương thì hồi kết mở ra: bốn chặng cuối c
 
 Các chương mở lần lượt theo thứ tự mười hai con giáp, bắt đầu từ Tý; xong chương này thì chương sau mở. Ai đã chơi dở một chương thì chương đó vẫn mở.
 
-**Liên chiến**: hai trận liền, hoặc cả tám boss liền nhau, mỗi con bớt máu. Hạng cao nhất hiện ngay trên ảnh từng đối thủ.
-
-**Phòng tập**: chọn đối thủ (có cả các đối thủ của Hành trình), một đòn để nó lặp lại, giai đoạn và tốc độ. Mèo không gục, các vạch tự đầy, có danh sách tám chiêu để tập lần lượt. **Bảng chiêu** trong Mèo của bạn và ở màn tạm dừng, nút bấm hiện đúng theo bàn phím, màn chạm hoặc tay cầm.
+**Bảng chiêu** trong Hành trang và ở màn tạm dừng, nút bấm hiện đúng theo bàn phím, màn chạm hoặc tay cầm.
 
 - **Phản đòn**: cào đúng lúc đòn của boss chạm tới.
 - **Né**: né liền tay từ lần thứ ba thì hụt hơi. Né chuẩn hoặc nghỉ một chút là lại sức.
@@ -290,6 +284,6 @@ Các chương mở lần lượt theo thứ tự mười hai con giáp, bắt đ
 - **Đăng Long**: có thêm cú quật đuôi (nhảy qua hoặc phản đòn) và từ giai đoạn 2 biết lặn xuống hồ rồi trồi lên ngay dưới chân.
 - **Nhạc**: cả tám đối thủ có bài nhạc riêng, mỗi bài ba lớp, boss càng giận nhạc càng dồn.
 - **Mảnh sao**: nhận sau mỗi trận, dùng để nâng cấp, mua bùa, bộ lông và phụ kiện ở menu.
-- **Phụ kiện**: bốn món đội đầu (nón lá, vòng sen, trâm trăng, sừng rồng) và bốn món đeo cổ (khăn rằn, chuông vàng, chuỗi ngọc, áo choàng đêm), mỗi chỗ đeo một món, chỉ để đẹp. Mở **Tủ đồ** trong Mèo của bạn, rê hoặc chạm vào để đeo thử.
+- **Phụ kiện**: bốn món đội đầu (nón lá, vòng sen, trâm trăng, sừng rồng) và bốn món đeo cổ (khăn rằn, chuông vàng, chuỗi ngọc, áo choàng đêm), mỗi chỗ đeo một món, chỉ để đẹp. Mở **Tủ đồ** trong Hành trang, rê hoặc chạm vào để đeo thử.
 - **Bùa**: tám lá đổi cách đánh, lá nào cũng có cái được và cái mất, đeo tối đa hai lá. Mua ở thẻ Bùa trong bảng Nâng cấp.
-- **Thành tích**: 46 mục, mỗi mục thưởng mảnh sao một lần.
+- **Thành tích**: 44 mục, mỗi mục thưởng mảnh sao một lần.

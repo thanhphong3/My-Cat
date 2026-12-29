@@ -55,7 +55,7 @@
 
     /* ================================================================ Chặng 2: Quan Mèo */
     const quan = {
-      ten: "Quan Mèo", hp: 4300, dau: { de: 1, thuong: 1.1 }, than: 2.3, day: 2.6, R: 9, co: 2, hang: true, vai: "chuot", nghe: true, than0: { x: 0, y: 8, z: 14 },
+      ten: "Quan Mèo", hp: 4300, dau: { de: 1, thuong: .7 }, than: 2.3, day: 2.6, R: 9, co: 2, hang: true, vai: "chuot", nghe: true, than0: { x: 0, y: 8, z: 14 },
       parts(A) { const b = A.b, [x, y] = dir(b.a), an = b.st === "an" && b.fired, P = [{ x: b.x, y: b.y, z: b.z + 1.9, r: 2.1, m: b.st === "choang" ? 1.6 : ho(A) ? 1.35 : 1, k: "than" }]; if (an || b.st === "choang" || b.st === "loang") P.push({ x: b.x + x * 1.9, y: b.y + y * 1.9, z: b.z + 1.3, r: .95, m: 1.7, k: "bung" }); return P; },
       trung(A, dmg, o) { const b = A.b; if (b.st === "an" && b.fired && o.loai === "chuong") { b.the += 55; A.dem.nghen = (A.dem.nghen || 0) + 1; A.score += 800; ke(A, "dayruot"); A.set("loang", 2.8); return dmg * 1.9; } return dmg; },
       vao(A) { const b = A.b, w = clamp((A.mt - .5) / 1.3); b.y = lerp(25, 7, w); b.z = 0; b.a = 0; b.wf = A.mt * 2; if (A.mt > .5 + .43 * (b.n + 1) && b.n < 3) { b.n++; ke(A, "buocgo"); } if (A.mt > 2.0 && !b.fired) { b.fired = true; ke(A, "meogo"); } },
