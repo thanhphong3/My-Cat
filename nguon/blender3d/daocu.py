@@ -1,12 +1,12 @@
-"""Đạo cụ cho phim mở trận (web/dienmo.js): mảnh sao, đèn lồng vẽ mèo mực, mười một con rối con giáp.
-blender -b --factory-startup --python daocu.py  ->  _tam/3d2/phu_daocu.json, rồi python dong_goi.py. Mặt rối quay về -y, z hướng lên."""
+"""Props for the opening films (web/dienmo.js): star shard, lantern with the ink cat, eleven zodiac puppets.
+blender -b --factory-startup --python daocu.py  ->  _tam/3d2/phu_daocu.json, then python dong_goi.py. Puppet faces toward -y, z up."""
 import sys, os, json, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nan import *
 T_ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_tam")
 VANG, SON, DEN, KEM = (.94, .66, .24), (.78, .14, .10), (.06, .06, .10), (.96, .90, .78)
 
-# ------------------------------------------------ mảnh sao: nửa cánh sen, nửa tinh thể
+# ------------------------------------------------ star shard: half lotus petal, half crystal
 def manhsao():
     def sang(P, N): u = np.clip(P[:, 2] * .9 + .45, 0, 1)[:, None]; return A(1.0, .62, .18) * (1 - u) + A(1.0, .92, .62) * u
     def f(P):
@@ -17,10 +17,10 @@ def manhsao():
         a = i * tau / 3 + .4; g = A(cos(a) * .16, sin(a) * .14, -.12); L.append(ong([g, g + A(cos(a) * .22, sin(a) * .2, .20 + .06 * i)], [.085, .012], mau=(1, .8, .4), sang=(.9, .55, .16), bong=.9, vien=1, k=.02))
     return luoi(L, .024, 520, nhan=1)
 
-# ------------------------------------------------ đèn lồng giấy có ai vẽ chú mèo mực, cổ đeo vòng cánh sen
+# ------------------------------------------------ paper lantern painted with an ink kitten wearing a lotus-petal collar
 def denmeo():
     def hinh(x, z):
-        """1 là nét mực, 2 là cánh sen, 3 là mắt, 0 là giấy"""
+        """1 is ink line, 2 lotus petal, 3 eye, 0 paper"""
         r = np.zeros(len(x)); e = lambda cx, cz, a, b: ((x - cx) / a) ** 2 + ((z - cz) / b) ** 2 < 1
         r[e(0, -.17, .15, .19)] = 1; r[e(0, .13, .185, .15)] = 1
         for s in (1, -1):
@@ -33,16 +33,16 @@ def denmeo():
         k = np.where(P[:, 1] < -.05, hinh(P[:, 0], P[:, 2]), 0)[:, None]; n = (.90 + .12 * fbm(P, 5, 2))[:, None]; g = A(1, .80, .52) * n; return np.where(k == 1, A(.05, .05, .08), np.where(k == 2, A(.95, .45, .50), np.where(k == 3, A(.40, .92, .80), g)))
     def sang(P, N, *_): k = np.where(P[:, 1] < -.05, hinh(P[:, 0], P[:, 2]), 0)[:, None]; return np.where(k == 1, A(0, 0, .01), np.where(k == 3, A(.2, .7, .55), A(.62, .32, .10)))
     def f(P): r = np.sqrt((P[:, 0] / .56) ** 2 + (P[:, 1] / .56) ** 2 + (P[:, 2] / .54) ** 2); return (r - 1) * .55 + .006 * np.cos(P[:, 2] * 52)
-    dw = lambda w: w * tau - .84 * np.sin(w * tau) - pi / 2; du = lambda u: .42 + (u + .09 * np.sin(u * tau)) * 2.30      # lưới dày ở mặt trước, chỗ có hình vẽ
+    dw = lambda w: w * tau - .84 * np.sin(w * tau) - pi / 2; du = lambda u: .42 + (u + .09 * np.sin(u * tau)) * 2.30      # dense mesh on the front, where the drawing is
     n = mat_cong(lambda u, w: np.stack([np.cos(dw(w)) * .57 * np.sin(du(u)) ** .8, np.sin(dw(w)) * .57 * np.sin(du(u)) ** .8, -.54 * np.cos(du(u)) * 1.08], 1).astype(F), 78, 110, giay, sang, .3, .7)
     L = [tien((0, 0, 0), [(.25, .50), (.27, .53), (.25, .62), (.12, .64)], mau=VANG, sang=(.2, .12, .03), bong=1), tien((0, 0, 0), [(.12, -.64), (.25, -.62), (.27, -.53), (.25, -.50)], mau=VANG, sang=(.2, .12, .03), bong=1), ong([(0, 0, -.62), (0, 0, -1.02)], [.05, .10], mau=SON, sang=(.12, .02, .01))]
     return gop([n, luoi(L, .024, 900)])
 
-# ------------------------------------------------ rối con giáp: thân tiện như con quay, đầu mỗi con một dáng
+# ------------------------------------------------ zodiac puppets: bodies turned like spinning tops, each with its own head
 def mat_roi(s=.115, y=-.30, z=1.02, r=.050): return soi([bau((s, y, z), r, mau=(1, .97, .88), bong=1, k=.004), bau((s, y - r * .62, z), r * .62, mau=DEN, bong=1, k=.003)]) 
 def dau(**o): return bau((0, 0, .98), (.33, .31, .30), **{**o, "k": .06})
 def con(ten, a, b, ao):
-    """a: màu lông; b: màu phụ; ao: màu áo"""
+    """a: fur color; b: secondary color; ao: shirt color"""
     K = lambda m=a: dict(mau=m, bong=.85, vien=.8, k=.035); L = [dau(**K()), tien((0, 0, 0), [(.30, .02), (.34, .10), (.30, .30), (.20, .62), (.15, .74)], mau=lambda P, N: np.where((np.abs(P[:, 2] - .16) < .035)[:, None] | (np.abs(P[:, 2] - .60) < .03)[:, None], A(*VANG), A(*ao)), bong=1, vien=.9, k=.02), ong([(0, 0, .05), (0, 0, -.9)], .035, mau=(.44, .28, .16), k=.01)]
     L += soi([ong([(.17, -.02, .60), (.33, -.10, .46), (.30, -.24, .40)], [.075, .06, .055], **K(ao)), bau((.30, -.26, .40), .065, **K())]); L += mat_roi()
     mui = lambda y, z, r, m=b: L.append(bau((0, y, z), r, **K(m))); tai = lambda g, d, r, m=a: L.extend(soi([ong([g, d], r, **K(m))]))

@@ -1,5 +1,5 @@
-/* Thành tích: mỗi mục đạt một lần, thưởng mảnh sao. Không đụng tới màn hình nên chạy thử được bằng node.
-   Đầu vào của xet(): { thang, quai, lien, tu, muc, hang, t, best, dem, miss, cap, lien8, hanh, ht, bua }: kết quả trận vừa thắng (hanh: số chặng của mèo đã xong, ht: trận này thuộc Hành trình), { cap } khi vừa nâng cấp, hoặc { dvt, tang, phuc, ngay, dem } khi hết một đêm trong Đêm Vô Tận. */
+/* Achievements: each earned once, rewarding star pieces. Nothing touches the screen, so it's testable with node.
+   Input of xet(): { thang, quai, lien, tu, muc, hang, t, best, dem, miss, cap, lien8, hanh, ht, bua }: result of the fight just won (hanh: number of the cat's finished stages, ht: this fight is in the Journey), { cap } on an upgrade, or { dvt, tang, phuc, ngay, dem } when a night in the Endless Night ends. */
 (function (root) {
   const tuDo = r => r.thang && !r.tu, DS = [
     { id: "cua", ten: "Đáy hồ yên giấc", ta: "Thắng Giáp Uyên", sao: 60, dat: r => r.thang && (r.quai === "cua" || r.lien) },
@@ -40,7 +40,7 @@
     { id: "dem10", an: true, ten: "Mèo không ngủ", ta: "Tới tầng 10 trong Đêm Vô Tận", sao: 300, dat: r => r.dvt && r.tang >= 10 },
     { id: "doi", an: true, ten: "Hai phúc hoà một", ta: "Nhận một phúc đôi trong Đêm Vô Tận", sao: 120, dat: r => r.dvt && Object.keys(r.phuc).some(k => /^(baolua|bangvo|song|thuc)$/.test(k)) },
     { id: "ngay", an: true, ten: "Hẹn nhau dưới trăng", ta: "Chơi Đêm nay tới tầng 3", sao: 80, dat: r => r.dvt && r.ngay && r.tang >= 3 }];
-  /** co: danh sách id đã đạt; trả về các mục vừa đạt thêm */
+  /** co: list of earned ids; returns the newly earned ones */
   const xet = (r, co = []) => DS.filter(x => !co.includes(x.id) && !!x.dat(r));
   const api = { DS, xet };
   if (typeof module !== "undefined") module.exports = api; else root.HThanhTich = api;

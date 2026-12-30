@@ -1,12 +1,12 @@
-/* Kịch bản điện ảnh chương Mùi (vai Dê). Cách viết: kichban/README.md.
-   Người chơi dắt một con dê, con kia nằm ở S.m.dg (mui3d.js tự vẽ): trong kịch bản đặt nó bằng ban(); st "huc" là đang lao, "dung" là đứng. */
+/* Cinematic script for the Mùi (Goat) chapter, where you play the goat. How to write: kichban/README.md.
+   The player leads one goat; the other is at S.m.dg (mui3d.js draws it): in the script, place it with ban(); st "huc" means charging, "dung" means standing. */
 (function (root) {
   const R = typeof module !== "undefined" ? require("../kich.js") : root.HKich;
   const { J, K, L, NE, NHAY, BAT, LIEN, HAT, TRA, GAT, GIU, CHUONG, LAO, NEN, CK, TICH, DON, mua } = R;
 
-  /* ============================================================ Khung Cửi Nàng Bân
-     phóng thoi → dập khổ dệt → mưa kim → gió rét → cột chỉ. Mẹo: chạy vòng quanh khung cửi, con kia chạy vòng theo, chỉ rối vào nhau.
-     Hạ: nhảy qua sợi chỉ, chạy vòng quấn khung, hai con kéo căng, húc từ hai phía; nàng ngồi gỡ chỉ và chải lông cho dê. */
+  /* ============================================================ Lady Bân's Loom
+     shuttle throw → beater slam → needle rain → cold wind → binding thread. Trick: run circles around the loom, the other goat circles too, and the threads tangle.
+     Finisher: jump the thread, run circles to wrap the loom, both pull it taut, butt from both sides; she sits untangling the thread and brushing the goats' coats. */
   R.them("khungcui", {
     kt: { R: 1.7, H: 1.5, Z: 0, X: 2.7, M: 2.3, xa: 5.8, khi: 2.8, nz: 1.9, dan: "thoi" },
     hoi: [
@@ -23,9 +23,9 @@
       const { bo, ke, keu, song, dan, ne, lien, tra, chuong, giu, meoO, chay, may, xoayM, vang, ngaM, cu, cuNang, cot, vet, khi, qua, mauKhi, hatNguoc, vach, chuanBi, truot, chot, hoaMua,
         C, K: CAM, KK, quad, burst, splash, glow, hat, beam, slash, flash, tieng, sin, cos, PI, PH, TAU, random, rnd, abs, min, max, clamp, lerp, ang, ease, out, vaoN, doan } = S;
       const CHI = [.62, .82, 1], MAY = [1, .92, .84], LONG = [.97, .94, .87], DEN = [.24, .22, .28];
-      /** đặt con dê kia */
+      /** place the other goat */
       const ban = (x, y, z = 0, a = -PH, st = "dung") => { const d = S.m.dg; if (d) Object.assign(d, { x, y, z, a, st }); };
-      /** khung cửi; chi: { w: chỉ vươn tới đâu 0..1, g: góc đã quấn }, roi: búi chỉ rối 0..1. k2: chỗ con kia đứng, không đưa thì nó đứng sau lưng khung cửi (kẹp giữa) */
+      /** loom; chi: { w: how far the thread reaches 0..1, g: angle wound so far }, roi: tangled thread clump 0..1. k2: where the other one stands; if omitted it stands behind the loom (sandwiching) */
       const cui = (x, o = {}, k2) => { bo(x, { ...o, b: { chi: o.chi || null, roi: o.roi || 0 } }); if (k2 === undefined) ban(x + 3.6, 1.2, 0, -PH); else if (k2) ban(...k2); };
       const ret = k => { for (let i = 0; i < 5; i++) hat(3 + rnd(3), rnd(5), .3 + 2.6 * random(), -17 * k, rnd(1), .2, i % 2 ? C.trang : CHI, .15, .55, 0, 0); };
       const kim = (i, x, y, w) => S.A.h.push({ id: 80 + i, k: "tron", src: "kim", x, y, r: 1.4, t: w, T: 1, no: false });
@@ -47,7 +47,7 @@
         hoi: {
           khungcui_thoi: [
             tra(0, thoi), tra(1, thoi),
-            /* con kia bắt thoi từ đầu bên kia: hai con húc qua húc lại chiếc thoi qua hai bên khung cửi */
+            /* the other goat catches the shuttle from the far end: the two butt it back and forth across the loom */
             () => {
               const bx = 3.4, k = [bx + 4.4, 0, 0, -PH];
               if (S.s.cho) { const q = S.s.q; cui(bx, { st: "thoi", loai: "dan", k: 1, fired: true }, k); meoO(-4, -.4, 0, PH, { p: S.TU.thu(1.2 * q) }); const x = lerp(1.4, -2.4, q), z = 1.4 + 2.4 * sin(PI * q); dan(x, -2.2 * sin(PI * q), z, -PH, false, 1.6); beam(bx - 1.6, 0, 1.4, x, -2.2 * sin(PI * q), z, .03, CHI); chuanBi(); may("t", [-2.6, -9.4 + 1.4 * q, 3.2], [1.6, 0, 1.6], 54, { lia: .4, net: .08 }); return; }
@@ -76,7 +76,7 @@
             giu({ mx: -2.2, tx: .8, Rm: 8.8, boss: u => { cui(4.2, { st: "ret", loai: "gio", k: min(1, u * 1.5), fired: u > .5 }, [lerp(8, 7.6, u), 1.2, 0, -PH]); if (qua(.2)) { ke("bao", { loai: "gio" }); tieng("ne", 1, .4); } if (u > .35) ret((u - .35) * 1.4); },
               ep: q => { cui(4.2, { st: "ret", loai: "gio", k: 1, fired: true }, [7.6, 1.2, 0, -PH]); ret(1.2 - .5 * q); for (let i = 0; i < 3; i++) hat(-2.2 + rnd(.6), rnd(.6), .2 + rnd(.1), -2, rnd(1), 1, C.trang, .22, .5, -2); glow(-2.2, 0, 1, 1.4 + 1.6 * q, [1, .86, .6], .4 * q); },
               vo: u => { cui(4.2, { st: "loang" }, [7.6 - 1.2 * u, 1.2 * (1 - u), 0, -PH, "huc"]); if (qua(.12)) { burst(-2, 0, 1, 70, CHI, { v: 12, s: .24, l: 1, g: -1 }); tieng("cao2", .9, 1.4); } } }),
-            /* hai con cùng húc vào khung cửi từ hai phía */
+            /* both butt the loom from two sides */
             () => {
               const bx = 3;
               if (S.s.cho) { const q = S.s.q; cui(bx, { st: "met" }, [bx + 6 + .5 * q, 0, 0, -PH]); meoO(bx - 6 - .5 * q, 0, 0, PH, { p: { ...S.TU.thu(1.3 * q), nod: .35 } }); chuanBi(); khi(bx + 6 + .5 * q, 0, -.1, 1.4 + .5 * q, CHI, .2 + .5 * q); may("r", [bx, -13.5 + 2.5 * q, 3.4 - 1.4 * q], [bx, 0, 1.4], 54, { lia: .4, net: .08 }); return; }
@@ -88,7 +88,7 @@
           ],
 
           khungcui_chi: [
-            /* chỉ cột vào chân hai con: chạy vòng quanh khung cửi, con kia chạy theo ở phía đối diện */
+            /* thread ties the two goats' legs: run circles around the loom, the other follows on the opposite side */
             () => {
               const cx = .6, P = (a, r) => [cx + sin(a) * r, -cos(a) * r], h = a => ang(cos(a), sin(a)), bx = () => ({ st: "chi", loai: "loc", k: 1, fired: true });
               const vong = (a, w, g, r = 5.6) => { const p = P(a, r), o = P(a + PI, r); cui(cx, { ...bx(), a: -PH + .4 * sin(a), chi: { w, g } }, [o[0], o[1], 0, h(a + PI), "huc"]); return p; };
@@ -97,7 +97,7 @@
               const t = S.s.t, a = -PH + 2.6 * t + 1.1 * t * t, p = vong(a, 1, min(8, a + PH), lerp(5.6, 4.4, t / 1.9)); meoO(p[0], p[1], .15 * abs(sin(t * 14)), h(a), { st: "di", spd: 14 }); vet(0, p[0], p[1], .8, .8, mauKhi()); if (S.s.don === 0) { quad(1, p[0], p[1], .1, .3, 2.4, .4, CHI, .9, true); tieng("ban", .5, 1.6 + .1 * t); } if (S.s.don === 1) { cuNang(cx, -1.4, 1.8, CHI, .9); tieng("choang", .8, 1.3); } hat(p[0], p[1], .2, rnd(1), rnd(1), 1.4, MAY, .28, .5, -4);
               const n = P(a - 1.5, 10.4); may("c2", [n[0], n[1], 5.6 - 1.6 * t], [cx, 0, 1.2], 56, { lia: .5, net: 0, nghieng: .1 });
             },
-            /* chỉ đã rối cứng: hai con húc vào từ hai phía cho bung khổ dệt */
+            /* the thread is tangled solid: the two butt in from both sides to burst the weave */
             () => {
               const bx = .6, g = 8;
               if (S.s.cho) { const u = S.s.dan ? ease(S.s.t / .35) : 1, q = S.s.q; cui(bx, { st: "loang", chi: { w: 1, g }, roi: .5 * u }, [bx + 6 + q, -.2, 0, -PH]); meoO(bx - 6 - q, -.2, 0, PH, { p: { ...S.TU.thu(1.4 * q), nod: .4 } }); chuanBi(); khi(bx - 6 - q, -.2, -.1, 1.5 + q, mauKhi(), .3 + .5 * q); may("c3", [bx - 11.4 + q, -3.8, 2.2], [bx + 1, 0, 1.5], 52, { lia: .4, net: .1 }); return; }
@@ -110,7 +110,7 @@
         },
 
         ket: [
-          // 1. thoi quăng sợi chỉ quét sát đất: cả hai con cùng nhảy qua
+          // 1. the shuttle flings a thread sweeping along the ground: both jump over
           () => {
             const bx = 3, qt = S.s.dan ? 0 : S.s.cho ? S.s.q : 1, sx = lerp(1, -4, qt);
             const boss = () => cui(bx, { st: "chi", loai: "loc", k: 1, fired: true, chi: { w: 1, g: 0 } }, false);
@@ -118,7 +118,7 @@
             if (S.s.cho) { boss(); ban(bx + 5.4, 0, 0, -PH); meoO(-4, 0, 0, PH, { p: S.TU.thu(1.3 * S.s.q) }); beam(sx, -6, .45, sx, 6, .45, .05 + .03 * sin(S.t * 30), CHI); beam(2 * bx - sx, -6, .45, 2 * bx - sx, 6, .45, .05, CHI); dan(sx, lerp(6, 0, qt), .5, -PH, false, 1.6); if (S.s.dan && qua(.3)) { keu(); tieng("quet", .8, .8); } may("a", [-8.2 + S.s.q, -5.6, 1.0 + .5 * (1 - qt)], [0, 0, 1.0], 60, { lia: .4, net: .08, nghieng: -.06 * S.s.q }); return; }
             const t = S.s.t, w = clamp(t / 1.0); boss(); ban(bx + 5.4, 0, 2.4 * sin(PI * w), -PH, "huc"); meoO(-4 + 1.4 * w, 0, 2.6 * sin(PI * w), PH, w < 1 ? { p: S.TU.bay, spin: TAU * ease(w) } : { p: S.TU.dap }); beam(-4 - 9 * t, -6, .45, -4 - 9 * t, 6, .45, .08, CHI); beam(2 * bx + 4 + 9 * t, -6, .45, 2 * bx + 4 + 9 * t, 6, .45, .08, CHI); if (qua(0)) { tieng("nhay", 1, 1.1); tieng("cao2", .7, 1.5); } vet(0, S.m.x, 0, S.m.z + .5, .6, mauKhi()); may("a2", [-3.4 + 2 * w, -9.6, 1.0 + w], [bx - 1.4, 0, 1.6 + .6 * sin(PI * w)], 58, { lia: .15, net: .05 });
           },
-          // 2. chạy vòng quấn chỉ quanh khung, mỗi vòng một lớp
+          // 2. run circles winding thread around the loom, one layer per lap
           () => {
             const p = S.s.dan ? .1 : S.s.cho ? S.s.k.pos : S.s.hong ? 0 : 1, cx = 1, a = 3.1 * S.t, r = 5.4 - 1.8 * p, P = q => [cx + sin(q) * r, -cos(q) * r], o = P(a), o2 = P(a + PI), h = q => ang(cos(q), sin(q));
             const boss = () => cui(cx, { st: "chi", loai: "loc", k: 1, fired: true, chi: { w: 1, g: 1 + 7 * p }, a: -PH + .5 * p * sin(S.t * 12), roi: .3 * p }, [o2[0], o2[1], 0, h(a + PI), "huc"]);
@@ -126,7 +126,7 @@
             boss(); meoO(o[0], o[1], .2 * abs(sin(S.t * 12)), h(a), { st: "di", spd: 9 + 7 * p }); vet(0, o[0], o[1], .8, .4 + .8 * p, mauKhi()); if (random() < p) hat(cx + rnd(1.5), rnd(1.5), 3 * random(), rnd(1), rnd(1), 1, CHI, .16, .9, 0); if (S.s.trung && qua(.02)) tieng("ban", .9, 1.7);
             may("b", [cx, -11.6 + 2 * p, 9.6 - 3.6 * p], [cx, 0, 1.0], 50, { lia: .5, net: 0, nghieng: .08 * p * sin(S.t * 2) });
           },
-          // 3. hai con kéo ngược hai phía cho sợi chỉ căng tới đứt
+          // 3. both pull in opposite directions until the thread snaps taut and breaks
           () => {
             const cx = 1, q = S.s.dan ? 0 : S.s.cho ? S.s.q : 1, u = S.s.dan ? ease(S.s.t / 1.2) : 1;
             if (S.s.hong) { truot(() => cui(cx, { st: "gam" }, [cx + 6, 0, 0, -PH]), -8); return; }
@@ -134,7 +134,7 @@
             if (S.s.cho) { const xa = lerp(3.6, 5.6, u) + .9 * q; cui(cx, { st: "loang", chi: { w: 1, g: 8 }, roi: .3 + .3 * q, a: -PH + .1 * sin(S.t * 24) * q }, [cx + xa, .05 * sin(S.t * 30) * q, 0, PH]); meoO(cx - xa, 0, 0, -PH, { p: { ...S.TU.thu(1), pitch: .2 - .3 * q, puff: 1 + q } }); day(cx - xa, cx + xa); khi(cx - xa, 0, -.1, 1.2 + q, mauKhi(), .3 + .6 * q); if (S.s.k.held) { hatNguoc(cx - xa, 0, 1, mauKhi(), 2); hatNguoc(cx + xa, 0, 1, CHI, 2); CAM.sh = max(CAM.sh, .2 * q); } may("c", [cx - .4, -13.8 + 3 * q, 3.0 - 1.4 * q], [cx, 0, 1.4], 56 - 5 * q, { lia: .5, net: 0, nghieng: .03 * sin(S.t * 26) * q }); return; }
             const t = S.s.t, w = out(t / .9), xa = 6.5 + 1.6 * w; if (qua(.02)) { tieng("cao2", 1, 1.9); flash.a = max(flash.a, .14); burst(cx, 0, 1.4, 70, CHI, { v: 12, s: .2, l: 1.1, g: -4 }); } cui(cx, { st: "choang", roi: .6 + .4 * w, a: -PH + 6 * (1 - w) }, [cx + xa, 0, 1.2 * sin(PI * w), PH]); meoO(cx - xa, 0, 1.2 * sin(PI * w), -PH, w < 1 ? { p: S.TU.bay } : { p: S.TU.quy }); may("c2", [cx - 1.6, -12.4, 2.0], [cx, 0, 1.6], 58, { lia: .3, net: .06 });
           },
-          // 4. quay lại húc từ hai đầu; khung cửi kẹt cứng trong búi chỉ, nàng ngồi gỡ rồi chải lông cho hai con
+          // 4. turn back and butt from both ends; the loom is stuck in the tangle, she sits untangling and then brushes both goats
           () => {
             const bx = 1.6;
             if (S.s.cho) { const u = S.s.dan ? ease(S.s.t / .6) : 1, q = S.s.q, xa = lerp(8, 6, u) + 1.2 * q; cui(bx, { st: "loang", roi: 1 }, [bx + xa, 0, 0, -PH]); meoO(bx - xa, 0, 0, PH, { p: { ...S.TU.thu(1.5 * q), nod: .45 } }); chuanBi(); khi(bx - xa, 0, -.1, 1.5 + q, mauKhi(), .4 + .5 * q); khi(bx + xa, 0, -.1, 1.5 + q, CHI, .4 + .5 * q); may("d", [bx, -15 + 3 * q, 4.6 - 2.4 * q], [bx, 0, 1.3], 52 - 4 * q, { lia: .5, net: .1 }); return; }
@@ -157,9 +157,9 @@
     },
   });
 
-  /* ============================================================ Sứ Giả Nhà Trời
-     đóng dấu → bước đúng phép → trải tờ lệnh → trống canh → đòi qua cầu. Ông đánh đều như đếm nhịp. Mẹo: chặn một đầu cầu, con kia chặn đầu còn lại.
-     Hạ: gạt theo đúng ba nhịp đếm, đẩy ông lùi về giữa cầu, mỗi con đứng một đầu; ông gấp tờ lệnh, hỏi một câu, ghi vào sổ. */
+  /* ============================================================ Heaven's Envoy
+     stamp the seal → step correctly → unroll the decree → watch drum → demand to cross the bridge. He strikes evenly like counting beats. Trick: block one end of the bridge, the other goat blocks the other.
+     Finisher: parry on the three counted beats, push him back to mid-bridge, one goat at each end; he folds the decree, asks one question, writes in his book. */
   R.them("sugia", {
     kt: { R: .9, H: 1.55, Z: 0, X: 2.0, M: 2.5, xa: 4.6, khi: 2.2, nz: 1.9, dan: "soi" },
     hoi: [
@@ -177,14 +177,14 @@
         C, K: CAM, KK, quad, burst, splash, glow, hat, beam, slash, flash, tieng, sin, cos, PI, PH, TAU, random, rnd, abs, min, max, clamp, lerp, ang, ease, out, vaoN, doan } = S;
       const SON = [1, .24, .18], GIAY = [.98, .92, .76], MUC = [.22, .16, .18], VANG = [1, .80, .44];
       const ban = (x, y, z = 0, a = -PH, st = "dung") => { const d = S.m.dg; if (d) Object.assign(d, { x, y, z, a, st }); };
-      /** sứ giả; gap: gấp tờ lệnh. k2: chỗ con dê kia, không đưa thì nó đứng sau lưng ông */
+      /** the envoy; gap: fold the decree. k2: where the other goat stands; if omitted it stands behind him */
       const su = (x, o = {}, k2) => { bo(x, { ...o, b: { gap: o.gap || 0, tay: o.tay, cuiDau: o.cuiDau } }); if (k2 === undefined) ban(x + 3.2, .8, 0, -PH); else if (k2) ban(...k2); };
-      /** dấu son in xuống đá; w: ấn đang rơi tới đâu */
+      /** red seal print pressed into the stone; w: how far the seal has fallen */
       const dau = (x, y, w, da = 0) => { const k = 2.6; quad(1, x, y, .1, k * (.3 + .7 * w), k * (.3 + .7 * w) + .5, .06, SON, .4 + .5 * w, true); if (da) { quad(1, x, y, .1, k, k * 1.5, .5, SON, .8, true); return; } const z = 12 * (1 - w * w) + .6; for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) beam(x + i * .8, y + j * .8, z, x + i * .8, y + j * .8, z + 1.2, .2, SON); beam(x - .8, y - .8, z, x + .8, y - .8, z, .12, VANG); beam(x - .8, y + .8, z, x + .8, y + .8, z, .12, VANG); glow(x, y, z + .5, 2.2, SON, .5); };
       const noDau = (x, y) => { cuNang(x, y, .8, SON, .9); burst(x, y, .3, 30, SON, { v: 9, up: 1.6, s: .26, l: .7, g: -10 }); tieng("damda", 1, .9); };
-      /** tờ lệnh trải dài trên mặt cầu từ x0 tới x1 */
+      /** decree unrolled along the bridge from x0 to x1 */
       const to = (x0, x1, k = 1) => { for (const y of [-.7, .7]) beam(x0, y, .07, x1, y, .07, .07 * k, GIAY); beam(x0, 0, .05, x1, 0, .05, .5 * k, GIAY); for (let i = 0; i < 14; i++) { const x = lerp(x0, x1, (i + .5) / 14); beam(x, -.45 + .2 * sin(i * 3), .1, x, .4 - .2 * sin(i * 5), .1, .05 * k, MUC); } };
-      /** hai cột sáng đánh dấu đầu cầu */
+      /** two light pillars marking the bridge ends */
       const dauCau = (q, k, that) => S.A.h.push({ id: 90 + q, k: "kin", x: 0, y: q * 11, r: 3.4, t: k, T: 1, that, cau: true, by: true });
 
       const chat = { toi: (x, u) => { su(x, { st: "buoc", loai: "lao", k: u }); if (random() < .2) tieng("dap", .2, 1.4); }, dom: (x, i, k, f) => su(x, { st: "buoc", loai: i === 2 ? "dam" : "lao", k, fired: f, a: -PH + (i === 1 ? .2 : -.2) * (f ? 1 : 0) }), no: i => { ke("ra", { loai: "lao" }); tieng("trong", .9, 1 + .1 * i); splash(.4, 0, 1.2); } };
@@ -203,7 +203,7 @@
         hoi: {
           sugia_dau: [
             vongDau(0), vongDau(1),
-            /* chém vào tay cầm ấn: ấn văng khỏi tay, in ngược lên chính ông */
+            /* slash the hand holding the seal: it flies off and stamps back onto him */
             () => {
               const bx = 2.6;
               if (S.s.cho) { const u = S.s.dan ? ease(S.s.t / .4) : 1; su(bx, { st: "met", tay: [2.6, .2] }); meoO(lerp(-3.6, -1.4, u), 0, 0, PH, { p: { ...S.TU.thu(1.2 * S.s.q), nod: .3 } }); chuanBi(); glow(bx - .5, -.5, 2.8, .6 + 1.2 * S.s.q, SON, .7); may("s2", [-4.2 + .5 * S.s.q, -3.2, .6], [bx - .4, 0, 2.2], 56 - 6 * S.s.q, { lia: .4, net: .1, nghieng: .05 }); return; }
@@ -222,7 +222,7 @@
               dan: u => { su(4.4, { st: "lenh", loai: "net", k: u, tay: [1.4, 1.4] }); to(3.4, lerp(3.4, -1, u), u); if (qua(.15)) { ke("bao", { loai: "net" }); tieng("quet", .7, 1.3); } },
               toi: q => { su(4.4, { st: "lenh", loai: "net", k: 1, tay: [1.4, 1.4] }); to(3.4, lerp(-1, -6, q)); const x = lerp(3, -4, q); quad(1, x, 0, .2, 1, 2.6, .1, SON, .9, true); beam(x, -1, .2, x, 1, .2, .12, SON); },
               qua: T => { su(4.4, { st: "lenh", loai: "net", k: 1, fired: true }); to(3.4, -6 - 6 * T, max(0, 1 - T)); if (qua(0)) { ke("ra", { loai: "net" }); for (let i = 0; i < 7; i++) splash(2 - i * 1.3, rnd(.6), .9); tieng("cao2", .9, 1.3); } } }),
-            /* đạp lên tờ lệnh mà lao ngược tới, chữ bung ra sau vó */
+            /* kick off the decree and charge back, letters scattering behind the hooves */
             () => {
               const bx = 3.8;
               if (S.s.cho) { su(bx, { st: "lenh", loai: "net", k: 1, fired: true, tay: [1.5, 1.3] }); to(bx - 1, -5.6); meoO(-6, 0, 0, PH, { p: { ...S.TU.thu(1.3 * S.s.q), nod: .4 } }); chuanBi(); may("l2", [-9.4 + .8 * S.s.q, -1.4, 1.2], [bx, 0, 1.6], 56 - 8 * S.s.q, { lia: .4, net: .1 }); return; }
@@ -245,14 +245,14 @@
           ],
 
           sugia_qua: [
-            /* ông đòi qua cầu: con này phóng tới đứng chặn đầu nam, con kia chặn đầu bắc */
+            /* he demands to cross: this goat dashes to block the south end, the other blocks the north */
             () => {
               if (S.s.cho) { const u = S.s.dan ? ease(S.s.t / (S.s.nh.vao - .3)) : 1, q = S.s.q; su(0, { st: "qua", loai: "goi", k: 1, a: 0, y: lerp(3, -1.2, q), tay: [1.5, .4], z: .12 * abs(sin(S.t * 8)) }, [2.6, lerp(.5, 2, q), 0, 0]); meoO(-2.8, -2, 0, 0, { p: S.TU.thu(1.2 * q) }); dauCau(-1, .4 * u + .5 * q, true); dauCau(1, .4 * u, false); if (S.s.dan && qua(.3)) { ke("bao", { loai: "goi" }); tieng("canhbao", .6, .8); } may("q", [-13.5 + 2.5 * u, -14 + 2 * q, 8.6 - 1.6 * q], [0, -2, 1.0], 56, { lia: .6, net: .06 }); return; }
               if (S.s.hong) { su(0, { st: "gam", a: 0, y: -1.2 - 4 * min(1, S.s.t) }, [2.6, 2, 0, 0]); vang(-7, -8); ngaM(-7, -8); return; }
               const t = S.s.t, w = out(t / .7); dauCau(-1, 1, true); dauCau(1, 1, true); su(0, { st: t > .8 ? "met" : "qua", loai: "goi", k: 1, a: 0, y: -1.2 + 1.2 * ease(doan(t, .7, 1.4)), tay: [1.5, .4] }, [2.6 * (1 - w), lerp(2, 10.5, w), 1.2 * sin(PI * w), 0, "huc"]); meoO(-2.8 * (1 - w), lerp(-2, -10.5, w), 1.2 * sin(PI * w), 0, w < 1 ? { p: S.TU.bay } : { p: { ...S.TU.quy, eye: 1, nod: -.1 } }); vet(0, S.m.x, S.m.y, S.m.z + .6, .8, mauKhi()); if (S.s.don === 1) { quad(1, 0, -10.5, .15, .5, 8, .7, C.kim, .9, true); cot(0, -10.5, 1.8, 6, .8); tieng("songda", .8, .9); } may("q2", [-15, -11.4, 6.0], [0, -1.4, 1.4], 58, { lia: .25, net: .05 });
             },
             tra(1, { dau: (x, u) => su(x, { st: "lenh", loai: "net", k: u, tay: [2.2, 1.0] }), nem: x => su(x, { st: "lenh", loai: "net", k: 1, fired: true, tay: [1.0, 1.0] }), no: () => { ke("ra", { loai: "net" }); tieng("quet", .8, 1.5); } }),
-            /* hai con ép từ hai đầu, ông bị hất tung giữa cầu */
+            /* the two press from both ends, he is flung up mid-bridge */
             () => {
               const bx = .6;
               if (S.s.cho) { const q = S.s.q; su(bx, { st: "loang" }, [bx + 6 + q, 0, 0, -PH]); meoO(bx - 6 - q, 0, 0, PH, { p: { ...S.TU.thu(1.4 * q), nod: .45 } }); chuanBi(); may("q3", [bx + .5, -14 + 2 * q, 5.4 - 2.4 * q], [bx, 0, 1.6], 52, { lia: .5, net: .1 }); return; }
@@ -265,21 +265,21 @@
         },
 
         ket: [
-          // 1. 2. gạt đúng hai nhịp đếm: ấn bên trái rồi ấn bên phải
+          // 1. 2. parry on two counted beats: seal from the left, then from the right
           ...[0, 1].map(i => () => {
             const c = i ? 1 : -1, bx = 1.6, boss = o => su(bx, { st: "buoc", loai: "lao", ...o }, [9, 1, 0, -PH]);
             if (S.s.cho) { const u = S.s.dan ? ease(S.s.t / S.s.nh.vao) : 1, q = S.s.q; boss({ k: u, tay: i ? [.6, 1 + 1.8 * u] : [1 + 1.8 * u, .6] }); meoO(-1.2, 0, 0, PH, { p: S.TU.thu(.4 + .8 * q) }); if (S.s.dan && qua(max(.05, S.s.nh.vao - .2))) tieng("trong", .8, 1 + .2 * i); if (!i && S.s.dan) { may("a", [-5.6 + 2 * u, -7.6, 3.4 - 1.6 * u], [.4, 0, 1.8], 54, { net: .1 }); return; } may("a" + i, [-3.4, c * 4.2 - 1.6, 1.5 - .5 * i], [.6, 0, 1.7], 52, { lia: .2, net: .1, nghieng: .07 * c }); return; }
             if (S.s.hong) { truot(() => boss({ st: "gam" }), -6); return; }
             boss({ k: 1, fired: true, tay: i ? [.4, .3] : [.3, .4], a: -PH + .25 * c }); meoO(-.9, .3 * c, .4 * sin(PI * S.s.u), PH, { p: { ...S.TU.vung, roll: .5 * c, pitch: -.2 } }); const e = [.2, -.4, 1.8]; if (S.s.don === 1) { cu(...e, C.kem, 1.3); slash(...e, 1.8, i ? .5 : PI - .5, VANG, -c); tieng("trungnang", .8, 1.1 + .25 * i); burst(...e, 20, SON, { v: 9, s: .18, l: .5 }); } may("a" + i + "b", [-3.0, c * 4.2 - 1.6, 1.4 - .4 * i], [.6, 0, 1.7], 50, { lia: .12, net: .08, nghieng: .1 * c });
           }),
-          // 3. nhịp thứ ba: ấn nện thẳng xuống, nhảy qua đầu ông
+          // 3. third beat: the seal slams straight down, jump over his head
           () => {
             const bx = 1.6;
             if (S.s.cho) { su(bx, { st: "dau", loai: "dam", k: 1 }, [9, 1, 0, -PH]); dau(-1.2, 0, .3 + .65 * S.s.q); meoO(-1.2, 0, 0, PH, { p: S.TU.thu(1.3 * S.s.q) }); may("b", [-4.6, -4.4, .5], [-.4, 0, 2.6 - S.s.q], 62, { lia: .2, net: .08, nghieng: -.06 }); return; }
             if (S.s.hong) { truot(() => { su(bx, { st: "gam" }, [9, 1, 0, -PH]); }, -6); return; }
             const t = S.s.t, w = clamp(t / .9); su(bx, { st: "dau", loai: "dam", k: 1, fired: true, a: lerp(-PH, PH, ease(doan(t, .4, 1))) }, [9, 1, 0, -PH]); if (t < .5) dau(-1.2, 0, 1, 1); if (qua(.05)) noDau(-1.2, 0); meoO(lerp(-1.2, 4.8, w), 0, 4.2 * sin(PI * w), PH, w < 1 ? { p: S.TU.bay, spin: TAU * ease(w) } : { p: S.TU.dap }); vet(0, S.m.x, 0, S.m.z + .6, .5, mauKhi()); may("b2", [1.6, -8.4, 1.2], [1.6, 0, 1.8 + 1.6 * sin(PI * w)], 60, { lia: .1, net: .04 });
           },
-          // 4. đẩy ông lùi từng bước về giữa cầu trong khi ông chống lại
+          // 4. push him step by step back to mid-bridge while he resists
           () => {
             const p = S.s.dan ? .2 : S.s.cho ? S.s.k.pos : S.s.hong ? 0 : 1, x = lerp(3.4, -.4, p), rung = .06 * sin(S.t * 40);
             const boss = () => su(x, { st: "loang", a: PH, tay: [1.7, 1.7] }, [-7, 1.6, 0, PH]);
@@ -287,7 +287,7 @@
             boss(); const mx = x + 1.5; meoO(mx + rung, 0, 0, -PH, { st: "di", spd: 2 + 8 * p, p: { ...S.TU.thu(1), nod: .6, pitch: .9 } }); if (random() < .4 + p * .5) hat(mx + .6, rnd(.6), .1, 4 * p, rnd(1), 1 + random(), [.93, .80, .70], .34, .6, -4); if (S.s.cho) { khi(mx, 0, -.1, 1.3 + p, mauKhi(), .3 + .6 * p); if (random() < .3) tieng("dap", .15, 1.3); } if (S.s.trung && qua(.02)) { cuNang(x + .7, -.4, 1.5, VANG, .9); tieng("damda", .9, 1.1); }
             may("c", [x + 2.6 - p, -6.2 + 1.2 * p, 1.0 + p * .4], [x + .6, 0, 1.6], 56, { lia: .25, net: .08, nghieng: .06 * p });
           },
-          // 5. mỗi con một đầu cầu; ông gấp tờ lệnh, hỏi một câu, nghe trả lời rồi ghi vào sổ
+          // 5. one goat per bridge end; he folds the decree, asks a question, hears the answer and writes it down
           () => {
             const K2 = (y, z, st) => [0, y, z, 0, st];
             if (S.s.cho) { const u = S.s.dan ? ease(S.s.t / .5) : 1; su(0, { st: "loang", a: 0, tay: [1.6, 1.4] }, K2(lerp(2.4, 3.2, S.s.q), 0, "dung")); meoO(0, -lerp(2.4, 3.2, S.s.q) * u, 0, 0, { p: { ...S.TU.thu(1.4 * S.s.q) } }); chuanBi(); dauCau(-1, .3 * u + .5 * S.s.q, true); dauCau(1, .3 * u + .5 * S.s.q, true); may("d", [-8.6 + S.s.q, -5.2, 3.0], [0, 0, 1.6], 56, { lia: .4, net: .1, nghieng: -.04 }); return; }
@@ -305,9 +305,9 @@
     },
   });
 
-  /* ============================================================ Dê Đen và Dê Trắng
-     húc thẳng → đá sỏi → hất sừng → nhảy vách → nhìn chằm chằm. Mẹo: nó nhìn thì đừng húc, lùi ba bước cho nó mất đà.
-     Hạ: đứng nhìn nhau, lùi một, lùi hai, lùi ba; con kia ngã vào đúng chỗ mình vừa đứng, chỉ còn một con dê khoang đứng đợi câu trả lời. */
+  /* ============================================================ Black Goat and White Goat
+     head-on butt → kick pebbles → horn toss → cliff leap → staring. Trick: when it stares, don't butt; back three steps so it loses momentum.
+     Finisher: stare at each other, back one, back two, back three; the other falls right where you stood, leaving one spotted goat standing and waiting for an answer. */
   R.them("dedoi", {
     kt: { R: 1.0, H: .9, Z: 0, X: 1.9, M: 1.25, xa: 4.0, khi: 1.8, nz: 1.45, dan: "soi" },
     hoi: [
@@ -324,7 +324,7 @@
       const { bo, ke, keu, song, dan, ne, lien, tra, chuong, gat, giu, laoX, meoO, chay, may, xoayM, vang, ngaM, cu, cuNang, cot, vet, khi, qua, mauKhi, hatNguoc, vach, chuanBi, truot, chot,
         C, K: CAM, KK, quad, burst, splash, glow, hat, beam, slash, flash, tieng, sin, cos, PI, PH, TAU, random, rnd, abs, min, max, clamp, lerp, ang, ease, out, vaoN, doan } = S;
       const DEN = [.30, .24, .36], TIM = [.86, .80, 1], MAY = [1, .92, .84], DA = [.60, .46, .41];
-      /** con dê bên kia; long: 1 đen, 2 khoang */
+      /** the other goat; long: 1 black, 2 spotted */
       const de = (x, o = {}) => bo(x, { ...o, b: { long: o.long ?? 1 } });
       const cui = { pitch: 1.2, sq: .92, f1: -1.2, f2: -1.2, h1: -.6, h2: .2, e: .9, nod: .7, brow: 1, ear: 1 };
       const nut = (x, y, k) => { for (let i = 0; i < 4; i++) { const a = i * 1.7 + x; beam(x, y, .04, x + cos(a) * 2 * k, y + sin(a) * 2 * k, .04, .05, DEN); } };
@@ -338,7 +338,7 @@
 
         hoi: {
           dedoi_lao: [
-            /* đấu sừng: hai con cùng lấy đà rồi lao thẳng vào nhau giữa cầu */
+            /* horn duel: both take a run-up and charge straight at each other mid-bridge */
             () => {
               if (S.s.cho) { const u = S.s.dan ? ease(S.s.t / (S.s.nh.vao - .3)) : 1, q = S.s.q, xa = lerp(2.4, 6, u) - 3.6 * q * q; de(xa, { st: "lao", loai: "lao", k: u, fired: q > .1, cuiDau: .5 * u }); meoO(-xa, 0, 0, PH, q > .1 ? { st: "di", spd: 13 } : { p: { ...S.TU.thu(u), nod: .5 } }); if (S.s.dan && qua(.2)) { ke("bao", { loai: "lao" }); tieng("dap", .8, .7); } if (S.s.dan && u > .4) { da(xa, rnd(.3), 1); da(-xa, rnd(.3), 1); } may("h", [0, -13 + 3 * q, 2.6 - 1.4 * q], [0, 0, 1.0], 52 - 6 * q, { lia: .4, net: .06 }); return; }
               if (S.s.hong) { de(2.4 - 6 * min(.6, S.s.t), { st: "lao", loai: "lao", k: 1, fired: true }); vang(-7, 0, [-2.4, 0, 0]); ngaM(-7, 0); return; }
@@ -354,7 +354,7 @@
 
           dedoi_hat: [
             gat(0, hat_sung), gat(1, hat_sung),
-            /* luồn đầu xuống dưới, móc sừng hất bổng nó lên rồi đón lúc rơi */
+            /* duck your head underneath, hook horns to toss it high, then catch it as it falls */
             () => {
               const bx = 1.6;
               if (S.s.cho) { de(bx, { st: "hat", loai: "quat", k: 1, s: 1, cuiDau: .5 }); meoO(-1.6, 0, 0, PH, { p: { ...S.TU.thu(1.3 * S.s.q), nod: .8, pitch: 1.0 } }); chuanBi(); nut(0, 0, .5 * S.s.q); may("m", [-1.0, -5.4 + .8 * S.s.q, .35], [0, 0, 1.0], 56 - 6 * S.s.q, { lia: .4, net: .1, nghieng: -.07 }); return; }
@@ -378,7 +378,7 @@
           ],
 
           dedoi_nhin: [
-            /* ba bước lùi: nó đứng nhìn chằm chằm, mỗi bước mình lùi thì nó tiến theo một bước */
+            /* three steps back: it stands staring, and for each step you retreat it advances one */
             ...[0, 1, 2].map(i => () => {
               const x0 = -1.4 - 1.5 * i, x1 = x0 - 1.5, b0 = 1.8 - 1.2 * i, b1 = b0 - 1.2;
               const nhin = (x, o = {}) => de(x, { st: "nhin", loai: "nhin", k: 1, fired: true, cuiDau: .25 + .1 * i, ...o });
@@ -399,7 +399,7 @@
         },
 
         ket: [
-          // 1. giữ K: đứng yên nhìn nhau giữa cầu, không húc
+          // 1. hold K: stand still staring mid-bridge, no butting
           () => {
             const q = S.s.dan ? 0 : S.s.cho ? S.s.q : 1, u = S.s.dan ? ease(S.s.t / 1.8) : 1;
             if (S.s.hong) { truot(() => de(.4, { st: "lao", loai: "lao", k: 1, fired: true }), -6); return; }
@@ -407,7 +407,7 @@
             if (random() < .3) hat(rnd(3), rnd(3), .1, 0, 0, .8 + q, DA, .12, 1.4, 0); if (S.s.cho && S.s.k.held) { CAM.sh = max(CAM.sh, .12 * q); glow(0, 0, .2, 1 + 3 * q, TIM, .3 * q); }
             if (S.s.dan) may("a", [0, -13 + 4 * u, 6.0 - 4.4 * u], [0, 0, .9], 50, { net: .2 }); else xoayM("a2", [0, 0, 1.1], -.9 * q, 9 - 3.4 * q, 1.6 - .5 * q, 46 - 6 * q, { lia: .7, net: 0 });
           },
-          // 2. 3. lùi một, lùi hai: mỗi bước một vòng đá sáng lên, con kia sấn tới theo
+          // 2. 3. back one, back two: a ring of stones lights up each step, the other presses forward
           ...[0, 1].map(i => () => {
             const x0 = -1.6 - 1.4 * i, x1 = x0 - 1.4, b0 = 1.6 - 1.3 * i, b1 = b0 - 1.3;
             const nhin = (x, o = {}) => de(x, { st: "nhin", loai: "nhin", k: 1, fired: true, cuiDau: .5 + .1 * i, ...o });
@@ -417,7 +417,7 @@
             if (S.s.cho) { nhin(b0, { z: .08 * abs(sin(S.t * 6)) * S.s.q }); meoO(x0, 0, 0, PH, { p: { ...S.TU.quy, eye: 1 - .6 * S.s.q, nod: -.05 } }); nut(0, 0, 1.6); glow(b0 - .9, -.2, 1.3, .5 + S.s.q, C.sanho, .5); cam(S.s.q); return; }
             const w = out(S.s.t / .45), v = out(doan(S.s.t, .2, .7)); if (qua(0)) { tieng("dap", .9, .9 - .1 * i); quad(1, x1, 0, .15, .3, 3.4, .6, C.ngoc, 1, true); da(x1 + .5, 0, 10); } meoO(lerp(x0, x1, w), 0, .4 * sin(PI * w), PH, { p: { ...S.TU.quy, eye: 1, nod: -.1 } }); nhin(lerp(b0, b1, v), { z: .2 * sin(PI * v) }); nut(0, 0, 1.6); cam(1);
           }),
-          // 4. lùi ba: nó mất đà ngã vào đúng chỗ mình vừa đứng; chỉ còn một con dê khoang, hỏi vào chỗ trống rồi đứng đợi
+          // 4. back three: it loses momentum and falls where you just stood; only one spotted goat remains, asks into the empty space and waits
           () => {
             const x0 = -4.4, x1 = -5.8, bx = -1.0;
             const nhin = (x, o = {}) => de(x, { st: "nhin", loai: "nhin", k: 1, fired: true, cuiDau: .65, ...o });
@@ -432,7 +432,7 @@
               if (v > 1.6) { glow(x0, 0, .9, 1 + 5 * doan(v, 1.6, 2.6), MAY, .9); for (let i = 0; i < 4; i++) { const a = S.t * 6 + i * TAU / 4; hat(x0 + cos(a) * 1.8, sin(a) * 1.8, .4 + 1.6 * random(), -cos(a) * 3, -sin(a) * 3, .4, i % 2 ? DEN : MAY, .34, .6, 0); } }
               may("f", [x0 - 2.4 + .4 * v, -6.0, 1.6], [x0, 0, .9], 48, { lia: .5, net: .2 }); return;
             }
-            // nhập làm một: người chơi rời khung hình, con dê khoang đứng ở chỗ cũ
+            // merged into one: the player leaves the frame, the spotted goat stands in the old spot
             meoO(-60, 30, 0, PH, { p: S.TU.quy });
             if (qua(3.8)) { quad(3, x0, -.4, .9, 1, 9, .8, MAY, 1); burst(x0, 0, 1, 70, MAY, { v: 6, s: .24, l: 1.4, g: -1 }); tieng("hoanhao", .9, .6); flash.a = max(flash.a, .3); }
             const hoi = v > 4.6, doi = v > 6.8;

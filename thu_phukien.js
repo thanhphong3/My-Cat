@@ -1,4 +1,4 @@
-/* Kiểm phụ kiện: danh sách hợp lệ, luật đeo đồ, đủ bản dịch, đủ hình trên thẻ, và tổng giá đủ để mảnh sao còn chỗ tiêu */
+/* Check accessories: valid list, equip rules, complete translations, all card art, and total price high enough that star pieces still have a use */
 const fs = require("fs"), P = require("./phukien.js"), CH = require("./chu.js"), HP = require("./phuc.js"); let hong = 0; const ok = (d, t) => { if (!d) { hong++; console.log("  HONG: " + t); } };
 const id = P.DS.map(x => x.id), game = fs.readFileSync(__dirname + "/game.js", "utf8"), chu = fs.readFileSync(__dirname + "/chu.js", "utf8"), html = fs.readFileSync(__dirname + "/index.html", "utf8"), hinh = game.slice(game.indexOf("const HINHPK"), game.indexOf("const pkCo"));
 ok(new Set(id).size === id.length, "trung id"); for (const c of ["dau", "co"]) ok(P.DS.filter(x => x.cho === c).length >= 3, "it mon cho " + c);

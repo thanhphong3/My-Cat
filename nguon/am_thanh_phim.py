@@ -1,21 +1,21 @@
-"""Thiet ke am thanh goc cho phim day du (intro + tran chien). Tong hop 100%, khong dung mau co san.
-Tao 3 file: <ten>.wav (ban tron), <ten>_sfx.wav, <ten>_nhac.wav.
-Chinh do to nhac / sfx o hai bien duoi."""
+"""Original sound design for the full film (intro + fight). 100% synthesized, no samples.
+Creates 3 files: <name>.wav (mix), <name>_sfx.wav, <name>_nhac.wav.
+Adjust music / sfx loudness in the two variables below."""
 import numpy as np, sys, wave
 VOL_SFX, VOL_NHAC = 0.85, 1.10
 SR, FPS, FRAMES, XF = 48000, 24, 566, 10
 N = int(SR * FRAMES / FPS)
 rng = np.random.default_rng(11)
-I = lambda f: (f - 1) / FPS                       # frame cua intro -> giay
-K = lambda f: (240 - XF + f - 1) / FPS            # frame cua tran chien -> giay
+I = lambda f: (f - 1) / FPS                       # intro frame -> seconds
+K = lambda f: (240 - XF + f - 1) / FPS            # fight frame -> seconds
 BUS = {b: np.zeros((N + SR * 4, 2)) for b in ("sfx", "sfx_vang", "nhac", "nhac_vang")}
 
-# ------------------------------------------------ cong cu
+# ------------------------------------------------ tools
 T = lambda d: np.arange(int(SR * d)) / SR
 white = lambda d: rng.standard_normal(int(SR * d))
 norm = lambda x: x / (np.abs(x).max() + 1e-9)
 def curve(d, *pts):
-    """duong cong qua cac diem (vi tri 0..1, gia tri)"""
+    """curve through points (position 0..1, value)"""
     return np.interp(np.linspace(0, 1, int(SR * d)), [p[0] for p in pts], [p[1] for p in pts])
 def osc(f, d=None):
     f = f if isinstance(f, np.ndarray) else np.full(int(SR * d), float(f)); return 2 * np.pi * np.cumsum(f) / SR
@@ -26,7 +26,7 @@ def eq(x, lo=None, hi=None, order=3):
     if hi: g /= np.sqrt(1 + (f / hi) ** (2 * order))
     return np.fft.irfft(F * g)[:n]
 def sweep_band(x, fc, width=.5, W=1024):
-    """loc dai thay doi theo thoi gian; fc la mang cung do dai voi x"""
+    """time-varying band-pass filter; fc is an array the same length as x"""
     h, win, n = W // 4, np.hanning(W + 1)[:-1], len(x)
     p = np.pad(x, (W, W)); starts = np.arange(0, len(p) - W, h)
     X = np.fft.rfft(p[starts[:, None] + np.arange(W)] * win, axis=1); f = np.fft.rfftfreq(W, 1 / SR) + 1
@@ -44,7 +44,7 @@ def put(x, t, vol=1.0, pan=0.0, send=.25, bus="sfx"):
     BUS[bus][i:i + m] += st; BUS[bus + "_vang"][i:i + m] += st * send
 def ad(d, a=.003, k=5.0): t = T(d); return np.minimum(1, t / a) * np.exp(-t * k / d) * np.minimum(1, (d - t) / .01)
 
-# ------------------------------------------------ mau am thanh
+# ------------------------------------------------ sound samples
 def whoosh(t, d, f0, fp, f1, vol, pan=(0, 0), peak=.6, body=.35):
     env = curve(d, (0, 0), (peak * .6, .25), (peak, 1), (peak + (1 - peak) * .4, .3), (1, 0)) ** 1.3
     fc = np.exp(curve(d, (0, np.log(f0)), (peak, np.log(fp)), (1, np.log(f1))))
@@ -56,7 +56,7 @@ def debris(t, d, n, vol, lo=250, hi=1700, spread=.8):
         g = (np.sin(2*np.pi*f*x) + .6*np.sin(2*np.pi*f*1.73*x) + .5*rng.standard_normal(len(x))) * np.exp(-x*6/q)
         r = rng.beta(1.2, 2.6); put(g, t + r * d, vol * rng.uniform(.3, 1) * (1 - .6 * r), rng.uniform(-spread, spread), .3)
 def impact(t, size=1.0, vol=1.0, pan=0.0, stone=True):
-    """cu danh 5 lop: click, nut vo, than, sieu tram, duoi vang"""
+    """5-layer hit: click, crack, body, sub bass, reverb tail"""
     c = white(.012) * np.exp(-T(.012) * 500); put(eq(c, 2500), t, .55 * vol, pan, .1)
     d = .10 + .10 * size; put(np.tanh(3 * eq(white(d), 500, 5200) * np.exp(-T(d) * 5 / d)), t, .42 * vol, pan, .35)
     d = .28 + .22 * size; x = np.sin(osc(48 + 150 * np.exp(-T(d) * 28))); put(np.tanh(2.6 * x * np.exp(-T(d) * 4.5 / d)), t, .75 * vol, pan * .4, .18)
@@ -69,7 +69,7 @@ def splash(t, size=1.0, vol=1.0, pan=0.0):
     put(x * curve(d, (0, 0), (.02, 1), (.12, .55), (.35, .33), (1, 0)), t, .42 * vol, pan, .3)
     put(norm(eq(white(d), 90, 500)) * ad(d, .01, 6), t, .5 * vol, pan, .2)
     y = np.sin(osc(150 * np.exp(-T(.3) * 9) + 45)) * ad(.3, .004, 5); put(y, t, .55 * vol * size, pan, .1)
-    for _ in range(int(26 + 26 * size)):                               # bot va giot nuoc
+    for _ in range(int(26 + 26 * size)):                               # foam and water drops
         q = rng.uniform(.03, .09); f = rng.uniform(380, 1500); r = rng.beta(1.3, 2.2)
         put(np.sin(osc(f * (1 + 1.1 * T(q) / q))) * np.sin(np.pi * T(q) / q) ** 2 * np.exp(-T(q) * 2 / q), t + .08 + r * d * 1.3,
             vol * .085 * rng.uniform(.3, 1), pan + rng.uniform(-.6, .6), .35)
@@ -81,7 +81,7 @@ def shimmer(t, d, n, vol, scale, up=True):
         r = (i + rng.uniform(0, .8)) / n; f = scale[min(len(scale) - 1, int((r if up else rng.random()) * len(scale)))]
         put(bell(f * rng.choice([1, 2]), .9, .6), t + r * d, vol * rng.uniform(.4, 1), rng.uniform(-.85, .85), .7)
 def crackle(t, d, n, vol):
-    """gom nut: tieng tach dac dan len"""
+    """gather strength: ticks getting denser"""
     for _ in range(n):
         q = rng.uniform(.008, .03); f = rng.uniform(1700, 5200); x = T(q)
         put((np.sin(2*np.pi*f*x) + .7*rng.standard_normal(len(x))) * np.exp(-x*6/q), t + d * rng.beta(3, 1.1), vol * rng.uniform(.3, 1), rng.uniform(-.5, .5), .35)
@@ -117,7 +117,7 @@ def riser(t, d, vol, f0=200, f1=5000):
 D5 = [587.3, 698.5, 880.0, 1046.5, 1174.7, 1396.9, 1760.0]
 nuoc = norm(eq(white(FRAMES / FPS), 180, 900)) * (1 + .5 * np.sin(2*np.pi*.23*T(FRAMES / FPS)))
 nen = np.interp(T(FRAMES / FPS), [0, 1.2, 2, K(1), K(40), K(240), K(262), K(300), K(336)], [.0, .3, 1, 1, .4, .3, .6, 1, 0]); put(nuoc * nen, 0, .035, 0, .1)
-for _ in range(34):                                                    # de dem, chi o doan yen
+for _ in range(34):                                                    # night ambience, only in the calm part
     t0 = rng.choice([rng.uniform(1.8, 9.2), rng.uniform(K(280), K(330))]); f = rng.uniform(3900, 4700); x = T(.22)
     put(np.sin(2*np.pi*f*x) * (np.sin(2*np.pi*27*x) > 0) * np.sin(np.pi*x/.22), t0, .010, rng.uniform(-.9, .9), .3)
 whoosh(I(1), 1.5, 2600, 1500, 380, .42, (.3, 0), .94, .8); x = T(1.44)
@@ -131,11 +131,11 @@ whoosh(I(146), .55, 500, 2200, 900, .26, (-.4, .4), .4); whoosh(I(160), .42, 900
 impact(I(170), .12, .32, stone=False); meow(I(181), .42, 560, .20)
 whoosh(I(198), .28, 500, 1300, 600, .10); impact(I(209), .08, .22, stone=False); shimmer(I(210), .5, 7, .03, D5)
 
-# ------------------------------------------------ TRAN CHIEN
+# ------------------------------------------------ FIGHT
 d = 2.0; put(norm(eq(white(d), 22, 95)) * curve(d, (0, 0), (.35, .7), (.8, 1), (1, 0)), K(1), .60, 0, .1); grind(K(4), 1.7, .20)
 splash(K(13), 1.6, .95, .3); impact(K(13), 1.0, .6, .3); splash(K(20), 1.2, .6, -.1); grind(K(24), 1.0, .28, .2)
 d = .25; put(np.sin(osc(curve(d, (0, 90), (1, 700)))) * curve(d, (0, 0), (.9, 1), (1, 0)), K(37) - .2, .16, .1, .4); impact(K(38), .4, .45, .2, False); roar(K(39), 1.35, 1.0, 60)
-for f in (57, 63):                                                     # nhip tim
+for f in (57, 63):                                                     # heartbeat
     for o, v in ((0, .5), (.14, .35)): put(np.sin(osc(46 + 30 * np.exp(-T(.2) * 30))) * ad(.2, .005, 5), K(f) + o, v, 0, .05)
 meow(K(59), .30, 430, .11, -.05); riser(K(62), .92, .7, 300, 4200)
 for f, c in ((66, 440), (72, 587.3), (78, 880)):
@@ -144,14 +144,14 @@ d = 1.0; put(sum(np.sin(osc(f, d)) for f in (146.8, 220, 293.7, 295)) / 4 * curv
 grind(K(85), .55, .34, .3); whoosh(K(92), .42, 160, 900, 300, .55, (.5, -.3), .82, 1.0); whoosh(K(95), .35, 700, 2600, 1300, .22, (-.4, -.2), .4)
 impact(K(100), 1.5, 1.05, -.25); splash(K(100), 1.5, .85, -.25)
 SL = [(122, 1), (131, -1), (140, 1), (150, -1)]
-for i, (f, s) in enumerate(SL):                                       # bon don luot
+for i, (f, s) in enumerate(SL):                                       # four swoops
     whoosh(K(f) - .04, .34, 600, 5200, 900, .46, (-.85 * s, .85 * s), .55, .5)
     d = .16; put(np.sin(osc(np.exp(curve(d, (0, np.log(4200)), (1, np.log(900)))))) * ad(d, .002, 5), K(f + 3), .10, .3 * s, .4)
     impact(K(f + 4), .45 + .16 * i, .62 + .09 * i, .15 * s); put(bell(D5[i + 1], 1.0, 1.5), K(f + 4), .10, .3 * s, .6)
 roar(K(156), .75, .75, 74, .6); splash(K(158), .5, .35, .4)
 riser(K(172), K(192) - K(172), 1.0, 120, 6000); d = K(192) - K(173); put(np.tanh(2 * saw(np.exp(curve(d, (0, np.log(38)), (1, np.log(110)))))) * curve(d, (0, 0), (1, .9)), K(173), .12, .4, .2)
 for i, f in enumerate((440, 587.3, 698.5, 880, 1174.7)): put(bell(f, 1.6), K(177) + i * .07, .12, -.5 + .1 * i, .6)
-# dau chuong: hai luong co mau am rieng, can bang theo vi tri diem cham
+# claw clash: two streams with their own timbres, panned by contact position
 d = K(239) - K(193); x = T(d); fr = 193 + x * FPS
 pos = np.interp(fr, [193, 199, 211, 221, 229, 238], [.5, .46, .17, .20, .52, .98])
 am = 1 + .35 * np.clip(eq(white(d), None, 45) * 14, -1, 1); on = curve(d, (0, 0), (.02, 1), (.985, 1), (1, 0))
@@ -163,7 +163,7 @@ siz = eq(white(d), 3500, 11000); gate = (rng.random(len(x) // 240 + 1) > .45).re
 put(norm(eq(white(d), 40, 260)) * on * (.7 + .5 * pos), K(193), .50, 0, .1); impact(K(193), .8, .75)
 for f in (205, 212, 224, 231): impact(K(f), .3, .35, rng.uniform(-.4, .4), False)
 riser(K(219), K(238) - K(219), 1.2, 300, 9000)
-# khoang lang ngan truoc vu no, roi no lon
+# short silence before the explosion, then a big blast
 impact(K(240), .5, .55, .1); T0 = K(243); impact(T0, 2.0, 1.15, 0); impact(T0 + .11, 1.4, .45, .4); impact(T0 + .24, 1.2, .35, -.4)
 d = 3.2; put(norm(eq(white(d), 28, 160)) * ad(d, .02, 4.5), T0, .60, 0, .3); put(norm(sweep_band(white(d), np.exp(curve(d, (0, np.log(4500)), (.25, np.log(900)), (1, np.log(180)))), .9)) * ad(d, .01, 5), T0, .50, 0, .5)
 debris(T0 + .25, 1.9, 60, .13, 180, 1300, .95); roar(K(246), .85, .55, 50, .3); shimmer(T0 + .15, 1.4, 22, .035, D5, False)
@@ -172,23 +172,23 @@ impact(K(276), .12, .34, stone=False)
 for i in range(9): put(bell(D5[(i * 2) % 7] * (.5 if i % 3 == 0 else 1), 1.6), K(272 + i * 4), .085, (-1) ** i * .5, .7); splash(K(270 + i * 4), .06, .10, (-1) ** i * .5)
 meow(K(306), .55, 600, .22)
 
-# ------------------------------------------------ TIENG THEO DONG TAC CUA MEO
+# ------------------------------------------------ SOUNDS MATCHING THE CAT'S MOVES
 def hiss(t, d, vol, pan=0.0):
     put(norm(sweep_band(white(d), curve(d, (0, 3200), (.2, 5200), (1, 4200)), .7)) * curve(d, (0, 0), (.08, 1), (.6, .7), (1, 0)) * (1 + .35 * np.sin(2*np.pi*31*T(d))), t, vol, pan, .2)
 def claw(t, vol, pan=0.0):
-    for i in range(3):                                                 # ba vet cao noi nhau
+    for i in range(3):                                                 # three claw swipes in a row
         d = .13; put(norm(sweep_band(white(d), np.exp(curve(d, (0, np.log(6500)), (1, np.log(1600)))), .4)) * ad(d, .004, 4), t + i * .022, vol, pan + .15 * (i - 1), .3)
         put(np.sin(osc(np.exp(curve(.2, (0, np.log(3100 + 420 * i)), (1, np.log(2500 + 300 * i)))))) * ad(.2, .002, 6), t + i * .022, vol * .22, pan, .5)
 def purrgrowl(t, d, vol, f=95):
     n = int(SR * d); j = eq(rng.standard_normal(n), None, 9); f0 = curve(d, (0, f), (.7, f * 1.25), (1, f * 1.5)) * (1 + .05 * j / j.std())
     y = sum(a * sweep_band(saw(f0) + .3 * white(d), np.full(n, float(c)), w) for c, a, w in ((420, 1, .5), (1250, .5, .35), (2600, .2, .3)))
     put(norm(y) * (.55 + .45 * np.sin(2*np.pi*24*T(d))) * curve(d, (0, 0), (.15, .8), (.9, 1), (1, 0)), t, vol, -.35, .2)
-meow(K(15), .16, 820, .13, -.1); impact(K(22), .05, .16, stone=False)              # giat minh
-hiss(K(75), .34, .16); meow(K(77), .26, 520, .08); claw(K(79), .20, .2)             # nhe nanh, cao gio
+meow(K(15), .16, 820, .13, -.1); impact(K(22), .05, .16, stone=False)              # startle
+hiss(K(75), .34, .16); meow(K(77), .26, 520, .08); claw(K(79), .20, .2)             # bare fangs, raise paws
 for f in (87, 89, 91): put(norm(eq(white(.06), 900, 3500)) * ad(.06, .01, 4), K(f), .05, .2 * (1 if f % 4 else -1), .1)
-whoosh(K(95), .34, 350, 1700, 900, .20, (-.3, -.3), .3)                             # bat cao, lon vong
+whoosh(K(95), .34, 350, 1700, 900, .20, (-.3, -.3), .3)                             # leap high, flip
 for f in (104, 109): whoosh(K(f), .22, 500, 1500, 500, .13, (-.5, -.1))
-for f in (121, 123, 125, 127): impact(K(f), .02, .10, 0, False)                     # chan phi
+for f in (121, 123, 125, 127): impact(K(f), .02, .10, 0, False)                     # running feet
 claw(K(134.6), .34, -.2); claw(K(137), .30, .15); meow(K(133), .24, 700, .11, .2)
 for i, f in enumerate((140, 141.4, 142.7, 143.8)): whoosh(K(f), .13, 700, 2400, 900, .20 + .04 * i, (-.5 + .3 * i, -.2 + .3 * i))
 whoosh(K(146), .3, 600, 1500, 400, .16, (.2, -.4), .3); meow(K(149), .26, 760, .12, -.1); claw(K(153.6), .36)
@@ -198,7 +198,7 @@ purrgrowl(K(200), K(222) - K(200), .17); meow(K(222), .55, 640, .24, -.3); hiss(
 for i, f in enumerate(range(284, 297, 2)): put(norm(eq(white(.075), 500, 3800)) * np.sin(np.pi * T(.075) / .075) ** 2, K(f), .11 * (1 - i / 9), .35 * (-1) ** i, .15)
 for f in (321, 325): put(norm(eq(white(.09), 1200, 4200)) * np.sin(np.pi * T(.09) / .09) ** 2, K(f), .035, 0, .1)
 
-# ------------------------------------------------ NHAC (tu soan, Re thu)
+# ------------------------------------------------ MUSIC (original, D minor)
 def strings(f, d, vol, t, short=True, cut=1700):
     x = sum(saw(f * c, d) for c in (.994, .998, 1, 1.003, 1.007)) / 5; x = eq(x, 90, cut)
     e = ad(d, .008, 4) if short else curve(d, (0, 0), (.25, 1), (.75, 1), (1, 0)); put(x * e, t, vol, rng.uniform(-.35, .35), .4, "nhac")
@@ -226,7 +226,7 @@ for f, n_ in ((100, 73.4), (173, 58.3), (193, 73.4), (221, 87.3)): brass(n_, 1.3
 brass(73.4, 2.2, .42, T0); pad((73.4, 146.8, 220, 293.7, 370), K(262), 3.2, .22)
 for i, f in enumerate((587.3, 740, 880, 1174.7, 880, 1480)): put(bell(f * .5, 1.8, .5), K(276 + i * 9), .12, (-1) ** i * .3, .6, "nhac")
 
-# ------------------------------------------------ vang, ne nhac, gioi han dinh
+# ------------------------------------------------ reverb, ducking, peak limiting
 def reverb(x, d, damp):
     n = int(SR * d); t = np.arange(n) / SR; out = np.zeros_like(x); L = len(x) + n; m = 1 << int(np.ceil(np.log2(L)))
     for c in range(2):
@@ -237,7 +237,7 @@ sfx = BUS["sfx"] + .75 * reverb(BUS["sfx_vang"], 2.0, 3800); nhac = BUS["nhac"] 
 g = np.ones(len(nhac)); tt = np.arange(len(g)) / SR
 for t, dep, rel in [(I(36), .4, .6), (I(143), .4, .7), (K(38), .5, 1.1), (K(100), .6, .8), (K(193), .4, .4), (K(240), .6, .3), (T0, .75, 1.4)] + [(K(f + 4), .4, .3) for f, _ in SL]:
     g *= 1 - dep * np.where(tt >= t - .02, np.exp(-np.maximum(0, tt - t) / rel), 0)
-sil = 1 - .9 * np.clip(1 - np.abs(tt - (K(240) - .055)) / .05, 0, 1)      # khoang lang truoc vu no
+sil = 1 - .9 * np.clip(1 - np.abs(tt - (K(240) - .055)) / .05, 0, 1)      # silence before the explosion
 sfx, nhac = (sfx * VOL_SFX * sil[:, None])[:N], (nhac * g[:, None] * VOL_NHAC * sil[:, None])[:N]
 def limit(x, ceil=.89, drive=1.0):
     x = x * drive; b = 240; p = np.abs(x).max(1); p = p[:len(p) // b * b].reshape(-1, b).max(1); p = np.pad(p, 6, mode="edge")

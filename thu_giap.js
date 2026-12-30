@@ -1,10 +1,10 @@
-/* node thu_giap.js [số trận] [id chương, cách nhau dấu phẩy] [đối thủ]: người chơi giả lập đi hết ba chặng của từng chương con giáp ở mọi độ khó, với tay nghề khác nhau.
-   Bài thử riêng của chương nằm ở giap/<id>.thu.js: { bot(A, st, dt, skill, R) trả về hướng đi hoặc null để dùng cách chơi chung, thu({ ok, vao, chay, T, R }) } */
+/* node thu_giap.js [matches] [chapter ids, comma-separated] [opponent]: a simulated player plays all three stages of each zodiac chapter on every difficulty, at different skill levels.
+   Chapter-specific tests are in giap/<id>.thu.js: { bot(A, st, dt, skill, R) returns a movement direction or null to use the common strategy, thu({ ok, vao, chay, T, R }) } */
 const fs = require("fs"), path = require("path"), T = require("./tudo.js"), HH = require("./hanhtrinh.js"), G = require("./giap.js"), { VAI, GIAP } = require("./vai.js"), { LEVELS } = require("./sim.js"), CH = require("./chu.js"), HOI = require("./hoi.js"), CHI = require("./chieu.js"); let seed = 23; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647; let fail = 0; const ok = (c, m) => { if (!c) { fail++; console.log("  HONG:", m); } }, avg = a => a.reduce((x, y) => x + y, 0) / a.length;
 const NN = +process.argv[2] || 12, IDS = process.argv[3] && process.argv[3] !== "het" ? process.argv[3].split(",") : G.co(), CHI_Q = process.argv[4], dt = 1 / 60, che = { x: 0, y: 0 };
 const rieng = id => { const f = path.join(__dirname, "giap", id + ".thu.js"); return fs.existsSync(f) ? require(f) : {}; };
 const tran = (quai, lv, emit = () => {}, o = {}) => { const D = HH.DUONG[G.QUAI[quai].giap], i = D.chuong.findIndex(c => c.quai === quai); return new T.Arena(quai, lv, LEVELS[lv], emit, R, false, {}, null, { ...HH.tran(i, i, D), ...o }); };
-/** tay nghề: skill là khả năng nhận ra và né đòn, react là phản xạ, tps là số lần bấm mỗi giây */
+/** skill level: skill is the ability to read and dodge attacks, react is reaction time, tps is presses per second */
 const nguoi = (skill, react, tps, bot) => (A, st, dt) => {
   const m = A.m, b = A.b; if (A.mode !== "danh") return che; st.c -= dt; if (A.capNo >= 1 && R() < dt * 2 * skill) A.press("U"); if (bot) { const r = bot(A, st, dt, skill, R, tps); if (r) return r; }
   for (const h of A.h) { if (st.seen === h.id || h.t < react) continue; const dx = m.x - h.x, dy = m.y - h.y, d = Math.hypot(dx, dy) || 1;
@@ -21,7 +21,7 @@ function choi(quai, lv, bot, { limit = 420, revive = true } = {}) {
   return { ended: A.mode, t, sai, src, ev, dem: A.dem, rank: A.rank, hp: A.m.hp, dps: A.b.max / A.dem.tg, pd: A.dem.pdS * A.cPd / A.dem.td };
 }
 const vao = (quai, o = {}, lv = "thuong") => { const ev = {}, nk = [], A = tran(quai, lv, (n, d) => { const k = n === "hoi" ? "h_" + d.k : n === "vaichieu" ? "v_" + d : n; ev[k] = (ev[k] || 0) + 1; nk.push([k, d]); }, o); for (let i = 0; i < 900 && A.mode === "vao"; i++) A.step(dt, che); A.ev = ev; A.nk = nk; ok(A.mode === "danh", "khong vao duoc tran " + quai); return A; }, chay = (A, t, f) => { for (let i = 0; i < t / dt; i++) A.step(dt, f ? f(A) || che : che); };
-/* ---- bảng của từng chương */
+/* ---- per-chapter table */
 ok(GIAP.every(g => (HH.DUONG[g.id] || {}).so === undefined || HH.DUONG[g.id].so === g.so && HH.DUONG[g.id].vai === g.vai), "so thu tu chuong");
 CH.lang = "en"; for (const id of IDS) { const c = G.CHUONG[id], D = HH.DUONG[id]; ok(c.chuong.length === 3 && c.chuong.map(x => x.quai).join() === Object.keys(c.quai).join(), "ba chang " + id); ok(HH.cap(3, D) === 2 && HH.cap(0, D) === 0, "cap tuyet chieu " + id); ok(c.chuong[2].mo.sen === D.so, "canh sen " + id);
   for (const x of c.chuong) for (const s of [...x.truoc, ...x.sau]) { ok(s.length < 140, "doan dai qua " + s.length + ": " + s); ok(!/—|–/.test(s), "co gach ngang dai: " + s); CH.t(s); } CH.t(c.ten); CH.t(c.V.ten); CH.t(c.nguyen); c.tamCo.forEach(CH.t); ok(Array.isArray(c.hinh) && c.hinh.length > 3 && c.hinh.every(([k, ...a]) => k === "p" ? Array.isArray(a[0]) : ["d", "m"].includes(k) && typeof a[3] === "string"), "thieu mat goc man hinh " + id); for (const k in c.su || {}) for (const f of ["nhac", "giai", "bao"]) if (c.su[k][f]) CH.t(c.su[k][f]); for (const k in c.V.chu) CH.t(c.V.chu[k]); for (const k in VAI.chuot.chu) ok(c.V.chu[k] || k === "Mặc Liên kiệt sức", "vai thieu chu cho: " + k + " " + id);
@@ -29,7 +29,7 @@ CH.lang = "en"; for (const id of IDS) { const c = G.CHUONG[id], D = HH.DUONG[id]
   for (const x of c.thanhtich) { CH.t(x.ten); CH.t(x.ta); } for (const f of [c.mo, c.hau, c.phim].flatMap(B => Object.values(B))) { let cu = 0; for (const [a, b, s] of f.loi) { ok(a >= cu && b > a && b <= f.dai, "phu de lech gio " + s); ok((b - a) * 24 >= s.length, "phu de tat som qua, doc khong kip: " + s); ok(!/—|–/.test(s), "co gach ngang dai: " + s); cu = b; CH.t(s); } } }
 function vao1(q) { return vao1[q] ||= tran(q, "thuong"); }
 ok(!CH.thieu.size, "thieu ban dich: " + [...CH.thieu].join("\n     ")); CH.lang = "vi";
-/* ---- luật riêng và từng đòn: đòn nào cũng tự kết thúc, đứng yên thì trúng, né hay phản được */
+/* ---- special rules and each attack: every attack ends on its own, hits if you stand still, can be dodged or countered */
 for (const id of IDS) { const r = rieng(id); if (r.thu) r.thu({ ok, vao, chay, T, R, dt, che, HOI, HH });
   for (const q in G.CHUONG[id].quai) for (const [d] of G.QUAI[q].don) for (const pha of [1, 3]) { const A = vao(q); A.b.pha = pha; A.set(d); let t = 0; while (A.b.st === d && t < 14) { A.m.hp = A.m.max; A.m.iv = 1; A.b.hp = A.b.max; A.step(dt, che); t += dt; } ok(t < 14, "don khong dut " + q + "." + d + " pha " + pha); } }
 const kq = {};

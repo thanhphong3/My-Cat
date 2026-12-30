@@ -1,19 +1,19 @@
-/* Phim kết: sau khi thắng, mỗi đối thủ một đoạn ngắn kể chuyện nó buông mảnh sao ra rồi thì thế nào. Mỗi phim trả lời đúng chuyện đã bày ra ở phim mở trận (dienmo.js).
-   Lời và mốc giờ nằm ở HT.HAU trong hanhtrinh.js. Sổ Trời không có ở đây vì đã có phim kết chương trong hoichuot3d.js.
-   Mỗi cảnh là một hàm nhận { u, t, dt, A, m, b, Q }, mượn đồ nghề của dienmo.js (X). */
+/* Ending films: after winning, a short segment per opponent telling what happens once it lets go of the star piece. Each film answers the story set up in the pre-fight film (dienmo.js).
+   Lines and timestamps are in HT.HAU in hanhtrinh.js. Heaven's Ledger isn't here because its chapter-end film is in hoichuot3d.js.
+   Each scene is a function receiving { u, t, dt, A, m, b, Q }, borrowing the toolkit of dienmo.js (X). */
 (function (root) {
 root.HDienHau = function (G, X) {
   const { C, K, KK, THACH, cg, rong, AM, quad, burst, splash, ripple, glow, hat, chan, chop, flash, vong, AN, HN, NB, tieng } = G, { clamp, lerp, ang } = root.HTudo, CB = HN.CB;
   const { manh, den, dat_, den1, tr, hep, khongMeo, ngoi, giau, boss, keu, pm, bo_, DENMEO, mDen, CON, ROI, mRoi, meoO, xoayM, cot, khi, hatNguoc, cuaO, gam, ease, out, doan, rongP, rnd } = X, { sin, cos, PI, random, abs, min, max, floor } = Math, TAU = PI * 2, PH = PI / 2;
   const cung = (P, R, k, h) => [lerp(P[0], R[0], k), lerp(P[1], R[1], k), lerp(P[2], R[2], k) + h * sin(PI * k)];
-  // màn dọc hẹp bề ngang nên máy lùi ra xa điểm nhìn thêm xa lần cho đủ cả hai nhân vật
+  // portrait screens are narrow, so the camera backs off xa times farther from the look-at point to fit both characters
   const lui = (c, xa) => { if (!hep() || xa === 1) return c; const [x, y, z, X_, Y, Z] = c; return [X_ + (x - X_) * xa, Y + (y - Y) * xa, Z + (z - Z) * (1 + (xa - 1) * .4), ...c.slice(3)]; };
   const m_ = (k, p, l, f, { xa = 1.25, ...o } = {}) => X.m_(k, lui([...p, ...l], xa).slice(0, 3), l, f, o), b_ = (k, c, d, u, { xa = 1.25, ...o } = {}) => X.b_(k, lui(c, xa), lui(d, xa), u, o);
-  /** mảnh sao thứ i bay từ P về R theo đường cong, từ giây a tới giây c; tới nơi thì lơ lửng ở đó */
+  /** star piece i flies from P to R along a curve, from second a to second c; on arrival it hovers there */
   const trao = (i, u, a, c, P, R, h = 1.6, s = .8) => { if (u < a) return; const k = ease(doan(u, a, c)), [x, y, z] = cung(P, R, k, h); manh(i, x, y, z + (k >= 1 ? .06 * sin(u * 2.6) : 0), s * min(1, (u - a) * 6 + .3), 1); if (den1(a)) tieng("hien", .7, 1.1); if (den1(c)) { quad(3, ...R, .3, 3, .6, C.kim, .8); tieng("chon", .7, 1.2); } };
 
   return {
-    /* ------------------------------------------------------------ Cóc Tía: lần này mưa thật */
+    /* ------------------------------------------------------------ Thunder Toad: real rain this time */
     coc: [({ u }) => {
       const ken = [2.5, 3.1, 3.7]; pm(.12); boss(0, 4, 0, 0, u > .55 && u < 1.5 ? "hut" : u > 2.3 && u < 4.2 ? "mua" : "nghi", { k: 1, fired: true }); ngoi(-1.35, -1.7, PI - .45, { nod: u > .9 && u < 2 ? -.15 : 0, ear: 0 }); trao(0, u, .9, 2.0, [0, 2.4, 1.6], [-.75, -.7, .85], 1.5);
       for (const x of ken) if (den1(x)) { tieng("keu", .55, 1.1); ripple(0, 2.4, 1.4); quad(1, 0, 3, 1.4, .6, 5, .5, HN.MAU.coc, .5); } m_("a", [2.5 - .15 * u, -5.4 + .12 * u, 1.15], [-.15, 1.4, 1.35], 50, { xa: 1.5, net: .28 });
@@ -24,7 +24,7 @@ root.HDienHau = function (G, X) {
       const het = 1 - tr(.2, 1.1); pm(.08, { mua: .9 * het }); boss(1.5, 2.6, 0, -.12, u > 1.0 && u < 3.0 ? "nghi" : "yen"); if (den1(1.0)) tieng("keu", .35, .9); if (random() < .08) ripple(rnd(4), 1 + rnd(3), .3); ngoi(-1.6, .4, .1 + .5 * tr(1.2, 1.8) - .5 * tr(3.0, 3.6), { nod: -.42 * tr(3.0, 3.7), ear: .1 }); bo_();
       b_("a", [.1, -5.6, 1.0, 0, 2, 1.5, 52], [-.2, -6.8, .7, -.1, 3, 2.6, 56], tr(1.6, 4.2), { xa: 1.45, net: .22 });
     }],
-    /* ------------------------------------------------------------ Kim Lý: lần thứ ba trăm lẻ một */
+    /* ------------------------------------------------------------ Goldscale: the three hundred and first time */
     ly: [({ u, t }) => {
       pm(.08); NB.bo(.9 + .05 * sin(t), { y: 2.7, z: lerp(-.2, .14, tr(1.0, 2.0)) + .05 * sin(t * 2), a: -.55 }); ngoi(-1.4, -.7, PI - .55, { nod: -.04 }); trao(1, u, .7, 1.9, [.2, 1.5, .5], [-.85, .15, .8], 1.0); if (den1(.7)) { splash(.2, 1.4, .8); ripple(.2, 1.4, 1.2); } if (random() < .1) ripple(.9, 2.4, .5); m_("a", [2.2 - .12 * u, -4.0 + .1 * u, .95], [-.1, 1.3, .7], 50, { xa: 1.55, net: .32 });
     }, ({ u, A }) => {
@@ -35,7 +35,7 @@ root.HDienHau = function (G, X) {
       pm(.05); A.congPhim = { x: 0, y: 2.6, a: 0, k: 1 }; const q = clamp((u - 2.5) / 1.1), nh = q > 0 && q < 1; NB.bo(.2 + .7 * sin(u * .8), { y: 6.2 - .3 * u, z: nh ? 1.9 * sin(PI * q) : .06 * sin(t * 2), a: .35 * cos(u * .8), st: "nghi" }); if (den1(2.5) || den1(3.6)) { splash(.6, 5.2, 1.4); tieng("nhay", .5, 1.3); } if (random() < .15) ripple(.3 + rnd(1), 5.6 + rnd(1), .6); ngoi(-1.35, -1.8, PI - .25, { nod: -.05, h1: .3 * sin(t * 5) }); bo_();
       b_("a", [.7, -6.6, 1.2, 0, 4, 1.8, 54], [.3, -5.2, 1.1, .1, 5, 1.5, 50], u / 4.2, { xa: 1.1, net: .2 });
     }],
-    /* ------------------------------------------------------------ Dạ Điệp trả đèn */
+    /* ------------------------------------------------------------ Duskwing returns the lamp */
     buom: (() => { const O = i => { const a = -1.25 + i * 2.5 / 9 + PH; return [cos(a) * 8.6, 2 + sin(a) * 7.4, .95 + .25 * sin(i * 2.4)]; }, nam = f => { for (let i = 0; i < 10; i++) den(i, ...O(i), .62, f(i), i); }; return [({ u }) => {
       const N = doan(u, .3, 3.7) * 10.4; pm(.5 - .42 * tr(.5, 3.7), { den: tr(.6, 3.4) }); nam(i => ease(N - i)); const i = min(9, N), k = floor(i), p = O(k), q = O(min(9, k + 1)), f = ease(i - k); NB.bo(lerp(p[0], q[0], f) * .9, { y: lerp(p[1], q[1], f) * .92, z: 1.9 + .3 * sin(PI * f), a: ang(q[0] - p[0] || .1, q[1] - p[1]), st: "nghi" }); for (let j = 0; j < 10; j++) if (den1(.3 + (j + .7) * 3.4 / 10.4)) { const o = O(j); tieng("denno", .3, 1.1 + .05 * j); burst(...o, 14, C.lua, { v: 3, s: .16, l: .9, g: 1 }); quad(3, ...o, .3, 3, .5, C.lua, .8); }
       ngoi(.2, .6, PI, { nod: -.05 }); trao(2, 9, 0, 1, [0, 0, 0], [.9, .9, .8], 0, .6); b_("a", [0, -10.4, 5.6, 0, 4, .6, 56], [0, -9.4, 4.2, 0, 4, 1.0, 54], u / 4.4, { xa: 1.15, net: .08 });
@@ -44,7 +44,7 @@ root.HDienHau = function (G, X) {
     }, ({ u, t }) => {
       pm(.04, { den: 1 }); nam(() => .85); glow(-15, 40, 7, 4, C.kim, .5); NB.bo(1.15, { y: 1.5, z: 1.25 + .04 * sin(t * 1.2), a: -.25, st: "yen" }); const ngu = tr(2.6, 3.6); ngoi(-.75, .5, .2, { nod: .28 * ngu, eye: 1 - .92 * ngu, ear: .12 * ngu, turn: .5 * tr(.4, .9) * (1 - ngu) }); bo_(); if (den1(1.0)) tieng("keu", .3, .8); b_("a", [.8, -4.4, 1.2, .2, 1.6, 1.35, 48], [-.4, -7.2, 1.7, -.7, 4, 2.6, 54], tr(1.8, 4.6), { xa: 1.2, net: .22 });
     }]; })(),
-    /* ------------------------------------------------------------ Chú Tễu hạ màn */
+    /* ------------------------------------------------------------ Teu lowers the curtain */
     roi: (() => { const hang = (cui, chim, t) => { mRoi.uniforms.uE.value = 1; CON.forEach((k, i) => { if (!k) return; const x = (i - 5.5) * 1.12, c = cui(i), z = lerp(.82, -1.7, chim(i)); if (z > -1.6) dat_(ROI[i], x, 2.6 - .2 * c, z, .06 * sin(t * 1.6 + i), 1, .62 * c, .05 * sin(t * 1.3 + i)); }); }, treo = f => { for (let i = 0; i < 6; i++) den(i, (i % 2 ? 1 : -1) * (3.0 + 1.9 * floor(i / 2)), 6.0 - .7 * floor(i / 2), 2.7, .7, f(i), i); }; return [({ u, t }) => {
       pm(.06, { den: 1 }); boss(0, 6.0, 0, 0, u > .3 && u < 1.8 ? "gam" : "nghi", { t: .2 + u }); treo(() => 1); hang(i => sin(PI * doan(u, 1.0 + i * .13, 2.5 + i * .13)), () => 0, t); for (let i = 0; i < 12; i++) if (i !== 3 && den1(1.4 + i * .13)) tieng("trong", .35, 1 + .03 * i); if (den1(.35)) keu(.7); ngoi(1.6, -3.4, PI + .2, { nod: -.06, h1: .35 * sin(t * 6) }); b_("a", hep() ? [0, -13.4, 4.0, 0, 3, 1.1, 58] : [.5, -8.6, 3.3, 0, 3, .95, 52], hep() ? [0, -12.4, 3.6, 0, 3, 1.1, 56] : [-.3, -7.8, 2.9, 0, 3, 1.05, 50], u / 4.6, { xa: 1, net: .12 });
     }, ({ u, t }) => {
@@ -53,7 +53,7 @@ root.HDienHau = function (G, X) {
       const N = doan(u, .3, 2.6) * 6.4, xuong = tr(1.8, 3.4); pm(.06 + .18 * tr(.4, 3), { den: 1 - tr(.4, 3.0) }); treo(i => 1 - ease(N - i)); hang(() => .35, i => ease(doan(u, .5 + i * .1, 1.7 + i * .1)), t); if (xuong < 1) boss(0, 5.4, -4.4 * xuong * xuong, 0, "yen"); else giau(); for (let i = 0; i < 6; i++) if (den1(.3 + (i + .7) * 2.3 / 6.4)) tieng("truot", .3, .8 + .05 * i); if (den1(2.7)) { splash(0, 5.0, 1.8); ripple(0, 5, 2.4); } [[.4, .7], [1.0, .6], [1.7, .5], [2.6, .38], [3.4, .26], [4.0, .15]].forEach(([x, v]) => { if (den1(x)) tieng("trong", v, .85); if (den1(x + .05) && x > 2) quad(1, 0, 5, .08, .5, 7, 1.4, C.nuoc, v, true); });
       ngoi(1.6, -3.0, PI + .2, { nod: -.04, h1: .2 * sin(t * 2) }); b_("a", [.2, -7.4, 2.6, 0, 3.4, 1.2, 50], hep() ? [.4, -9.0, 1.9, 0, 4, 1.7, 56] : [.3, -8.8, 2.0, 0, 4, 1.9, 54], tr(.6, 4.4), { xa: 1, net: .16 });
     }]; })(),
-    /* ------------------------------------------------------------ Kim Quy thôi canh */
+    /* ------------------------------------------------------------ Swordkeeper ends the watch */
     rua: [({ u }) => {
       pm(.08); boss(-.6, 5.2, 0, .3, u > .3 && u < 1.0 ? "nghi" : "yen"); const q = doan(u, .8, 3.8), z = lerp(3.9, -2.6, ease(q)); HN.kiem.position.set(2.4, 3.0, z - .4); HN.kiem.visible = q < 1; if (q < 1) glow(2.4, 3.0, max(.2, z), 2.6, HN.MAU.rua, .4); if (den1(2.05)) { splash(2.4, 3, .9); tieng("songda", .3, 1.7); } for (const x of [2.1, 2.6, 3.2]) if (den1(x)) quad(1, 2.4, 3, .08, .4, 5.5, 1.5, HN.MAU.rua, .75, true); if (u > 2.2) { const k = 1 - tr(2.6, 4.4); glow(2.4, 3, .1, 3.4, HN.MAU.rua, .6 * k); if (random() < .5 * k) hat(2.4 + rnd(.7), 3 + rnd(.7), .1, 0, 0, .9, HN.MAU.rua, .13, 1.2, 0, .1); } ngoi(-1.6, -2.0, PI - .6, { nod: .12 * tr(2, 3) }); m_("a", [.5 + .1 * u, -5.8 + .15 * u, 1.35], [.6, 3.4, lerp(2.2, 1.2, tr(1, 3))], 52, { xa: 1.5, net: .24 });
     }, ({ u, t }) => {
@@ -61,7 +61,7 @@ root.HDienHau = function (G, X) {
     }, ({ u, t }) => {
       pm(.03); boss(1.2, 4.6, -.1 + .06 * sin(t * 1.1), .22, "met", { matGuom: true }); const k = doan(u, .5, 4.2), x = lerp(-5.4, 4.6, k); meoO(x, -.2, 0, PH, { st: "di", spd: k > 0 && k < 1 ? 2.6 : 0, p: { nod: .08, turn: -.5 * tr(1.4, 2.2) * (1 - tr(2.8, 3.4)) } }); for (let i = 0; i < 8; i++) if (den1(.7 + i * .42)) { ripple(lerp(-5.4, 4.6, doan(.7 + i * .42, .5, 4.2)), -.2, .9); tieng("buoc", .5, 1.3 + .1 * (i % 2)); } if (random() < .06) hat(.8 + rnd(.3), 2.4, .1, 0, 0, .7, C.nuoc, .16, 1.4, 0, .1); bo_(); b_("a", [-1.0, -6.4, 1.3, .2, 3, 1.3, 52], [.4, -6.0, 1.2, .7, 3, 1.3, 48], u / 4.6, { xa: 1.3, net: .2 });
     }],
-    /* ------------------------------------------------------------ Đăng Long: đèn lại sáng */
+    /* ------------------------------------------------------------ Lantern Dragon: alight again */
     rong: (() => { const N = 15, O = (i, t) => { const a = i * 2.4, r = 2.0 + 1.6 * Math.sqrt(i) * 1.15; return [cos(a) * r + .3, 4.0 + sin(a) * r * .85, .34 + .04 * sin(t * 1.4 + i * 2)]; }, dem = (x, y, sang, t) => { dat_(DENMEO, x, y, .66 + .04 * sin(t * 1.3), .12 * sin(t * .5), .85, 0, .05 * sin(t * 1.1)); mDen.uniforms.uE.value = .1 + .9 * sang; mDen.uniforms.uDim.value = lerp(.45, 1, sang); if (sang > .05) glow(x, y - .2, .66, 2.4, C.kim, .38 * sang); }; return [({ u, t }) => {
       const c = tr(.1, 1.6), mo = tr(1.4, 1.8) * (1 - tr(2.4, 2.9)); pm(.1); rong.visible = true; rongP(q => { if (q > -.01) return [.9, 1.5 + (1 - c) * 1.6, lerp(3.6, 1.35, c) + .05 * sin(t * 1.6)]; const a = -q / 4.6; return [.9 + 4.4 * sin(a), 1.5 + (1 - c) * 1.6 + 4.2 * (1 - cos(a)), lerp(3.6, 1.35, c) + 3.4 * (1 - cos(min(PI, a * .9))) + .2 * sin(t * 1.6 + q)]; }, 0, { jaw: .12 + .6 * mo, E: 1 - .2 * c, nhin: -.42, dz: 0 }); if (den1(1.4)) tieng("gamrong", .25, 1.3); ngoi(-1.5, -1.5, PI - .75, { nod: -.1 * (1 - c), ear: .1 }); trao(5, u, 1.8, 2.9, [.45, .4, 1.1], [-.8, -.6, .85], .7, .8); m_("a", [-.2 + .05 * u, -6.4 + .15 * u, 1.35], [.4, 1.6, 1.7], 52, { xa: 1.3, net: .26 });
     }, ({ u, t }) => {
@@ -70,7 +70,7 @@ root.HDienHau = function (G, X) {
     }, ({ u, t }) => {
       pm(.03); giau(); for (let i = 0; i < N; i++) { const o = O(i, t); den(i, o[0] + (o[0] < .3 ? -.8 : 1.2), o[1] + 2.2, o[2], .55, .9, i * 1.7); } const s = tr(.5, 1.6); dem(.55, .55, s, t); if (den1(.6)) { tieng("denno", .5, 1.5); quad(3, .55, .4, .7, .3, 3, .6, C.kim, .8); } ngoi(-.62, lerp(.2, .6, 1), lerp(1.2, .12, tr(2.0, 2.8)), { nod: .06 * (1 - tr(2, 2.8)), eye: 1 - .8 * tr(3.4, 4.2), tilt: .12 * tr(2.6, 3.4), h1: .2 * sin(t * 2) }); bo_(); b_("a", [1.3, -3.0, 1.0, .1, .6, .8, 46], [.3, -4.6, 1.25, 0, 1.6, 1.15, 50], tr(1.8, 4.6), { xa: 1, net: .3 });
     }]; })(),
-    /* ------------------------------------------------------------ Giáp Uyên ngủ tiếp */
+    /* ------------------------------------------------------------ Abyss Shell goes back to sleep */
     cua: [({ u }) => {
       pm(.35 - .15 * tr(1, 3)); cg.visible = true; const g = tr(.2, .9) * (1 - tr(1.6, 2.4)); cuaO(0, { y: 5.6, z: -.2, a: 0, ...(g > .01 ? gam(g * .75) : {}) }); if (den1(.4)) { tieng("gamcua", .45, .7); K.sh = .3; } ngoi(-1.3, -5.4, PI, { nod: -.24, ear: .3 * g }); b_("a", [1.2, -9.8, 1.0, 0, 3.4, 2.7, 56], [.9, -8.8, .95, 0, 4, 2.6, 52], u / 4.2, { xa: 1.25, net: .16 });
     }, ({ u, t }) => {
@@ -78,7 +78,7 @@ root.HDienHau = function (G, X) {
     }, ({ u, t }) => {
       const s = ease(doan(u, .3, 2.8)); pm(.18 * (1 - s) + .02); cg.visible = s < 1; if (s < 1) cuaO(0, { y: 6, z: -7.6 * s, a: 0, W: { "-1": [-5, -3, lerp(1.8, .6, s)], 1: [5, -3, lerp(1.8, .6, s)] }, E: 1 - .7 * s }); if (u > .3 && u < 2.8) { if (random() < .5) splash(rnd(5), 5 + rnd(3), .9); if (random() < .5) hat(rnd(4), 5 + rnd(3), .1, 0, 0, 1.4, C.nuoc, .2, 1, -1, .1); K.sh = max(K.sh, .08); } if (den1(.4)) tieng("songda", .6, .6); for (const x of [2.7, 3.2, 3.8]) if (den1(x)) { quad(1, 0, 5.4, .08, .5, 8, 1.7, C.tim, .55, true); tieng("truot", .22, .5); } if (u > 2.4) glow(0, 5.4, .1, 3, C.tim, .4 * (1 - tr(2.8, 4.4))); if (random() < .1) hat(rnd(1), 5.4 + rnd(1), .1, 0, 0, .6, C.nuoc, .16, 1.4, 0, .1); ngoi(-1.2, -3.8, PI, { nod: .12 * s, h1: .2 * sin(t * 2) }); b_("a", [.9, -8.6, 1.4, 0, 4, 2.0, 54], [.6, -8.0, 2.2, 0, 4.6, .6, 52], tr(.6, 3.2), { xa: 1.15, net: .16 });
     }],
-    /* ------------------------------------------------------------ Nguyệt Ảnh: hai con mèo và một nụ sen */
+    /* ------------------------------------------------------------ Moonshade: two cats and a lotus bud */
     anh: (() => { const bong = (x, y, z, a, p, st = "ngoi") => { AM.mg.visible = true; NB.bo(x, { y, z, a, p, ms: st, kk: 10 }); }; return [({ u }) => {
       pm(.3, { trang: 1 }); K.matBong = true; const di = doan(u, .3, 1.7), ng = u > 1.75; bong(1.15, 2.4, 0, -.45, { nod: .1, eye: 1, ear: .3 * (1 - tr(1.6, 2.2)), turn: -.4 * tr(1.4, 2.0) }); if (ng) ngoi(-1.15, 2.2, .45, { nod: .08, turn: .25 * tr(2.6, 3.2) }); else meoO(lerp(-3.6, -1.15, di), lerp(-.8, 2.2, di), 0, lerp(ang(2.45, 3), .45, tr(1.3, 1.75)), { st: "di", spd: di > 0 && di < 1 ? 2.6 : 0, p: { nod: .06 } }); for (let i = 0; i < 4; i++) if (den1(.45 + i * .35)) { tieng("buoc", .4, 1.4); ripple(lerp(-3.6, -1.15, i / 4), lerp(-.8, 2.2, i / 4), .7); } manh(7, 0, 1.3, .62 + .06 * sin(u * 2.4), .62, .75); b_("a", [.9, -4.6, 1.3, -.2, 2, 1.0, 50], [.2, -3.0, 1.1, 0, 2, .95, 46], u / 4.4, { xa: 1.45, net: .24 });
     }, ({ u, t }) => {
@@ -89,7 +89,7 @@ root.HDienHau = function (G, X) {
     }, ({ u, t }) => {
       pm(.06); K.matBong = true; CB.hoaSen(0, 5.2, .05, 0, 0, 2.2); for (let i = 0; i < 8; i++) { const a = i * TAU / 8 + t * .4; glow(cos(a) * .3, 5.2 + sin(a) * .28, 2.0 + .1 * sin(t * 2 + i), .5, i % 2 ? C.kim : C.trang, .9); } glow(0, 5, 1.2, 4.5, C.hong, .28); const nghe = tr(1.5, 1.9); ngoi(-1.55, .2, PI + .12 - .55 * nghe, { nod: -.05 - .12 * nghe, ear: -.15 * nghe }); bong(1.5, .4, 0, PI - .15 - .35 * nghe, { nod: -.05 - .12 * nghe, ear: -.1 * nghe }); for (let i = 0; i < 7; i++) for (const d of [0, .13, .3]) if (den1(1.4 + i * .5 + d)) tieng("trong", .10 + .035 * i, 1.9 + .2 * (d > .2 ? 1 : 0)); if (u > 1.4) { const x = lerp(20, 7, doan(u, 1.4, 5.4)); for (let i = 0; i < 2; i++) hat(x + rnd(1.2), 30 + rnd(1), .3, 1.6, 0, 1.4 * random(), i ? C.lua : C.kim, .5, 1.2, -.6, .3); glow(x, 30, .8, 2.4, C.lua, .5 * tr(1.4, 2.4)); } b_("a", [-.2, -4.8, 1.4, 0, 5, 1.5, 52], [-.6, -6.6, 1.9, 1.2, 8, 2.6, 54], tr(1.2, 5), { xa: 1, net: .16 });
     }]; })(),
-    /* ------------------------------------------------------------ Mười hai mảnh sổ */
+    /* ------------------------------------------------------------ Twelve ledger pieces */
     manh: (() => { const cho = i => { const a = i * 2.4 + .4, r = 1.6 + 3.6 * ((i * 5 % 12) / 12); return [cos(a) * r, 1.4 + sin(a) * r * .7]; }, O = [0, 1, 2, 3, 4, 7, 8, 11, 12, 13, 14, 15]; return [({ u, t, A }) => {
       pm(.2 - .12 * tr(1, 3)); const len = doan(u, .7, 2.3), q = len * len; boss(0, 6, 17 * q, 0, u < .7 ? "met" : "nghi", { k: 0 }); if (den1(.7)) { tieng("laotoi", .6, .6); keu(.4); CB.tungGiay(0, 6, 1.5, 6, 6); splash(0, 6, 2.6); K.sh = .5; } for (let i = 0; i < 12; i++) { const k = doan(u, .9 + i * .09, 2.9 + i * .09), [x, y] = cho(i), w = 1.4 * (1 - k); if (k > 0) { CB.ve(CB.KMANH, lerp(0, x, out(k)) + sin(u * 3 + i) * w, lerp(5.5, y, out(k)), lerp(2.6, .3, k) + 2.6 * sin(PI * k), k < 1 ? .9 * sin(t * 2.4 + i) : .08, k < 1 ? .6 * cos(t * 2 + i) : 0, i + (1 - k) * 5, .7); glow(x, y, .4, 1.3, C.kim, .3 * k); if (den1(2.9 + i * .09)) splash(x, y, .4); } } ngoi(-1.6, -2.6, PI - .3, { nod: -.4 * (1 - tr(1.8, 3.2)), ear: .1 }); b_("a", [1.0, -7.4, 1.1, 0, 4, 2.4, 56], [.6, -7.0, 1.7, -.2, 2, 1.0, 52], tr(1.4, 3.4), { xa: 1.25, net: .16 });
     }, ({ u, t }) => {
@@ -97,7 +97,7 @@ root.HDienHau = function (G, X) {
     }, ({ u, t }) => {
       pm(.05); giau(); const di = doan(u, 2.2, 4.8), x = lerp(-.4, 4.4, di * di * (2 - di)), chay = di > 0; for (let i = 0; i < 8; i++) CB.nguoi(i, -5.2 + i * 1.45, 3.0 + .6 * (i % 2), 0, .1 * sin(i * 2) + .25 * sin(t * 2.4 + i) * (u < 2.2 ? 1 : 0), 0, 1.12); if (chay) meoO(x, -.6, 0, PH - .1, { st: "di", spd: 2.8, p: { nod: .1 + .2 * (1 - tr(2.6, 3.2)), turn: -.4 * tr(3.0, 3.6) } }); else ngoi(-.4, -.6, .3, { nod: .25 * tr(.6, 1.0), ear: .7 * tr(.5, .9), eye: .75 }); for (let i = 0; i < 6; i++) { const k = doan(u, 1.9 + i * .1, 2.6 + i * .1), X_ = chay ? x - 1.15 - i * .62 : -6, X0 = -6.4 - i * .5, xx = lerp(X0, max(X0, X_), k); if (k > 0) CB.con(i, xx, -.6 + .22 * (i % 2 ? 1 : -1), .16 * abs(sin(t * 9 + i)), PH, 1.05, 1); } for (const y of [.5, .9, 1.4]) if (den1(y)) tieng("chon", .4, .8 + .4 * random()); if (den1(2.3)) tieng("hien", .5, 1.8); b_("a", [.3, -6.2, 1.15, -.2, 1, 1.15, 50], [1.1, -6.6, 1.1, .8, 1, .95, 50], tr(2.0, 4.4), { xa: 1.15, net: .2 });
     }]; })(),
-    /* ------------------------------------------------------------ Quan Mèo đổ kềnh */
+    /* ------------------------------------------------------------ Lord Cat topples over */
     quan: [({ u, t }) => {
       const k = clamp((u - .6) / .75), nga = -1.42 * k * k, dap = 1.35; pm(.25 - .15 * tr(1.4, 3), { den: .4 + .6 * tr(1.6, 3) }); boss(0, 6, 0, 0, u > 1.4 ? "an" : "choang", { k: 1, fired: u > 1.4 }); HN.nga(nga - .06 * sin(max(0, u - dap) * 14) * Math.exp(-max(0, u - dap) * 4)); if (den1(.3)) tieng("quet", .6, .5); if (den1(dap)) { chan(0, 9, 1, .08, .8, 1); K.sh = 1.3; tieng("songda", 1, .6); tieng("damda", 1, .5); cot(-2, 9, 2, 5, 1.5); cot(2.2, 10, 2, 4, 1.5); vong(0, 9, 2, 20, 1.6, 1.2, C.nuoc); }
       for (let i = 0; i < 8; i++) { const a = 1.7 + i * .16, q = doan(u, a, a + .8), P = [0, 7.2, 2.4], R = [-4.2 + i * 1.2, .4 + 1.5 * (i % 3), 0]; if (q > 0) { const [x, y, z] = cung(P, R, q, 2.6); CB.ve(CB.KHOM, x, y, z, 6 * (1 - q), 3 * (1 - q), i * .7, .62); if (den1(a + .8)) { splash(x, y, .7); tieng("damda", .4, .9 + .05 * i); hat(x, y, .8, 0, 0, 2, C.kim, .3, .8, -3); } } } for (let i = 0; i < 6; i++) CB.nguoi(i, (i < 3 ? -1 : 1) * (4.4 + .9 * (i % 3)), 2.8 - .8 * (i % 3), u > 1.7 ? .18 * abs(sin(t * 7 + i)) : 0, i < 3 ? 2.4 : -2.4, u > 1.7 ? 1 : 0, 1.1); ngoi(-2.7, -2.6, PI - .35, { nod: -.2 * (1 - tr(1, 1.4)), ear: .6 * tr(1.1, 1.4) * (1 - tr(2, 2.6)) }); m_("a", [1.0 - .1 * u, -7.4 + .1 * u, lerp(1.8, 3.6, tr(1.0, 2.2))], [0, 4, lerp(2.8, .9, tr(.8, 1.6))], 56, { xa: 1.3, net: .14 });

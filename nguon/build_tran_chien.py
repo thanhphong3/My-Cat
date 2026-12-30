@@ -1,12 +1,12 @@
-"""Tran chien nguyen ban: Mac Lien dau voi Giap Uyen (cua da khong lo). Tao tran_chien.blend.
-Dung lai ham tien ich, ho dem va phan hau ky cua build_hat_sao.py; meo lay tu linh_thu_mac_lien.py."""
+"""Original battle: Ink Lotus versus Abyss Shell (the giant stone turtle). Creates tran_chien.blend.
+Reuses the utility functions, lotus pond and post-processing of build_hat_sao.py; the cat comes from linh_thu_mac_lien.py."""
 import ast, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = open(os.path.join(HERE, "build_hat_sao.py"), encoding="utf-8").read()
 head = SRC[:SRC.index("# ---------------------------------------------------------------- Hat Sao: ba lop canh")]
 head = head.replace("FPS, END = 24, 240", "FPS, END = 24, 336").replace("= 36, 76, 106, 138, 146", "= 100, 76, 106, 138, 146")
 exec(compile(head, "chung", "exec"))
-for n in ast.parse(SRC).body:                       # lay them vai ham le
+for n in ast.parse(SRC).body:                       # grab a few more helper functions
     if isinstance(n, ast.FunctionDef) and n.name in ("profile", "light"):
         exec(ast.get_source_segment(SRC, n))
 from mathutils import noise, Quaternion, Matrix
@@ -14,7 +14,7 @@ H = 2.0
 C_FOE = collection("GiapUyen")
 C_LOT = collection("SenNo")
 
-# ================================================================= Mac Lien
+# ================================================================= Ink Lotus
 LAND_AT = POP + 24
 exec(compile(open(os.path.join(HERE, "linh_thu_mac_lien.py"), encoding="utf-8").read(), "mac_lien", "exec"))
 for o in C_PET.objects:
@@ -25,7 +25,7 @@ G = bpy.data.objects
 for s in (-1, 1):
     G[f"Mat{s}"].scale = (1.0, .55, 1.08)
 
-# ================================================================= Giap Uyen
+# ================================================================= Abyss Shell
 FS = 1.5
 FOE = obj("GiapUyen_Goc", None, C_FOE, scale=(FS,) * 3)
 M_ROCK = pbr("DaVuc", (.095, .125, .20), .82)
@@ -68,7 +68,7 @@ def on_shell(az, elv, k=1.0):
 
 rock("MaiDa", SC, SR, M_ROCK, C_FOE, FOE, .10, 34, 20)
 rock("BungDa", (0, -.2, 1.75), (3.0, 2.55, 1.3), M_ROCK2, C_FOE, FOE, .08)
-for i in range(9):                                 # tang da va reu tren mai
+for i in range(9):                                 # rock and moss layers on the shell
     az, elv = random.uniform(0, 6.28), random.uniform(.45, 1.2)
     rock(f"TangDa{i}", on_shell(az, elv, .97), [random.uniform(.35, .75) for _ in range(3)], M_MOSS if i % 2 else M_ROCK, C_FOE, FOE, .2, 10, 7)
 SPIKES = []
@@ -78,7 +78,7 @@ for i in range(13):
     d = (p - SC + Vector((0, 0, 1.2))).normalized()
     SPIKES.append(tube(f"GaiTinhThe{i}", [p, p + d * h * .55, p + d * h], [.30, .22, .01], M_SPIKE, C_FOE, FOE, 6, False))
 CR, CC = [], []
-for i in range(11):                                # vet nut phat sang tren mai
+for i in range(11):                                # glowing cracks on the shell
     az, pts = 2 * math.pi * i / 11 + .2, []
     for k in range(9):
         pts.append(on_shell(az, 1.25 - 1.25 * k / 8, 1.055))
@@ -120,7 +120,7 @@ def foe(f, loc, tilt=0.0, roll=0.0, interp="BEZIER", ease="AUTO", a=FACE):
 
 
 def arm(f, s, target, open_=.35, interp="BEZIER", ease="AUTO"):
-    """Huong cang toi mot diem trong the gioi, co gian nhe cho du tam voi."""
+    """Aim the foreleg at a point in the world, stretching slightly to reach."""
     scene.frame_set(f)
     d = FOE.matrix_world.inverted() @ Vector(target) - ARM_L[s]
     q = d.to_track_quat("-Y", "Z")
@@ -136,7 +136,7 @@ def core_at(f):
     return FOE.matrix_world @ (CORE_L + Vector((0, -.6, 0)))
 
 
-# ================================================================= hieu ung
+# ================================================================= effects
 def matf(name, color, power, soft=0):
     m = glow(name, color, power, True)
     return soften(m, soft) if soft else m
@@ -201,7 +201,7 @@ def spray(pos, mat, f, n, speed, g, life, size, up=.4, rocks=False):
 
 
 def splash(pos, f, r, h, life=26):
-    """Cot nuoc hinh vuong mien + giot nuoc + song tron."""
+    """Crown-shaped water column + droplets + ripples."""
     for j, (rr, hh) in enumerate(((1, 1), (.62, 1.45))):
         SEG, v, fc = 36, [], []
         for i in range(SEG):
@@ -224,7 +224,7 @@ def splash(pos, f, r, h, life=26):
 
 
 def streak(a, b, f, mat, w=.16, life=11, bow=.9):
-    """Vet sang cua cu luot, cong nhe."""
+    """Light trail of the claw swipe, slightly curved."""
     a, b = Vector(a), Vector(b)
     side = (b - a).cross(Vector((0, 1, 0))).normalized() * bow
     pts = [a.lerp(b, t / 16) + side * math.sin(math.pi * t / 16) for t in range(17)]
@@ -233,7 +233,7 @@ def streak(a, b, f, mat, w=.16, life=11, bow=.9):
 
 
 def beam(a, mat_in, mat_out, w, frames):
-    """frames = {frame: diem cuoi}; hai lop: loi sang va quang."""
+    """frames = {frame: end point}; two layers: bright core and glow."""
     a = Vector(a)
     f0, f1 = min(frames), max(frames)
     for mat, k, al in ((mat_out, 1, .85), (mat_in, .42, 1)):
@@ -262,7 +262,7 @@ def beam(a, mat_in, mat_out, w, frames):
 
 
 def light_lotus(pos, facing, f0, f1, r):
-    """Hoa sen anh sang mo ra truoc mat meo, xoay cham."""
+    """Lotus of light opening in front of the cat, slowly rotating."""
     root = obj("SenAnhSang", None, C_FX, loc=pos)
     root.rotation_mode = "QUATERNION"
     root.rotation_quaternion = Vector(facing).to_track_quat("Z", "Y")
@@ -277,7 +277,7 @@ def light_lotus(pos, facing, f0, f1, r):
             v += [(u * w, .10 * abs(u), .25 + t) for u in (-1, -.86, .86, 1)]
             if q:
                 c = 4 * q
-                fc += [(c - 4, c - 3, c + 1, c), (c - 2, c - 1, c + 3, c + 2)]          # chi ve vien canh
+                fc += [(c - 4, c - 3, c + 1, c), (c - 2, c - 1, c + 3, c + 2)]          # draw only the petal edges
         me = mesh(f"SenVien{L}", v, fc, [mat])
         for i in range(n_):
             h_ = obj(f"SenTruc{L}{i}", None, C_FX, spin, rot=(0, 0, 2 * math.pi * i / n_), scale=(k,) * 3)
@@ -288,14 +288,14 @@ def light_lotus(pos, facing, f0, f1, r):
 
 exec(compile(open(os.path.join(HERE, "meo_khop.py"), encoding="utf-8").read(), "meo_khop", "exec"))
 
-# ================================================================= dan canh (24 hinh/giay)
+# ================================================================= staging (24 frames/s)
 A1, B1, C1, D1, E1, F1, G1 = 1, 55, 85, 119, 173, 240, 264
 HOME = (-4.0, -1.0, .06)
 TO_FOE = 2.19
 pad = obj("LaNoiLon", lily("LaNoiLon", 1.5), C_ENV, loc=(-4, -1, 0), rot=(0, 0, 1.0))
 key(pad, "scale", {99: (1, 1, 1), 102: (.01,) * 3})
 
-# --- quai: vi tri theo thoi gian
+# --- monster: position over time
 foe(1, (10, 9, -13.5), -.15)
 foe(12, (10, 9, -12), -.15, interp="CUBIC", ease="EASE_OUT")
 foe(40, (10, 9, 0), .12)
@@ -304,7 +304,7 @@ foe(86, (10, 9, -.2), -.22)
 foe(92, (8, 8.2, .3), -.30, interp="QUAD", ease="EASE_IN")
 foe(100, (2.6, 5.4, -.5), .28, interp="QUAD", ease="EASE_OUT")
 foe(110, (2.6, 5.4, -.2), .05)
-for i, f in enumerate((126, 135, 144, 154)):        # giat lui khi trung don
+for i, f in enumerate((126, 135, 144, 154)):        # recoil when hit
     sgn = 1 if i % 2 else -1
     foe(f - 1, (3 + .5 * i, 5.5, -.2), .04, sgn * -.03)
     foe(f + 2, (3.5 + .5 * i, 5.8, -.4), -.17, sgn * .17)
@@ -339,7 +339,7 @@ for s in (-1, 1):
     arm(172, s, (3 + s * 7, 1, 5), .35)
     arm(188, s, (4 + s * 9, 1, 9), .7)
     arm(196, s, (0 + s * 6, 0, 5), .5)
-for o in CR:                                        # tim -> ngoc sau khi duoc thanh tay
+for o in CR:                                        # purple -> jade after being purified
     key(o, "hide_render", {1: True, 36: False, 246: True}, interp="CONSTANT")
 for o in CC:
     key(o, "hide_render", {1: True, 246: False}, interp="CONSTANT")
@@ -347,15 +347,15 @@ for o in SPIKES:
     key(o, "hide_render", {1: False, 244: True}, interp="CONSTANT")
 key(core, "scale", {172: (1, 1, 1), 190: (1.75,) * 3, 193: (1.2,) * 3, 238: (1.5,) * 3})
 
-# --- canh A: quai troi len
+# --- scene A: the monster rises
 splash((8, 7), 13, 5.0, 5.5, 34)
 splash((12, 8), 20, 4.2, 4.2, 30)
 flash((6.2, 5.8, 3.4), S_RAGE, 37, 2.6, 12)
 
-# --- canh B: tu luc
+# --- scene B: charging up
 for i, f in enumerate((66, 72, 78)):
     ring((-4, -1, .10 + .01 * i), F_TEAL if i % 2 == 0 else F_GOLD, f, 3.4, 16, .07)
-for i in range(42):                                 # canh sen / dom sang boc len quanh meo
+for i in range(42):                                 # lotus petals / glow motes rising around the cat
     a, r0, f = random.uniform(0, 6.28), random.uniform(.7, 1.9), random.randint(62, 76)
     o = ball(nm("Boc"), random.uniform(.02, .05), P_TEAL if i % 3 else P_GOLD, C_FX, seg=8, rings=5)
     for k in range(5):
@@ -363,16 +363,16 @@ for i in range(42):                                 # canh sen / dom sang boc le
         o.keyframe_insert("location", frame=f + k * 4)
     show_between(o, f, f + 16)
 
-# --- canh C: cang bo xuong, meo bat nhay
+# --- scene C: foreleg slams down, cat springs away
 splash((-4, -1), 100, 3.4, 4.6, 26)
 flash((-4, -1, .6), S_WHITE, 100, 4.2, 8, .9)
 ring((-4, -1, .14), F_RAGE, 100, 11, 22, .08)
 spray((-4, -1, .4), M_ROCK, 100, 10, 9, 14, 28, .16, 1.0, True)
 
-# --- canh D: dong tac va hieu ung nam trong meo_dien_xuat.py
+# --- scene D: the moves and effects are in meo_dien_xuat.py
 HITS = [(1.6, 1.0, 5.8), (4.2, .5, 5.0), (2.0, .4, 6.2), (2.6, .6, 7.2)]
 
-# --- canh E: dau chuong
+# --- scene E: the palm strike
 CORE = core_at(200)
 MUZ = Vector((-6.5, -.55, 6.2))
 AX = (CORE - MUZ).normalized()
@@ -395,13 +395,13 @@ for f in range(193, 239, 2):
         spray(tuple(knot.location), P_GOLD if (f // 6) % 2 else P_RAGE, f, 8, 10, 5, 16, .07, .5)
         ring(tuple(knot.location), F_GOLD if (f // 6) % 2 else F_RAGE, f, 3.6, 12, .07, .7, AX)
 show_between(knot, 193, 240)
-for i in range(30):                                 # hut nang luong vao loi quai
+for i in range(30):                                 # energy sucked into the monster's core
     f, d = random.randint(173, 184), Vector((random.gauss(0, 1), random.gauss(-.6, .6), random.gauss(.2, 1))).normalized() * random.uniform(3, 5)
     o = ball(nm("Hut"), .07, P_RAGE, C_FX, seg=8, rings=5)
     key(o, "location", {f: CORE + d, f + 9: CORE}, interp="QUAD", ease="EASE_IN")
     show_between(o, f, f + 9)
 
-# --- canh F: no lon
+# --- scene F: big explosion
 BOOM = Vector((8.6, 6.6, 5.0))
 for f, p, r_, m in ((240, CORE, 5, S_WHITE), (243, BOOM, 9.5, S_GOLD), (246, BOOM, 13, S_WHITE)):
     flash(p, m, f, r_, 13)
@@ -412,7 +412,7 @@ spray(BOOM, M_ROCK, 243, 34, 17, 13, 34, .42, .9, True)
 spray(BOOM, M_SPIKE, 243, 18, 19, 12, 34, .30, 1.0, True)
 spray(BOOM, P_GOLD, 243, 55, 19, 5, 34, .10, .7)
 
-# --- canh G: ho lang, sen no quanh Giap Uyen da nguoi gian
+# --- scene G: calm pond, lotuses blooming around the subdued Abyss Shell
 TOP = (8.0, 6.3, 2.72)
 MP = [(pbr(f"Sen{n}", c, .3, coat=.5, emit=e_, power=.35)) for n, c, e_ in (
     ("Ngoc", (.04, .42, .38), (.15, 1, .8)), ("Hong", (.85, .2, .2), (1, .3, .25)), ("Vang", (.95, .72, .38), (1, .72, .3)))]
@@ -435,14 +435,14 @@ for i, (x, y, k) in enumerate(((3.6, 1.2, 1.1), (5.6, -.6, .8), (9.0, -.4, 1.0),
             obj(f"SenP{i}{L}{q}", PM[(i + L) % 3], C_LOT, h_, rot=(tl, 0, 0))
     ring((x, y, .04), F_TEAL, f, 1.6 * k, 22, .06, .6)
 ring((8, 6.3, 2.8), F_TEAL, 276, 5, 22, .05, .7)
-for i in range(34):                                 # dom sang roi cham
+for i in range(34):                                 # glow motes falling slowly
     p = Vector((random.uniform(1, 14), random.uniform(-2, 7), random.uniform(4, 9)))
     o = ball(nm("Roi"), random.uniform(.025, .055), P_GOLD if i % 2 else P_TEAL, C_FX, seg=8, rings=5)
     key(o, "location", {G1: p, END: p + Vector((random.uniform(-1, 1), random.uniform(-1, 1), -random.uniform(2.5, 4)))}, interp="LINEAR")
     show_between(o, G1, END + 1)
 
 
-# ================================================================= den
+# ================================================================= lights
 def sun(name, frm, color, power):
     o = light(name, "SUN", frm, color, power, .05, (0, 0, 0), 0)
     return o
@@ -461,7 +461,7 @@ key(glowm.data, "energy", {55: 6, 67: 110, 84: 60, 119: 60, 172: 60, 190: 260, 2
 boom = light("DenNo", "POINT", (3, 0, 7), (1, .82, .5), 0, 1.5, None, 0)
 key(boom.data, "energy", {99: 0, 101: 5000, 110: 0, 239: 0, 243: 26000, 262: 0})
 
-# ================================================================= may quay: moi canh mot may
+# ================================================================= cameras: one per scene
 def shot(name, f0, lens, cam_keys, aim_keys, shakes=(), roll=0.0, dof=None):
     a = obj(f"Nhin_{name}", None, C_ENV)
     d = bpy.data.cameras.new(f"May_{name}")
@@ -486,7 +486,7 @@ shot("B_TuLuc", B1, 48, {B1: (-2.0, -6.0, .9), 84: (-2.5, -4.4, 1.05)}, {B1: (-4
 shot("F_NoLon", F1, 24, {F1: (-3.0, -19, 4.0), 263: (-4.5, -23, 6.0)}, {F1: (3.5, 3, 5.0), 263: (3.0, 3, 5.0)}, ((240, .06, 22),))
 exec(compile(open(os.path.join(HERE, "meo_dien_xuat.py"), encoding="utf-8").read(), "meo_dien_xuat", "exec"))
 
-# ================================================================= render + hau ky (dung chung)
+# ================================================================= render + post-processing (shared)
 tail_src = SRC[SRC.index("# ---------------------------------------------------------------- render"):SRC.index("for nm, fr in ((\"Roi\"")]
 exec(compile(tail_src, "render", "exec"))
 scene["linh_thu"] = "mac_lien"

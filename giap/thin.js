@@ -1,16 +1,16 @@
-/* Chương 5, Thìn: "Mây đẹp ghê". Vịnh đá đầy sương, và sương là rồng.
-   Vai: bay là là, không chạm nước. Vào trận đủ mình. Chặng 1 có thêm đá quanh hồ, đứng gần thì J ném đá (A.da); khúc thân bị quạt thổi rơi thì bay đi nhặt (A.khuc).
-   A.than: số khúc thân đang có, quyết định sức quất. Xong chương thì lúc nào cũng đủ, khúc nào rơi tự bay về. Câu nào cũng viết kèm bản tiếng Anh bằng hàm _. */
+/* Chapter 5, Thìn (Dragon): "Pretty clouds". A misty rock bay, and the mist is a dragon.
+   Role: hovers, never touches water. Enters battle whole. Stage 1 adds rocks around the lake; stand near one and J throws it (A.da); body segments knocked off by the fan must be retrieved (A.khuc).
+   A.than: segments currently held, decides whip power. After the chapter it is always whole; dropped segments fly back. Every line also has an English version via the _ function. */
 (function (root) {
   const G = typeof module !== "undefined" ? require("../giap.js") : root.HGiap, hyp = Math.hypot, { H } = G, E = {}, _ = (vi, en) => (E[vi] = en, vi), H0 = .28;
-  /** thân được bao nhiêu khúc khi vào trận: đủ tám ngay từ chặng đầu */
+  /** segments on entering battle: all eight from the first stage */
   const du = () => 8;
   const kt = A => { if (A.than !== undefined) return; A.than = du(A); A.khuc = []; A.che = 0; A.moc = 0; A.duT = 0; A.da = A.quai !== "thuongluong" ? [] : [0, 1, 2, 3, 4, 5].map(i => { const a = i * 1.047 + .4, r = i % 2 ? 7.5 : 12; return { i, x: Math.cos(a) * r, y: Math.sin(a) * r, cho: 0, t: i }; }); };
-  /** quạt thổi văng n khúc thân, khúc bay theo hướng (x, y) rồi trôi trên mặt nước, để lâu thì tan */
+  /** the fan blows off n segments, which fly toward (x, y), then drift on the water and dissolve if left too long */
   const vang = (A, n, x, y) => { kt(A); for (let i = 0; i < n && A.than > 1; i++) { A.than--; const a = G.K.ang(x, y) + (A.rnd() - .5) * 1.5, v = 9 + 6 * A.rnd(), [p, q] = G.K.dir(a); A.khuc.push({ id: ++A.id, x: A.m.x, y: A.m.y, z: 1.2, vx: p * v, vy: q * v, vz: 5, t: 0, L: 8.5, a }); A.dem.vang = (A.dem.vang || 0) + 1; G.K.ke(A, "vangthan", { x: A.m.x, y: A.m.y, z: 1 }); } };
   G.them({
     id: "thin", vai: "rongcon", ten: _("Thìn", "Thin"), mau: "#7fd6e8",
-    /* ---- vai người chơi */
+    /* ---- player role */
     V: { ten: _("Rồng", "Dragon"), con: "Thìn", v: 10.4, nhay: [12.4, 10.6], ne: { v: 21, d: .34, iv: .32, cho: .40 }, gam: 0,
       cao: [{ d: .30, h: .11, dmg: 15, the: 3 }, { d: .30, h: .11, dmg: 16, the: 3 }, { d: .46, h: .17, dmg: 32, the: 8, nang: true }, { d: .44, h: .13, dmg: 66, the: 15, nang: true }, { d: .38, h: .11, dmg: 30, the: 6, nang: true }],
       dau(A, m) { kt(A); m.z = H0; },
@@ -22,13 +22,13 @@
         return false;
       },
       st: {
-        /** cụm sương quấn lấy hòn đá gần nhất, nhấc lên rồi hất về phía đối thủ */
+        /** a puff of mist wraps the nearest rock, lifts it and flings it at the opponent */
         muon(A, m, dt) {
           const f = Math.exp(-dt * 9), o = m.hon; m.vx *= f; m.vy *= f; m.x += m.vx * dt; m.y += m.vy * dt; const F = A.focus; m.a = G.K.turn(m.a, G.K.ang(F.x - m.x, F.y - m.y), 12 * dt);
           if (m.t > .20 && !m.daNem) { m.daNem = true; o.cho = 5.5; o.t = 0; const [x, y] = G.K.dir(m.a); H.nem(A, { kieu: "da", big: true, dmg: 56, the: 9, v: 25, z: 1.5, x: o.x + (m.x - o.x) * .6 + x, y: o.y + (m.y - o.y) * .6 + y, trung: (A) => { if (A.D.trungDa) A.D.trungDa(A); } }); A.dem.da = (A.dem.da || 0) + 1; A.emit("vaichieu", "nemda"); }
           if (m.t >= m.d) H.xong(A);
         },
-        /** kéo mây che cả vịnh: đòn nào chưa ra thì hụt, mưa trút xuống đầu đối thủ một lúc */
+        /** draw clouds over the bay: attacks not yet launched miss, and rain pours on the opponent for a while */
         may(A, m, dt) {
           const f = Math.exp(-dt * 7), b = A.b; m.vx *= f; m.vy *= f; m.x += m.vx * dt; m.y += m.vy * dt; m.iv = Math.max(m.iv, .1);
           if (m.t > .24 && !m.daKeo) { m.daKeo = true; A.che = 2.9; A.moc = 0; A.emit("vaichieu", "keomay"); if (A.quai === "manmay" && b.st !== "loang") { b.lopM = Math.min(1, (b.lopM || 0) + .3); G.K.ke(A, "daythem"); } else if (A.D.don[b.st] && b.st !== "nghi" && !b.fired) { A.h = A.h.filter(h => h.no || h.on); G.K.nghi(A, 1.3); G.K.ke(A, "matdau"); A.dem.matdau = (A.dem.matdau || 0) + 1; } }
@@ -37,7 +37,7 @@
       },
       sau(A, m, dt) {
         kt(A); const K = G.K, b = A.b;
-        // bay là là: không bao giờ chạm nước, rơi thì lượn xuống từ từ
+        // hovering: never touches water; when falling, glides down slowly
         if (m.st !== "cao" && m.st !== "bo" && m.st !== "ne") { if (m.st === "di" && m.vz < -2.5) m.vz = -2.5; if (m.z <= H0 + .03 && m.vz <= 0) { m.z += (H0 - m.z) * Math.min(1, 12 * dt); m.vz = 0; m.nhay = 0; } }
         for (const o of A.da) { o.t += dt; if (o.cho > 0 && (o.cho -= dt) <= 0) { const a = A.rnd() * 6.283, r = 5 + A.rnd() * 10; o.x = Math.cos(a) * r; o.y = Math.sin(a) * r; o.t = 0; } }
         if (A.che > 0) { A.che -= dt; A.moc -= dt; if (A.moc <= 0) { A.moc = .34; const f = A.focus; A.hurtBoss(11, 1.1, f.x + A.rnd() - .5, f.y + A.rnd() - .5, f.z + .6, { k: "sen", loai: "chuong", sen: 0 }); if (A.mode !== "danh") return; } }
@@ -47,9 +47,9 @@
         if (A.khuc.length) A.khuc = A.khuc.filter(o => o.t < o.L); else if (n && A.than < n && (A.mocT = (A.mocT || 0) + dt) > 5) { A.mocT = 0; A.than++; }
         if (b.lopM > 0 && A.quai === "manmay") b.lopM = Math.max(0, b.lopM - .035 * dt);
       },
-      /** trúng quạt của Thần Cụt Đầu là văng mất một khúc thân */
+      /** the Headless God's fan knocks off a body segment */
       chiu(A, dmg, x, y, src) { kt(A); const m = A.m; if (A.quai === "cutdau" && /quet|dam|gio/.test(src)) vang(A, 1, m.x - x, m.y - y); return A.che > 0 ? dmg * .7 : dmg; },
-      /** thân càng dài quất càng đau; vừa gom đủ thân thì mấy cú kế tiếp nặng gấp rưỡi */
+      /** the longer the body the harder the whip; right after regaining all segments the next few hits deal 1.5x */
       danh(A) { kt(A); return A.than ? (.52 + .06 * A.than) * (A.duT > 0 ? 1.6 : 1) : .5; },
       chu: { "Mặc Liên": "Thìn", "Mặc Liên kiệt sức": _("Thìn tan mất rồi", "Thin has drifted apart"), "Cào": _("Quất", "Whip"), "Ném sen": _("Nhả mưa", "Rain spit"), "Né": _("Tan sương", "Turn to mist"), "cào": _("quất đuôi", "tail whip"), "né": _("tan sương", "turn to mist"),
         "Chạm chỗ trống rồi kéo để chạy. J cào, K ném sen (giữ để tung chưởng), L né, ⤒ nhảy.": _("Chạm chỗ trống rồi kéo để bay. J quất đuôi, K nhả mưa (giữ để kéo mây), L tan sương, ⤒ vọt lên.", "Touch an empty spot and drag to fly. J whips, K spits rain (hold to pull clouds), L turns to mist, ⤒ soars."),
@@ -64,7 +64,7 @@
         "Phản đòn|chiêu": _("Quất bật ra", "Whip aside"), "Vung nhát cào đầu tiên đúng lúc đòn cận chiến giáng tới. Không mất máu, boss mau choáng.": _("Quất đúng lúc đòn cận chiến giáng tới. Không mất máu, đối thủ mau choáng.", "Whip just as a melee hit lands. No damage taken, and the opponent is stunned sooner."), "Né chuẩn|chiêu": _("Tan kịp", "Just in time"), "Né đúng lúc đòn chạm tới. Thời gian chậm lại, được thêm sen và nộ.": _("Tan sương đúng lúc đòn chạm tới. Thời gian chậm lại, được thêm sen và nộ.", "Turn to mist just as a hit lands. Time slows, and you gain lotus and rage."),
         "Đầy một vạch nộ là dùng được. Để dành hai, ba vạch thì mạnh hơn nhiều.": _("Đầy một vạch nộ là gọi được sấm. Để dành hai vạch thì cả vịnh đổ mưa rào.", "One full rage bar calls the thunder. Save two and the whole bay pours.") } },
     nguyen: _("Rồng tan thành sương, chưa có đuôi thì chưa quất được. Mỗi chặng gom lại được một phần thân.", "The dragon is only mist. No tail, no whip. Each stage brings back a part of its body."), tamCo: [_("Rồng nhớ ra cách gọi sấm. Đầy một vạch nộ rồi bấm nút tuyệt chiêu.", "The dragon remembers how to call thunder. Fill one rage bar, then press the ultimate button."), _("Đủ hai vạch nộ thì mưa rào đổ xuống cả vịnh.", "With two full bars, a downpour covers the whole bay.")],
-    /* ---- ba đối thủ */
+    /* ---- three opponents */
     quai: {
       thuongluong: { ten: _("Thuồng Luồng", "The Horned Serpent"), phu: _("Ngồi nhầm chỗ của rồng", "Sitting in a dragon's seat"), ta: _("Cặp sừng của nó là sừng buộc dây. Tới gần tảng đá rồi quất để hất đá trúng nó, ba lần thì sừng rơi. Nó leo lên bệ ăn đồ cúng thì cũng ném.", "Its horns are tied on with string. Whip near a rock to throw it. Three hits and the horns fall off. Throw when it climbs the altar to eat, too."), mau: "#7fc48a", chuan: [80, 2.3], don: [["dop", _("Đớp", "Snap"), 1], ["quay", _("Đuôi tạt nước", "Tail splash")], ["phun", _("Phun nước", "Water spit")], ["lan", _("Lặn rồi chồm lên", "Dive and surface")], ["cung", _("Ăn đồ cúng", "Eating the offerings")]] },
       cutdau: { ten: _("Thần Cụt Đầu", "The Headless God"), phu: _("Thần gió, quạt không nghỉ tay", "A wind god who never stops fanning"), ta: _("Mỗi nhát quạt thổi văng một khúc thân. Bay đi nhặt lại trước khi nó tan. Gom đủ mình thì cú quất nặng hẳn lên.", "Each fan stroke blows away a piece of your body. Fly out and gather it before it melts. Once whole again, your whips hit much harder."), mau: "#cfe3f2", chuan: [105, 2.4], don: [["phay", _("Phẩy quạt", "Fan sweep"), 1], ["thoi", _("Gió thổi bay thân", "Body-stripping gale")], ["loc", _("Thả lốc", "Whirlwinds")], ["bo", _("Bổ quạt", "Fan drop"), 1], ["dieu", _("Diều đứt dây", "Runaway kites")]] },
@@ -72,15 +72,15 @@
     },
     boss(K, M) {
       const { met, ke, nghi, dir, giu, clamp, lerp, turn, ang } = K, dayM = d => (p, A) => Math.round(d * (1 + .35 * (A.b.lopM || 0)));
-      /** lặn mất, bóng đen đuổi theo dưới nước rồi trồi lên */
+      /** dives out of sight, a dark shadow chases underwater, then surfaces */
       const lan = (A, dt, c) => {
         const b = A.b, m = A.m, T0 = (b.n ? .35 : .6) * c.N, T1 = 1.15 * c.N; if (!b.moB) { b.moB = 1; ke(A, "bao", { don: "lan", loai: "lan" }); } if (c.u < T0) { b.k = c.u / T0; b.z += (-3.4 - b.z) * 7 * dt; return; }
         if (!b.mk) { b.mk = K.dam(A, m.x, m.y, 3.1, T1, 16, "troi", b.n + 1 >= Math.min(3, b.pha + 1) ? 10 : 0, 3.2); } const w = clamp((c.u - T0) / T1); b.k = w; if (w < .62) { const q = giu({ x: m.x, y: m.y }, 18), k = 1 - Math.exp(-dt * 4.5); b.mk.x += (q.x - b.mk.x) * k; b.mk.y += (q.y - b.mk.y) * k; } b.x += (b.mk.x - b.x) * 8 * dt; b.y += (b.mk.y - b.y) * 8 * dt; b.ha = b.a = turn(b.a, c.to, 5 * dt); b.z = w < .88 ? -3.4 : lerp(-3.4, .6, (w - .88) / .12);
         if (w >= 1) { b.mk = null; b.z = 0; ke(A, "ra", { don: "lan", loai: "lan" }); if (++b.n < Math.min(3, b.pha + 1)) { b.t = 0; } else met(A, 1.4); }
       };
-      /** leo lên bệ ăn đồ cúng, hồi máu. Hòn đá nào trúng cũng làm nó sặc */
+      /** climbs onto the altar to eat offerings and heal. Any rock hit makes it choke */
       const cung = (A, dt, c) => { const b = A.b, T = .9 * c.N; if (!b.moB) { b.moB = 1; b.anL = 0; ke(A, "bao", { don: "cung", loai: "an" }); } b.k = clamp(c.u / T); b.x += (0 - b.x) * 3 * dt; b.y += (17.6 - b.y) * 3 * dt; b.ha = b.a = turn(b.a, 0, 4 * dt); if (c.u < T) return; if (!b.fired) { b.fired = true; ke(A, "ra", { don: "cung", loai: "an" }); } if (c.u > T + b.anL * .8) { b.anL++; const v = b.max * .011; b.hp = Math.min(b.max, b.hp + v); ke(A, "nhaicung", { x: b.x, y: b.y - 1.4, z: 2.6 }); } if (c.u > T + 4.6) nghi(A, .5); };
-      /** luồng gió đẩy lùi; giữ người chơi trong sân vì gió đẩy sau bước di chuyển */
+      /** pushing gust; keeps the player in the arena because the push applies after movement */
       const gio = M.gio({ T: .85, S: p => 1.9 + .3 * p, F: -6.5, r: 14, go: .55, dmg: 11, theo: .7, met: 1.1 }), thoi = (A, dt, c) => { gio(A, dt, c); giu(A.m, K.RA); };
       return {
         thuongluong: { hp: 4000, than: 2.2, r: 1.8, day: 1.9, R: 8.2, co: 2, vaoKieu: "troi", than0: { x: 0, y: 7, z: -2 }, khoi(A) { A.b.sung = 3; A.b.sungT = 0; },
@@ -95,14 +95,14 @@
           chon: (A, D, p) => [["phay", D < 8 ? 3 : 1.2], ["thoi", D < 13 ? 2.6 : 1], ["loc", p > 1 ? 2 : 1.3], ["bo", 2.2], ["dieu", D > 6 ? 2.4 : 1.4]],
           don: { nghi: M.rinh({ giu: 5.6, v: 5.8, quay: 3 }), phay: M.quat({ T: .9, T2: .6, r: 7, go: 1.1, dmg: 14, n: p => p, met: 1.2 }), thoi, loc: M.loc({ T: .8, n: p => 1 + p, kieu: "loc", r: 1.5, L: 7.5, dmg: 11 }), bo: M.dam({ T0: .55, T: .92, r: 3.4, h: 5, dmg: 16, n: p => p, met: 1.4 }), dieu: M.dan({ kieu: "dieu", dot: p => 1 + p, q: p => 1 + p, goc: .55, v: 7.5, duoi: 1.5, cham: 7, L: 4, r: .6, dmg: 11, nhip: .8, z: 1.4, met: .7 }) } },
         manmay: { hp: 4300, than: 3.0, r: 2.5, day: 2.6, R: 8.8, co: 2, bay: .6, vaoKieu: "troi", than0: { x: 0, y: 7, z: 9 }, khoi(A) { A.b.lopM = .3; A.b.lop = 0; A.b.hoi = 0; A.b.khoa = 0; },
-          /** đứng trên cao, ngay trước mặt nó, không đánh: một chốc là hỏi xong một câu */
+          /** hover high, right in front of it, without attacking: in a moment the question gets asked */
           moi(A, dt) { const b = A.b, m = A.m; if (b.khoa > 0) b.khoa -= dt; if (A.mode !== "danh") return; const d = hyp(m.x - b.x, m.y - b.y), truoc = Math.abs(K.wrap(ang(m.x - b.x, m.y - b.y) - b.a)) < 1.15, duoc = b.khoa <= 0 && !/^(loang|choang|gam|vao)$/.test(b.st) && d < 8 && m.z > 1.9 && truoc && m.st === "di"; b.dangHoi = duoc; if (duoc) { if (b.hoi === 0) ke(A, "hoi"); b.hoi += dt; if (b.hoi > .85) { b.hoi = 0; b.khoa = 5; b.lop++; b.lopM = 0; A.dem.lop = (A.dem.lop || 0) + 1; ke(A, "molop", { x: b.x, y: b.y, z: 3, lop: b.lop }); A.hurtBoss(235, 0, b.x, b.y, 3.2, { nang: true, k: "phandon", sen: 10 }); if (A.mode === "danh" && b.st !== "choang" && b.st !== "gam") A.set("loang", 3.4); } } else b.hoi = Math.max(0, b.hoi - .5 * dt); },
           trung(A, dmg, o) { const b = A.b; if (o.tuyet || dmg > 200 || /^(loang|choang|met)$/.test(b.st)) return dmg; b.lopM = Math.min(1, (b.lopM || 0) + dmg / 800); return dmg * (1 - .5 * b.lopM); },
           chon: (A, D, p) => [["vung", D < 9 ? 3 : 1.4], ["mua", 2.4], ["set", p > 1 ? 2.4 : 1.4], ["cuon", 2], ["trum", p > 1 ? 1.8 : 1]],
           don: { nghi: M.rinh({ giu: 6.2, v: 4.2, quay: 2.6 }), vung: M.quat({ T: .95, T2: .62, r: 7.4, go: 1.25, dmg: dayM(14), n: p => p, met: 1.3 }), mua: M.mua({ T: .6, n: p => 6 + 3 * p, src: "mua", r: 1.7, dmg: dayM(11), cao: 6, Tb: 1.15, met: .8 }), set: M.net({ T: .7, n: p => p, nhip: .7, w: .7, Tb: 1.05, dmg: dayM(13), src: "setm", kieu: "toa", met: 1 }), cuon: M.dan({ kieu: "may", dot: p => 1 + p, q: p => 3 + p, tron: true, v: 6, duoi: 1.1, cham: 5.6, L: 3.8, r: .6, dmg: dayM(10), nhip: .8, z: 1.3, met: .7 }), trum: M.kin({ T: 2.7, r: 3.4, dmg: 20, n: p => p > 1 ? 1 : 1, met: 2.4 }) } },
       };
     },
-    /* ---- truyện */
+    /* ---- story */
     chuong: [
       { quai: "thuongluong", mo: { cap: 1 }, so: { mau: 1, dmg: .8 },
         truoc: [_("Vịnh đá đầy sương. Sổ Trời ghi Thìn làm oai che kín trời, phạt tan xác. Giờ nó là cụm sương có hai con mắt.", "A rocky bay full of fog. Heaven's Ledger says Thin blotted out the sky to show off. Now the dragon is a puff of mist with two eyes."), _("Tại tớ kéo mây kín quá. Giữa vịnh có con Thuồng Luồng buộc sừng giả, dân chài tưởng rồng nên cứ cúng.", "I pulled the clouds too tight. In the bay sits a serpent with tied-on horns. The fishers think it's the dragon and bring offerings.")],

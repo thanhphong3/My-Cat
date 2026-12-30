@@ -1,6 +1,6 @@
-"""Phim mở đầu kiểu sử thi, dựng bằng Blender (EEVEE). Truyện: hạt sao, mười hai con giáp, cái bóng to như núi, Thiên Lôi và quân trời, con cọp chặn cầu thang, tiếng chuông, hạt sao vỡ làm tám, bị đày, đêm của Tý.
-   Chạy:  D:/Blender/blender.exe -b --factory-startup --python blender3d/mo_dau2.py -- <thư mục> <tên cảnh> [từ khung] [tới khung] [bước] [rộng]
-   Ra ảnh EXR kèm <tên cảnh>.json (chỗ nguồn sáng, độ chớp...) cho blender3d/mo_dau2_hau.py chỉnh màu. Mốc giây trùng với phụ đề trong web/modau.js."""
+"""Epic-style opening film, rendered in Blender (EEVEE). Story: the star seed, the twelve zodiac animals, a shadow as big as a mountain, the Thunder God and heaven's army, the tiger holding the stairs, the bell, the star seed breaking into eight, the exile, the Rat's night.
+   Run:  D:/Blender/blender.exe -b --factory-startup --python blender3d/mo_dau2.py -- <dir> <shot name> [from frame] [to frame] [step] [width]
+   Outputs EXR frames plus <shot name>.json (light source positions, flash intensity...) for blender3d/mo_dau2_hau.py to grade. Timestamps match the subtitles in web/modau.js."""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from su_thi import *
@@ -8,13 +8,13 @@ import su_thi
 from su_thi import _M, _suong
 
 FPS = 24
-#        tên     từ     tới
+#        name    from    to
 CANH = [("may", 0.0, 6.5), ("chuyen1", 6.5, 9.6), ("chuyen2", 9.6, 14.0), ("bong", 14.0, 20.0), ("quan", 20.0, 24.0), ("loi", 24.0, 29.0), ("chan1", 29.0, 33.0), ("chan2", 33.0, 35.6),
         ("xong", 35.6, 37.8), ("danh", 37.8, 41.0), ("nhay", 41.0, 44.5), ("chuong", 44.5, 48.6), ("roi", 48.6, 51.0), ("vo", 51.0, 57.0), ("day", 57.0, 62.5), ("ty", 62.5, 70.0)]
 DEM = "#0d1530"
 HON = ["ty", "suu", "dan", None, "thin", "ti", "ngo", "mui", "than", "dau", "tuat", "hoi"]
 
-# ---------------------------------------------------------------- đồ dùng chung
+# ---------------------------------------------------------------- shared helpers
 def hat_sao(r=1.0, k=30, e=0, vien=True):
     g = vat("sao"); c = Gop(); c.cau((0, 0, 0), .52, phat("sao_long", "#fff1c4", k), 20); vat("l", c.xong(), g, s=r)
     vs = [(0, -.22, 0), (0, .22, 0)]; n = 8
@@ -30,7 +30,7 @@ def tham_may(m, n, vung, r, z, hat=3, a=(.5, .95), det=.62):
     return L
 
 class ThienLoiLon:
-    """Thiên Lôi khổng lồ, tạc từ thắt lưng trở lên: da xanh, râu tóc lửa, vành tám trống, búa đá"""
+    """giant Thunder God, sculpted from the waist up: blue skin, fiery beard and hair, a ring of eight drums, stone hammer"""
     def __init__(g, co=10.0):
         da = mat("tl_da", "#1b2c58", .55, dom=.7, h2="#0a1128", co=.9, noi=.35, conoi=3.5, vien="#9cc4ff", vienk=.8); vg = mat("tl_vang", "#d99a35", .28, .95, noi=.35, conoi=5, vien="#ffe0a0", vienk=.5); gt = mat("tl_giap", "#4a1216", .38, .5, dom=.75, h2="#15060a", co=2.2, noi=.7, conoi=7, vien="#ffb27a", vienk=.7); do = mat("tl_do", "#7e1519", .6, dom=.6, h2="#2e060c", co=1.2, noi=.3); toc = mat("tl_toc", "#e2581c", .6, sang=.16, dom=.8, h2="#5c1208", co=1.1, vien="#ffb060", vienk=.7); da2 = mat("tl_bua", "#59627c", .75, dom=.7, h2="#2a3046", co=1.4, noi=.9, conoi=2.4, vien="#a9cfff", vienk=.8)
         g.mat_ = phat("tl_mat", "#bfe6ff", 0.0); g.trong_ = mat("tl_trong", "#c8a878", .7, sang=0.0, dom=.5, h2="#7a4a30", co=2); g.goc = vat("tl", s=co)
@@ -73,7 +73,7 @@ class ThienLoiLon:
         q.them(vs, [(j * 14 + i, j * 14 + (i + 1) % 14, (j + 1) * 14 + (i + 1) % 14, (j + 1) * 14 + i) for j in range(6) for i in range(14)] + [tuple(range(14))[::-1], tuple(range(84, 98))], da2); q.cau((0, -3.3, 0), (.52, .72, .34), vg, 18); vat("luoi", q.xong(), B, r=(0, -pi / 2, 0))
         g.den = den("POINT", "#9fd0ff", 0, r=3); g.den.parent = T; g.den.location = (0, -2.6, 4.0)
     def dien(g, p, t, gio=0.0, sang=1.0, dau=(0, 0), huong=0.0, trong=0.0):
-        """gio: 0 búa vác bên, 1 giơ thẳng qua đầu, 2 đã giáng xuống"""
+        """gio: 0 hammer at the side, 1 raised straight overhead, 2 struck down"""
         g.goc.location = p; g.goc.rotation_euler = (0, 0, huong); th = .02 * sin(t * 1.2); g.vanh.rotation_euler = (0, t * .22, 0); g.dau.rotation_euler = (dau[0] + th, 0, dau[1]); chinh_phat(g.mat_, 11 * sang); g.den.data.energy = 1.6e4 * sang
         a = tron(-.5, -2.75, kep(gio)) if gio <= 1 else tron(-2.75, -.95, gio - 1); k = tron(-1.25, -.75, kep(gio)) if gio <= 1 else tron(-.75, -.15, gio - 1); g.tay[1][0].rotation_euler = (a, tron(.46, .30, kep(gio)), 0); g.tay[1][1].rotation_euler = (k, 0, 0); g.bua.rotation_euler = (tron(.35, -.2, kep(gio)), 0, 0); g.tay[-1][0].rotation_euler = (-.35 - .3 * kep(gio), .42, 0); g.tay[-1][1].rotation_euler = (-1.15, 0, -.4); g.than.rotation_euler = ((-.10 * gio if gio <= 1 else tron(-.10, .42, gio - 1)) + th * .5, 0, 0)
         b = next(n for n in g.trong_.node_tree.nodes if n.type == "BSDF_PRINCIPLED"); b.inputs["Emission Color"].default_value = (*lin("#8fc8ff"), 1); b.inputs["Emission Strength"].default_value = 1.5 * trong
@@ -89,7 +89,7 @@ def doi_quan(hang, cot, cach=1.7, sau=2.1, goc_=(0, 0, 0), bo=lambda x, y: False
 def rung_co(c, L, co=1.0):
     return [vat("co", c.me[i % c.n], None, p, (0, 0, h), co) for i, (p, h) in enumerate(L)]
 def bac_thang(rong=9, n=40, m=None, cao=.32, sau=.62):
-    """cầu thang đá đi xuống về phía +y, bậc trên cùng ở z = 0"""
+    """stone stairs descending toward +y, top step at z = 0"""
     g = Gop(); vi = mat("lan_can", "#8b90a6", .8, dom=.7, h2="#4c5068", co=.8, noi=.5, conoi=3)
     for i in range(n): g.hop((0, i * sau, -i * cao - .5), (rong, sau, 1.0), m)
     for s in (-1, 1):
@@ -98,7 +98,7 @@ def bac_thang(rong=9, n=40, m=None, cao=.32, sau=.62):
     return goc_net(vat("thang", g.xong()))
 
 class LuoiChem:
-    """vệt vuốt cong, sáng, tan nhanh"""
+    """curved claw streak, bright, fades fast"""
     def __init__(g, m, ban=1.7, rong=.34, tu=-1.3, toi=1.5):
         n = 26; vs = []
         for i in range(n + 1): u = i / n; a = tron(tu, toi, u); w = rong * sin(pi * u) ** .7 * (.35 + .65 * u); vs += [(sin(a) * (ban + w), cos(a) * (ban + w), 0), (sin(a) * (ban - w * .3), cos(a) * (ban - w * .3), .0)]
@@ -111,7 +111,7 @@ class LuoiChem:
 def vong_song(m, r=.03, n=96):
     g = Gop(); g.ong([(cos(tau * i / n), sin(tau * i / n), 0) for i in range(n + 1)], r, m, 6); return vat("song", g.xong())
 
-# ---------------------------------------------------------------- 1. biển mây, hạt sao mọc
+# ---------------------------------------------------------------- 1. sea of clouds, the star seed rises
 def c_may():
     troi("#ff9a4e", "#14306e", 1.0, .42); suong("#ff9d5c", 60, 620, .93, .95); P0 = V((14, 760, 34)); d = den("SUN", "#ffb468", 5.0, (0, 0, 0), -(P0 - V((0, 0, -60)))); d.data.angle = .03; den("SUN", "#5f86d8", .8, (0, 0, 0), (.4, 1, -1.5))
     da = mat("da", "#4a4656", .9, dom=.85, h2="#2c4038", co=.10, noi=.8, conoi=.9); mn = mat("bien", "#f2ddd6", 1.0, sang=.05); bien_may(mn, 330, 210, 9, .030, -9, (0, 250)); m = mat_may("m", "#ffd2a0", "#5a5f96", 1.05, .8)
@@ -128,7 +128,7 @@ def c_may():
         xoay_may(cam, t * .03, s.location); return dict(cam=cam, nguon=tuple(s.location), tia=.85, loe=.75, phoi=.92, hien=muot(0, 1.4, t), ton="am")
     return f
 
-# ---------------------------------------------------------------- 2. mười hai con giáp chuyền tay
+# ---------------------------------------------------------------- 2. the twelve zodiac animals pass it along
 def bo_cot(da, R, r, cao, co):
     la, th, co_ = mat("la", "#1f3a33", .9), mat("than", "#2c2024", .9), mat("co_dat", "#33533f", 1, dom=.7, h2="#22332f", co=.6); g = Gop(); D = []
     for i in range(12):
@@ -143,7 +143,7 @@ def c_chuyen(gan):
     s, sm, dl = hat_sao(.95 if not gan else .52, 14 if not gan else 3.2, 26000 if not gan else 330); V_ = {i: Vai(q, "#9fb8ff", .5) for i, q in enumerate(HON) if q}; co = 1.75; bu, bd = bui(phat("bui", "#ffd98a", 7), 160, .022 if gan else .05); H = hat_bay(160); cam = may_quay(); khan = Khan(mat("khan", "#a81f24", .8, vien="#ffb090", vienk=.3), 1.7, .26)
     def cho(i): c = D[i % 12]; v = -V((c.x, c.y, 0)).normalized(); return c + v * 1.55 * (co / 1.75) + V((0, 0, 1.75))
     def f(t):
-        if gan:                                        # cận Tý ôm hạt sao, rồi đẩy đi
+        if gan:                                        # close-up of the Rat holding the star seed, then pushing it on
             c = D[0]; day = muot(1.9, 2.5, t); a = cho(0); V_[0].dien("nghi", t * 8, c, 0, co); s.location = a + V((0, -.15 - .0 * t, .06 * sin(t * 2.5) - .35)) if t < 1.9 else a.lerp(cho(1), day) + V((0, 0, 3.2 * sin(pi * day) - .35 * (1 - day)))
             for i, v in V_.items():
                 if i: v.dien("nghi", t * 8 + i * 3, D[i], -tau * i / 12, co)
@@ -155,7 +155,7 @@ def c_chuyen(gan):
         bd([s.location + q * (.4 + 3.2 * ((h + t * .5) % 1)) * (.4 if gan else 1.2) + V((0, 0, -.7 * ((h + t * .5) % 1))) for q, h, _ in H], [max(.02, 1 - (h + t * .5) % 1) for _, h, _ in H]); sm.rotation_euler = (0, t * 1.2, 0); xoay_may(cam, t * .04, T0); return dict(cam=cam, nguon=tuple(s.location), tia=.30 if not gan else .16, loe=.6 if not gan else .45, phoi=1.9 if not gan else 1.35, ton="dem")
     return f
 
-# ---------------------------------------------------------------- 3. cái bóng to như núi giữ trời lại
+# ---------------------------------------------------------------- 3. a shadow as big as a mountain holds the sky back
 def c_bong():
     canh_dem(.8); suong("#2a3a78", 120, 1400, .85, .9); T0 = V((0, 1250, 330)); G = Gop(); G.cau((0, 0, 0), 1, phat("trang", "#fff3e2", 1.15), 48); vat("tr", G.xong(), None, T0, s=265); den("SUN", "#cfd6ff", 2.2, (0, 0, 0), -T0 + V((300, 0, 0)))
     da = mat("nui", "#262c48", .95, dom=.8, h2="#141a30", co=.02, noi=.6, conoi=.2); rd = random.Random(3)
@@ -163,9 +163,9 @@ def c_bong():
     nuoc = mat("nuoc", "#0a1430", .06, .4, noi=.10, conoi=.35); vat("ho", luoi([(-1500, -200, 0), (1500, -200, 0), (1500, 1500, 0), (-1500, 1500, 0)], [(0, 1, 2, 3)], False), m=nuoc)
     g = Gop(); go, ng, cs = mat("nha", "#2b1c1c", .9), mat("ngoi", "#33262c", .8), phat("cua", "#ffb45a", 9); g.hop((-13, 46, .7), (13, 10, 1.6), mat("bo", "#1f2a2a", 1)); g.hop((-13, 46, 3.2), (6, 4.6, 3.6), go); mai(g, (-13, 46, 5), 9.5, 7.6, 2.8, ng, ng); [g.hop((x, 43.6, 3.1), (1.0, .1, 1.7), cs) for x in (-14.4, -11.6)]; la, th = mat("la", "#16261f", .9), mat("than", "#1c1418", .9); [thong(g, (x, y, 1), h, la, th, x) for x, y, h in ((-19, 48, 13), (-6, 51, 8), (-24, 52, 9))]; vat("nha", g.xong()); den("POINT", "#ffb45a", 900, (-13, 42, 3), r=.5)
     bo = mat_may("bong", "#262148", "#020207", .55, 1.0, .55, 1.5); L = []; [L.append((V((rd.uniform(-34, 34), rd.uniform(-14, 14), 226 + rd.uniform(-26, 30))), rd.uniform(24, 36), 0, rd.random())) for _ in range(26)]; TR = V((0, 0, 118))
-    for i in range(230):                               # thân
+    for i in range(230):                               # body
         u = rd.random(); a = rd.uniform(0, tau); w = 190 * (1 - u) ** .55 + 36; L.append((V((cos(a) * w * rd.random() ** .5, rd.uniform(-20, 20), -40 + 262 * u)), rd.uniform(34, 62) * (1.15 - .4 * u), 0, rd.random()))
-    for sg in (-1, 1):                                 # hai cánh tay vòng lại ôm hạt sao
+    for sg in (-1, 1):                                 # two arms curl around to embrace the star seed
         for i in range(40): u = i / 39; a = -.4 + 2.5 * u; L.append((V((sg * (122 * cos(a - .35) * (1 - .10 * u) + 6), -46 - 40 * u, 118 + 66 * sin(a + 2.6) + 10 * rd.uniform(-1, 1))), 34 - 12 * u, 1, rd.random()))
     O = [(may(bo, (0, 0, 0), r, 1, .95), p, tay, q) for p, r, tay, q in L]; m = mat_may("m", "#8fa0dc", "#1b2450", .7, .55); SM = tham_may(m, 60, (-600, 600, 260, 600), (50, 110), (-10, 30), 6, (.35, .8), .42); s, sm, d = hat_sao(26, 5); mt = phat("mat_bong", "#ffd9a0", 0); GM = Gop(); [GM.cau((x, 0, 0), (13, 3, 2.6), mt, 14, Matrix.Rotation(-.16 * (1 if x > 0 else -1), 3, "Y")) for x in (-22, 22)]; ME = vat("mb", GM.xong()); cam = may_quay(); dl = den("POINT", "#ffb45a", 4e6, r=20)
     def f(t):
@@ -178,7 +178,7 @@ def c_bong():
         nhin(cam, (tron(8, 0, t / 6), -6 + 3 * t, 5.2), (0, 300, tron(38, 74, muot(0, 5.5, t))), tron(27, 31, t / 6)); xoay_may(cam, t * .05, s.location); return dict(cam=cam, nguon=tuple(s.location), tia=.35 * (1 - .75 * om), loe=.6, phoi=1.15 * (1 - .28 * om), ton="dem")
     return f
 
-# ---------------------------------------------------------------- 4. quân trời, Thiên Lôi
+# ---------------------------------------------------------------- 4. heaven's army, the Thunder God
 def nen_chien(xa=700, k=1.0, thap=(-3.2, 1.0, .85)):
     troi("#51658f", "#0c1226", .75 * k, .6); suong("#43547c", 30, xa, .9, .7, thap); a = den("SUN", "#bcd2ff", 3.2, (0, 0, 0), (.55, -1, -.75)); b = den("SUN", "#ffb070", .9, (0, 0, 0), (-1, .45, -.35)); return a, b
 def chop_theo(t, L): return sum(exp(-(t - x) * 7) * k * (1 if int((t - x) * 24) % 3 != 1 else .4) for x, k in L if 0 <= t - x < 1)
@@ -203,7 +203,7 @@ def c_loi():
         xoay_may(cam, t * .06, (0, 260, 150)); return dict(cam=cam, nguon=(0, 260, 86), tia=.22, loe=.4, phoi=1.12 + .45 * k, ton="chien", rung=.10 + .5 * k)
     return f
 
-# ---------------------------------------------------------------- 5. con cọp chặn cầu thang
+# ---------------------------------------------------------------- 5. the tiger holds the stairs
 def san_da():
     m = mat("bac", "#6f748c", .85, dom=.8, h2="#3a3f55", co=.6, noi=.7, conoi=2.2, vien="#9fc0ff", vienk=.15); o = bac_thang(10, 44, m); g = Gop(); [g.hop((x * 2.2 + (y % 2) * 1.1, -1.4 - y * 1.6, -.5 + .03 * ((x * 7 + y * 3) % 3)), (2.12, 1.54, 1), m) for x in range(-6, 7) for y in range(12)]; goc_net(vat("san", g.xong())); return m
 def c_chan1():
@@ -223,9 +223,9 @@ def c_chan2():
         bd([V((v.x * 2.4 - ((w + t * .35) % 1 - .5) * 4, v.y * 2, .9 + v.z * 1.1)) for v, w, _ in H]); xoay_may(cam, t * .06, (-20, -90, 50)); return dict(cam=cam, tia=0, loe=.4, phoi=1.0 + .25 * k, ton="chien", rung=.03 + .25 * gam)
     return f
 
-# ---------------------------------------------------------------- 6. xông trận
+# ---------------------------------------------------------------- 6. charge into battle
 def bay_linh(n, hat, x0, x1):
-    """lính bị hất: trả về [(giờ, chỗ, vận tốc, xoay)]"""
+    """knocked-away soldiers: returns [(time, position, velocity, spin)]"""
     rd = random.Random(hat); return [(rd.uniform(x0, x1), rd.uniform(-1, 1), V((rd.uniform(-5, 5), rd.uniform(3, 12), rd.uniform(6, 13))), V([rd.uniform(-7, 7) for _ in range(3)])) for _ in range(n)]
 def c_xong():
     a, b = nen_chien(260); m = mat_may("m", "#c3d0f2", "#3a466e", .8, .75); bien_may(mat("bien", "#aab6d6", 1), 170, 170, 2.4, .10, -2.0, (0, 70)); me = linh_troi(); rd = random.Random(3); c = Co(4); rung_co(c, [((rd.uniform(-26, 26), 26 + j * 5, 0), rd.uniform(-.3, .3)) for j in range(9) for _ in range(5)])
@@ -248,7 +248,7 @@ def c_danh():
         for i in range(5 if k < 3 else 9): an = rd.uniform(-1.1, 1.1) if k < 3 else -1.7 + 3.4 * i / 8; L.append((vat("linh", me), g + .02 * i, V((x + sin(an) * 1.9, cos(an) * (1.7 if k < 3 else 2.1), 0)), V((sin(an) * rd.uniform(4, 9), cos(an) * rd.uniform(2, 7) + (1 if k < 3 else -1.5), rd.uniform(5, 10))), V([rd.uniform(-8, 8) for _ in range(3)])))
     CH = [LuoiChem(mc, 1.6 + .3 * (k == 3), .5) for k in range(4)]; cop = Vai("dan", "#cfe0ff", 1.3); kh = Khan(mat("khan", "#b51d22", .8, vien="#ffb090", vienk=.5), 2.4, .34); sg = [vong_song(phat("song", "#ffe0a8", 10), .02) for _ in NH]; nx, nd = bui(phat("tia", "#ffc06a", 9), 240, .018); H = hat_bay(240, 7); dl = den("POINT", "#ffb45a", 0, r=.4); cam = may_quay()
     def f(t0):
-        t = t0                                         # ngưng nửa nhịp ở mỗi cú trúng
+        t = t0                                         # half-beat freeze on every hit
         for g, _, _ in NH: t -= .5 * max(0, min(.12, t0 - g))
         c.phat(t); x = moc(t, [(0, -4.5), (.35, -1.6), (.8, -1.4), (1.05, .4), (1.5, .6), (1.75, 2.0), (2.15, 1.9), (2.5, .4), (3.2, .2)]); k = max([i for i, (g, _, _) in enumerate(NH) if t >= g - .16] + [-1]); z = 1.5 * max(0, sin(pi * kep((t - 2.05) / .5)))
         if k < 0: cop.dien("chay", t * 30, (x, 0, .1), pi / 2, 1.2)
@@ -280,7 +280,7 @@ def c_nhay():
         nhin(cam, c0 + r, V((0, 100, tron(46, 64, u))) * .35 + (p + V((0, 14, 7))) * .65 + r, tron(24, 21, u), .10 * sin(t * 1.3)); xoay_may(cam, t * .1, (0, 200, 120)); den_ = muot(3.05, 3.45, t); return dict(cam=cam, nguon=tuple(p + V((0, 3, 3))), tia=.14 + .6 * n, loe=.42, phoi=1.08, ton="chien", chop=(.95 * exp(-q * 7) if cham else 0) + den_ * 0, toi=muot(3.1, 3.5, t), nhoe=.012 + .06 * n, rung=.15 + .8 * n)
     return f
 
-# ---------------------------------------------------------------- 7. tiếng chuông
+# ---------------------------------------------------------------- 7. the bell
 def c_chuong():
     troi("#3a4a66", "#0b1020", .55, .6); suong("#34435f", 5, 60, .92, .75); den("SUN", "#a8bde8", 1.3, (0, 0, 0), (.6, -.5, -.8)); do = mat("dong", "#6e6340", .40, .8, dom=.75, h2="#2c5a50", co=1.6, noi=.16, conoi=9, vien="#bcd4ff", vienk=.25); go = mat("go", "#3b241b", .7, dom=.7, h2="#160d0c", co=1.3, noi=.6, conoi=5); g = Gop(); P = [(0, 2.62), (.55, 2.58), (.86, 2.40), (.98, 2.1), (1.02, 1.6), (1.06, 1.0), (1.12, .5), (1.22, .15), (1.30, 0), (1.30, -.10), (1.18, -.10), (1.10, .2)]; g.xoay(P, do, 64)
     for z, r in ((2.22, .97), (1.62, 1.04), (1.52, 1.045), (.62, 1.12), (.50, 1.135), (.05, 1.31)): g.ong([(cos(tau * i / 64) * r, sin(tau * i / 64) * r, z) for i in range(65)], .030, do, 6)
@@ -297,7 +297,7 @@ def c_chuong():
         bd([V((v.x * 2.6, v.y * 2.2 - .5, 1.6 + v.z * 1.8 - .25 * max(0, q) * h - .05 * t)) for v, h, _ in H]); r = rung(t, .05 * exp(-max(0, q) * 3)) if q > 0 else V((0, 0, 0)); nhin(cam, V((tron(1.9, 1.4, t / 4.1), -5.6 - .55 * max(0, t - 1) ** 1.1, tron(.35, .75, t / 4.1))) + r, V((-.15, 0, 1.55)) + r, 32); xoay_may(cam, t * .03, (20, 40, 20)); return dict(cam=cam, tia=0, loe=.4, phoi=1.7, ton="lanh", hien=muot(0, .5, t), rung=0)
     return f
 
-# ---------------------------------------------------------------- 8. rơi, vỡ
+# ---------------------------------------------------------------- 8. falling, shattering
 def c_roi():
     troi("#27356a", "#050919", .8, .7); suong("#1d2a5a", 60, 700, .95, .9); den("SUN", "#a9c0ff", 1.4, (0, 0, 0), (.3, .6, -1)); m = mat_may("m", "#ffcf9a", "#222c5c", .8, .8); rd = random.Random(4); L = [(may(m, (0, 0, 0), rd.uniform(7, 24), rd.uniform(.5, 1), .9), rd.uniform(0, tau), rd.uniform(15, 62), rd.uniform(0, 300)) for _ in range(120)]; s, sm, d = hat_sao(1.9, 9, 5e4); bong = mat_may("bong", "#1c1636", "#020207", .55, 1.0, .75, 1.5); T = [may(bong, (0, 0, 0), rd.uniform(3, 7), .9, .9) for _ in range(22)]; nx, nd = bui(phat("tia", "#ffc870", 9), 260, .05); H = hat_bay(260, 5); cam = may_quay()
     def f(t):
@@ -324,7 +324,7 @@ def c_vo():
         for i in range(sl): t_ = vat("ct", None, None, (0, 0, .25), (0, 0, tau * (i + .5 * lop) / sl)); CA.append((vat("canh", me, t_, (0, .35, 0), m=cs[lop]), lop))
     la = mat("lasen", "#1d5a48", .5, dom=.5, h2="#123a38", co=.8)
     for i in range(70): a, r = rd.uniform(0, tau), rd.uniform(6, 60); w = rd.uniform(.6, 2.0); vat("la", luoi([(0, 0, 0)] + [(cos(.2 + 5.9 * k / 20) * w, sin(.2 + 5.9 * k / 20) * w, .05) for k in range(21)], [(0, k + 1, k + 2) for k in range(20)]), None, (cos(a) * r, sin(a) * r, .06), (0, 0, a * 3), m=la)
-    vg = mat("banh", "#e0a43a", .3, .9, sang=.10, noi=.4, conoi=3, vien="#fff0c0", vienk=.5); BX = []       # bánh xe trời: mười hai khúc
+    vg = mat("banh", "#e0a43a", .3, .9, sang=.10, noi=.4, conoi=3, vien="#fff0c0", vienk=.5); BX = []       # wheel of heaven: twelve segments
     for i in range(12):
         g = Gop(); a0, a1 = tau * i / 12 + .02, tau * (i + 1) / 12 - .02
         for r, w in ((17, .55), (14.2, .28), (18.6, .2)): g.ong([(sin(tron(a0, a1, k / 10)) * r, 0, cos(tron(a0, a1, k / 10)) * r) for k in range(11)], w, vg, 8)
@@ -346,7 +346,7 @@ def c_vo():
         nhin(cam, V((tron(4, -2, t0 / 6), -15 - 13 * (1 - exp(-q * 1.1)) - .9 * t0, 2.2 + 5.2 * (1 - exp(-q * .9)))) + r, V((0, 4, tron(5.5, 8.4, muot(0, 2.2, t0)))) + r, 25); xoay_may(cam, t * .1, (0, 0, 4)); return dict(cam=cam, nguon=(0, 0, 3) if vo else tuple(s.location), tia=.14 + .5 * n_, loe=.5, phoi=1.25, ton="dem", chop=.9 * exp(-q * 6) if vo else 0, nhoe=.07 * n_, toi=muot(5.5, 6.0, t0), rung=.1)
     return f
 
-# ---------------------------------------------------------------- 9. mười hai vệt lửa rơi xuống trần
+# ---------------------------------------------------------------- 9. twelve streaks of fire fall to the mortal world
 def c_day():
     canh_dem(.85); suong("#26346c", 160, 1500, .94, .9); G = Gop(); G.cau((0, 0, 0), 1, phat("trang", "#fff3e2", 1.2), 40); T0 = V((-260, 1500, 420)); vat("tr", G.xong(), None, T0, s=95); den("SUN", "#a9bcff", 2.4, (0, 0, 0), -T0); rd = random.Random(11); da = mat("nui", "#333d60", .95, dom=.8, h2="#1c2a36", co=.03, noi=.6, conoi=.2); vs = []; n = 150
     for j in range(n + 1):
@@ -362,7 +362,7 @@ def c_day():
         md([W[i % 12][0].lerp(W[i % 12][1], kep((t - W[i % 12][2]) / 2.5 - w * .22) ** 1.5) + h * 9 for i, (h, w, _) in enumerate(H)], [2.0 * (1 - w) if 0 < (t - W[i % 12][2]) / 2.5 < 1.15 else .001 for i, (_, w, _) in enumerate(H)]); r = rung(t, .5 * ch); nhin(cam, V((tron(-50, 30, t / 5.5), tron(-120, -40, t / 5.5), tron(250, 205, t / 5.5))) + r, V((0, 430, tron(150, 70, muot(0, 4.5, t)))) + r, 25); xoay_may(cam, t * .03, T0); return dict(cam=cam, nguon=(30, 600, 560), tia=.12 * (1 - muot(2.5, 4.5, t)), loe=.55, phoi=1.3 + .12 * ch, ton="dem", hien=muot(0, .5, t), toi=muot(5.0, 5.5, t))
     return f
 
-# ---------------------------------------------------------------- 10. đêm của Tý
+# ---------------------------------------------------------------- 10. the Rat's night
 def c_ty():
     canh_dem(.9); suong("#22315f", 14, 170, .93, .9); G = Gop(); G.cau((0, 0, 0), 1, phat("trang", "#fff3e2", 1.15), 48); T0 = V((26, 190, 66)); vat("tr", G.xong(), None, T0, s=27); den("SUN", "#b4c6ff", 2.6, (0, 0, 0), V((-.35, -1, -.75))); rd = random.Random(8); dt = mat("dat", "#2b2f3c", .95, dom=.8, h2="#1c2a26", co=.7, noi=.8, conoi=2.5); vs = []; n = 130
     for j in range(n + 1):

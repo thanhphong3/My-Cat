@@ -1,18 +1,18 @@
-# cây cỏ, đá, nhà cho cảnh nền: cành là khối SDF, lá là từng phiến cong xếp thành tán (chất liệu LA_ trong shader), mỗi vật vài nghìn tam giác vì rải nhân bản
+# plants, rocks and houses for backdrops: branches are SDF blocks, leaves are curved blades arranged into crowns (LA_ material in the shader), a few thousand triangles per object since they're instanced
 import nan as _nan
 _r = lambda s: np.random.default_rng(s)
 def chat_(q, lop, tso=.5, ao=None):
-    """giữ nguyên hình khối gốc, chỉ thêm chất liệu"""
+    """keep the original block shapes, only add materials"""
     P, N, C_, E, G = (np.array(q[k], F).reshape(-1, n) for k, n in (("P", 3), ("N", 3), ("C", 3), ("E", 3), ("G", 2))); return dt(dict(v=P, n=N, i=np.array(q["I"], int).reshape(-1, 3), c=np.clip(C_, 0, 1), e=np.clip(E, 0, 1), g=np.clip(G, 0, 1), o=np.zeros(len(P), F)), lop, tso)
 def phien_la(P0, D, U, dai, rong, c1, c2, cong=.25, tam=None, nu=2, lop=LA_, bong=.35, giua=.5):
-    """nhiều phiến lá một lượt. P0 gốc, D hướng, U pháp tuyến (n×3), dai, rong (n), c1, c2 màu gốc và ngọn (n×3); tam: tâm tán, pháp tuyến ngả ra từ đây cho tán tròn khối"""
+    """many leaf blades at once. P0 base, D direction, U normal (n×3), dai, rong (n), c1, c2 base and tip colors (n×3); tam: crown center, normals lean from here for a round volume"""
     P0, D, U = (np.asarray(x, F) for x in (P0, D, U)); n = len(P0); D = D / np.maximum(np.linalg.norm(D, axis=1), 1e-6)[:, None]; S = np.cross(D, U); S /= np.maximum(np.linalg.norm(S, axis=1), 1e-6)[:, None]; U = np.cross(S, D); dai = np.broadcast_to(np.asarray(dai, F), (n,)); rong = np.broadcast_to(np.asarray(rong, F), (n,)); c1, c2 = (np.broadcast_to(np.asarray(x, F), (n, 3)) for x in (c1, c2)); V, C_, N, I = [], [], [], []; b = 0; hg = [(0, 0)] + [(j / nu, w) for j in range(1, nu) for w in (-1, 1)] + [(1, 0)]
     for u, w in hg:
         q = P0 + D * (dai * u)[:, None] - U * (dai * cong * u * u)[:, None] + S * (w * rong * .5 * sin(pi * min(.98, u ** (.8 if giua >= .5 else .6))))[:, None] + U * (abs(w) * rong * .12)[:, None]; V.append(q); C_.append(c1 + (c2 - c1) * u); N.append(U + S * w * .35 if tam is None else U * .35 + (q - np.asarray(tam, F)) / np.maximum(np.linalg.norm(q - np.asarray(tam, F), axis=-1), 1e-3)[:, None])
     m = len(hg); T = [(0, 1, 2)] + [t for j in range(1, nu - 1) for t in ((2 * j - 1, 2 * j + 1, 2 * j), (2 * j, 2 * j + 1, 2 * j + 2))] + [(2 * nu - 3, 2 * nu - 1, 2 * nu - 2)]
     V, C_, N = (np.stack(x, 1).reshape(-1, 3) for x in (V, C_, N)); N /= np.maximum(np.linalg.norm(N, axis=1), 1e-6)[:, None]; I = (np.array(T)[None] + (np.arange(n) * m)[:, None, None]).reshape(-1, 3); return dt(dict(v=V.astype(F), n=N.astype(F), i=np.vstack([I, I[:, ::-1]]) if lop == CO_ else I, c=C_.astype(F), e=np.zeros((n * m, 3), F), g=np.tile(A(bong, .5), (n * m, 1)), o=np.zeros(n * m, F)), lop)
 def tan_la(T, so, dai, rong, c1, c2, s=0, ru=.25, loi=True, buoc=None, tam_loi=900):
-    """tán lá quanh các cụm T = [(tâm, bán kính)], so phiến; lõi tối bên trong để không nhìn xuyên"""
+    """foliage around clusters T = [(center, radius)], so blades; dark core inside so you can't see through"""
     r = _r(s); K = [(np.array(p, F), np.array(q if np.ndim(q) else (q,) * 3, F)) for p, q in T]; w = np.array([float(np.prod(q)) ** (2 / 3) for _, q in K]); w /= w.sum(); P, N, H = [], [], []; zmin = min(p[2] - q[2] for p, q in K); zmax = max(p[2] + q[2] for p, q in K)
     for (p, q), x in zip(K, w):
         n = int(so * x * 1.6) + 1; d = r.normal(size=(n, 3)); d /= np.linalg.norm(d, axis=1)[:, None]; d = d[d[:, 2] > -.55]; v = p + d * q * r.uniform(.86, 1.06, (len(d), 1)); t = np.ones(len(d), bool)
@@ -23,7 +23,7 @@ def tan_la(T, so, dai, rong, c1, c2, s=0, ru=.25, loi=True, buoc=None, tam_loi=9
     if loi: L = [bau(p, q * .90, mau=lambda P, N: tron(a * .72, tron(a, b, .55) * .92, np.clip(N[:, 2] * .5 + .45, 0, 1)), lop=LA_, k=float(q.min()) * .30, bong=.1, vien=.3) for p, q in K]; ra.append(luoi(L, buoc or float(np.mean([q.min() for _, q in K])) * .17, tam_loi))
     return gop(ra)
 def than_go(D, r, c1, c2, buoc, tam, gai=.10, k=.12, lop=GO_, tso=.1, s=0):
-    """thân và cành: D danh sách [đường, bán kính]; vỏ cây nứt dọc"""
+    """trunk and branches: D list of [path, radius]; vertically cracked bark"""
     m = lambda P, N: tron(np.array(c1, F), np.array(c2, F), np.clip(fbm(P * A(1, 1, .35), 3.2 / max(.3, buoc * 12), s) * 1.5 - .25, 0, 1)); return dung([ongcong(d, q, mau=m, k=k, lop=lop, tso=tso, bong=.15, vien=.4) for d, q in zip(D, r)], buoc, tam, gai=lambda P: gai * .5 * (fbm(P * A(1, 1, .25), 5. / max(.4, buoc * 10), s) - .5), lan=0)
 def cay_da(s=3, la1=(.20, .36, .12), la2=(.60, .76, .28), go1=(.30, .21, .17), go2=(.56, .43, .33), h=4.6, so=900):
     r = _r(s); D, R = [], []
@@ -37,7 +37,7 @@ def bui_co(c1, c2, n=9, s=2, cao=.34, rong=.075, xoe=.34):
 def hoa_cuc(c=(1, .97, .90), nh=(.98, .76, .25), n=9, h=.34, r=.085):
     a = np.arange(n) * tau / n; K = [phien_la(np.stack([np.cos(a) * .018, np.sin(a) * .018, np.full(n, h)], 1), np.stack([np.cos(a), np.sin(a), np.full(n, .22)], 1), np.tile(A(0, 0, 1), (n, 1)), r, r * .52, np.array(c, F) * A(1, .92, .80), c, .20, None, 3, CO_, .3)]; q = np.array([.4, 2.6]); K.append(phien_la(np.stack([np.cos(q) * .0, np.sin(q) * 0, np.array([.06, .12])], 1), np.stack([np.cos(q), np.sin(q), np.full(2, .8)], 1), np.stack([-np.cos(q), -np.sin(q), np.ones(2)], 1), .13, .045, (.30, .46, .16), (.52, .68, .26), .3, None, 3, LA_)); K.append(luoi([ong([(0, 0, 0), (.006, .004, h)], .011, mau=(.36, .54, .20), lop=LA_, k=.003), bau((0, 0, h + .008), (.030, .030, .020), mau=nh, sang=(.12, .08, .01), k=.004)], .009, 110)); return gop(K)
 def bui_tre(n, h0, c1, c2, h=0, s=4, la=True, r0=.085, xoe=.8):
-    """khóm tre: thân có đốt, ngọn oằn, lá nhọn từng chùm"""
+    """bamboo clump: jointed stems, drooping tips, pointed leaves in bunches"""
     r = _r(s); K, P, D, U = [], [], [], []
     for i in range(n):
         a = i * 2.4; q = .12 + .62 * sqrt_(i / n); H = h0 * (.72 + .36 * r.random()); x, y = cos(a) * q, sin(a) * q; k = xoe * (.6 + .8 * r.random()); C_ = cong([(x, y, -.05), (x * 1.15, y * 1.15, H * .5), (x + cos(a) * k * .7, y + sin(a) * k * .7, H * .86), (x + cos(a) * k * 2.0, y + sin(a) * k * 2.0, H * .95)], 6); m = _ong_tre(C_, r0 * (.8 + .4 * r.random()), c1, c2); K.append(m)
@@ -49,30 +49,30 @@ def bui_tre(n, h0, c1, c2, h=0, s=4, la=True, r0=.085, xoe=.8):
     return gop(K)
 sqrt_ = math.sqrt
 def _ong_tre(C_, r, c1, c2, k=7):
-    """ống tre theo đường C_, phình ở mắt"""
+    """bamboo tube along path C_, swelling at the nodes"""
     C_ = np.asarray(C_, F); l = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(C_, axis=0), axis=1))]); L = l[-1]; dot = .55; ds = [0]
     for j in range(1, int(L / dot) + 1): z = j * dot; ds += [z - .035, z, z + .035]
     ds = [z for z in ds if z < L] + [L]; ds = np.array(ds, F); P = np.stack([np.interp(ds, l, C_[:, j]) for j in range(3)], 1); T = np.gradient(P, axis=0); T /= np.maximum(np.linalg.norm(T, axis=1), 1e-6)[:, None]; X = np.cross(T, A(.3, 1, 0)); X /= np.linalg.norm(X, axis=1)[:, None]; Y = np.cross(T, X); w = np.linspace(0, tau, k + 1); mat = np.array([abs((z / dot) - round(z / dot)) < .01 and z > .1 for z in ds]); R = r * (1 - .72 * (ds / L) ** 1.6) * np.where(mat, 1.14, 1); N = X[:, None] * np.cos(w)[None, :, None] + Y[:, None] * np.sin(w)[None, :, None]; V = P[:, None] + N * R[:, None, None]; a, b = np.array(c1, F), np.array(c2, F); q = tron(a, b, np.clip(.25 + .5 * ds / L, 0, 1)); q = np.where(mat[:, None], q * A(.72, .66, .55), q); I = np.arange(len(ds) * (k + 1)).reshape(len(ds), k + 1); f = np.stack([I[:-1, :-1], I[:-1, 1:], I[1:, 1:], I[1:, :-1]], -1).reshape(-1, 4); t = np.vstack([f[:, [0, 1, 2]], f[:, [0, 2, 3]]]); n = len(ds) * (k + 1); V, N = V.reshape(-1, 3), N.reshape(-1, 3)
     if np.einsum("ij,ij->i", np.cross(V[t[:, 1]] - V[t[:, 0]], V[t[:, 2]] - V[t[:, 0]]), N[t[:, 0]]).sum() < 0: t = t[:, ::-1]
     return dt(dict(v=V.astype(F), n=N.astype(F), i=t, c=np.repeat(q, k + 1, 0).astype(F), e=np.zeros((n, 3), F), g=np.tile(A(.75, .6), (n, 1)), o=np.zeros(n, F)), GO_, .1)
 def hon_da(r=(1, 1, .7), c1=(.34, .34, .38), c2=(.62, .61, .60), s=1, tam=700, reu=.4, goc=6):
-    """tảng đá: khối nhiều mặt cắt, vát cạnh"""
+    """boulder: many-faceted block with chamfered edges"""
     g = _r(s); d = g.normal(size=(goc + 6, 3)); d /= np.linalg.norm(d, axis=1)[:, None]; h = g.uniform(.72, 1., goc + 6); R = np.array(r, F)
     def f(P): q = P / R; e = np.linalg.norm(q, axis=1) - 1; x = (q @ d.T - h); w = np.maximum(e, 0); t = np.log(np.exp(np.clip(x * 14, -60, 60)).sum(1) + np.exp(np.clip(e * 14, -60, 60))) / 14; return t * float(R.min())
     k = Khoi(f, _nan._hop((0, 0, 0), float(R.max()) * 1.1), mau=lambda P, N: tron(np.array(c1, F), np.array(c2, F), np.clip(.35 + .5 * N[:, 2] + (fbm(P / R, 2.5, s) - .5), 0, 1)), lop=DA_, tso=reu, bong=.2, vien=.5); b = float(R.max()) / 17; return luoi([k], b, tam, gai=lambda P: .05 * float(R.min()) * (fbm(P / R, 4., s) - .5))
 
 def nui_(R, h, c1, c2, day=9, nh=5, s=0, rang=.5, tu=0, den=tau, k=260, lop=DOI, tso=.5, nen=0.):
-    """dãy núi, đồi chạy quanh: sườn có gân, đỉnh có sống; c1 chân, c2 đỉnh"""
+    """mountain and hill ranges around: ridged flanks, crested tops; c1 foot, c2 summit"""
     nu = 14; U, W = np.meshgrid(np.linspace(0, 1, nu + 1), np.linspace(tu, den, k + 1), indexing="ij"); u, a = U.ravel(), W.ravel(); X = lambda f, z: np.stack([np.cos(a) * f, np.sin(a) * f, np.full_like(a, z)], 1).astype(F); g = 1 - np.abs(2 * nhieu(X(nh * 1.1, 0), 1., s) - 1); t = .12 + .62 * ss(.15, .85, nhieu(X(nh * .6, 3), 1., s + 1)) + .50 * rang * g ** 2 + .22 * rang * nhieu(X(nh * 4, 5), 1., s + 2) + .10 * rang * nhieu(X(nh * 10, 5), 1., s + 3)
     suon = np.sin(np.minimum(u * 1.02, 1) * pi / 2) ** (1.05 + .4 * rang); gan_ = (nhieu(np.stack([np.cos(a) * nh * 5, np.sin(a) * nh * 5, u * 1.6], 1), 1., s + 5) - .5) * rang * np.sin(u * pi); r = R + day * u * (1 + .25 * gan_) - .8 * day * gan_ * .5; z = -.4 + nen + h * t * suon * (1 + .30 * gan_); V = np.stack([np.cos(a) * r, np.sin(a) * r, z], 1).astype(F); I = np.arange(len(u)).reshape(nu + 1, k + 1); f = np.stack([I[:-1, :-1], I[:-1, 1:], I[1:, 1:], I[1:, :-1]], -1).reshape(-1, 4); T = np.vstack([f[:, [0, 1, 2]], f[:, [0, 2, 3]]]); n = np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]]); N = np.zeros_like(V); [np.add.at(N, T[:, j], n) for j in range(3)]
     if den - tu > 6.28: N = N.reshape(nu + 1, k + 1, 3); m = N[:, 0] + N[:, -1]; N[:, 0] = N[:, -1] = m; N = N.reshape(-1, 3)
     if N[:, 2].sum() < 0: N = -N; T = T[:, ::-1]
     N /= np.maximum(np.linalg.norm(N, axis=1), 1e-6)[:, None]; q = np.clip(z / h + (fbm(V, .22, s) - .5) * .35 - .25 * (1 - N[:, 2]), 0, 1); return dt(dict(v=V, n=N.astype(F), i=T, c=tron(np.array(c1, F), np.array(c2, F), q).astype(F), e=np.zeros_like(V), g=np.tile(A(.1, .3), (len(V), 1)), o=np.clip(.25 - gan_, 0, .5).astype(F)), lop, tso)
-# ------------------------------------------------ đồ dựng: hộp vát cạnh, khối tiện, mái rơm, mái ngói, nhà
+# ------------------------------------------------ building kit: beveled box, lathe shape, thatch roof, tile roof, house
 def _luoi(V, N, I, c, lop, tso, bong=.3, vien=.5, e=(0, 0, 0), o=None):
     n = len(V); f = lambda x: np.asarray(x(V, N) if callable(x) else np.broadcast_to(np.asarray(x, F), (n, 3)), F).copy(); return dt(dict(v=V.astype(F), n=N.astype(F), i=np.asarray(I, int), c=f(c), e=f(e), g=np.tile(A(bong, vien), (n, 1)), o=np.zeros(n, F) if o is None else o), lop, tso)
 def hopv(p, r, c, v=.02, lop=GO_, tso=.1, R=None, **o):
-    """hộp vát cạnh tâm p, nửa cạnh r"""
+    """beveled box centered at p, half-size r"""
     r = A(*r); v = min(v, float(r.min()) * .45); g = np.array([(x, y, z) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)], F); V, N = [], []
     for s in g:
         for a in range(3): q = s * (r - v); q[a] = s[a] * r[a]; n = np.zeros(3, F); n[a] = s[a]; V.append(q); N.append(n)
@@ -87,8 +87,8 @@ def hopv(p, r, c, v=.02, lop=GO_, tso=.1, R=None, **o):
     for s in g: t = [k(s, 0), k(s, 1), k(s, 2)]; n = np.cross(V[t[1]] - V[t[0]], V[t[2]] - V[t[0]]); I.append(t if n @ s > 0 else t[::-1])
     m = _luoi(V, N, I, (1, 1, 1), lop, tso, **{x: y for x, y in o.items() if x != "e"}); m = doi(m, p, R); m["c"] = np.asarray(c(m["v"], m["n"]) if callable(c) else np.broadcast_to(np.asarray(c, F), (24, 3)), F).copy(); e = o.get("e", (0, 0, 0)); m["e"] = np.asarray(e(m["v"], m["n"]) if callable(e) else np.broadcast_to(np.asarray(e, F), (24, 3)), F).copy(); return m
 def tienv(D, c, p=(0, 0, 0), k=16, lop=GO_, tso=.1, R=None, nap=True, goc=.75, s=1, **o):
-    """khối tiện tròn quanh z: D = [(bán kính, cao)]; cạnh gãy hơn góc cho trước thì để sắc"""
-    D = np.array(D, F); T = np.diff(D, axis=0); Q = np.stack([T[:, 1], -T[:, 0]], 1); Q /= np.maximum(np.linalg.norm(Q, axis=1), 1e-6)[:, None]; L = []      # (điểm, pháp tuyến)
+    """lathe shape around z: D = [(radius, height)]; edges sharper than the given angle stay crisp"""
+    D = np.array(D, F); T = np.diff(D, axis=0); Q = np.stack([T[:, 1], -T[:, 0]], 1); Q /= np.maximum(np.linalg.norm(Q, axis=1), 1e-6)[:, None]; L = []      # (point, normal)
     for j in range(len(D)):
         if 0 < j < len(D) - 1 and Q[j - 1] @ Q[j] > goc: m = Q[j - 1] + Q[j]; L.append((D[j], m / np.linalg.norm(m), 0))
         else:
@@ -105,18 +105,18 @@ def tienv(D, c, p=(0, 0, 0), k=16, lop=GO_, tso=.1, R=None, nap=True, goc=.75, s
 def tru_(r1, r2, h, c, p=(0, 0, 0), k=12, **o): b = min(r1, r2, h) * .12; return tienv([(0, 0), (r1 - b, 0), (r1, b), (r2, h - b), (r2 - b, h), (0, h)], c, p, k, **o)
 def tam_(f, nu, nw, c, lop, tso=.5, day=.0, bong=.2, vien=.4, e=(0, 0, 0)): return dt(mat_cong(f, nu, nw, c, e, bong, vien, day=day), lop, tso)
 def _ngua(m):
-    """lật mặt cho pháp tuyến trung bình hướng lên"""
+    """flip faces so the average normal points up"""
     if m["n"][:, 2].sum() < 0: m["n"] = -m["n"]; m["i"] = m["i"][:, ::-1]
     return m
 def mai_rom(w, d, z, h, c1=(.46, .34, .20), c2=(.86, .70, .42), day=.16, s=0, xe=.12, nu=16, nw=26):
-    """mái rơm hai dốc: nóc dọc x, rìa xù"""
+    """two-slope thatch roof: ridge along x, shaggy eaves"""
     a, b = np.array(c1, F), np.array(c2, F); m1 = lambda P, N, u, w_: tron(a, b, np.clip(.25 + .55 * (1 - np.abs(u - .5) * 2) + .5 * (nhieu(P * A(9, 1.5, 1.5), 1., s) - .5) - .35 * (np.sin(np.abs(u - .5) * 34) > .8), 0, 1)); L = []
     for t, nho, dd in ((0, 1.0, day), (1, .60, day * .8)):
         def f(u, x): q = np.abs(u - .5) * 2 * nho; X = (x - .5) * w * (1 - .02 * t); xu = xe * nhieu(np.stack([X * 7, q * 2, np.full_like(X, t)], 1), 1., s + t); return np.stack([X * (1 + .03 * q), (u - .5) * d * nho * (1 + .02 * xu), z + h * (1 - q ** 1.15) + t * day * .9 - q ** 6 * (.10 + xu) + .10 * (np.abs(x - .5) * 2) ** 6], 1)
         L.append(dt(mat_cong(f, nu, nw, m1, (0, 0, 0), .1, .5, day=dd), ROM))
     L.append(luoi([ong([(-w * .5, 0, z + h + day * 1.35), (w * .5, 0, z + h + day * 1.35)], day * .62, mau=tuple(b * .92), lop=ROM, k=.02)] + [ong([(x, -d * .05, z + h * .9 + day), (x, 0, z + h + day * 2.05), (x, d * .05, z + h * .9 + day)], day * .22, mau=tuple(a * 1.05), lop=GO_, k=.02) for x in np.linspace(-w * .42, w * .42, 5)], day * .42, 420)); return gop(L)
 def mai_ngoi(w, d, z, h, c1=(.42, .15, .10), c2=(.78, .34, .22), cong=.35, day=.07, hang=.26, nong=(.62, .26, .18), s=0, dau=True, nw=None):
-    """mái ngói âm dương hai dốc, đầu đao cong; nóc dọc x"""
+    """two-slope yin-yang tile roof with curled corners; ridge along x"""
     nw = nw or int(w / hang * 4); so = max(4, int(d / 2 / hang)); a, b = np.array(c1, F), np.array(c2, F); L = []
     for t in (1, -1):
         def f(u, x):
@@ -128,7 +128,7 @@ def mai_ngoi(w, d, z, h, c1=(.42, .15, .10), c2=(.78, .34, .22), cong=.35, day=.
     for t in (1, -1): K += soi([ong([(w * .5 * (1 + .05 * q), t * (q * d / 2 + .02), z + h * (1 - q) ** 1.35 + cong * (.35 + .65 * q ** 1.5) + .07) for q in np.linspace(0, 1, 6)], .062, mau=nong, lop=DAT_, k=.015)])
     L.append(luoi(K, max(.035, w / 130), 1500)); return gop(L)
 def cua_so(p, w, h, sang=(1, .80, .46), e=(.80, .46, .16), go=(.30, .19, .12), nan_=3, R=None, y=0.):
-    """ô cửa sáng đèn có chấn song, quay mặt -y"""
+    """lit window with bars, facing -y"""
     L = [hopv((0, .015, 0), (w / 2, .02, h / 2), sang, .005, GIAY, .5, e=e)]; b = .045 * max(1, h); L += [hopv((x, -.02, 0), (b, .045, h / 2 + b), go, .01) for x in (-w / 2, w / 2)] + [hopv((0, -.02, z), (w / 2 + b, .05, b), go, .01, tso=.8) for z in (-h / 2, h / 2)] + [hopv((-w / 2 + w * (i + 1) / (nan_ + 1), -.012, 0), (b * .38, .02, h / 2), go, .006) for i in range(nan_)] + [hopv((0, -.012, z), (w / 2, .018, b * .34), go, .006, tso=.8) for z in (-h * .18, h * .18)]; return doi(gop(L), p, R)
 def nha_tranh(w=2.6, d=2.0, h=1.5, vach=(.66, .50, .32), go=(.38, .25, .16), rom=((.46, .34, .20), (.88, .72, .42)), sang=True, s=0, hien=0.):
     v = np.array(vach, F); m = lambda P, N: tron(v * .72, v * 1.08, np.clip(fbm(P, 2.2, s) * .8 + .22 * P[:, 2] / h, 0, 1)); L = [hopv((0, 0, h / 2), (w / 2, d / 2, h / 2), m, .04, DAT_)]
@@ -136,7 +136,7 @@ def nha_tranh(w=2.6, d=2.0, h=1.5, vach=(.66, .50, .32), go=(.38, .25, .16), rom
     for x in (-w / 2, 0 if w > 3.4 else w / 2, w / 2): L += [tru_(.065, .055, h * 1.02, go, (x, y, 0), 8) for y in (-d / 2 - .02, d / 2 + .02)]
     L += [hopv((-w * .18, -d / 2 - .02, h * .36), (w * .135, .035, h * .36), tuple(np.array(go) * .82), .015), hopv((-w * .18, -d / 2 - .03, h * .74), (w * .16, .05, .045), go, .012, tso=.8), hopv((0, 0, .06), (w / 2 + .18, d / 2 + .20, .07), (.46, .42, .40), .03, DA_, .3), cua_so((w * .24, -d / 2 - .02, h * .62), w * .22, h * .30, *(((1, .80, .46), (.80, .46, .16)) if sang else ((.20, .15, .13), (0, 0, 0))), go)]; L.append(mai_rom(w * 1.36, d * 1.68, h * .90, h * .86, *rom, s=s)); return gop(L)
 def cay_thong(h=6., c1=(.10, .26, .22), c2=(.34, .56, .36), go=((.26, .17, .15), (.48, .33, .27)), s=0, tang=7, so=780):
-    """thông: tầng cành toả, lá kim thành từng chùm rủ"""
+    """pine: tiers of spreading boughs, needles in drooping clumps"""
     r = _r(s); g = than_go([[(0, 0, -.1), (.10, .05, h * .3), (-.10, 0, h * .6), (.04, .02, h * .96)]], [[.24, .17, .11, .03]], *go, .07, 380); P, D, U, C1 = [], [], [], []
     for i in range(tang):
         z = h * (.28 + .68 * (i / (tang - 1)) ** .92); R = (1.75 - 1.40 * i / (tang - 1)) * h / 6; n = max(5, 9 - i // 2)

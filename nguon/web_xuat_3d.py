@@ -1,4 +1,4 @@
-"""Xuat mo hinh gan khop cho web: blender -b X.blend --python web_xuat_3d.py -- meo|cua|rong RA.json (toa do Blender: z len, mat huong -y)"""
+"""Export rigged models for the web: blender -b X.blend --python web_xuat_3d.py -- meo|cua|rong RA.json (Blender coords: z up, face toward -y)"""
 import bpy, base64, json, math, struct, sys
 kind, out = sys.argv[sys.argv.index("--") + 1:]
 sc = bpy.context.scene; sc.frame_set(1); G = bpy.data.objects
@@ -33,7 +33,7 @@ def collect(o, M, acc, skipself=False):
 def add(o, L, parent):
     global tris
     acc = dict(map={}, v=bytearray(), i=[], kids=[]); from mathutils import Matrix; collect(o, Matrix.Identity(4), acc)
-    # vi tri goc xoay cua chan cua: doi ve khop hang
+    # position of the crab leg pivots: rename to match the joints
     t, q, s = L.decompose(); piv = None
     if o.name.startswith("ChanCua"):
         i = int(o.name[-1]); sg = -1 if "-1" in o.name[:-1] else 1; piv = (sg * 2.4, (-1.2, .3, 1.7)[i], 1.9); b = acc["v"]

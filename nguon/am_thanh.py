@@ -1,4 +1,4 @@
-"""Tong hop am thanh goc cho phim Hat Sao (khong dung mau co san)."""
+"""Synthesizes original audio for the film Hat Sao (no existing samples)."""
 import numpy as np, wave, sys
 SR, FPS, DUR = 44100, 24, 10.0
 n = int(SR * DUR); L = np.zeros(n); R = np.zeros(n); rng = np.random.default_rng(5)

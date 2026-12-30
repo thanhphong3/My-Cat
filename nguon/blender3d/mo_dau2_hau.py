@@ -1,5 +1,5 @@
-"""Hậu kỳ phim mở đầu: tia sáng, loé, nhoè theo hướng lao, chỉnh màu, hạt phim, chớp và chuyển cảnh. Chạy bằng Python đi kèm Blender (có OpenImageIO):
-   python mo_dau2_hau.py <thư mục exr> <thư mục png> [số tiến trình]"""
+"""Post-processing of the opening film: light rays, flashes, directional motion blur, color grading, film grain, flicker and transitions. Runs with the Python bundled with Blender (which has OpenImageIO):
+   python mo_dau2_hau.py <exr dir> <png dir> [processes]"""
 import sys, os, json, glob, math
 import numpy as np
 import OpenImageIO as oiio
@@ -12,15 +12,15 @@ def mo(a):
         p = np.pad(a, [(2, 2) if i == x else (0, 0) for i in range(3)], "edge"); s = lambda k: np.take(p, range(k, k + a.shape[x]), x); a = (s(0) + s(4)) * .0625 + (s(1) + s(3)) * .25 + s(2) * .375
     return a
 def lay(a, y, x):
-    """lấy mẫu song tuyến trên lưới thẳng hàng: y theo từng hàng, x theo từng cột"""
+    """bilinear sampling on an aligned grid: y per row, x per column"""
     h, w = a.shape[:2]; y, x = np.clip(y, 0, h - 1.001), np.clip(x, 0, w - 1.001); i, j = y.astype(np.int32), x.astype(np.int32); u, v = (y - i).astype(np.float32)[:, None, None], (x - j).astype(np.float32)[None, :, None]
     if len(y) * w > h * len(x): b = a[:, j] * (1 - v) + a[:, j + 1] * v; return b[i] * (1 - u) + b[i + 1] * u
     b = a[i] * (1 - u) + a[i + 1] * u; return b[:, j] * (1 - v) + b[:, j + 1] * v
 def lon(a, h, w, y0=0, y1=None): return lay(a, (np.arange(y0, h if y1 is None else y1) + .5) * a.shape[0] / h - .5, (np.arange(w) + .5) * a.shape[1] / w - .5)
-DAI = 32      # tính theo từng dải hàng cho mảng tạm nằm gọn trong bộ đệm: nhanh hơn nhiều khi chạy song song
+DAI = 32      # process in row bands so temporaries fit in cache: much faster when running in parallel
 def dai_(h): return [(k, min(h, k + DAI)) for k in range(0, h, DAI)]
 def toa(a, cx, cy, dai, n, tat=.0):
-    """nhoè toả ra từ một điểm"""
+    """radial blur from a point"""
     h, w = a.shape[:2]; y, x = np.arange(h, dtype=np.float64), np.arange(w, dtype=np.float64); r = np.zeros_like(a); tg = 0
     G = [(1 - dai * k / n, math.exp(-tat * k / n)) for k in range(n)]; tg = sum(g for _, g in G)
     for p, q in dai_(h):

@@ -1,7 +1,7 @@
-/* Đêm Vô Tận: phúc sen, lời nguyền của boss, độ khó từng tầng và bộ lông mèo. Không đụng tới màn hình nên chạy thử được bằng node.
-   Một lượt chơi (Luot) là một đêm: thắng một tầng thì chọn một phúc sen, gục là hết đêm. Mọi thứ ngẫu nhiên sinh từ hạt giống, nên "Đêm nay" của ai cũng giống nhau. */
+/* Endless Night: lotus boons, boss curses, per-floor difficulty and cat coats. Doesn't touch the screen, so it can be tested in node.
+   A run (Luot) is one night: win a floor and pick a lotus boon, fall and the night ends. All randomness comes from a seed, so everyone's "Tonight" is the same. */
 (function (root) {
-  /* he: hệ (màu và hiệu ứng); so: con số của từng bậc, thay vào {n}; mo: tầng cao nhất từng tới để mở khoá; doi: cần đủ hai phúc này mới xuất hiện */
+  /* he: element (color and effect); so: value per rank, substituted into {n}; mo: highest floor ever reached to unlock; doi: requires both of these boons to appear */
   const PHUC = [
     { id: "lua", he: "lua", ten: "Vuốt Lửa", ta: "Cào làm boss bốc cháy, {n} sát thương mỗi giây", so: [14, 24, 36], mo: 0 },
     { id: "set", he: "set", ten: "Vuốt Sét", ta: "Cứ 5 đòn trúng, sét giáng {n} sát thương", so: [45, 75, 110], mo: 0 },
@@ -31,47 +31,47 @@
     { id: "can", ten: "Hồ Cạn", ta: "Không có sen hồi máu" }];
   const DOITHU = ["cua", "rong", "coc", "ly", "roi", "rua", "buom"];
   const theo = id => PHUC.find(p => p.id === id), BAC = p => p.so.length;
-  /** bộ sinh số ngẫu nhiên có hạt giống */
+  /** seeded random number generator */
   const rng = s => () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const tron = (...a) => { let h = 2166136261; for (const x of a.join("|")) h = Math.imul(h ^ x.charCodeAt(0), 16777619); return h >>> 0; };
-  /** hạt giống của một ngày, tính theo ngày trên máy người chơi */
+  /** a day's seed, based on the date on the player's device */
   const ngay = (d = new Date()) => d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
   const bocMot = (L, r) => { let s = 0; for (const [, w] of L) s += w; let x = r() * s; for (const [v, w] of L) if ((x -= w) <= 0) return v; return L[L.length - 1][0]; };
 
   class Luot {
-    /** hat: hạt giống; mo: tầng cao nhất người chơi từng tới (quyết định phúc nào đã mở khoá) */
+    /** hat: seed; mo: highest floor the player has reached (decides which boons are unlocked) */
     constructor(hat, mo = 0) { this.hat = hat >>> 0; this.mo = mo; this.tang = 1; this.phuc = {}; this.xong = 0; this.dau = rng(tron(this.hat, "dau"))() < .5 ? 0 : 1; }
-    /** ảnh chụp tầng hiện tại để đưa cho Arena */
+    /** snapshot of the current floor to pass to Arena */
     get tran() { return { tang: this.tang, trum: this.trum, so: this.so, nguyen: this.nguyen, phuc: { ...this.phuc }, so_: (id, n) => theo(id).so[n - 1] }; }
-    /** Nguyệt Ảnh làm trùm ở tầng 5, 15, 25…; tầng 10, 20… là cua hoặc rồng có hồi kết dàn cảnh. Tầng thường bốc từ túi đủ mặt mọi đối thủ, hết túi mới xáo lại, và không ai đánh hai tầng liền nhau. */
+    /** Nguyệt Ảnh is boss on floors 5, 15, 25…; floors 10, 20… are the crab or dragon with a staged finale. Normal floors draw from a bag holding every opponent, reshuffled only when empty, and nobody fights two floors in a row. */
     get quai() {
       const trum = f => f % 10 === 5 ? "anh" : (f / 10 + this.dau) % 2 ? "cua" : "rong"; if (this.trum) return trum(this.tang); const r = rng(tron(this.hat, "quai")); let tui = [], truoc = "", q = "";
       for (let f = 1; f <= this.tang; f++) { if (f % 5 === 0) { truoc = trum(f); continue; } if (!tui.length) { tui = [...DOITHU]; if (f > 5) tui.push("anh"); } const sau = f % 5 === 4 ? trum(f + 1) : "", L = tui.filter(x => x !== truoc && x !== sau); q = L.length ? L[Math.floor(r() * L.length)] : DOITHU.find(x => x !== truoc && x !== sau); const i = tui.indexOf(q); if (i >= 0) tui.splice(i, 1); truoc = q; } return q;
     }
-    /** cứ năm tầng gặp một trùm: to máu hơn, có hồi kết dàn cảnh, thưởng gấp đôi */
+    /** a boss every five floors: more health, staged finale, double reward */
     get trum() { return this.tang % 5 === 0; }
     get nguyen() {
       const n = this.tang < 2 ? 0 : this.tang < 5 ? 1 : this.tang < 9 ? 2 : 3, r = rng(tron(this.hat, this.tang, "nguyen")), L = NGUYEN.map(x => [x, 1]), k = []; while (k.length < n) { const x = bocMot(L, r); k.push(x); L.splice(L.findIndex(q => q[0] === x), 1); } return k;
     }
-    /** thông số trận của tầng này, nhân thêm vào độ khó đã chọn */
+    /** this floor's fight stats, multiplied onto the chosen difficulty */
     get so() { const f = this.tang, x = Math.max(0, f - 8), o = { mau: (.38 + .09 * (f - 1)) * 1.09 ** x * (this.trum ? 1.3 : 1), dmg: (.80 + .10 * f) * 1.05 ** x, nhip: Math.max(.70, 1.03 - .022 * f), nghi: Math.max(.5, 1.05 - .045 * f) }; for (const c of this.nguyen) for (const k in o) if (c[k]) o[k] *= c[k]; return o; }
-    /** ba phúc sen để chọn sau tầng này */
+    /** three lotus boons to choose from after this floor */
     get moi() {
       const r = rng(tron(this.hat, this.tang, "phuc")), co = this.phuc, L = PHUC.filter(p => (co[p.id] || 0) < BAC(p) && (p.doi ? p.doi.every(d => co[d]) : p.mo <= this.mo || co[p.id])).map(p => [p, p.doi ? 5 : co[p.id] ? 1.5 : 1]), k = [];
-      if (this.tang === 1) { const S = L.filter(([p]) => ["lua", "set", "bong", "sen"].includes(p.id)), x = bocMot(S, r); k.push(x); L.splice(L.findIndex(q => q[0] === x), 1); }      // lần chọn đầu tiên luôn có một phúc đổi hẳn cách đánh
+      if (this.tang === 1) { const S = L.filter(([p]) => ["lua", "set", "bong", "sen"].includes(p.id)), x = bocMot(S, r); k.push(x); L.splice(L.findIndex(q => q[0] === x), 1); }      // the first pick always includes a boon that changes how you fight
       while (k.length < 3 && L.length) { const x = bocMot(L, r); k.push(x); L.splice(L.findIndex(q => q[0] === x), 1); } return k;
     }
-    /** nhận một phúc (hoặc null khi chọn nghỉ chân) rồi sang tầng sau */
+    /** take a boon (or null when choosing to rest) and go to the next floor */
     sang(id) { if (id && theo(id)) this.phuc[id] = Math.min(BAC(theo(id)), (this.phuc[id] || 0) + 1); this.xong = this.tang; this.tang++; }
   }
-  const HOI = .22, NGHI = .45;      // hồi máu sau mỗi tầng, và hồi thêm khi chọn nghỉ chân thay cho phúc
+  const HOI = .22, NGHI = .45;      // heal after every floor, plus extra when resting instead of taking a boon
   const THUONG = { de: 20, thuong: 32, kho: 48 };
-  /** mảnh sao cho cả đêm: tầng càng sâu càng đáng giá, tầng trùm gấp đôi */
+  /** star shards for the whole night: deeper floors are worth more, boss floors double */
   const thuong = (muc, xong) => { let s = 0; for (let f = 1; f <= xong; f++) s += (THUONG[muc] || THUONG.thuong) * (1 + .12 * (f - 1)) * (f % 5 ? 1 : 2); return Math.round(s); };
-  /** các phúc vừa mở khoá khi kỷ lục tầng đi từ a lên b */
+  /** boons newly unlocked when the floor record goes from a to b */
   const moKhoa = (a, b) => PHUC.filter(p => p.mo > a && p.mo <= b);
 
-  /* bộ lông: mau: màu lông, sang: độ phát sáng, vuot: màu vệt vuốt; gia: mảnh sao; tang: tầng phải từng tới trong Đêm Vô Tận */
+  /* coats: mau: fur color, sang: emission, vuot: claw streak color; gia: star shards; tang: floor you must have reached in Endless Night */
   const LONG = [
     { id: "mac", ten: "Mặc Liên", ta: "Mực đen, vuốt ngọc", gia: 0, tang: 0, mau: null, vuot: [.25, 1, .82] },
     { id: "tuyet", ten: "Tuyết Liên", ta: "Trắng như sương, vuốt băng", gia: 250, tang: 0, mau: [.62, .66, .80], vuot: [.45, .80, 1] },

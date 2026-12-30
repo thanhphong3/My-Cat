@@ -1,12 +1,12 @@
-/* Chương 12, Hợi: "Em ngủ mà". Con heo làng gốm giả ngủ để khỏi phải khai, giờ buồn ngủ díp mắt mà không ngủ được.
-   Lời nguyền: từng chập mí mắt sụp xuống (m.mT chạy tới 1.5 giây), bấm một phím lúc mắt gần nhắm thì tỉnh, lỡ thì vấp. Càng đánh lâu càng vụng (m.buon).
-   Hình nhân đứng thế ở A.hinhN, gạch đất đã nung cứng ở A.gach. Hết chương thì mí mắt không sụp nữa. */
+/* Chapter 12, Hợi (Pig): "I was asleep". The pottery-village pig feigned sleep to avoid testifying; now it's heavy-eyed with sleep but can't sleep.
+   Curse: your eyelids droop periodically (m.mT runs to 1.5 seconds); press a key when nearly shut to wake, miss and you stumble. The longer the fight, the clumsier (m.buon).
+   Stand-in effigy at A.hinhN, fired earthen bricks at A.gach. After the chapter the eyelids stop drooping. */
 (function (root) {
   const G = typeof module !== "undefined" ? require("../giap.js") : root.HGiap, hyp = Math.hypot, { H } = G, K_ = { ke() {} }, MO = .62, HET = 1.5;
   const DONH = ["daohang", "huc", "dapdat", "keomay", "phundoc", "luixe", "chancau", "neomat", "vungcanh", "sua", "ngay"], moc = (b, i) => b.max * (i >= 10 ? 0 : 1 - (i + 1) * .084);
   const tinh = (A, m) => { m.mT = 0; m.diu = 9.5 - 2.5 * m.buon; m.buon = Math.max(0, m.buon - .4); m.tinh = 4; m.sen = Math.min(100, m.sen + 12); A.dem.tinh = (A.dem.tinh || 0) + 1; K_.ke(A, "tinh", { x: m.x, y: m.y }); };
   const datNhan = (A, x, y) => { const l = Math.max(1, hyp(x, y) / (K_.RA - 1)); A.hinhN.push({ x: x / l, y: y / l, a: A.m.a, t: 0 }); if (A.hinhN.length > 2) A.hinhN.shift(); };
-  /** người chơi có đang núp sau gạch không, nhìn từ đối thủ */
+  /** whether the player is hiding behind bricks, as seen from the opponent */
   const nup = (A, b, m) => A.gach.some(g => { const d = hyp(g.x - b.x, g.y - b.y), D = hyp(m.x - b.x, m.y - b.y); if (d > D) return false; let a = Math.atan2(g.y - b.y, g.x - b.x) - Math.atan2(m.y - b.y, m.x - b.x); a = Math.abs(Math.atan2(Math.sin(a), Math.cos(a))); return a < Math.atan2(1.5, Math.max(d, .5)); });
   G.them({
     id: "hoi", vai: "heo", ten: "Hợi", mau: "#f2a0a8",
@@ -29,7 +29,7 @@
         else if ((m.diu -= dt) <= 0) { m.mT = dt; K_.ke(A, "diumat"); }
       },
       danh(A) { const m = A.m; return m.tinh > 0 ? 1.3 : 1 - .12 * (m.buon || 0); },
-      /** có hình nhân đứng thế thì đổi chỗ với nó: nó vỡ, heo đứng ở chỗ nó */
+      /** with a stand-in effigy, swap places with it: it breaks, the pig stands where it was */
       chiu(A, dmg) { const m = A.m; if (!A.hinhN.length) return dmg; const n = A.hinhN.shift(), x = m.x, y = m.y; m.x = n.x; m.y = n.y; m.iv = .9; A.dem.the = (A.dem.the || 0) + 1; K_.ke(A, "dungthe", { x, y, nx: n.x, ny: n.y }); return false; },
       chu: { "Mặc Liên": "Hợi", "Mặc Liên kiệt sức": "Hợi kiệt sức", "Cào": "Ủi", "Ném sen": "Ném đất", "Né": "Lăn", "cào": "ủi", "né": "lăn",
         "Chạm chỗ trống rồi kéo để chạy. J cào, K ném sen (giữ để tung chưởng), L né, ⤒ nhảy.": "Chạm chỗ trống rồi kéo để chạy. J ủi, K ném đất (giữ để nặn hình nhân), L lăn, ⤒ nhảy.", "Tay cầm: cần trái chạy, A nhảy, X cào, Y ném sen, B né, RT tuyệt chiêu.": "Tay cầm: cần trái chạy, A nhảy, X ủi, Y ném đất, B lăn, RT tuyệt chiêu.",
@@ -54,7 +54,7 @@
         lonung: { hp: 4400, than: 1.7, r: 1.9, day: 2.2, R: 8, co: 2, vaoKieu: "roi",
           chon: (A, D, p) => [["tho", 3.2], ["than", 1.8], ["cuc", 1.8], ["nhay", 1.6 + .3 * p], ["cua", D < 7 ? 2.6 : .7], ["khoi", 1.2]],
           don: { nghi: M.rinh({ giu: 6.5, v: 5.2, nhay: true }), than: M.mua({ n: p => 4 + 3 * p, r: 1.7, dmg: 11, src: "than", met: .5 }), cuc: M.dan({ kieu: "lua", dot: p => 1 + p, q: p => 3 + p, goc: .26, v: 12, dmg: 10, met: .4 }), nhay: M.dam({ r: 3.4, dmg: 15, n: p => p, song: 10, met: 1.1 }), cua: M.quat({ T: .85, r: 6.2, go: 1.2, dmg: 14, n: p => Math.min(2, p), met: 1.1 }), khoi: M.loc({ n: p => 1 + p, kieu: "khoi", L: 6, dmg: 10, met: .6 }),
-            /** hít vào một hơi, rồi phun thành luồng, cứ nửa giây cháy một lần. Có gạch chắn thì không sao, chắn được cả hơi thì lò nghẹn */
+            /** inhale, then blow a stream that burns every half second. Bricks block it safely, and blocking the whole breath chokes the kiln */
             tho(A, dt, c) {
               const b = A.b, m = A.m, T = 1.15 * c.N, S = 2.3; b.k = clamp(c.u / T); if (!b.mk && !b.fired) { b.mk = K.quat(A, T, 14, .50, 0, { ma: true, once: false }); b.nup = 0; b.chayN = 0; ke(A, "bao", { don: "tho", loai: "gio" }); }
               b.ha = b.a = turn(b.a, c.to, (c.u < T ? 3.4 : .42) * dt); if (b.mk) Object.assign(b.mk, { x: b.x, y: b.y, a: b.a }); if (c.u < T) return; if (!b.fired) { b.fired = true; b.mk.L = b.mk.t + S; ke(A, "ra", { don: "tho", loai: "gio" }); }
@@ -67,7 +67,7 @@
           chon: (A, D, p) => A.b.doc ? [["doc", 1]] : [["doc", .25], ["lan", D > 6 ? 2.6 : 1.6], ["kep", D < 7 ? 2.8 : .7], ["giay", 1.8], ["tro", 1.6], ["bep", 1.6]],
           don: { nghi: M.rinh({ giu: 5.8, v: 6 }), doc(A, dt, c) { if (c.u < dt * 1.5) { A.b.doc = false; A.b.so = [0, 0, 0]; } SONG(A, dt, c); }, lan: M.lao({ T: .9, v: 22, w: 2.0, dmg: 15, met: 1.2, tuong: 1.6, n: p => Math.min(2, p) }), kep: M.quat({ T: .85, r: 6.6, go: 1.2, dmg: 14, n: p => p, met: 1.0 }), giay: M.dan({ kieu: "giay", dot: p => 1 + p, q: p => 6 + 2 * p, tron: true, v: 10, dmg: 9, met: .5 }), tro: M.mua({ n: p => 4 + 3 * p, r: 1.8, dmg: 11, src: "tro", met: .5 }), bep: M.dam({ r: 3.6, dmg: 15, n: p => Math.min(2, p), song: 9, met: 1.1 }) } },
         phienxu: { hp: 5200, than: 1.4, r: 1.45, day: 1.7, R: 7.5, co: 1, vaoKieu: "troi", khoi(A) { A.b.hinh = 0; A.b.hN = 0; },
-          /** mỗi hình một khúc máu, đòn to tới đâu cũng chỉ ăn sang khúc kế tiếp, nên ai cũng kịp nói câu của mình */
+          /** one health segment per form; even a huge hit only spills into the next segment, so everyone gets to say their line */
           dongBo(A) { const b = A.b; if (!A.tap && b.hinh < 10) b.hp = Math.max(b.hp, moc(b, Math.min(9, b.hinh + 1))); },
           moi(A) { const b = A.b; if (A.mode !== "danh" || b.st === "vao") return; if (!b.hN) { b.hN = 1; ke(A, "len0", { i: 0 }); } if (!A.tap && b.hinh < 10 && b.hp <= moc(b, b.hinh) + 1 && !/^(gam|choang|bay|_do)$/.test(b.st)) A.set("_do"); },
           chon: (A, D, p) => [[DONH[A.b.hinh || 0], 3], [A.b.hinh === 2 ? "huc" : "dapdat", .6]],
@@ -149,8 +149,8 @@
       "Một bạn mắt sưng húp. Một người trùm khăn, đi không ra tiếng.": "A friend with swollen eyes. And someone in a scarf, whose steps made no sound.", "Nói xong nó ngủ. Ngáy to tới mức lò cũng tắt.": "Then it sleeps. It snores so loudly the kiln goes out.", "Cánh sen thứ mười hai nở. Còn một cánh nữa.": "The twelfth lotus petal opens. One more to go.", "Trên bàn có con chuột nó vừa nặn, còn ướt.": "On the table is the mouse it just shaped, still wet.",
       "Gốm chín đều rồi": "The pots are done", "Ba cây bút rơi": "Three pens dropped", "Nói xong là ngủ": "Said it, then slept", "Ngủ ngon": "Sleep Tight", "Đi hết chương Hợi trong Hành trình": "Finish Hoi's chapter in Journey" },
   });
-  /** chỗ đứng của ông thứ i trong ba ông đầu rau */
+  /** position of the i-th of the three hearth gods */
   function ong(b, i) { const a = b.quay + i * Math.PI * 2 / 3; return [b.x + Math.cos(a) * 1.55, b.y + Math.sin(a) * 1.55]; }
-  /** ông thứ j rơi bút; cả ba cùng rơi thì ngã ngồi hết. Trả về true nếu vừa đủ ba */
+  /** the j-th god drops his brush; if all three do, they all tumble. Returns true when it just reaches three */
   function roiBut(A, j) { const b = A.b; if (!b.but || j < 0) return false; if (b.but[j] <= 0) K_.ke(A, "roibut", { j }); b.but[j] = 5; b.so[j] = 0; if (b.but.some(v => v <= 0) || /^(loang|choang|gam|vao)$/.test(b.st)) return false; b.but = [0, 0, 0]; b.so = [0, 0, 0]; b.doc = false; A.dem.hetbut = (A.dem.hetbut || 0) + 1; A.themNo(14); K_.ke(A, "hetbut", { x: b.x, y: b.y }); A.set("loang", 3.0); return true; }
 })(typeof self !== "undefined" ? self : this);

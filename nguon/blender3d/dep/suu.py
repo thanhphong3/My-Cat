@@ -5,7 +5,7 @@ c = Chuong("suu")
 D1, D2, MOM, SUNG, SON, VANG, DAYT = (.26, .27, .36), (.50, .53, .66), (.90, .80, .80), (.94, .88, .76), (.86, .14, .12), (.98, .76, .32), (.80, .62, .36)
 da = loang_(D1, D2, 5.); th = dict(bong=.55, vien=1, lop=LONG_)
 def sung(D, r, c1, c2, k=.02, s0=26., **o):
-    """sừng có ngấn, sậm dần về mũi"""
+    """ridged horns, darkening toward the tips"""
     D = np.array(D, F); C_ = cong(D, 8); l = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(C_, axis=0), axis=1))]); a, b = np.array(c1, F), np.array(c2, F)
     def m(P, N): t = l[np.argmin(((P[:, None] - C_[None]) ** 2).sum(2), 1)] / l[-1]; return tron(a, b, np.clip(t * 1.25 - .15, 0, 1)) * (1 - .22 * (np.sin(t * s0 * l[-1] * 2.2) > .55) * (t < .7))[:, None]
     return ongcong(D, r, n=8, mau=m, k=k, **{**dict(bong=.9, vien=.6, lop=MEN), **o})
@@ -18,7 +18,7 @@ def dau():
     for i, (x, a) in enumerate(((0, 0), (.09, .5), (-.09, -.5), (.05, -.35), (-.05, .4), (.15, .8), (-.15, -.8))): K.append(((x, -.02, .55), (x + a * .12, -.17, .64), (x + a * .24, -.33 + abs(a) * .05, .51)))
     M.append(luoi(bom(K, .058, (.13, .12, .17), (.30, .29, .38), k=.016), .0105, 1500)); M.append(dt(luoi([vanh((0, -.625, .0), .070, .015, R=(.45, 0, 0), mau=VANG, bong=1)], .008, 500), KIM, .8))
     for s in (1, -1): M.append(day_([(s * .07, -.60, -.02), (s * .275, -.43, .01), (s * .405, -.10, .13), (s * .36, .14, .24)], .0175, DAYT, bong=.3))
-    # nơ đỏ buộc ở gốc sừng
+    # red bow tied at the horn base
     M.append(dt(luoi([vanh((.34, .07, .485), .098, .026, R=(.2, 1.32, .1), mau=SON), bau((.35, -.045, .50), (.040, .035, .040), mau=SON, k=.012), ongcong([(.35, -.05, .50), (.44, -.12, .56), (.47, -.10, .47), (.36, -.06, .49)], [.030, .045, .040, .02], mau=SON, k=.014), ongcong([(.35, -.05, .50), (.27, -.13, .57), (.24, -.12, .47), (.34, -.06, .49)], [.030, .045, .040, .02], mau=SON, k=.014), ongcong([(.35, -.055, .48), (.40, -.10, .38), (.44, -.08, .29)], [.02, .032, .026], mau=SON, k=.014)], .0095, 1500), VAI_)); return khuat(gop(M), .3, .6)
 c.dat("suu.0", dau); E = mat_con((.50, .28, .14), 0, .120, .146); c.dat("suu.1", lambda: E(1)); c.dat("suu.2", lambda: E(-1))
 for i, s in ((3, -1), (4, 1)): c.dat(f"suu.{i}", lambda s=s: doi(lat(la_tai(.38, .125, .03, .0, D2, (.93, .66, .66), cong=1.5, ch=D1), s), (s * .03, .02, -.10), (0, s * 1.80, 0)))
@@ -40,9 +40,9 @@ def trau_con(tam=2600):
     for y in (-.34, .40): Q += [ong([(.17, y, .56), (.17, y, .12)], [.105, .075], k=.05, **d), ong([(.17, y, .12), (.17, y - .01, .0)], [.075, .085], mau=(.17, .14, .16), k=.01)]
     return luoi(L + soi(Q), .024, tam)
 c.dat("suu.6", trau_con)
-# Cậu Bé Diều
+# The Kite Boy
 c.nguoi("dieu", da=(.95, .72, .54), dau=dict(toc=(.11, .08, .09), kieu="choai", mo=.2, mat=(.34, .20, .10)), chan=("tran",), nam=1., giu_dau=20)
-# Hồ Tinh: đầu cáo mới, lông trắng ở ngực và má
+# The Fox Spirit: new fox head, white fur on chest and cheeks
 CAM, CAM2, NGA, NAU = (1., .60, .24), (.82, .36, .13), (1, .95, .87), (.26, .13, .12)
 def dau_cao():
     f0 = loang_(CAM2, CAM, 5.)
@@ -58,7 +58,7 @@ def lop_cao(cc, g, i, m):
     if cc[2] < .4 and cc[1] > .7: return (KIM, .7)
     return (LONG_, .5)
 def duoi_cao(i, L=.31):
-    """một đốt đuôi: bồng ở giữa, chót nhọn; túm lông xoè ở mép"""
+    """one tail segment: puffy in the middle, pointed tip; fur tufts flaring at the edge"""
     R = [.075, .150, .185, .190, .170, .120, .004]; r0 = [.05, .125, .175, .19, .18, .150, .105][i]; r1 = [.125, .175, .19, .18, .150, .105, .004][i]; m = lambda P, N: tron(loang_(CAM2, CAM, 6.)(P, N), V3(*NGA), ss(.10, .22, P[:, 2] + (i - 4) * L + .035 * np.sin(np.arctan2(P[:, 0], P[:, 1]) * 9))); d = dict(mau=m, bong=.4, vien=1, lop=LONG_); K = [ong([(0, 0, -.03), (0, 0, L * .5), (0, 0, L + (.02 if i < 6 else .14))], [r0, (r0 + r1) / 2 * 1.04, r1], k=.03, **d)]
     for j in range(5): a = j * tau / 5 + i * .7; K.append(tum((cos(a) * r0 * .82, sin(a) * r0 * .82, .02), (cos(a) * (r0 * 1.02 + .02), sin(a) * (r0 * 1.02 + .02), L * .95), max(.02, r0 * .34), k=.025, **d))
     return luoi(K, .0165, 850)
@@ -68,7 +68,7 @@ for i in range(7):
         for j in range(9): c.L[c.lay(f"hotinh.{12 + 7 * j + i}")["kk"]] = x
 gd = lambda i, q: long_xu(9. if i > 11 else 14., .055 if 12 <= i < 75 else .010); gd.theo_khoi = True; td = lambda i, q: 900 if i > 11 else 3600 if i < 2 else 1500; td.theo_khoi = True; mnd = lambda i, q: 34 if i > 11 else 84; mnd.theo_khoi = True
 c.tu_dong("hotinh", lop_cao, gai=gd, tam=td, mn=mnd)
-# Trâu Bùn
+# The Mud Ox
 B1, B2 = (.30, .20, .13), (.58, .42, .28); bun = lambda P, N: tron(V3(*B1), V3(*B2), np.clip(fbm(P, 3.2, 1) * 1.3 - .25 + .25 * N[:, 2], 0, 1)); gb = lambda P: .030 * (fbm(P, 3., 2) - .5) - .012 * ss(.03, .0, o_vo(P, 3.4, 5)[0])
 def dau_trau():
     d = dict(mau=bun, bong=.75, vien=.6, lop=DA_, tso=.1); L = [bau((0, .04, .02), (.33, .35, .29), k=.05, **d), ong([(0, -.16, -.04), (0, -.36, -.09), (0, -.54, -.12)], [.26, .205, .19], k=.10, **d), bau((0, -.58, -.10), (.205, .13, .135), k=.06, **d), bau((0, -.18, .20), (.20, .14, .08), k=.08, **d)] + soi([bau((.21, -.24, .135), (.13, .08, .045), R=(0, .45, .3), k=.04, **d), bau((.205, -.30, .055), (.062, .055, .048), k=.03, tru=True), bau((.095, -.70, -.06), (.042, .04, .034), k=.025, tru=True), ongcong([(.24, .06, .02), (.46, .10, -.04), (.62, .12, -.16)], [.10, .11, .02], dep=((0, 1, 0), 2.4), k=.05, **d)])

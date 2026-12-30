@@ -1,6 +1,6 @@
-"""Phim mở đầu truyện, dựng bằng Blender (EEVEE): hồ sen, mười hai con giáp chuyền hạt sao, hạt sao vỡ.
-   Chạy:  D:/Blender/blender.exe -b --factory-startup --python blender3d/mo_dau.py -- <thư mục ảnh> [khung,khung,... | dau cuoi]
-   Mốc thời gian (giây) trùng với phụ đề trong web/modau.js: 0 hạt sao thành mặt trời · 7 chuyền tay · 16.5 trăng rằm · 23 vỡ · 29.5 đày xuống trần · 35.5 Tý."""
+"""The story's opening film, made in Blender (EEVEE): the lotus pond, the twelve zodiac animals passing the star seed, the seed breaking.
+   Run:  D:/Blender/blender.exe -b --factory-startup --python blender3d/mo_dau.py -- <image dir> [frame,frame,... | dau cuoi]
+   Timings (seconds) match the subtitles in web/modau.js: 0 star seed becomes a sun · 7 passing around · 16.5 full moon · 23 breaking · 29.5 banished to earth · 35.5 the Rat."""
 import bpy, sys, os, math, random
 from math import sin, cos, pi, tau
 from mathutils import Vector, Matrix
@@ -69,7 +69,7 @@ def cau(cha, p, r, h, sang=.12, r_=(0, 0, 0), m=None):
     return vat("c", CAU, cha, p, r_, s, m or mat(h, sang))
 
 def ong(cha, D, R, h, sang=.12, n=10, m=None):
-    """ống theo đường gãy D, bán kính R từng mốc, hai đầu bịt tròn"""
+    """tube along polyline D, radius R at each point, both ends rounded"""
     D = [Vector(d) for d in D]; V = []; F = []
     for i, d in enumerate(D):
         t = (D[min(i + 1, len(D) - 1)] - D[max(i - 1, 0)]).normalized()
@@ -98,7 +98,7 @@ def cung(a, b, c, n=8):
     a, b, c = Vector(a), Vector(b), Vector(c)
     return [a.lerp(b, i / n).lerp(b.lerp(c, i / n), i / n) for i in range(n + 1)]
 
-# ---------------------------------------------------------------- mười hai con giáp (mặt quay về -y, chân ở z = 0)
+# ---------------------------------------------------------------- twelve zodiac animals (facing -y, feet at z = 0)
 MUC = "#1a1420"
 def mat_mat(g, x, y, z, r=.075):
     for s in (-1, 1):
@@ -106,7 +106,7 @@ def mat_mat(g, x, y, z, r=.075):
         cau(g, (s * x - .025, y - r * .6, z + .03), r * .3, "#ffffff", 1.2)
 
 def khung(than, bung, dau=None, chan=None, tay=True):
-    """thân và đầu chung; trả về (gốc, đầu)"""
+    """shared body and head; returns (root, head)"""
     g = vat("con", None)
     cau(g, (0, 0, .52), (.46, .40, .50), than)
     cau(g, (0, -.25, .46), (.28, .19, .32), bung)
@@ -277,13 +277,13 @@ def heo():
 LAM = [chuot, trau, cop, meo, rong, ran, ngua, de, khi, ga, cho, heo]
 CON = [f() for f in LAM]
 DAU = [next((c for c in g.children if c.name.startswith("dau")), None) for g in CON]
-# góc trên vòng, tính từ phía bắc (xa máy quay) theo chiều kim đồng hồ: Tý ở bắc
+# angle on the ring, clockwise from north (far from the camera): the Rat is at north
 GOC = [tau * i / 12 for i in range(12)]
 def cho_dung(i, R): return Vector((sin(GOC[i]) * R, cos(GOC[i]) * R, 0))
 def quay_vao(p, tam=Vector((0, 0, 0))):
     v = tam - p; return math.atan2(v.x, -v.y)
 
-# ---------------------------------------------------------------- cảnh
+# ---------------------------------------------------------------- scene
 def la_sen(cha, p, R, h):
     n = 36
     V = [(0, 0, .02)] + [(cos(.22 + (tau - .44) * i / n) * R, sin(.22 + (tau - .44) * i / n) * R, .06 + .02 * sin(i * 1.7)) for i in range(n + 1)]
@@ -343,7 +343,7 @@ def den_mat(h, e, rx, rz):
 CHINH = den_mat("#b9c8ff", 1.6, .85, -.5)
 PHU = den_mat("#ff8ad0", .7, 1.2, 2.3)
 
-# trời và nước
+# sky and water
 w = bpy.data.worlds.new("w"); S.world = w; w.use_nodes = True
 nt = w.node_tree; nt.nodes.clear()
 tc = nt.nodes.new("ShaderNodeTexCoord"); tach = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(tc.outputs["Generated"], tach.inputs[0])
@@ -361,7 +361,7 @@ bump = nt2.nodes.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 
 nt2.links.new(nz.outputs["Fac"], bump.inputs["Height"]); nt2.links.new(bump.outputs[0], pb.inputs["Normal"])
 me = luoi([(-90, -90, 0), (90, -90, 0), (90, 90, 0), (-90, 90, 0)], [(0, 1, 2, 3)], False); me.materials.append(NUOC); vat("ho", me, None, (0, 0, -.04))
 
-# núi xa, trăng, sao trời, đèn lồng
+# distant mountains, moon, stars, lanterns
 for i in range(26):
     a = -1.9 + i * .152 + random.uniform(-.05, .05); r = random.uniform(52, 66); c = random.uniform(5, 13)
     V = [(cos(tau * k / 14) * c * 1.5, sin(tau * k / 14) * c * 1.5, 0) for k in range(14)] + [(random.uniform(-1, 1), 0, c)]
@@ -386,7 +386,7 @@ for i in range(60):
     o = cau(None, (0, 0, -3), .016, "#9dffd9", m=DM)
     DOM.append((o, random.uniform(0, tau), random.uniform(1.5, 8), random.uniform(.2, 2.4), random.uniform(0, 9)))
 
-# mảnh vỡ, vòng sóng, tia bụi
+# shards, shock rings, dust rays
 MANH = []
 me = luoi([(0, 0, .42), (.17, 0, 0), (0, .12, 0), (-.17, 0, 0), (0, -.12, 0), (0, 0, -.30)],
           [(0, 1, 2), (0, 2, 3), (0, 3, 4), (0, 4, 1), (5, 2, 1), (5, 3, 2), (5, 4, 3), (5, 1, 4)], False)
@@ -406,14 +406,14 @@ for i in range(220):
 
 cam = bpy.data.cameras.new("m"); MAY = bpy.data.objects.new("m", cam); S.collection.objects.link(MAY); S.camera = MAY
 
-# ---------------------------------------------------------------- diễn
+# ---------------------------------------------------------------- animation
 def kep(x): return max(0.0, min(1.0, x))
 def muot(a, b, t):
     u = kep((t - a) / (b - a)); return u * u * (3 - 2 * u)
 def tron(a, b, u): return a + (b - a) * u
 def tron_v(a, b, u): return Vector(a).lerp(Vector(b), u)
 def moc(t, L):
-    """nội suy mềm theo các mốc [(giây, giá trị...)]"""
+    """smooth interpolation over keys [(second, values...)]"""
     if t <= L[0][0]: return L[0][1:]
     for p, q in zip(L, L[1:]):
         if t <= q[0]:
@@ -438,20 +438,20 @@ def dat_may(p, nhin, ong_kinh):
     MAY.location = p; MAY.rotation_euler = (nhin - p).to_track_quat("-Z", "Y").to_euler(); cam.lens = ong_kinh
 
 R1, R2 = 4.6, 8.2
-CHUYEN = [(8.0 + .62 * k, (k + 1) % 12) for k in range(12)]   # giờ hạt sao tới tay từng con, bắt đầu ở Tý kế bên
+CHUYEN = [(8.0 + .62 * k, (k + 1) % 12) for k in range(12)]   # when the star seed reaches each animal, starting with the Rat next door
 
 def tay(i): return cho_dung(i, R1 - .62) + Vector((0, 0, 1.05))
 
 def dien(t):
     troi(t)
     day = t >= 29.5
-    # sen giữa hồ: nở ở đầu phim, khép lúc đêm, tan tác khi vỡ
+    # central lotus: opens at the start, closes at night, scatters when the seed breaks
     mo = moc(t, [(0, .05), (1.2, .12), (4.0, 1.0), (7.0, 1.0), (7.01, .55), (23, .55), (24.2, 1.0), (39, 1.0)])[0]
     for o, lop in CANH:
         goc = tron(1.42, .30 + .42 * lop, mo)
         o.rotation_euler = (goc, 0, 0)
     SEN.scale = (1, 1, 1)
-    # hạt sao (trước khi vỡ)
+    # star seed (before breaking)
     p, s, sang = Vector((0, 0, .6)), 1.0, 140
     if t < 7:
         u = muot(2.2, 6.8, t); p = Vector((0, 0, .65 + 3.9 * u)); s = .7 + 2.1 * u; sang = 140 + 1500 * u
@@ -471,7 +471,7 @@ def dien(t):
     SAO.scale = (s, s, s); DEN_SAO.data.energy = sang
     an = t >= 23
     for o in [SAO_M, DEN_SAO] + [c for c in SAO.children]: o.hide_render = an
-    # mười hai con giáp
+    # twelve zodiac animals
     for i, g in enumerate(CON):
         d = DAU[i]
         hien = t >= 7
@@ -484,7 +484,7 @@ def dien(t):
             if i == 0 and 7.3 <= t < 7.7: nhay = .3 * sin(pi * (t - 7.3) / .4)
             z = .09 + nhay + .025 * sin(t * 2.3 + i)
             nhin = muot(17.0, 18.0, t) * (1 - muot(22.0, 22.6, t))
-            cui = -.34 * nhin          # ngẩng nhìn hạt sao
+            cui = -.34 * nhin          # looking up at the star seed
             if t >= 23:
                 u = kep((t - 23 - .12) / 2.6); q = cho_dung(i, tron(R1, 7.4, 1 - (1 - u) ** 2)); z = .09 + 2.6 * sin(pi * min(1, u * 1.15)) * (1 - u * .3); xoay += u * tau * (1 if i % 2 else -1)
                 if u >= .87: z = .09
@@ -496,7 +496,7 @@ def dien(t):
         g.location = (q.x, q.y, z); g.rotation_euler = (0, 0, xoay); g.scale = (.92, .92, .92)
         if d: d.rotation_euler = (cui, 0, 0 if day else .12 * sin(t * 1.3 + i * 2))
         BE[i].location = (q.x, q.y, 0)
-    # mảnh vỡ
+    # shards
     for i, o in enumerate(MANH):
         hien = t >= 23
         o.hide_render = not hien
@@ -522,7 +522,7 @@ def dien(t):
         if hien:
             o.location = Vector((0, 0, .3)) + v * (1 - math.exp(-a * 1.6)) / 1.0 + Vector((0, 0, -1.1 * a * a))
             k = max(.05, 1 - a / 2.6); o.scale = (.035 * k, .035 * k, .035 * k)
-    # trời đêm
+    # night sky
     dem = t >= 7
     for o in SAO_TROI: o.hide_render = t < 7 or 23 <= t < 23.6
     TRANG.hide_render = not (7 <= t < 23)
@@ -538,7 +538,7 @@ def dien(t):
     CHINH.data.energy = moc(t, [(0, .9), (5, 2.6), (6.99, 2.8), (7, 1.5), (22.9, 1.5), (23, 3.5), (24.5, 1.2), (29.5, .9), (39, .9)])[0]
     CHINH.data.color = lin("#ffd9a8" if t < 7 else "#b9c8ff")
     PHU.data.color = lin("#ff5a6a" if 23 <= t < 29.5 else "#ff8ad0")
-    # máy quay
+    # camera
     if t < 7:
         p, n, o = moc(t, [(0, (0, -4.6, 3.6), (0, 0, .4), 42), (2.4, (0, -5.6, 3.0), (0, 0, .7), 40), (6.99, (0, -11.5, 2.2), (0, 0, 3.6), 32)])
     elif t < 16.4:

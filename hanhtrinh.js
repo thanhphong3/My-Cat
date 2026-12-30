@@ -1,9 +1,9 @@
-/* Hành trình: mỗi chương người chơi nhập vai một con giáp đi sửa lỗi của mình, chương lại chia thành từng chặng, thắng chặng nào thì học được thêm ở chặng đó.
-   Chương 1 là Tý (ba chặng), chương 4 là Mặc Liên (tám chặng, chặng đầu nhẹ tay hơn vì mèo còn ít chiêu). Danh sách mười hai con nằm ở vai.js.
-   mo: phần thưởng của chặng: chiêu (id trong chieu.js), cấp tuyệt chiêu, vỏ đá, bộ lông, cánh sen. so: hệ số máu và sát thương của boss.
-   Không đụng tới màn hình nên chạy thử được bằng node. */
+/* Journey: in each chapter the player plays a zodiac animal setting right its own mistake; chapters split into stages, and each stage won teaches more.
+   Chapter 1 is the Rat (three stages), chapter 4 is Ink Lotus (eight stages, gentler first stage since the cat has few moves). The twelve animals are listed in vai.js.
+   mo: stage rewards: move (id in chieu.js), ultimate level, stone shell, fur, lotus petal. so: boss HP and damage multipliers.
+   Never touches the screen, so it can be tested with node. */
 (function (root) {
-  const GIAP = typeof module !== "undefined" ? require("./giap.js") : root.HGiap;      // mười chương trong thư mục giap/
+  const GIAP = typeof module !== "undefined" ? require("./giap.js") : root.HGiap;      // the ten chapters in the giap/ folder
   const CHUONG = [
     { quai: "coc", mo: { chieu: "bo" }, so: { mau: .66, dmg: .75 },
       truoc: ["Đêm rằm tháng Tám, một hạt sao rơi xuống hồ sen rồi vỡ làm tám mảnh. Ai nhặt được mảnh nào thì mê mẩn mảnh ấy, quên cả việc của mình.", "Cóc Tía giữ mảnh thứ nhất. Từ lúc ấy trời không mưa nữa, mà trăng thì cứ tròn mãi."],
@@ -29,7 +29,7 @@
     { quai: "anh", mo: { long: "sao" }, so: { mau: 1.2, dmg: 1.1 },
       truoc: ["Mặt nước không còn soi thấy Mặc Liên nữa. Cái bóng đã bước ra ngoài, tay cầm mảnh cuối cùng.", "Nó mấp máy miệng mà không ra tiếng. Nó chỉ muốn một lần được đứng ở chỗ sáng."],
       sau: ["Mặc Liên không giằng lấy mảnh sao. Mèo ngồi xuống cạnh cái bóng, cả hai cùng nhìn nó sáng.", "Giữa hồ mọc lên một nụ sen mười hai cánh, trong nhuỵ có tám chấm sáng. Trời vẫn chưa sáng, mà xa xa đã có tiếng vó ngựa."] }];
-  /* Chương Tý: con chuột gặm mất một dòng trong sổ Trời. Án của nó là nói thật mà không ai tin */
+  /* Rat (Tý) chapter: the rat gnawed a line out of Heaven's ledger. Its sentence is to tell the truth and not be believed */
   const TY = [
     { quai: "manh", mo: { cap: 1 }, so: { mau: 1, dmg: .8 },
       truoc: ["Tý gặm mất một dòng trong sổ Trời, bị đày xuống kinh thành chuột dưới gốc đa. Án của nó: nói thật mà không ai tin.", "Mười hai mảnh sổ rơi theo, vương khắp phố. Tý bảo sắp có bàn tay gỗ thò xuống giành. Cả phố cười ồ."],
@@ -40,12 +40,12 @@
     { quai: "so", mo: { sen: 1 }, so: { mau: 1, dmg: 1 },
       truoc: ["Mười hai mảnh tự ghép lại. Cuốn sổ mở mắt, đòi Tý nhả ra dòng chữ nó đã nuốt.", "Sổ viết lên mặt nước: đứng trong vòng đỏ là chết. Tý nhìn một cái là biết sổ đang nói dối."],
       sau: ["Cuốn sổ khép lại, chừa đúng một lỗ thủng. Tên người bạn thì Tý không nói, có ai tin nó cũng không nói.", "Cuối sổ còn một dòng mẻ: T... báo Trời. Cả phố quay sang nhìn Tý. Nó gắt: dấu nặng chứ!"] }];
-  /* Lời hiện theo từng cảnh của phim kết chương, cùng mốc giờ với MOC trong hoichuot3d.js: [từ giây, tới giây, lời, 1 nếu là lời nhân vật] */
+  /* Lines shown per shot of the chapter's ending cutscene, same timing as MOC in hoichuot3d.js: [from second, to second, line, 1 if spoken by a character] */
   const PHIM = { so: { dai: 29, loi: [
     [.5, 4.0, "Trả đây. Dòng cuối cùng.", 1], [4.6, 9.2, "Tý vá lại từng mảnh. Vá xong hết, chừa đúng một lỗ."],
     [9.8, 13.9, "Tao gặm đấy. Có tên bạn tao trong đó.", 1], [14.5, 16.9, "Cả phố im thin thít. Rồi một đứa bé bước ra."], [17.2, 18.9, "Con tin.", 1],
     [19.8, 24.1, "Cánh sen thứ nhất nở. Còn mười một cánh nữa."], [24.8, 26.7, "Bạn chú là ai?", 1], [27.0, 28.8, "Để nó tự kể.", 1]] } };
-  /* Lời của phim mở trận, mỗi đối thủ một phim. moc: lúc bắt đầu từng cảnh và lúc hết phim, dienmo.js dựng cảnh theo đúng mốc này; loi: như PHIM */
+  /* Lines for the pre-battle cutscenes, one per opponent. moc: start of each shot and end of the cutscene, dienmo.js stages by these marks; loi: as in PHIM */
   const MO = {
     coc: { moc: [0, 4.6, 8.4, 12.4, 17], loi: [[0.5, 4.3, "Đêm rằm, một hạt sao rơi xuống hồ sen rồi vỡ làm tám mảnh."], [4.9, 8.1, "Cóc Tía nghiến răng gọi mưa. Được dăm giọt, trời lại nín."], [8.8, 12, "Sáng thế này, chắc là sấm rơi ra.", 1], [13, 16.7, "Của ta. Ai đụng vào, ta kêu cho sập trời.", 1]] },
     ly: { moc: [0, 4.4, 8.3, 12.2, 16.6], loi: [[0.5, 4.1, "Ba trăm lần Kim Lý nhảy qua vũ môn. Ba trăm lần rơi xuống."], [4.8, 8, "Rồi có một đốm sáng trôi ngang qua mũi nó."], [8.9, 12, "Nuốt ánh sáng vào bụng thì cần gì phải nhảy nữa?", 1], [12.6, 16.3, "Từ đó nó quay lưng lại với cái cổng, ngồi chờ mình hoá rồng."]] },
@@ -58,7 +58,7 @@
     manh: { moc: [0, 4.4, 8.8, 11.6, 16], loi: [[0.5, 4.1, "Mười hai mảnh sổ Trời rơi xuống kinh thành chuột, vương khắp phố."], [5.1, 8.5, "Có bàn tay gỗ sắp thò xuống giành đấy! Tao nói thật!", 1], [9, 11.4, "Xạo!", 1], [13.8, 15.8, "Tao nói rồi mà!", 1]] },
     quan: { moc: [0, 4.4, 8.4, 12.6, 16.8], loi: [[0.5, 4.1, "Phố có đám cưới. Muốn rước dâu qua thì phải dâng lễ cho Quan Mèo."], [4.9, 8.1, "Bao nhiêu hòm lễ cũng chui vào bụng quan, chưa nghe quan khen ngon lần nào."], [9.7, 12.4, "Bụng rỗng không. Đấy là con mèo gỗ!", 1], [12.8, 14.9, "Chẳng ai quay lại. Chỉ có quan là nhìn xuống."]] },
     so: { moc: [0, 4.4, 8, 11.4, 15.8], loi: [[0.5, 4, "Mười hai mảnh giấy tự tìm về với nhau."], [5.2, 7.7, "Thiếu một dòng.", 1], [8.5, 11, "Tao nuốt mất rồi.", 1], [12.4, 15.5, "Vậy thì nhả ra.", 1]] } };
-  /* Lời của phim kết từng đối thủ (dienhau.js), ghi như MO. Sổ Trời thì có phim kết chương ở PHIM */
+  /* Lines for each opponent's ending cutscene (dienhau.js), written like MO. Heaven's ledger has its chapter ending cutscene in PHIM */
   const HAU = {
     coc: { moc: [0, 4.8, 9, 13.6], loi: [[0.5, 4.4, "Cóc Tía nhả mảnh sao ra, ngượng nghịu nghiến răng ba tiếng."], [5.6, 8.4, "Lần này thì mưa thật."], [10, 12.6, "Rồng trên kia đi đâu hết rồi?", 1]] },
     ly: { moc: [0, 4.4, 8.8, 13.2], loi: [[0.5, 4, "Kim Lý trả lại mảnh sao, bụng nhẹ tênh."], [4.9, 8.3, "Rồi nó quay lại nhảy lần thứ ba trăm lẻ một."], [9.5, 12.8, "Vẫn là cá. Nhưng là con cá đã ở bên kia cổng."]] },
@@ -71,27 +71,27 @@
     manh: { moc: [0, 4.4, 9, 14.2], loi: [[0.5, 4, "Bàn tay gỗ rụt lên, bỏ lại đủ mười hai mảnh."], [5, 8.7, "Ghép xong vẫn thủng một lỗ, vừa khít hai cái răng của Tý."], [9.3, 10.9, "Nó gặp may thôi!", 1], [11.3, 13.9, "Chỉ có lũ chuột con là lẽo đẽo theo sau."]] },
     quan: { moc: [0, 4.6, 9, 14.2], loi: [[0.5, 4.2, "Quan Mèo đổ kềnh. Lễ vật của bao nhiêu đám cưới lăn ra khắp phố."], [5, 8.6, "Đám cưới đi qua, khỏi phải dâng gì cho ai."], [9.3, 10.4, "Ai làm đổ quan thế?", 1], [10.5, 11.2, "Tao!", 1], [11.6, 13, "Chắc tại gió.", 1]] } };
   for (const id of GIAP.co()) { const c = GIAP.CHUONG[id]; Object.assign(MO, c.mo); Object.assign(HAU, c.hau, c.phim); }
-  const KET = GIAP.KET, KE = KET ? (typeof module !== "undefined" ? require("./phimke.js") : root.HPhimKe).KE : {};      // KE: phim dài kể lại đêm đó, ghi như MO; khoá là id của con giáp, thêm ket1 và ket2
+  const KET = GIAP.KET, KE = KET ? (typeof module !== "undefined" ? require("./phimke.js") : root.HPhimKe).KE : {};      // KE: long cutscenes retelling that night, written like MO; keys are zodiac ids, plus ket1 and ket2
   if (KET) { Object.assign(MO, KET.mo_); Object.assign(HAU, KET.hau_); }
   for (const B of [MO, HAU, PHIM, KE]) for (const q in B) if (B[q].moc) B[q].dai = B[q].moc[B[q].moc.length - 1];
-  /* Tý nghe được đòn sắp tới và luôn nói đúng. don: lời nó báo; xao: lời cả phố đáp, giai đoạn sau thì bớt chắc hơn */
+  /* The Rat hears the next attack and is always right. don: what it announces; xao: the whole street's reply, less sure in later phases */
   const NGHE = { don: {
     manh: { dap: "Nó sắp đập xuống!", vet: "Nó sắp vét ngang!", denroi: "Đèn sắp rụng!", chup: "Nó sắp chụp liền mấy phát!" },
     quan: { tat: "Nó sắp tát!", vo: "Nó sắp vồ!", kieu: "Kiệu sắp húc tới!", trong: "Nó sắp gõ bụng!", an: "Nó sắp mở bụng ra ăn!", phao: "Pháo cưới sắp nổ!" },
     so: { trang: "Nó sắp quạt giấy!", an: "Nó sắp đóng dấu!", muc: "Nó sắp vẩy mực!", gap: "Nó sắp gập bìa!", doi: "Nó sắp nói dối!", loctrang: "Giấy sắp cuốn thành lốc!" } },
     xao: [["Xạo!", "Lại bịa!", "Ai mà tin!", "Nói điêu!"], ["Trùng hợp thôi!", "Hên xui!", "Đoán mò!"], ["Ơ…", "Đúng thật à?", "Hay là…"]], sau: "Tao nói rồi mà!" };
-  /* Các chương đã chơi được. id trùng với id trong GIAP (vai.js); xong, chon: khoá nhớ tiến độ và chặng đang chọn; cap0: cấp tuyệt chiêu lúc mới vào */
+  /* Playable chapters. id matches the id in GIAP (vai.js); xong, chon: save keys for progress and selected stage; cap0: starting ultimate level */
   let DUONG = { ty: { id: "ty", so: 1, ten: "Tý", vai: "chuot", cap0: 0, chuong: TY, xong: "chuot.xong", chon: "chuot.chang", ko: true }, mao: { id: "mao", so: 4, ten: "Mặc Liên", vai: "meo", cap0: 1, chuong: CHUONG, xong: "hanh.xong", chon: "hanh.chuong", ko: false } };
   for (const id of GIAP.co()) { const c = GIAP.CHUONG[id], so = GIAP.IDS.indexOf(id) + (id === "suu" || id === "dan" ? 2 : 3); DUONG[id] = { id, so, ten: c.ten, vai: c.vai, cap0: 0, chuong: c.chuong, xong: id + ".xong", chon: id + ".chang", ko: true }; }
-  DUONG = Object.fromEntries(Object.entries(DUONG).sort((a, b) => a[1].so - b[1].so)); if (KET) DUONG.ket = { id: "ket", so: "✦", ten: KET.ten, vai: "meo", cap0: 3, chuong: KET.chuong, xong: "ket.xong", chon: "ket.chang", ko: true, ket: true }; /* hồi kết, mở khi mười hai chương kia đã xong */ const N = CHUONG.length, daMo = (n, f, D) => D.chuong.slice(0, n).some(f), MEO = DUONG.mao;
-  /** các chiêu chưa học được khi mới xong n chặng của một chương; không nói rõ chương nào thì là chương của mèo */
+  DUONG = Object.fromEntries(Object.entries(DUONG).sort((a, b) => a[1].so - b[1].so)); if (KET) DUONG.ket = { id: "ket", so: "✦", ten: KET.ten, vai: "meo", cap0: 3, chuong: KET.chuong, xong: "ket.xong", chon: "ket.chang", ko: true, ket: true }; /* finale, unlocked once the other twelve chapters are done */ const N = CHUONG.length, daMo = (n, f, D) => D.chuong.slice(0, n).some(f), MEO = DUONG.mao;
+  /** moves not yet learned after n stages of a chapter; with no chapter given, it's the cat's */
   const khoa = (n, D = MEO) => D.chuong.slice(n).filter(c => c.mo.chieu).map(c => c.mo.chieu), cap = (n, D = MEO) => Math.max(D.cap0, ...D.chuong.slice(0, n).map(c => c.mo.cap || D.cap0)), giap = (n, D = MEO) => daMo(n, c => c.mo.giap, D);
-  /** tuỳ chọn cho Arena khi đánh chặng i, đã xong n chặng. Nhập vai con nào là có đủ chiêu, đủ ba cấp tuyệt chiêu ngay từ chặng đầu */
+  /** Arena options when fighting stage i with n stages done. Any character you play has all moves and all three ultimate levels from the first stage */
   const tran = (i, n, D = MEO) => ({ khoa: [], cap: 3, giap: D.chuong.some(c => c.mo.giap), so: D.chuong[i].so, vai: D.vai, ko: D.ko, giai: !!D.ket || n >= D.chuong.length });
-  /* Liên chiến: ngắn là hai trận đủ cỡ, dài là cả tám boss đã bớt máu, chỉ trận cuối có hồi kết */
+  /* Boss Rush: short is two full-strength fights, long is all eight bosses with reduced HP, only the last has a finale */
   const LIEN = { ngan: ["cua", "rong"], dai: ["cua", "rong", "coc", "ly", "buom", "roi", "rua", "anh"] };
-  const lien = (dai, i) => dai ? { ko: i < 7, so: { mau: i < 7 ? .5 : .7, dmg: .9 } } : {}, noi = (dai, i) => dai ? [1 + .5 * i, .22] : [1.8, .4];      // noi: [hệ số xếp hạng, phần máu được hồi]
-  /** chương đã mở: chơi lần lượt từ Tý, xong hết chương trước mới mở chương sau, đủ mười hai mới mở hồi kết. Chương nào đã chơi dở từ trước thì vẫn mở. xong(D): số chặng đã qua */
+  const lien = (dai, i) => dai ? { ko: i < 7, so: { mau: i < 7 ? .5 : .7, dmg: .9 } } : {}, noi = (dai, i) => dai ? [1 + .5 * i, .22] : [1.8, .4];      // noi: [ranking factor, HP fraction restored]
+  /** unlocked chapters: played in order from the Rat, finish all previous to open the next, all twelve to open the finale. A chapter already started earlier stays open. xong(D): stages passed */
   const moDuoc = (D, xong) => xong(D) > 0 || Object.values(DUONG).every(E => E.ket || (!D.ket && E.so >= D.so) || xong(E) >= E.chuong.length);
-  const api = { moDuoc, CHUONG, TY, DUONG, PHIM, MO, HAU, KE, NGHE, /** những chương chưa xong còn chắn trước hồi kết */ conThieu: xong => Object.values(DUONG).filter(D => !D.ket && xong(D) < D.chuong.length), N, khoa, cap, giap, tran, LIEN, lien, noi };   if (typeof module !== "undefined") module.exports = api; else root.HHanh = api;
+  const api = { moDuoc, CHUONG, TY, DUONG, PHIM, MO, HAU, KE, NGHE, /** unfinished chapters still blocking the finale */ conThieu: xong => Object.values(DUONG).filter(D => !D.ket && xong(D) < D.chuong.length), N, khoa, cap, giap, tran, LIEN, lien, noi };   if (typeof module !== "undefined") module.exports = api; else root.HHanh = api;
 })(typeof self !== "undefined" ? self : this);

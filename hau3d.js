@@ -1,5 +1,5 @@
-/* Hậu kỳ cho cảnh 3D: khung hình HDR khử răng cưa, quầng sáng nhiều tầng, tia trăng, xoá phông, sóng xung kích, chỉnh màu.
-   Kênh alpha của khung chính chứa khoảng cách tới camera (mét), dùng để xoá phông. */
+/* Post-processing for the 3D scene: anti-aliased HDR frame, multi-level bloom, moon rays, depth of field, shockwave, color grading.
+   The main frame's alpha channel holds distance to the camera (meters), used for depth of field. */
 (function (root) {
 root.HHau = function (THREE, R) {
   const { max, min, round } = Math, TANG = 5, V2 = (x = 0, y = 0) => new THREE.Vector2(x, y), V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), V4 = () => new THREE.Vector4();
@@ -10,17 +10,17 @@ root.HHau = function (THREE, R) {
   const rt = (w, h, o = {}) => { const t = new THREE.WebGLRenderTarget(max(1, round(w)), max(1, round(h)), { type: KIEU, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false, generateMipmaps: false, ...o }); return t; };
   function ve(m, t) { tri.material = m; R.setRenderTarget(t); R.render(sc, cam); }
 
-  /* ---- quầng sáng: thu nhỏ dần 13 mẫu rồi cộng dồn ngược lên */
+  /* ---- bloom: downsample progressively with 13 taps, then accumulate back up */
   const xuong = mk({ t: { value: null }, uP: { value: V2() }, uD: { value: 0 } }, `uniform sampler2D t;uniform vec2 uP;uniform float uD;
     vec3 L(vec2 o){vec3 c=min(texture2D(t,vU+o*uP).rgb,vec3(12.));return c;} vec3 K(vec3 a,vec3 b,vec3 c,vec3 d){vec3 s=(a+b+c+d)*.25;return uD>.5?s/(1.+max(s.r,max(s.g,s.b))*.35):s;}
     void main(){ vec3 a=L(vec2(-2.,2.)),b=L(vec2(0.,2.)),c=L(vec2(2.,2.)),d=L(vec2(-2.,0.)),e=L(vec2(0.)),f=L(vec2(2.,0.)),g=L(vec2(-2.,-2.)),h=L(vec2(0.,-2.)),i=L(vec2(2.,-2.)),j=L(vec2(-1.,1.)),k=L(vec2(1.,1.)),l=L(vec2(-1.,-1.)),m=L(vec2(1.,-1.));
       vec3 r=K(j,k,l,m)*.5+(K(a,b,d,e)+K(b,c,e,f)+K(d,e,g,h)+K(e,f,h,i))*.125;
       if(uD>.5){float q=max(r.r,max(r.g,r.b)),s=clamp(q-.62,0.,.5);s=s*s*1.0;r*=max(s,q-.87)/max(q,1e-4);} gl_FragColor=vec4(max(r,0.),1.); }`);
   const len = mk({ t: { value: null }, uP: { value: V2() }, uK: { value: 1 } }, `uniform sampler2D t;uniform vec2 uP;uniform float uK;void main(){vec3 c=texture2D(t,vU).rgb*4.;for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){if(i==0&&j==0)continue;float w=(i==0||j==0)?2.:1.;c+=texture2D(t,vU+vec2(float(i),float(j))*uP).rgb*w;}gl_FragColor=vec4(c/16.*uK,1.);}`, { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation, transparent: true });
-  /* ---- tia sáng toả ra từ mặt trăng, bị vật thể che */
+  /* ---- light rays from the moon, occluded by objects */
   const tia = mk({ t: { value: null }, uM: { value: V3() } }, `uniform sampler2D t;uniform vec3 uM;void main(){vec2 d=(uM.xy-vU)*.055,p=vU+d*fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);vec3 c=vec3(0.);float w=1.;for(int i=0;i<16;i++){vec3 s=texture2D(t,p).rgb;c+=min(s,vec3(1.5))*w*smoothstep(.55,.0,distance(p,uM.xy));p+=d;w*=.93;}gl_FragColor=vec4(c*.075*uM.z,1.);}`);
 
-  /* ---- ghép cuối */
+  /* ---- final composite */
   const U = { tS: { value: null }, tB: { value: null }, tT: { value: null }, uPx: { value: V2() }, uAs: { value: 1.78 }, uT: { value: 0 }, uBl: { value: .9 }, uXoa: { value: 0 }, uTr: { value: 10 }, uQua: { value: 0 }, uSac: { value: 0 }, uToi: { value: 0 }, uDau: { value: 0 }, uHat: { value: .022 }, uVi: { value: .34 }, uBao: { value: 1.08 }, uTp: { value: 1.06 }, uBt: { value: V3(1, 1, 1) }, uBs: { value: V3(1, 1, 1) }, uSo: { value: [V4(), V4(), V4(), V4()] }, uNen: { value: 0 }, uVach: { value: V2() }, uMan: { value: 0 }, uVien: { value: 0 }, uV0: { value: new THREE.Matrix4() }, uIV: { value: new THREE.Matrix4() }, uCam: { value: V3(0, 0, 0) }, uMo: { value: 0 } };
   const cuoi = mk(U, `uniform sampler2D tS,tB,tT;uniform vec2 uPx;uniform float uAs,uT,uBl,uXoa,uTr,uQua,uSac,uToi,uDau,uHat,uVi,uBao,uTp,uNen,uMan,uVien;uniform vec2 uVach;uniform vec3 uBt,uBs,uCam;uniform vec4 uSo[4];uniform mat4 uV0,uIV;uniform float uMo;
     float hs(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
@@ -44,9 +44,9 @@ root.HHau = function (THREE, R) {
       if(uMan>.5){vec2 q=c*vec2(uAs,1.);float an=atan(q.y,q.x)*19.,l=smoothstep(.70,.86,hs(vec2(floor(an),3.)))*smoothstep(.5,.1,abs(fract(an)-.5))*smoothstep(.22,.62,length(q));vec2 o=uPx*max(1.8,.0024/uPx.y);float g=min(min(min(texture2D(tS,uv+vec2(o.x,0.)).a,texture2D(tS,uv-vec2(o.x,0.)).a),min(texture2D(tS,uv+vec2(0.,o.y)).a,texture2D(tS,uv-vec2(0.,o.y)).a)),min(texture2D(tS,uv+o*.7).a,texture2D(tS,uv-o*.7).a)),e=smoothstep(.05,.12,(s0.a-g)/max(g,.1));vec3 to=vec3(.015,.02,.05),sg=vec3(1.,.98,.92);col=mix(mix(to,sg,max(e,smoothstep(.52,.62,y))),mix(sg*.90,to,l*.9),xa);}      // khung mực: bóng đen đặc trên giấy, viền trắng tách nhân vật đứng trước khỏi vật phía sau
       if(uDau>.001){float e=smoothstep(.26,.78,length(c*vec2(1.05,1.))*1.15);col=mix(col,vec3(.62,.03,.06)*(.4+y),e*uDau);}
       col+=(hs(gl_FragCoord.xy+fract(uT)*91.7)-.5)*(uHat+1./255.); gl_FragColor=vec4(col,1.); }`);
-  /* ---- kiểu tranh cho phim dài: vẽ lại khung hình đã ghép thành tranh khắc, khảm sành, thêu, gỗ chạm... Chỉ biên dịch khi phim đầu tiên chiếu.
-     uK: kiểu (1 Đông Hồ, 2 rối nước, 3 Hàng Trống, 5 khảm sành, 7 sơn mài, 8 thổ cẩm, 9 mặt nạ, 10 đèn kéo quân, 11 gỗ chạm, 12 đất nung, 13 mực tàu); uK2, uLot: lột sang kiểu khác;
-     uMuc: mực tràn; uCham: tám chấm sáng; uTrang: giấy trắng; uVang: nét vàng giữa màn đen; uXaK: xa hơn mức này thì là phông; uSo: sáng đều thêm cho cảnh đêm */
+  /* ---- painting styles for long films: redraw the composited frame as woodcut, ceramic mosaic, embroidery, wood carving... Compiled only when the first film plays.
+     uK: style (1 Đông Hồ, 2 water puppets, 3 Hàng Trống, 5 ceramic mosaic, 7 lacquer, 8 brocade, 9 masks, 10 revolving lantern, 11 wood carving, 12 terracotta, 13 India ink); uK2, uLot: peel into another style;
+     uMuc: ink flood; uCham: eight light dots; uTrang: white paper; uVang: golden strokes on black; uXaK: beyond this distance is background; uSo: even brightening for night scenes */
   const PK_ = { t: U.tS, tA: { value: null }, uPx: U.uPx, uAs: U.uAs, uT: U.uT, uK: { value: 0 }, uK2: { value: 0 }, uLot: { value: 0 }, uMuc: { value: 0 }, uCham: { value: 0 }, uTrang: { value: 0 }, uVang: { value: 0 }, uXaK: { value: 14 }, uSo: { value: 1 } };
   const kieuM = mk(PK_, `uniform sampler2D t,tA;uniform vec2 uPx;uniform float uAs,uT,uLot,uMuc,uCham,uTrang,uVang,uXaK,uSo;uniform int uK,uK2;
     float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
@@ -86,20 +86,20 @@ root.HHau = function (THREE, R) {
 
   let chinh = null, mip = [], tt = null, W = 0, H = 0, Q = null;
   const bo = () => { for (const t of [chinh, tt, rk, ...mip]) if (t) t.dispose(); chinh = tt = rk = null; mip = []; };
-  /** w, h: điểm ảnh thật; q: mức chất lượng { hau, aa, tia } */
+  /** w, h: real pixels; q: quality level { hau, aa, tia } */
   function size(w, h, q) {
     w = max(1, round(w)); h = max(1, round(h)); if (w === W && h === H && q === Q) return; W = w; H = h; Q = q; bo(); if (!q.hau) return;
     chinh = rt(w, h, { depthBuffer: true, samples: q.aa }); let a = w / 2, b = h / 2; for (let i = 0; i < TANG && min(a, b) >= 4; i++) { mip.push(rt(a, b)); a /= 2; b /= 2; } if (q.tia) tt = rt(w / 4, h / 4);
     U.uPx.value.set(1 / w, 1 / h); U.uAs.value = w / h;
   }
-  /** moon: vị trí mặt trăng trên màn hình (0..1) và độ mạnh của tia */
+  /** moon: moon position on screen (0..1) and ray strength */
   function xong(moon) {
     let s = chinh; mip.forEach((t, i) => { xuong.uniforms.t.value = s.texture; xuong.uniforms.uP.value.set(1 / s.width, 1 / s.height); xuong.uniforms.uD.value = i ? 0 : 1; ve(xuong, t); s = t; });
     const t0 = tt && moon.z > .01; if (t0) { tia.uniforms.t.value = mip[min(1, mip.length - 1)].texture; tia.uniforms.uM.value.copy(moon); ve(tia, tt); }
     for (let i = mip.length - 1; i > 0; i--) { len.uniforms.t.value = mip[i].texture; len.uniforms.uP.value.set(1 / mip[i].width, 1 / mip[i].height); len.uniforms.uK.value = .92; ve(len, mip[i - 1]); }
     U.tS.value = chinh.texture; U.tB.value = mip[0].texture; U.tT.value = t0 ? tt.texture : den; const co = PK_.uK.value || PK_.uMuc.value || PK_.uTrang.value || PK_.uLot.value || PK_.uCham.value || PK_.uVang.value; if (!co) { ve(cuoi, null); return; } if (!rk) rk = rt(W, H, { type: THREE.UnsignedByteType }); ve(cuoi, rk); PK_.tA.value = rk.texture; ve(kieuM, null);
   }
-  /** đặt kiểu tranh cho khung hình này; không gọi thì khung sau trở lại 3D thường */ const kieu = o => { for (const [k, v] of Object.entries({ uK: 0, uK2: 0, uLot: 0, uMuc: 0, uCham: 0, uTrang: 0, uVang: 0, uXaK: 14, uSo: 1, ...o })) PK_[k].value = v; };
+  /** set the painting style for this frame; without a call the next frame is back to normal 3D */ const kieu = o => { for (const [k, v] of Object.entries({ uK: 0, uK2: 0, uLot: 0, uMuc: 0, uCham: 0, uTrang: 0, uVang: 0, uXaK: 14, uSo: 1, ...o })) PK_[k].value = v; };
   return { U, size, xong, kieu, get chinh() { return chinh; }, HDR, KIEU, rt };
 };
 })(typeof self !== "undefined" ? self : this);

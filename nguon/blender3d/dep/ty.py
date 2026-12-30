@@ -4,7 +4,7 @@ for t_ in ('canh.py', 'chung.py'): exec(open(os.path.join(H_, t_), encoding='utf
 c = Chuong("ty", ["chung"])
 L1, L2, L3, KEM, HONG, HONG2, SON, SOT, VANG, VG2, MUC, TRG, CHAM, NGOC = (.72, .56, .44), (.46, .33, .27), (.88, .72, .56), (1, .92, .80), (1, .70, .68), (.92, .50, .52), (.90, .20, .15), (.58, .10, .09), (1, .78, .32), (.78, .48, .16), (.13, .10, .15), (1, .93, .76), (.16, .20, .50), (.30, .72, .58)
 long_ = loang_(L2, L1, 6.); th = dict(bong=.45, vien=1, lop=LONG_); kv = dict(mau=lambda P, N: tron(V3(*VG2), V3(*VANG), np.clip(.55 + .5 * N[:, 2], 0, 1)), bong=1, lop=KIM); da_h = dict(mau=HONG, lop=THIT, bong=.45)
-# ---- chuột Tý
+# ---- Tý the rat
 def dau():
     def m(P, N):
         x, y, z = P.T; ax = np.abs(x); q = long_(P, N); q = tron(q, V3(*L2) * .92, ss(.10, .02, ax - .06 * np.sin(z * 9)) * ss(.36, .50, z) * .7); d = np.minimum(kc(P, (0, -.50, .055), (1.3, 1.9, .9)) - .150, kc(np.stack([ax, y, z], 1), (.20, -.27, .055), (1, 1, 1)) - .135); q = tron(q, V3(*KEM), ss(.03, -.02, d + .010 * np.sin(np.arctan2(z - .06, ax) * 22))); q = tron(q, V3(*KEM), ss(.02, -.02, kc(np.stack([ax, y, z], 1), (.175, -.30, .375), (1.25, 1., .5)) - .062) * .8); return tron(q, V3(1, .52, .50), np.exp(-kc(np.stack([ax, y, z], 1), (.29, -.29, .075), .062) ** 2) * .6)
@@ -37,7 +37,7 @@ c.dat("tyx.2", khan_so)
 def day_khan():
     f = lambda u, w: np.stack([(w - .5) * (.13 + .07 * u) + .02 * np.sin(u * 4), -.05 - .03 * np.sin(u * 4) + .010 * np.sin(w * 16) * u, -(.28 + .02 * np.cos((w - .5) * pi * 3)) * u], 1); return tam_(f, 20, 16, lambda P, N, u, w: tron(tron(V3(.70, .10, .10), V3(1, .28, .20), np.clip(.5 + .4 * np.sin(w * 16), 0, 1)), V3(*VANG), ss(.03, .0, np.abs(u - .84))), VAI_, .5, .014, .3, .5)
 c.dat("tyx.3", day_khan)
-# ---- chuột con, dân kinh thành
+# ---- ratlings, townsfolk
 def con(a, b):
     m = lambda P, N: tron(tron(V3(*a) * .86, V3(*a) * 1.18, np.clip(.4 + .5 * N[:, 2] + (fbm(P, 9.) - .5), 0, 1)), V3(*b), ss(.05, -.35, N[:, 2] + .3 * (P[:, 2] - .15))); d = dict(mau=m, lop=LONG_, bong=.4, vien=1); L = [bau((0, .05, .165), (.165, .235, .155), k=.02, **d), bau((0, -.225, .220), (.135, .160, .125), k=.05, **d), bau((0, -.345, .185), (.060, .070, .055), k=.05, **d)] + soi([bau((.105, -.165, .335), (.092, .026, .092), k=.012, **d)])
     M = [luoi(L, .0185, 1500), luoi([bau((0, -.415, .195), (.028, .022, .022), mau=HONG2, bong=1, k=.004)] + soi([bau((.105, -.180, .335), (.062, .020, .062), k=.004, **da_h), bau((.09, -.15, .035), (.042, .068, .036), k=.004, **da_h), bau((.10, .16, .038), (.046, .085, .038), k=.004, **da_h)]) + [ongcong([(0, .24, .13), (.03, .42, .08), (-.04, .60, .12), (.02, .74, .20)], [.024, .019, .013, .006], k=.004, **da_h)], .0125, 1000)]; return khuat(gop(M + [mat9((s * .075, -.312, .255), .034, .040, .022, (.30, .16, .09), 0, xoay=s * .5, lat=1, n=10) for s in (1, -1)]), .2, .5)
@@ -52,7 +52,7 @@ def dan(ao, l, kieu):
     return khuat(gop(M), .25, .5)
 AO = [((.94, .24, .20), L1, 0), ((.26, .60, .48), (.70, .68, .76), 1), ((1, .74, .30), (1, .94, .84), 2), ((.36, .34, .70), L1, 1), ((.88, .40, .54), (1, .94, .84), 0)]
 for i, a in enumerate(AO): c.dat(f"tyx.{7 + i}", lambda a=a: dan(*a))
-# ---- kinh thành
+# ---- the capital
 def them_mau(k, f, lop=0, tso=.5): q = chat_(c.lay(k), lop, tso); q["c"] = f(q["v"], q["n"], q["c"]).astype(F); return khuat(q, 1.6, .5)
 c.dat("tyx.12", lambda: them_mau("tyx.12", lambda P, N, C: tron(tron(V3(.42, .31, .27), V3(.70, .54, .42), np.clip(fbm(P, .5) * 1.7 - .3, 0, 1)), tron(V3(.24, .38, .20), V3(.52, .66, .32), np.clip(fbm(P, 1.4, 3) * 1.6 - .3, 0, 1)), ss(.45, .8, np.abs(N[:, 2])) * ss(.30, .55, fbm(P, .45, 7)))))
 c.dat("tyx.13", lambda: them_mau("tyx.13", lambda P, N, C: tron(V3(.30, .22, .26), V3(.56, .42, .40), np.clip(fbm(P, .22) * 1.9 - .45, 0, 1))))
@@ -79,9 +79,9 @@ def bat_nha():
     M = [tienv([(0, 0), (.95, 0), (.94, .3), (.88, 1.15), (0, 1.15)], go, k=28, lop=GO_, goc=1.)] + [tru_(.075, .070, 1.18, lambda P, N, i=i: tron(V3(.46, .30, .20), V3(.82, .58, .36), np.full(len(P), .3 + .5 * h2_(i))), (cos(i / 22 * tau) * .94, sin(i / 22 * tau) * .94, 0), 7) for i in range(22)] + [luoi([vanh((0, 0, z), 1.0, .035, mau=(.70, .52, .30), lop=ROM, k=.01) for z in (.30, .86)], .045, 620), tienv([(1.34, 1.02), (1.44, 1.04), (1.42, 1.20), (1.26, 1.52), (.96, 1.84), (.56, 2.02), (.48, 2.05), (.48, 2.16), (.42, 2.18), (.38, 2.10), (0, 2.08)], m, k=60, lop=MEN, tso=.3, goc=.3, bong=1, nap=False), cua_tron((0, -.99, .52), .33), cua_tron((.70, -.70, .72), .14, .80)]; return khuat(gop(M), .7, .5)
 def h2_(i): v = sin(i * 127.1) * 43758.5; return v - math.floor(v)
 c.dat("tyx.20", bat_nha); c.dat("tyx.21", lambda: den_long(r=.27, h=.28, k=24, v=10)); c.dat("tyx.22", lambda: chat_(c.lay("tyx.22"), 0))
-# ---- đồ: mảnh sổ, trang giấy, hòm sơn, tiền, pháo, đèn
+# ---- items: ledger pieces, pages, lacquer chest, coins, firecrackers, lamps
 def net_chu(f, x0, x1, z0, z1, cot, hang, bo=None, day=.012, s=0, mau=MUC):
-    """chữ Nho giả: mỗi chữ vài nét phẳng nằm sát mặt giấy; f(x, z) -> y của mặt giấy (chữ nổi về phía -y)"""
+    """fake Chinese characters: each is a few flat strokes lying on the paper; f(x, z) -> paper y (characters raised toward -y)"""
     r = np.random.default_rng(s + 5); V, I = [], []; cw, ch = (x1 - x0) / cot, (z1 - z0) / hang
     for i in range(cot):
         for j in range(hang):
@@ -119,7 +119,7 @@ def dong(): return gop([luoi([vanh((0, 0, 0), .27, .085, mau=VANG, bong=1, lop=K
 c.dat("khoty.3", dong)
 c.dat("khoty.4", lambda: gop([tienv([(0, -.20), (.135, -.20), (.150, -.185), (.150, .205), (.135, .22), (.03, .22), (0, .215)], lambda P, N: tron(tron(V3(.70, .08, .08), V3(1, .26, .16), np.clip(.5 + .5 * N[:, 0], 0, 1)), V3(*VANG), np.maximum(ss(.05, .04, np.abs(P[:, 2] - .165)), ss(.05, .04, np.abs(P[:, 2] + .15)))), k=20, lop=GIAY, tso=.5, bong=.7, e=(.2, .02, .01)), luoi([ongcong([(0, 0, .20), (.03, 0, .28), (0, .03, .33)], .013, mau=(.92, .86, .70), k=.002), bau((0, .03, .34), (.026, .026, .03), mau=(1, .8, .4), sang=(1.2, .6, .12), k=.002)], .010, 160)]))
 c.dat("khoty.5", lambda: den_long(r=.54, h=.56, k=30, v=14))
-# ---- Bàn tay gỗ
+# ---- Wooden Hand
 son_ = lambda P, N, *a_: (lambda v, q: tron(tron(V3(*SOT), V3(*SON), np.clip(.35 + .35 * N[:, 2] + v, 0, 1)), V3(1, .42, .26), q * .35))((fbm(P * A(1, 1, .6), 1.6) - .45) * 1.2, ss(.62, .8, fbm(P, 2.4, 5))); sd = dict(mau=son_, lop=MEN, tso=.3, bong=.85, vien=.8); kvs = {**kv, "sang": (.10, .06, .01)}; dem = dict(mau=lambda P, N: tron(V3(.80, .32, .34), V3(1, .66, .60), np.clip(.4 - .5 * N[:, 2], 0, 1)), lop=THIT, bong=.6)
 def ngon():
     L = [bau((0, 0, 0), (.44, .52, .46), k=.02, **sd), ongcong([(-.30, -.34, .16), (0, -.44, .30), (.30, -.34, .16)], .022, tru=True, k=.03)]; mg = dict(mau=lambda P, N: tron(V3(*VANG), V3(1, .96, .74), ss(-.7, -1.05, P[:, 1])), lop=KIM, bong=1, sang=(.16, .10, .02))
@@ -140,7 +140,7 @@ c.dat("manh.5", canh_tay)
 # ---- Quan Mèo
 RQ, FQ, CUA = A(1.86, 1.66, 1.92), A(0, -.985, -.17), .74
 def may_vang(q, tu=17):
-    """giữ các cuộn mây vàng của khối gốc, thêm chất kim loại"""
+    """keep the gold cloud scrolls of the original mesh, add a metallic look"""
     return q
 def quan_than():
     def f(u, w):
@@ -211,7 +211,7 @@ c.dat("quan.25", kieu)
 def banh():
     M = [doi(tienv([(.46, -.09), (.62, -.11), (.68, -.08), (.68, .08), (.62, .11), (.46, .09), (.44, 0)], lambda P, N: tron(V3(.16, .11, .15), V3(*VANG), ss(.665, .675, np.hypot(P[:, 0], P[:, 1]))), k=44, lop=GO_, nap=False, bong=.8), (0, 0, 0), (0, pi / 2, 0)), luoi([ong([(0, 0, 0), (0, cos(a) * .47, sin(a) * .47)], [.055, .045], k=.01, **kvs) for a in np.arange(8) * tau / 8] + [bau((0, 0, 0), (.20, .19, .19), k=.02, **kvs)], .032, 1500)]; return khuat(gop(M), .4, .5)
 for i in range(4): c.dat(f"quan.{26 + i}", banh)
-# ---- Sổ Trời
+# ---- Heaven Ledger
 W_, H__ = 1.62, 2.5; ch_ = lambda P, N, *a_: tron(V3(.10, .13, .36), V3(.26, .33, .70), np.clip(.45 + (fbm(P, 3.) - .5) * 1.1 + .25 * np.sin(P[:, 0] * 90) * np.sin(P[:, 2] * 90), 0, 1))
 def gay_so(): return khuat(gop([tienv([(0, -1.30), (.15, -1.30), (.15, 1.30), (0, 1.30)], ch_, (0, .10, 0), 24, VAI_, .5, bong=.5), luoi([vanh((0, .10, z), .158, .038, k=.004, **kvs) for z in (-.86, -.76, -.30, .30, .76, .86)], .024, 1700), luoi([bau((0, .10, z), (.19, .19, .19), k=.01, **{**kvs, "sang": (.18, .11, .03)}) for z in (-1.25, 1.25)] + [bau((0, .10, z), (.10, .10, .10), k=.05, **{**kvs, "sang": (.18, .11, .03)}) for z in (-1.42, 1.42)], .030, 700)]), .5, .5)
 c.dat("so.0", gay_so); lo = lambda z: .50 * np.exp(-(((z + .62) / .34) ** 2))

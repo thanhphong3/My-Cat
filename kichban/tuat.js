@@ -1,29 +1,29 @@
-/* Kịch bản điện ảnh chương Tuất (vai Chó giữ cổng). Cách viết: kichban/README.md */
+/* Cinematic script for the Tuất chapter (playing the Gate Dog). How to write: kichban/README.md */
 (function (root) {
   const R = typeof module !== "undefined" ? require("../kich.js") : root.HKich;
   const { J, K, L, mua, NHAY, LIEN, TRA, GIU, CHUONG, LAO, CK, TICH, DON } = R;
   const HOA = vao => L("HOÁ ĐÁ!", vao, 1.0, 1.4, { cham: [[.05, .5, .4]], hut: .06 });
 
-  /* ------------------------------------------------------------ đồ nghề chung của chương */
+  /* ------------------------------------------------------------ shared tools for this chapter */
   const chung = S => {
     const { meoO, TU, ease, PH } = S;
-    /** chia một nhịp thành ba cảnh: chờ bấm (u: đoạn dẫn 0→1, q: vòng tròn), bấm trúng (t), trượt (t) */
+    /** split a beat into three scenes: waiting for input (u: lead-in 0→1, q: ring), hit (t), miss (t) */
     const nhip_ = (cho, trung, hong) => () => { const s = S.s; if (s.cho) cho(s.dan ? ease(s.t / s.nh.vao) : 1, s.dan ? 0 : s.q); else if (s.hong) hong(s.t); else trung(s.t); };
-    /** chó hoá đá: ngồi im như tượng, người ngả màu đá */
+    /** petrified dog: sits still like a statue, body turns stone-colored */
     const da = (x, y = 0, z = 0) => { meoO(x, y, z, PH, { st: "ngoi", p: { amp: 0, nod: -.04, ear: .1, eye: .9, brow: .6, mouth: 0 } }); S.m.st = "dada"; S.m.t = 1; };
-    /** cắn: chồm người, há mõm rồi ngoạm, lắc đầu */
+    /** bite: lunge, open jaws and snap, shake the head */
     const can = (x, y, z, u) => meoO(x, y, z, PH, { p: { ...TU.dam, mouth: .5 + .5 * Math.sin(u * 40), nod: .25 * Math.sin(u * 23), brow: 1 } });
-    /** sủa: chổng mông, ngẩng đầu, há mõm theo nhịp */
+    /** bark: rump up, head up, jaws opening to the rhythm */
     const sua = (x, y, g = 1) => meoO(x, y, 0, PH, { p: { ...TU.tu(g), yaw: 0, bz: 0, nod: -.35 * g, mouth: Math.abs(Math.sin(S.t * 14)) * g } });
-    /** bọc mọi cảnh để trạng thái riêng của chương không dính sang cảnh sau */
+    /** wrap every scene so chapter-specific state doesn't leak into the next one */
     const sach = f => (...a) => { S.A.tre = 0; S.m.nang = 0; S.m.hoi = 0; f(...a); };
     const boc = c => { for (const k in c.hoi) c.hoi[k] = c.hoi[k].map(sach); c.ket = c.ket.map(sach); c.ra = sach(c.ra); return c; };
     return { nhip_, da, can, sua, boc };
   };
 
   /* ============================================================ Ông Ba Bị
-     miệng bị hút (ghì chân, cắn ba cái giật một bị) → vung bị → ném bị (hoá đá) → mười hai con mắt → núp bụi tre (đánh hơi).
-     Hạ: ghì như đá trước miệng bị, cắn ba cái, ba bị xẹp, tụi nhỏ chạy ra, con mắt còn mở kể về đứa ra cổng. */
+     sucking sack mouth (brace, three bites yank off a sack) → swing sack → throw sack (petrify) → twelve eyes → hide in bamboo (sniff).
+     Finish: hold like stone before the sack mouth, bite three times, three sacks deflate, the kids run out, the eye still open tells of the one who went to the gate. */
   R.them("babi", {
     kt: { R: .9, H: 1.3, Z: 0, X: 1.9, M: 2.0, xa: 4.9, khi: 2.3, nz: 1.8, dan: "la" },
     hoi: [
@@ -40,11 +40,11 @@
       const { bo, ke, song, ne, lien, giu, laoX, canMat, may, xoayM, vaiM, meoO, chay, cu, cuNang, vet, khi, vach, qua, mauKhi, chuanBi, hatNguoc, vang, ngaM, truot, chot, hoaMua,
         C, K: CAM, quad, burst, glow, hat, beam, tieng, sin, cos, PI, PH, TAU, abs, random, rnd, max, min, clamp, lerp, ease, out, doan, TU } = S;
       const { nhip_, da, can, sua, boc } = chung(S);
-      /** đặt Ông Ba Bị. bi: còn mấy cái bị; xep: bị xẹp; an: chui vào bụi (0..1); tre: mấy đứa nhỏ đã chạy ra */
+      /** place Ông Ba Bị. bi: sacks left; xep: sack deflated; an: ducked into the bush (0..1); tre: kids that have run out */
       const ba = (x, o = {}) => { S.A.tre = o.tre || 0; bo(x, { ...o, b: { bi: o.bi ?? 3, xep: !!o.xep, an: o.an || 0, ngoi: o.ngoi || 0, tay: o.tay, cuiDau: o.cuiDau || 0 } }); };
-      /** lá và bụi bị cái miệng bị hút về */
+      /** leaves and dust sucked toward the sack mouth */
       const hut = (x, k) => { for (let i = 0; i < 4; i++) { const a = rnd(.9), r = 2 + 5 * random(), px = x - r, py = a * r * .5; hat(px, py, .3 + 2 * random(), r * 2 * k, -py * 2 * k, .4, i % 2 ? [.6, .7, .3] : [.62, .55, .42], .2, .4, 0, 0); } glow(x - 1.3, 0, 1.6, 2.6 * k, [.30, .22, .40], .8); };
-      /** bụi tre rung nơi ông núp */
+      /** bamboo shakes where he hides */
       const bui = (x, y, k) => { for (let i = 0; i < 2; i++) if (random() < k) hat(x + rnd(.9), y + rnd(.9), .4 + 2.6 * random(), rnd(1), rnd(1), -1, [.45, .66, .30], .22, 1, -2); };
 
       return boc({
@@ -95,17 +95,17 @@
         },
 
         ket: [
-          // 1. miệng bị mở hết cỡ; chó hoá đá trước cổng, nặng quá hút không nổi
+          // 1. sack mouth opens wide; the dog petrifies at the gate, too heavy to suck in
           () => { const s = S.s, q = s.hong ? 1 : s.dan ? 0 : s.q; const boss = () => ba(2.8, { st: "mobi", loai: "gio", k: 1, fired: true, spd: 0 }); if (s.hong) { truot(boss, -6.5); return; } boss(); hut(2.8, 1.5);
             const x = -2.4 + .8 * (s.dan ? ease(s.t / 1.4) : 1) * (1 - q); if (q > .25) da(x); else meoO(x, 0, 0, PH, { p: { ...TU.quy, roll: .08 * sin(S.t * 13) } }); if (s.k.held) { CAM.sh = max(CAM.sh, .18 * q); if (random() < .5) burst(x, rnd(.5), .1, 3, [.6, .66, .68], { v: 3, s: .16, l: .5 }); } khi(x, 0, -.1, 1.2 + q, mauKhi(), .25 + .5 * q);
             xoayM("a", [.2, 0, 1.5], -.15 - .9 * q, 8.0 - 2.6 * q, 2.0 - 1.3 * q, 58, { lia: .5, net: .04, nghieng: -.06 * q }); },
-          // 2. ông hụt hơi, chó chồm tới cắn cái thứ nhất
+          // 2. he runs out of breath, the dog lunges and bites off the first
           () => { const s = S.s, boss = () => ba(2.6, { st: "met" }); if (s.cho) { boss(); meoO(-2.0, -.3, 0, PH, { p: TU.thu(1.2 * s.q) }); chuanBi(); may("b", [-3.9, -2.4, .7], [2.0, 0, 1.5], 56 - 6 * s.q, { lia: .4, net: .12 }); return; } if (s.hong) { truot(boss, -6); return; }
             const u = out(s.t / .2); boss(); can(lerp(-2.0, 1.2, u), lerp(-.3, -.7, u), .7 * u, s.t); if (s.don === 1) { cu(1.9, -.9, 1.5, C.kem, 1.3); tieng("trungnang", .7, 1.4); } may("c", [-.2, -3.4, 1.2], [1.8, -.3, 1.4], 52, { lia: .12, net: .1, nghieng: .1 }); },
-          // 3. cắn cái thứ hai, dây bị tưa ra
+          // 3. bite the second, the sack straps fray
           () => { const s = S.s, boss = () => ba(2.6, { st: "loang", y: s.trung ? .12 * sin(s.t * 28) : 0, lat: -.25 }); if (s.cho) { boss(); can(1.2, -.7, .7 + .1 * sin(S.t * 8), .1); chuanBi(); may("d", [4.6, -3.0, 2.6], [1.6, -.4, 1.4], 52, { lia: .3, net: .14, nghieng: -.08 }); return; } if (s.hong) { truot(boss, -6); return; }
             boss(); can(1.3 - .5 * out(s.t * 2), -.8, .9 + .3 * sin(s.t * 26), s.t); if (s.don === 1) { cu(2.0, -.9, 1.7, C.kim, 1.4); burst(2.2, -.6, 1.7, 20, [.54, .40, .22], { v: 7, s: .16, l: .7, g: -8 }); tieng("trungnang", .8, 1.6); } xoayM("e", [1.8, -.4, 1.5], -.4 + .5 * s.t, 4.0, 1.0, 54, { lia: .15, net: .14 }); },
-          // 4. giật bị; ba cái xẹp, tụi nhỏ chạy ra quanh cổng, con mắt còn mở nhớ đứa ra cổng đêm đó
+          // 4. yank the sack; three deflate, the kids run out around the gate, the open eye remembers who went to the gate that night
           () => { const s = S.s, boss = () => ba(2.6, { st: "loang", bi: 3 }); if (s.cho) { boss(); can(1.0, -.6, .8, 0); khi(1.0, -.6, .7, 1.6, mauKhi(), .4 + .6 * s.q); chuanBi(); may("f", [-2.8 + .6 * s.q, -4.0, .6], [1.6, 0, 1.6 + .3 * s.q], 60 - 10 * s.q, { lia: .4, net: .1, nghieng: .1 * s.q }); return; } if (s.hong) { truot(boss, -6); return; }
             const t = s.t;
             if (t < 2.4) { const v = out((t - .3) / 1.6), giat = t > .3; if (qua(.3)) { ke("giatbi", { x: 2.6, y: 0, n: 3 }); chot(2.0, -.4, 1.7, 1.4, C.kim); } ba(2.6 + 1.8 * v, { st: "choang", xep: giat, lat: -1.0 * sin(PI * v), z: 1.6 * sin(PI * v), tre: t > 1.1 ? 2 : 0 }); meoO(lerp(1.0, -2.6, v), -.6, 2.6 * sin(PI * clamp((t - .3) / 1.3)), PH, { p: TU.da, spin: -TAU * ease(doan(t, .4, 1.4)) }); if (giat && random() < .7) hat(2.4 + rnd(1.5), rnd(1.5), 2 + rnd(1), rnd(3), rnd(3), 2, [.80, .66, .38], .26, 1.2, -6); xoayM("g", [1.4 + v, 0, 1.6 + .6 * sin(PI * v)], -.5 - .3 * v, 6.8, 1.0, 62, { lia: .1, net: .04 }); return; }
@@ -121,9 +121,9 @@
     },
   });
 
-  /* ============================================================ Đuốc Quân Trời
-     ba sợi thừng (cắn từng sợi) → thòng lọng (đánh trả, giật ngược) → dàn hàng (nhảy, xô domino) → ném đuốc, gạt đuốc → xông vào (ghì, tru gọi làng).
-     Hạ: ghì cho thừng căng, cắn đứt, hoá đá cho cả đội kéo đến bật ngửa, sủa một tiếng; đội trưởng ngồi bệt giữa đường rồi cắm lại một bó đuốc. */
+  /* ============================================================ Torch of the Heaven Army
+     three ropes (bite each) → noose (counter, yank back) → line formation (jump, domino shove) → thrown torches, swat torches → rush in (brace, howl for the village).
+     Finish: brace until the rope is taut, bite through, petrify so the whole squad pulls and topples backward, bark once; the captain slumps in the road, then plants a torch again. */
   R.them("duoctroi", {
     kt: { R: .9, H: 1.25, Z: 0, X: 1.9, M: 1.9, xa: 5.0, khi: 2.3, nz: 1.75, dan: "thong" },
     hoi: [
@@ -140,14 +140,14 @@
       const { bo, ke, song, ne, lien, tra, gat, giu, laoX, may, xoayM, vaiM, meoO, chay, cu, cuNang, cot, vet, khi, vach, qua, mauKhi, chuanBi, hatNguoc, vang, ngaM, truot, chot, dan,
         C, K: CAM, quad, burst, glow, hat, beam, tieng, sin, cos, PI, PH, TAU, abs, random, rnd, max, min, clamp, lerp, ease, out, doan, TU } = S;
       const { nhip_, da, can, sua, boc } = chung(S);
-      /** đặt đội trưởng. day: còn mấy sợi thừng; anLinh: giấu sáu người lính đi theo */
+      /** place the captain. day: ropes left; anLinh: hide the six soldiers following */
       const doi = (x, o = {}) => bo(x, { ...o, b: { day: o.day || 0, anLinh: o.anLinh || 0, ngoi: o.ngoi || 0, tay: o.tay, cuiDau: o.cuiDau || 0 } });
-      /** một hàng lính đi dọc đường chạy ngang sân */
+      /** a column of soldiers marching along a road across the arena */
       const hang = (i, x, w) => S.A.h.push({ id: i, k: "duong", src: "linh", x, y: 7, a: 0, r: 14, w: 1, t: clamp(w, .03, .97), T: 1 });
-      /** đuốc cắm xuống đất */
+      /** torch stuck in the ground */
       const duoc = (x, y, k = 1) => { beam(x, y, 0, x, y, 1.4, .09, [.55, .32, .18]); glow(x, y, 1.55, 2.6 * k, [1, .58, .20], .85); if (random() < .5) hat(x + rnd(.1), y + rnd(.1), 1.5, rnd(.3), rnd(.3), 1.6, [1, .62, .22], .22, .6, 1); };
 
-      /** nhịp cắn đứt sợi thừng thứ n (đếm từ 1) */
+      /** beat where the nth rope is bitten through (counting from 1) */
       const cat = n => nhip_((u, q) => { doi(3.4, { st: "keo", loai: "goi", k: 1, fired: true, day: 4 - n }); if (n === 1 && qua(.3)) { ke("ra", { loai: "goi" }); tieng("quet", 1, .7); } const x = -2.6 + .35 * (n - 1) + .4 * u; meoO(x, 0, 0, PH, { p: { ...TU.quy, roll: .12 * sin(S.t * 19), nod: -.2 - .2 * q } }); if (random() < .4) burst(x - .4, rnd(.3), .1, 2, [.6, .52, .4], { v: 2, s: .16, l: .4 }); may("c" + n, [x - [2.6, -1.2, 1.4][n - 1], -[2.6, 3.4, 4.6][n - 1], [.6, 1.5, .5][n - 1]], [x + 1.4, 0, 1.1], 56 - 6 * q, { lia: .25, net: .14, nghieng: [.07, -.08, .1][n - 1] }); },
         t => { const x = -2.6 + .35 * (n - 1) + .4; doi(3.4 + (n === 3 ? 2.4 * out(t / .7) : .2), { st: n === 3 ? "choang" : "keo", loai: "goi", k: 1, fired: true, day: 3 - n, lat: n === 3 ? -1.2 * sin(PI * clamp(t / 1.4)) : -.15 }); can(x + .3, 0, .5 * sin(PI * clamp(t / .6)), t); if (S.s.don >= 1) { quad(2, x + .8, -.2, .9, .4, 3, .16, C.trang, 1); burst(x + .8, -.2, .9, 16, [.80, .66, .38], { v: 7, s: .18, l: .5, g: -9 }); tieng("trungnang", .8, 1 + .2 * n); } if (n === 3) { if (S.s.don === 2) { ke("dutday", { x: 3.4, y: 0 }); tieng("songda", .9, 1); } may("z", [-5.0, -4.4, 1.6], [2.0, 0, 1.2], 62, { lia: .25, net: .06 }); } else may("c" + n, [x - [2.6, -1.2][n - 1], -[2.6, 3.4][n - 1], [.6, 1.5][n - 1]], [x + 1.4, 0, 1.1], 50, { lia: .15, net: .14 }); },
         t => { doi(3.4, { st: "keo", loai: "goi", k: 1, fired: true, day: 4 - n }); vang(-6, 0, [-.4, 0, .6]); ngaM(-6, 0); });
@@ -189,15 +189,15 @@
         },
 
         ket: [
-          // 1. ba sợi thừng quàng vào; ghì chân trước vạch vôi cho thừng căng hết cỡ
+          // 1. three ropes loop on; brace front paws at the chalk line until the ropes are fully taut
           () => { const s = S.s, q = s.hong ? 1 : s.dan ? 0 : s.q; const boss = () => doi(4.0, { st: "keo", loai: "goi", k: 1, fired: true, day: 3 }); if (s.hong) { truot(boss, -5.5); return; } boss(); const x = -2.2 - .5 * q + .6 * (s.dan ? 1 - ease(s.t / 1.2) : 0); meoO(x, 0, 0, PH, { p: { ...TU.quy, roll: .06 * sin(S.t * 23) * (1 + q), puff: 1 + q } }); if (random() < .3 + q) burst(x + .2, rnd(.4), .1, 2, [.6, .52, .4], { v: 3, s: .16, l: .4 }); if (s.k.held) { CAM.sh = max(CAM.sh, .16 * q); hatNguoc(x, 0, 1, mauKhi(), 2, 2); }
             xoayM("a", [.7, 0, 1.0], -.05 + .25 * q, 7.6 - 2.0 * q, 2.4 - 1.8 * q, 58, { lia: .5, net: .05, nghieng: .06 * q }); },
-          // 2. cắn liên tục, thừng đứt dần
+          // 2. bite repeatedly, the ropes snap one by one
           () => { const s = S.s, con = !s.cho && !s.hong ? 1 : s.dan ? 3 : s.k.pos > .66 ? 2 : 3; const boss = () => doi(4.0, { st: "keo", loai: "goi", k: 1, fired: true, day: con }); if (s.hong) { truot(boss, -6); return; } boss(); const p = s.dan ? 0 : s.cho ? s.k.pos : 1; can(-2.7 + .5 * p, 0, .15 + .2 * Math.max(0, sin(S.t * 18)), S.t); if (s.cho && !s.dan && random() < .5) burst(-1.9, rnd(.3), .9, 3, [.80, .66, .38], { v: 5, s: .14, l: .4, g: -9 }); if (s.trung && qua(.15)) { tieng("trungnang", .9, 1.3); quad(2, -1.6, 0, 1, .4, 3.5, .18, C.trang, 1); } may("b", [-4.4 + .8 * p, -2.6 + .4 * p, .7], [-.4, 0, 1.1], 56 - 8 * p, { lia: .3, net: .14, nghieng: -.06 }); },
-          // 3. hoá đá đúng lúc cả đội dồn sức kéo: kéo hụt, ngã chúi
+          // 3. petrify just as the squad heaves: the pull misses and they pitch forward
           () => { const s = S.s, boss = () => doi(4.0, { st: "keo", loai: "goi", k: 1, fired: true, day: 2 }); if (s.cho) { boss(); meoO(-2.2, 0, 0, PH, { p: { ...TU.quy, pitch: .9 } }); may("c", [-3.8, -3.4, .9], [1.0, 0, 1.2], 56, { lia: .4, net: .12, nghieng: .06 * s.q }); return; } if (s.hong) { truot(boss, -6); return; }
             const t = s.t; da(-2.2); if (t < .55) { boss(); glow(-1.8, 0, .9, 2.6 * t, [.80, .84, .82], .7); if (random() < .6) burst(-2.2, 0, .1, 3, [.6, .66, .68], { v: 3, s: .2, l: .5 }); } else { const v = out((t - .55) / .9); doi(lerp(4.0, 6.4, v), { st: "choang", day: 0, lat: -1.6 * sin(PI * clamp(v)), z: 1.6 * sin(PI * v) }); if (qua(.55)) { ke("dutday", { x: 4.0, y: 0 }); tieng("songda", 1, .8); chot(-1.6, -.2, 1.0, 1.0, C.kem); } } xoayM("d", [.4, 0, 1.2], -.6 + .35 * t, 6.2, 1.1, 60, { lia: .2, net: .06 }); },
-          // 4. một tiếng sủa; đội trưởng ngồi bệt hỏi, Tuất nói đang đợi bạn, ông cắm lại một bó đuốc
+          // 4. one bark; the captain slumps and asks, Tuất says it is waiting for a friend, he plants a torch again
           () => { const s = S.s, boss = () => doi(3.4, { st: "met" }); if (s.cho) { boss(); sua(-2.6, 0, s.q); chuanBi(); may("e", [-1.0, -3.0 + .4 * s.q, .5], [-2.4, 0, 1.3 + .5 * s.q], 58 - 6 * s.q, { lia: .4, net: .14, nghieng: -.08 * s.q }); return; } if (s.hong) { truot(boss, -6); return; }
             const t = s.t;
             if (t < 2.6) { sua(-2.6, 0, t < 1 ? 1 : .2); if (t < 1.2) for (let i = 0; i < 3; i++) if (t > .15 + i * .2) song(-2.6, 0, .5 + (t - .15 - i * .2) * 10); if (qua(.3)) { tieng("keu", 1, .7); chot(-1.6, 0, 1.4, 1.2); } const v = out((t - .4) / 1.6); doi(3.4 + 4 * v, { st: "choang", lat: -1.4 * sin(PI * v), z: 2.4 * sin(PI * v) }); xoayM("f", [1.0 + 2 * v, 0, 1.4], -.45 - .4 * v, 8.0, 1.6, 62, { lia: .2, net: .04 }); return; }
@@ -213,9 +213,9 @@
     },
   });
 
-  /* ============================================================ Cánh Cổng
-     gió đêm đẩy cổng khép (ghì rồi huých vai) → quật then (cúi, cắn then) → ngói rơi → lá bay (sủa tan) → sập cổng (phóng tới, hoá đá chặn, đẩy bật).
-     Hạ: thức cho qua cơn buồn ngủ, ngoạm khoen đồng, hoá đá chêm cánh cổng, kê vai đẩy mở toang rồi nằm ngay giữa lối mà đợi. */
+  /* ============================================================ The Gate
+     night wind pushes the gate shut (brace then shoulder) → bar swings (duck, bite the bar) → falling tiles → flying leaves (bark them away) → gate slams (dash, petrify to block, shove it back).
+     Finish: stay awake through the drowsiness, seize the bronze ring knocker, petrify to wedge the gate, shoulder it wide open, then lie right in the doorway and wait. */
   R.them("canhcong", {
     kt: { R: 1.9, H: 2.0, Z: 0, X: 3.2, M: 2.5, xa: 7.6, khi: 3.6, nz: 2.3, dan: "la" },
     hoi: [
@@ -232,7 +232,7 @@
       const { bo, ke, song, ne, tra, giu, may, xoayM, vaiM, meoO, chay, cu, cuNang, nuocVo, vet, khi, vach, qua, mauKhi, chuanBi, hatNguoc, vang, ngaM, truot, chot, hoaMua,
         C, K: CAM, quad, burst, glow, hat, beam, tieng, sin, cos, PI, PH, TAU, abs, random, rnd, max, min, clamp, lerp, ease, out, doan, TU } = S;
       const { nhip_, da, can, sua, boc } = chung(S);
-      /** đặt cánh cổng. dong: khép tới đâu (0 mở toang, 1 đóng hẳn) */
+      /** place the gate. dong: how far shut (0 wide open, 1 fully closed) */
       const cg = (x, o = {}) => bo(x, { ...o, b: { dong: o.dong ?? .35, dongPhim: undefined, hien: false } });
       const gio = k => { for (let i = 0; i < 5; i++) hat(-7 + rnd(2), rnd(4), .3 + 3.4 * random(), 17 * k, rnd(1), rnd(.5), i % 2 ? [.62, .82, .78] : [.45, .60, .28], .18, .8, 0, 0); };
       const ngoi = (i, x, y, w) => S.A.h.push({ id: 600 + i, k: "tron", src: "ngoi", x, y, r: 1.2, t: clamp(w, .02, .98), T: 1 });
@@ -287,16 +287,16 @@
         },
 
         ket: [
-          // 1. cổng khép dần, cơn buồn ngủ kéo tới ("đóng lại thì khỏi đợi nữa"); giữ cho mắt đừng sụp
+          // 1. the gate creeps shut and drowsiness sets in ("close it and you needn't wait any more"); keep the eyes from drooping
           () => { const s = S.s, q = s.hong ? 1 : s.dan ? 0 : s.q, k = .5 + .42 * (s.dan ? ease(s.t / 2) : 1) - .1 * q; const boss = () => cg(3.0, { st: "nghi", dong: s.hong ? 1 : k }); if (s.hong) { truot(boss, -6); return; } boss(); gio(.4); den(3.0, -1, 1 - .5 * k); const buon = 1 - q; meoO(-1.6, -.2, 0, PH, { st: "ngoi", p: { eye: 1 - .9 * buon, nod: .42 * buon - .12, ear: -.3 * buon } }); if (s.k.held) glow(-.9, -.2, 1.2, 1 + 2 * q, mauKhi(), .5 * q);
             if (s.dan && s.t < 1.4) may("a0", [1.0, -7.6, 2.4], [1.4, 0, 2.0], 56, { net: .1 }); else may("a", [1.2 - .4 * q, -3.0, 1.0], [-1.2, -.1, 1.0], 44 - 6 * q, { lia: .5, net: .35, nghieng: .05 * buon }); },
-          // 2. ngoạm lấy khoen đồng, kéo ghì lại
+          // 2. seize the bronze ring in the jaws, pull and hold
           () => { const s = S.s, boss = () => cg(3.0, { st: "nghi", dong: .85 }); if (s.cho) { boss(); meoO(-2.0, -.6, 0, PH, { p: TU.thu(1.3 * s.q) }); chuanBi(); may("b", [-4.2, -3.0, .6], [2.0, -.6, 1.9], 58 - 8 * s.q, { lia: .4, net: .12 }); return; } if (s.hong) { truot(boss, -6); return; }
             const g = out(s.t / .25), keo = ease((s.t - .3) / .6); can(lerp(-2.0, 1.4, g) - 1.0 * keo, -.9, 1.7 * g - .8 * keo, s.t); cg(3.0, { st: "loang", dong: .85 - .3 * keo }); if (s.don === 1) { cu(1.9, -1.3, 2.2, C.kim, 1.3); tieng("damda", 1, 1.3); } may("c", [.2, -4.4, 1.4], [1.6, -.7, 1.7], 52, { lia: .15, net: .14, nghieng: .09 }); },
-          // 3. cánh cổng sập lại lần cuối; hoá đá chêm ngay ngưỡng
+          // 3. the gate slams one last time; petrify to wedge it at the threshold
           () => { const s = S.s, boss = () => cg(3.0, { st: "sap", loai: "sap", k: 1, dong: .6 }); if (s.cho) { cg(3.0, { st: "sap", loai: "sap", k: s.dan ? ease(s.t / .7) : 1, dong: .6 }); meoO(1.3, 0, 0, PH, { p: TU.thu(s.q) }); if (qua(.2)) ke("bao", { loai: "sap" }); may("d", [-2.4, -2.6, .4], [2.8, 0, 2.6 - .6 * s.q], 62, { lia: .35, net: .08, nghieng: -.08 * s.q }); return; } if (s.hong) { truot(boss, -6); return; }
             const sap = out(s.t / .5); da(1.3 + .4 * sap); cg(3.0, { st: "sap", loai: "sap", k: 1, fired: true, dong: s.t < .5 ? .6 + .4 * sap : 1 - .35 * ease((s.t - .5) / .6) }); if (qua(.5)) { ke("chancong", { x: 1.7, y: 0 }); tieng("choang", 1, .7); chot(2.2, -.5, 1.4, 1.2, C.kem); } if (s.t > .5 && random() < .5) hat(1.8 + rnd(.6), rnd(.6), 1.4 + rnd(.5), rnd(2), rnd(2), 2, [.66, .68, .66], .2, .8, -7); xoayM("e", [2.0, 0, 1.6], -.9 + .5 * s.t, 5.4, .9, 58, { lia: .2, net: .1 }); },
-          // 4. kê vai đẩy mở toang; rồi nằm giữa lối cổng, ngó ra đường mà đợi
+          // 4. shoulder it wide open; then lie in the gateway, watching the road and waiting
           () => { const s = S.s, boss = () => cg(3.0, { st: "met", dong: .65 }); if (s.cho) { boss(); meoO(1.2 - .4 * s.q, -.3, 0, PH, { p: { ...TU.thu(1.6 * s.q), roll: -.2 } }); khi(1.0, -.3, -.1, 1.6 + 1.4 * s.q, mauKhi(), .4 + .6 * s.q); chuanBi(); may("f", [-3.0 + .6 * s.q, -4.2, .55], [2.8, 0, 2.2 + .4 * s.q], 60 - 8 * s.q, { lia: .4, net: .1, nghieng: .1 * s.q }); return; } if (s.hong) { truot(boss, -6); return; }
             const t = s.t;
             if (t < 3.2) { const g = ease(t / 1.6), mo = .65 - .65 * g; cg(3.0, { st: "loang", dong: mo }); meoO(lerp(.8, 2.4, g), -.3, 0, PH, { st: "di", spd: t < 1.8 ? 1.5 : 0, p: t < 1.8 ? { ...TU.dam, roll: -.3 } : TU.khoe }); if (qua(.4)) { chot(2.4, -.6, 1.6, 1.3, C.kim); tieng("songda", .8, .6); } if (qua(1.6)) { quad(1, 3.0, 0, 2.2, 1, 20, 1.2, [1, .74, .40], .8); tieng("hoanhao", .8, .6); } glow(3.6, 0, 2.0, 2 + 5 * g, [1, .72, .38], .5 * g); if (random() < .4) burst(3.0 + rnd(2), rnd(.5), .1, 2, [.6, .52, .4], { v: 2, s: .18, l: .6 }); xoayM("g", [2.6, 0, 2.0], -PH + .25 + .5 * g, 8.0 + .5 * t, 1.4 + .3 * t, 58, { lia: .2, net: .05 }); return; }

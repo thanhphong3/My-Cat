@@ -41,7 +41,7 @@ c.dat("dau.3", duoi_dong_ho)
 def canh(s):
     L = [((s * .03, .02 + .018 * i, .30 - .22 * i / 6), (s * .12, .42 - .10 * i / 6, -.62 - .2 * i / 6), .42 - .035 * i, .060, (NAU2, XANH2)[i % 2], ((.90, .42, .16), (.24, .72, .62))[i % 2], -.06, (s, 0, .1)) for i in range(7)] + [((s * .060, -.04 + .028 * i, .37 - .05 * i), (s * .06, .28, -.8), .25, .056, NAU, CO1, .0, (s, 0, .1)) for i in range(5)] + [((s * .080, -.05 + .035 * i, .39 - .03 * i), (s * .06, .2, -.8), .15, .050, CO2, CO3, .0, (s, 0, .1)) for i in range(4)]; return long_ga(L, 9, 5)
 c.dat("dau.4", lambda: canh(1)); c.dat("dau.5", lambda: canh(-1)); c.dat("dau.6", lambda: long_ga([((0, .30, 0), (0, -1, 0), .62, .085, CO3, DO, .06), ((0, .30, .02), (.35, -1, .1), .34, .05, CO1, CO2, .06), ((0, .30, .02), (-.35, -1, .1), .30, .05, CO1, CO2, .06)], 12, 6, e=(.22, .10, .03)))
-# ---- phố đèn lồng
+# ---- lantern street
 c.dat("dau.7", lambda: chat_(c.lay("dau.7"), 0)); c.dat("dau.8", lambda: den_long())
 c.dat("dau.9", lambda: gop([tru_(.10, .075, 4.4, lambda P, N: tron(V3(*GO2), V3(.52, .32, .20), np.clip(fbm(P * A(1, 1, .2), 9.) * 1.6 - .3, 0, 1)), (0, 0, 0), 12), tienv([(0, 0), (.20, 0), (.20, .16), (.14, .24), (0, .24)], (.44, .40, .44), k=10, lop=DA_), tienv([(0, 0), (.12, 0), (.14, .06), (.08, .12), (.12, .22), (.10, .30), (.03, .38), (0, .46)], VANG, (0, 0, 4.36), 14, KIM, .5, bong=1), hopv((0, 0, 4.18), (.42, .035, .035), GO2, .01)])); c.dat("dau.10", lambda: chat_(c.lay("dau.10"), VAI_))
 def nha(k):
@@ -84,7 +84,7 @@ try: NGOI
 except NameError: NGOI = MEN
 c.dat("dau.18", chua); c.dat("dau.19", lambda: gop([tru_(.02, .02, .5, GO2, (0, 0, -.5), 6), den_long(p=(0, 0, -.74), r=.27, h=.24, tua=False, e=(1.2, .62, .2), c1=(1, .56, .24), c2=(1, .86, .54))]))
 for i in range(20, 24): c.dat(f"dau.{i}", lambda i=i: chat_(c.lay(f"dau.{i}"), 0))
-# ---- Đèn Kéo Quân
+# ---- The Spinning Lantern
 def khung_den():
     son = lambda P, N: tron(V3(.62, .09, .08), V3(.92, .20, .15), np.clip(.4 + .5 * N[:, 2] + (fbm(P, 5.) - .5) * .5, 0, 1)); M = []
     for z, r in ((1.06, 1.22), (-1.16, 1.14)): M.append(tienv([(0, 0), (r * .94, 0), (r, .05), (r, .12), (r * .96, .17), (0, .17)], son, (0, 0, z), 48, GO_, .5, bong=.8)); M.append(luoi([vanh((0, 0, z + .085), r + .01, .042, k=.004, **{**kv, "sang": (.12, .08, .02)})], .05, 900))
@@ -107,7 +107,7 @@ tua_ = tua(0)
 def tua0(): return tua_()
 for i in range(5, 15): c.dat(f"denkeo.{i}", tua0)
 c.dat("denkeo.15", lambda: gop([tienv([(0, 0), (.175, 0), (.14, .16), (.09, .46), (.06, .60), (0, .62)], lambda P, N: tron(V3(.98, .72, .28), V3(*SON), np.clip((P[:, 2] + .60) * 2.2 + .25 * np.sin(np.arctan2(P[:, 1], P[:, 0]) * 14), 0, 1)), (0, 0, -.60), 28, VAI_, .5), luoi([vanh((0, 0, -.10), .10, .030, k=.004, **kv)], .03, 260)]))
-# ---- Ngư Tinh giả gà
+# ---- The Fish Spirit posing as a rooster
 vayc = lambda P, N: tron(tron(V3(.20, .44, .66), V3(.42, .72, .84), np.clip(.4 + .5 * N[:, 2] + (fbm(P, 5.) - .5) * .6, 0, 1)), V3(.97, .95, .88), ss(-.05, -.32, P[:, 1] + .02 * np.sin(P[:, 2] * 40)))
 def nt():
     d = dict(mau=vayc, lop=VAY, tso=.28, bong=.9, vien=.8); L = [bau((0, 0, .70), (.575, .555, .56), k=.02, **d), bau((0, -.03, 1.20), (.485, .475, .48), k=.14, **d), bau((0, -.10, 1.72), (.415, .420, .46), k=.12, **d), bau((0, -.44, 1.50), (.26, .10, .20), k=.06, **{**d, "mau": lambda P, N: np.tile(V3(.99, .66, .60), (len(P), 1)), "lop": THIT}), bau((0, -.55, 1.50), (.155, .10, .105), k=.03, tru=True)] + soi([ongcong([(.375 + .03 * i, -.10 + .085 * i, 1.36), (.425 + .015 * i, -.06 + .085 * i, 1.48), (.40 + .015 * i, -.07 + .085 * i, 1.62)], [.004, .017, .004], tru=True, k=.014) for i in range(3)] + [bau((.27, -.36, 1.62), (.075, .035, .045), k=.03, **{**d, "mau": (1, .62, .58)})]); M = [dung(L, .034, 6200, lan=1, lmin=.012)]
@@ -137,7 +137,7 @@ def khuc_duoi(r, r1, vay=False):
         L.append(tam_(f, 14, 60, lambda P, N, u, w: tron(tron(V3(.18, .42, .62), V3(.70, .93, .97), u), V3(.14, .32, .50), ss(.7, 1., np.cos(w * 44 * 1.)) * .5), VAY, .3, .03, .85, .9))
     return gop(L)
 for i, (r, r1) in enumerate(((.26, .19), (.19, .12), (.12, .08))): c.dat(f"ngutinh.{7 + i}", lambda r=r, r1=r1, i=i: khuc_duoi(r, r1, i == 2))
-# ---- Lão Đồng Hồ
+# ---- Old Clock
 gd = lambda P, N: tron(V3(.34, .18, .11), V3(.72, .43, .25), np.clip(fbm(P * A(3, 3, .5), 4.) * 1.9 - .45, 0, 1)); qd = dict(c=gd, v=.014, bong=.7)
 def than_dh():
     M = [hopv((0, 0, .32), (.37, .23, .46), **qd), hopv((0, 0, .795), (.43, .28, .045), **qd), hopv((0, 0, .855), (.38, .25, .025), **qd), hopv((0, 0, -.115), (.42, .27, .055), **qd), hopv((0, 0, -.18), (.36, .23, .03), **qd), hopv((0, -.232, .32), (.245, .012, .345), VANG, .006, KIM, .5, bong=1), hopv((0, -.240, .32), (.225, .010, .325), lambda P, N: tron(V3(.16, .10, .20), V3(.30, .18, .30), ss(-.1, .7, P[:, 2])), .004, MEN, .2, bong=1, e=(.03, .015, .03))]
@@ -171,7 +171,7 @@ def kim_(l, r, m, e=(0, 0, 0)):
     def f(u, w): a = (w - .5) * 2; q = r * np.interp(u, [0, .12, .35, .55, .70, .82, 1], [.7, .5, .45, .5, 1.6, .8, .05]); return np.stack([a * q, np.zeros_like(u), -.04 + (l + .04) * u], 1)
     return tam_(f, 22, 4, m, KIM, .5, .014, .9, .5, e)
 c.dat("donghox.1", lambda: kim_(.20, .022, (.18, .12, .18))); c.dat("donghox.2", lambda: gop([kim_(.29, .017, SON, (.2, .02, .01)), luoi([bau((0, 0, 0), (.035, .02, .035), k=.002, **kv)], .010, 160)]))
-# ---- Ông Đèn và lặt vặt
+# ---- Uncle Lamp and odds and ends
 og = lambda cc, g, i, m: (THIT, .5) if (abs(cc[0] - .84) < .03 and abs(cc[1] - .62) < .04) else (LONG_, .5) if cc.min() > .82 else None
 c.nguoi("ongden", da=(.94, .72, .56), dau=dict(toc=(.92, .91, .89), kieu="troc", mo=.35, gia=True, mat=(.26, .18, .14), rau=(.95, .94, .92)), chan=("tran",), nam=.95, them_lop=og)
 c.tu_dong("ongden", lop_mau((VAI_, .5), them=og), tam=900, mn=70); c.tu_dong("dau", lop_mau((GO_, .5)), tam=1500, mn=70)

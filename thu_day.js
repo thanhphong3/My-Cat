@@ -1,5 +1,5 @@
-/* Tập chiêu ở chặng đầu (daychieu.js) và mở chương lần lượt: node thu_day.js
-   Con nào cũng đi hết được bài, ra đủ ba cấp tuyệt chiêu, xong thì đối thủ đầy máu lại và đánh thật. */
+/* Move practice in the first stage (daychieu.js) and sequential chapter unlocking: node thu_day.js
+   Every animal can finish the lesson and use all three ultimate levels, after which the opponent refills HP and fights for real. */
 const T = require("./tudo.js"), H = require("./hanhtrinh.js"), D = require("./daychieu.js"), { LEVELS } = require("./sim.js"); let hong = 0; const ok = (c, s) => { if (!c) { hong++; console.log("  HONG: " + s); } };
 const dt = 1 / 60;
 for (const id in H.DUONG) {
@@ -14,7 +14,7 @@ for (const id in H.DUONG) {
   for (let i = 0; i < 600; i++) A.step(dt, { x: 0, y: 0 }); ok(A.mode === "danh" || A.mode === "over", id + " sau bai khong danh tiep");
   console.log(id.padEnd(5), "bai dai", t.toFixed(0), "giay", L.xong ? "xong" : "KET");
 }
-/* mở lần lượt */
+/* sequential unlocking */
 const L = Object.values(H.DUONG), mo = x => L.filter(E => H.moDuoc(E, F => x[F.id] || 0)).map(E => E.id).join();
 ok(mo({}) === "ty", "moi vao chi mo Ty: " + mo({})); ok(mo({ ty: 3 }) === "ty,suu", "xong Ty mo Suu: " + mo({ ty: 3 })); ok(mo({ ty: 2 }) === "ty", "chua xong Ty");
 const het = {}; for (const E of L) if (!E.ket) { ok(!H.moDuoc(H.DUONG.ket, F => het[F.id] || 0), "hoi ket mo som"); ok(H.moDuoc(E, F => het[F.id] || 0), "chua mo " + E.id); het[E.id] = E.chuong.length; } ok(H.moDuoc(H.DUONG.ket, F => het[F.id] || 0), "du muoi hai thi mo hoi ket");

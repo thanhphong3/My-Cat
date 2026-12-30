@@ -1,4 +1,4 @@
-"""blender -b --factory-startup --python ghep_phim.py -- FRAME_INTRO FRAME_TRAN_CHIEN THU_MUC_RA : noi hai day anh, chuyen canh mo dan 10 hinh."""
+"""blender -b --factory-startup --python ghep_phim.py -- INTRO_FRAMES FIGHT_FRAMES OUT_DIR : join the two image sequences with a 10-frame crossfade."""
 import bpy, numpy as np, os, shutil, sys
 a, b, out = sys.argv[sys.argv.index("--") + 1:]; X = 10; os.makedirs(out, exist_ok=True)
 A, B_ = (sorted(f for f in os.listdir(d) if f.startswith("f_")) for d in (a, b)); n = len(A)

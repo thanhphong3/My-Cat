@@ -1,9 +1,9 @@
-/* Chương 9, Thân: "Có mặt!". Khu rừng nhái lại mọi âm thanh. Khỉ nói bằng giọng của tất cả mọi người, trừ giọng của nó.
-   Vai: không có chiêu nào của mình. Đối thủ vừa ra đòn gì thì khỉ nhại được đòn đó: đòn gần vào J (cú thứ ba), đòn xa vào K, cách di chuyển vào L.
-   Lời nguyền: quên hết sau mỗi trận, chỉ có chiêu của người khác. Hết chương thì nhớ được chiêu đã học và giữ K là tiếng của chính nó. */
+/* Chapter 9, the Monkey: "Present!". The forest mimics every sound. The monkey speaks in everyone's voice except its own.
+   Role: no moves of its own. Whatever attack the opponent just used, the monkey can mimic: close attacks go to J (third hit), ranged to K, movement to L.
+   Curse: forgets everything after each fight, only others' moves. At chapter's end it remembers the learned moves, and holding K is its own voice. */
 (function (root) {
   const G = typeof module !== "undefined" ? require("../giap.js") : root.HGiap, hyp = Math.hypot, { H } = G;
-  /** đòn của đối thủ dạy cho khỉ món gì: [nút, chiêu] */
+  /** what each opponent attack teaches the monkey: [button, move] */
   const BAI = { mua: [["J", "quat"]], quat: [["K", "dan"]], trong: [["K", "song"]], bien: [["L", "bien"]], canh: [["J", "quat"]], la: [["K", "dan"]], re: [["K", "mua"]], dap: [["J", "dam"], ["L", "nhay"]], lao: [["L", "luot"]], vut: [["L", "bien"]], cao: [["J", "quat"]], het: [["K", "dan"]], dam: [["J", "dam"]] };
   const trung = (A, dmg, the, o) => { const p = A.parts()[0], f = A.focus; if (p) A.hurtBoss(dmg * p.m, the, f.x, f.y, f.z, o); };
   G.them({
@@ -13,7 +13,7 @@
       dau(A, m) { m.hoc = { J: "quat", K: "dan", L: "bien" }; m.hocSt = ""; m.roi = []; m.vongT = -9; m.stC = ""; },
       phim(A, m, k, free, inp) {
         const { ang, dir, giu } = G.K, f = A.focus, b = A.b, h = m.hoc || {}, il = hyp(inp.x, inp.y), a0 = ang(f.x - m.x, f.y - m.y);
-        if (A.quai === "ganhhat" && b.st === "hatdoi" && b.cau && !b.dap) { b.dap = k === "K2" ? "K" : k; m.a = a0; H.vao(A, "hat", .3); return true; }      // hát đối: đang được hỏi thì nút nào cũng là câu trả lời
+        if (A.quai === "ganhhat" && b.st === "hatdoi" && b.cau && !b.dap) { b.dap = k === "K2" ? "K" : k; m.a = a0; H.vao(A, "hat", .3); return true; }      // call-and-response: while being asked, every button is an answer
         if (k === "J" && free && h.J && m.z <= .3 && m.combo === 1 && m.comboT > 0 && !(m.phanNe > 0) && m.neT > .46) { m.a = a0; m.combo = 2; m.comboT = 0; if (h.J === "dam") H.vao(A, "jdam", .56, { x0: m.x, y0: m.y, iv: Math.max(m.iv, .2), vz: 0 }); else H.vao(A, "jquat", .44, { vz: 0 }); return true; }
         if (k === "K" && free && h.K && m.cdBan <= 0) {
           if (h.K === "dan") { H.theNem(A, false); m.cdBan = .42; for (const q of [-.2, 0, .2]) H.nem(A, { lech: q, dmg: 5.4 }); } else if (h.K === "mua") { H.theNem(A, false, .3); m.cdBan = .8; for (let i = 0; i < 4; i++) m.roi.push({ t: .32 + i * .13 }); } else { m.a = a0; H.vao(A, "ksong", .36, { cdBan: .8, vz: 0 }); } return true;
@@ -27,24 +27,24 @@
       },
       st: {
         hat(A, m) { m.vx = m.vy = 0; if (m.t >= m.d) H.xong(A); },
-        /** nhại đòn gần: vung cả vòng tay */
+        /** mimic a close attack: a full arm swing */
         jquat(A, m, dt) { m.vx *= Math.exp(-8 * dt); m.vy *= Math.exp(-8 * dt); if (!m.daCao && m.t > .15) { m.daCao = true; H.quanh(A, 4.4, 34, 7, { k: "cao", loai: "cao3" }); G.K.ke(A, "vungk", { x: m.x, y: m.y }); } if (m.t >= m.d) H.xong(A); },
-        /** nhại cú nhảy bổ */
+        /** mimic a pouncing leap */
         jdam(A, m) { const u = Math.min(1, m.t / m.d), f = A.focus, l = hyp(f.x - m.x0, f.y - m.y0) || 1, k = Math.min(9, Math.max(0, l - (A.D.r || 1.6) - .8)) / l; m.x = m.x0 + (f.x - m.x0) * k * u; m.y = m.y0 + (f.y - m.y0) * k * u; m.z = 2.6 * 4 * u * (1 - u); if (u >= 1) { m.z = 0; m.vx = m.vy = m.vz = 0; H.quanh(A, 3.4, 42, 9, { k: "bo", loai: "cao3" }); G.K.ke(A, "damk", { x: m.x, y: m.y }); H.xong(A); } },
         ksong(A, m) { m.vx = m.vy = 0; if (!m.daCao && m.t > .14) { m.daCao = true; G.K.ke(A, "songk", { x: m.x, y: m.y }); H.quanh(A, 8.5, 21, 4, { nang: false, k: "songk", loai: "sen" }); } if (m.t >= m.d) H.xong(A); },
-        /** thoắt biến: hiện ra sau lưng đối thủ, hay chỗ đang kéo cần tới */
+        /** vanish: reappear behind the opponent, or wherever the stick points */
         lbien(A, m) { if (!m.qua && m.t > .13) { m.qua = true; m.x = m.x1; m.y = m.y1; m.z = 0; m.a = G.K.ang(A.focus.x - m.x, A.focus.y - m.y); } if (m.t >= m.d) { m.qua = false; m.vx = m.vy = 0; H.xong(A); } },
         lluot(A, m, dt) { const s = 1 - .5 * m.t / m.d; m.x += m.vx * dt * s; m.y += m.vy * dt * s; m.z = Math.max(0, m.z - 14 * dt); if (m.t >= m.d) { m.vx *= .3; m.vy *= .3; H.xong(A); } },
         lnhay(A, m, dt) { const u = Math.min(1, m.t / m.d); m.x += m.vx * dt; m.y += m.vy * dt; m.z = (m.z0 || 0) * (1 - u) + 3.2 * 4 * u * (1 - u); if (u >= 1) { m.z = 0; m.nhay = 0; m.vx *= .3; m.vy *= .3; H.xong(A); } },
-        /** nhại trọn bộ: ba tiếng vọng to bay ra */
+        /** mimic the full set: three big echoes fly out */
         nhai(A, m) { m.vx = m.vy = 0; if (!m.daCao && m.t > .2) { m.daCao = true; for (const q of [-.17, 0, .17]) H.nem(A, { big: true, lech: q, dmg: 29, the: 5 }); } if (m.t >= m.d) H.xong(A); },
-        /** tiếng của chính nó, chỉ có sau khi giải lời nguyền */
+        /** its own voice, only after the curse is lifted */
         het(A, m) { m.vx = m.vy = 0; if (!m.daCao && m.t > .32) { m.daCao = true; G.K.ke(A, "het", { x: m.x, y: m.y }); H.quanh(A, 14, 96, 15, { k: "het", loai: "chuong", sen: 0 }); } if (m.t >= m.d) H.xong(A); },
       },
       sau(A, m, dt) {
         const b = A.b, K = G.K; if (!b.fired && !(b.bayW > .5)) m.hocSt = ""; else if (m.hocSt !== b.st) { m.hocSt = b.st; for (const [n, c] of BAI[b.st] || []) if (m.hoc[n] !== c) { m.hoc[n] = c; A.dem.hoc = (A.dem.hoc || 0) + 1; K.ke(A, "hoc", { don: c, x: b.x, y: b.y }); } }
         if (m.roi.length) { for (const r of m.roi) if ((r.t -= dt) <= 0) { const f = A.focus; K.ke(A, "roik", { x: f.x, y: f.y, z: f.z }); trung(A, 5.6, 1, { nang: false, k: "sen", loai: "sen", sen: 1 }); } m.roi = m.roi.filter(r => r.t > 0); }
-        // Tiếng Vọng: khỉ vừa ra đòn ở đâu thì lát sau đòn đó vọng lại ngay chỗ ấy
+        // The Echo: wherever the monkey attacks, a moment later that attack echoes back at the same spot
         if (A.quai === "tiengvong" && A.mode === "danh") { const ra = /^(cao|ban|jquat|jdam|ksong|nhai)$/.test(m.st) && m.st !== m.stC; if (ra && A.t - m.vongT > 2.4 && !/^(loang|choang|met|nhai)$/.test(b.st)) { m.vongT = A.t; K.dam(A, m.x, m.y, 1.9, 1.05, 9, "vong", 0, 2.4); } m.stC = m.st; }
       },
       chu: { "Mặc Liên": "Thân", "Mặc Liên kiệt sức": "Thân kiệt sức", "Cào": "Gần", "Ném sen": "Xa", "Né": "Né", "cào": "đánh", "né": "né",
@@ -70,7 +70,7 @@
         ganhhat: { hp: 4000, dau: { de: 1, thuong: .83 }, than: 1.5, r: 1.6, day: 2.1, R: 7, co: 1, than0: { x: 0, y: 7, z: 8 }, xoa(A) { A.b.cau = null; A.b.dap = null; },
           chon: (A, D, p) => [["mua", D < 8 ? 3 : 1.4], ["quat", 2.4], ["trong", p > 1 ? 2 : 1], ["bien", D > 6 ? 2.4 : 1.4], ["hatdoi", 3]],
           don: { nghi: M.rinh({ giu: 5.4, v: 7, ngang: 2 }), mua: M.quat({ T: .8, T2: .5, r: 6.2, go: 1.2, dmg: 14, n: p => 1 + p, met: 1.1 }), quat: M.dan({ kieu: "quatgiay", dot: p => 1 + p, q: p => 2 + p, goc: .30, v: 13, dmg: 10, r: .55 }), trong: M.song({ T: .8, n: p => 1 + p, nhip: .7, dmg: 12, met: .9 }), bien: M.an({ T: .66, r: 4.4, dmg: 14, n: p => Math.min(2, p) }),
-            /** hát đối: giơ mặt nạ màu gì thì đáp bằng nút màu đó, ba câu. Đáp sai hay chậm thì bị chê */
+            /** call-and-response: answer the raised mask color with the same color button, three lines. Wrong or slow gets booed */
             hatdoi(A, dt, c) {
               const b = A.b, T = .9 * c.N, D = 1.75 * c.N; b.k = clamp(c.u / T); b.ha = b.a = turn(b.a, c.to, 5 * dt); if (!b.mo) { b.mo = true; b.dung = 0; b.cau = null; b.dap = null; b.hoi = T; ke(A, "bao", { don: "hatdoi", loai: "goi" }); } if (c.u < T) return; b.fired = true;
               if (!b.cau) { if (c.u < b.hoi) return; b.cau = NUT[Math.floor(A.rnd() * 3) % 3]; b.dap = null; b.han = c.u + D; ke(A, "vaidien", { don: b.cau }); return; }
@@ -80,7 +80,7 @@
         moctinh: { hp: 4500, than: 2.4, r: 2.2, day: 2.7, R: 7.5, co: 2, than0: { x: 0, y: 7, z: 10 }, vaoKieu: "troi", xoa(A) { A.b.tg = null; },
           chon: (A, D, p) => [["canh", D < 8.5 ? 3.2 : 1.2], ["la", 2], ["re", 2.4], ["dap", p > 1 ? 2 : 1.2], ["tieng", 3.2]],
           don: { nghi: M.rinh({ giu: 6, v: 3.4, nhay: .35, nhip: .75, quay: 3 }), canh: M.quat({ T: .95, T2: .62, r: 7.4, go: 1.15, dmg: 17, n: p => p, met: 1.2, di: 3, gan: 6 }), la: M.dan({ kieu: "la", dot: p => 2 + p, q: p => 3 + p, goc: .22, v: 12.5, dmg: 9, nhip: .42 }), re: M.mua({ T: .55, n: p => 5 + 3 * p, r: 1.6, src: "re", dmg: 12 }), dap: M.dam({ T0: .55, T: .95, r: 3.7, h: 4, dmg: 18, n: p => Math.min(2, p), met: 1.3 }),
-            /** khoe giọng: ba giọng bay lơ lửng quanh gốc. Chạm đủ ba trước khi cây hít lại thì cây ngơ ngác */
+            /** show off the voice: three voices float around the trunk. Touch all three before the tree inhales again and it's left dazed */
             tieng(A, dt, c) {
               const b = A.b, m = A.m, T = .7 * c.N, S = 6.2; b.k = clamp(c.u / T); b.z += (0 - b.z) * Math.min(1, 10 * dt); b.ha = b.a = turn(b.a, c.to, 2 * dt);
               if (!b.tg) { const a0 = A.rnd() * 6.283; b.tha = 0; b.nre = 0; b.tg = [0, 1, 2].map(i => { const [x, y] = dir(a0 + i * 2.094), q = giu({ x: b.x + x * 8, y: b.y + y * 8 }, 17.5); return { x: q.x, y: q.y, i, bay: 0 }; }); ke(A, "bao", { don: "tieng", loai: "goi" }); } if (c.u < T) return; if (!b.fired) { b.fired = true; ke(A, "ra", { don: "tieng", loai: "goi" }); }
@@ -89,7 +89,7 @@
               if (c.u > T + .8 + b.nre * 1.5 && b.nre < 3) { b.nre++; K.dam(A, m.x, m.y, 1.6, 1.05, 9, "re", 0, 3); } if (c.u > T + S) { ke(A, "hitgiong"); const st = b.st; A.hurtCat(15, b.x, b.y, "tieng"); if (b.st === st) met(A, .7); }
             } } },
         tiengvong: { hp: 4300, dau: { de: 1, thuong: .55 }, than: 1.1, r: 1.4, day: 1.9, R: 7, co: 1, than0: { x: 0, y: 7, z: 7 }, khoi(A) { A.b.nhoN = ""; A.b.nhoL = 0; },
-          /** ngoài lúc nhại theo: đánh hoài một nút thì nó thuộc, đòn nhẹ đi. Lúc nhại theo: nút nào vừa trúng thì phải đổi nút khác */
+          /** outside mimic mode: keep hitting one button and it learns it, the attack weakens. In mimic mode: a button that just landed must be switched */
           trung(A, dmg, o) {
             const b = A.b; if (!o || o.loai === "tuyet" || o.k === "phandon") return dmg; const n = /^(sen|chuong)$/.test(o.loai) ? "K" : "J";
             if (b.st === "theo" && b.fired) {
@@ -100,7 +100,7 @@
           },
           chon: (A, D, p) => [["lao", D > 6 ? 2.8 : 1.8], ["cao", D < 7 ? 3 : 1.2], ["vut", 2.2], ["het", p > 1 ? 2.2 : 1.3], ["theo", 3.2]],
           don: { nghi: M.rinh({ giu: 5.2, v: 8.8, ngang: 3 }), lao: M.lao({ T: .8, T2: .5, v: 27, w: 1.4, dmg: 15, n: p => p, met: 1.1 }), cao: M.quat({ T: .68, T2: .44, r: 5, go: 1.2, dmg: 13, n: p => 1 + p, met: 1 }), vut: M.an({ T: .6, r: 4.2, dmg: 13, n: p => p, met: 1 }), het: M.dan({ kieu: "tieng", dot: p => 1 + p, q: p => 6 + 2 * p, tron: true, v: 10.5, dmg: 9, nhip: .6 }),
-            /** nhại theo: đứng làm đúng động tác của khỉ. Đánh xen kẽ hai nút bốn lần liền thì nó hết đường nhại */
+            /** mimicry: stands copying the monkey's exact moves. Alternate two buttons four times in a row and it can't keep up */
             theo(A, dt, c) {
               const b = A.b, T = .7 * c.N, S = 5; b.k = clamp(c.u / T); b.ha = b.a = turn(b.a, c.to, 7 * dt); if (!b.mo) { b.mo = true; b.dung = 0; b.thuoc = ""; b.toi = 0; ke(A, "bao", { don: "theo", loai: "nhin" }); } if (c.u < T) return; if (!b.fired) { b.fired = true; ke(A, "ra", { don: "theo", loai: "nhin" }); }
               if (c.D > 3.4) { K.di(b, b.a, 6 * dt); b.toc = 1; } if (c.u > T + 1.2 + b.toi * 1.5 && b.toi < 3) { b.toi++; K.dam(A, A.m.x, A.m.y, 1.9, 1, 9, "vong", 0, 2.4); } if (c.u > T + S) { b.thuoc = ""; A.set("het"); }

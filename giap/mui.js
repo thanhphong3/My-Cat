@@ -1,9 +1,9 @@
-/* Chương 8, Mùi: "Qua sau đi". Dê đen và dê trắng húc nhau giữa cầu từ đêm đó tới giờ. Hai con là một.
-   Vai: điều khiển một con, con kia đứng đối diện qua tâm cầu và luôn làm ngược lại: con này tiến thì con kia lùi. K gọi con kia húc tới, hai con húc sát nhịp nhau thì đau gấp rưỡi.
-   Lời nguyền: hai con không đứng cùng một phía được. Hết chương thì nhập làm một, con kia chỉ chạy ra khi được gọi. */
+/* Chapter 8, Goat: "Cross later". The black goat and white goat have been butting on the bridge since that night. The two are one.
+   Character: control one, the other stands opposite through the bridge center and always does the reverse: one advances, the other retreats. K calls the other to ram; ramming in tight rhythm hits half again as hard.
+   Curse: the two can't stand on the same side. After the chapter they merge; the other only runs out when called. */
 (function (root) {
   const G = typeof module !== "undefined" ? require("../giap.js") : root.HGiap, hyp = Math.hypot, { H } = G;
-  /** m.dg: con dê kia { x, y, z, a, st: theo | huc | ve, t }. Trận cuối con kia là đối thủ nên không có */
+  /** m.dg: the other goat { x, y, z, a, st: theo | huc | ve, t }. In the last fight it's the opponent, so there's none */
   const coDoi = A => A.quai !== "dedoi", kep = (A, m) => { if (A.t - (m.kepB ?? -9) > 5) { m.kepB = A.t; G.K.ke(A, "kep", { x: A.b.x, y: A.b.y }); } A.dem.kep = (A.dem.kep || 0) + 1; };
   const trung = (A, dmg, the, o) => { const P = A.parts(), p = P[0], f = A.focus; if (!p) return false; A.stop = .05; A.hurtBoss(dmg * p.m, the, f.x, f.y, f.z, { nang: true, k: "goi", loai: "sen", sen: 3, ...o }); return true; };
   G.them({
@@ -19,12 +19,12 @@
         return false;
       },
       st: {
-        /** nhảy vách: một cú bật dài qua đầu mọi thứ */
+        /** cliff leap: one long bound over everything */
         nhaydoc(A, m, dt) { const u = Math.min(1, m.t / m.d); m.x += m.vx * dt; m.y += m.vy * dt; m.z = Math.max(0, (m.z0 || 0) * (1 - u) + 1.9 * 4 * u * (1 - u)); if (u >= 1) { m.z = 0; m.vz = 0; m.nhay = 0; m.vx *= .35; m.vy *= .35; H.xong(A); } },
-        /** hai con cùng húc vào một chỗ */
+        /** both ram the same spot */
         cung(A, m, dt) { const { dir, ang, turn, RA } = G.K, f = A.focus, v = 10 + 26 * Math.min(1, m.t * 2.4); m.a = turn(m.a, ang(f.x - m.x, f.y - m.y), 4 * dt); const [x, y] = dir(m.a); m.vx = x * v; m.vy = y * v; m.x += m.vx * dt; m.y += m.vy * dt; m.z = 0; if (H.quanh(A, 1.5, m.dg ? 48 : 84, m.dg ? 10 : 15, { k: "cung", loai: "chuong", sen: 0 })) { m.jT = A.t; if (A.t - m.kepT < .8) { kep(A, m); trung(A, 40, 8, { loai: "chuong", chi: true }); } m.iv = Math.max(m.iv, .35); m.vx = -x * 7; m.vy = -y * 7; m.vz = 5; m.z = .02; H.xong(A); return; } if (m.t >= m.d || hyp(m.x, m.y) > RA - .3) { m.vx *= .3; m.vy *= .3; H.xong(A); } },
       },
-      /** húc ngay sau khi con kia vừa húc trúng thì đau gấp rưỡi */
+      /** ramming right after the other's hit lands does half again as much */
       danh(A, T, i) { const m = A.m; m.jT = A.t; if (m.dg && A.t - m.kepT < .9) { kep(A, m); return 1.5; } return 1; },
       sau(A, m, dt) {
         const d = m.dg; if (!d) return; const { ang, turn, dir, giu } = G.K, f = A.focus; d.t += dt; const vx = d.x, vy = d.y;
@@ -32,7 +32,7 @@
         else { const q = A.giai ? { x: m.x, y: m.y } : giu({ x: -m.x, y: -m.y }, 19.5), k = 1 - Math.exp(-dt * (d.st === "ve" ? 5 : 11)); d.x += (q.x - d.x) * k; d.y += (q.y - d.y) * k; d.z = A.giai ? 0 : m.z; if (d.st === "ve" && (d.t > .45 || hyp(q.x - d.x, q.y - d.y) < .8)) { d.st = "theo"; d.t = 0; } const s = hyp(d.x - vx, d.y - vy) / Math.max(dt, 1e-4); d.a = turn(d.a, s > 2 && d.st === "theo" ? ang(d.x - vx, d.y - vy) : ang(f.x - d.x, f.y - d.y), 12 * dt); }
         d.spd = Math.min(24, hyp(d.x - vx, d.y - vy) / Math.max(dt, 1e-4));
       },
-      /** tung tuyệt chiêu thì hai con đổi vai: màu lông và chỗ đứng */
+      /** on ultimate the two swap roles: coat color and position */
       u(A, m) { if (A.capNo >= 1 && m.hp > 0) { m.den = !m.den; const d = m.dg; if (d && !A.giai) { const x = m.x, y = m.y; m.x = d.x; m.y = d.y; d.x = x; d.y = y; m.z = 0; } } return false; },
       chu: { "Mặc Liên": "Mùi", "Mặc Liên kiệt sức": "Mùi kiệt sức", "Cào": "Húc", "Ném sen": "Gọi dê", "Né": "Nhảy vách", "cào": "húc", "né": "nhảy vách",
         "Chạm chỗ trống rồi kéo để chạy. J cào, K ném sen (giữ để tung chưởng), L né, ⤒ nhảy.": "Chạm chỗ trống rồi kéo để chạy. J húc, K gọi con kia húc (giữ để húc chung), L nhảy vách, ⤒ nhảy.", "Tay cầm: cần trái chạy, A nhảy, X cào, Y ném sen, B né, RT tuyệt chiêu.": "Tay cầm: cần trái chạy, A nhảy, X húc, Y gọi con kia, B nhảy vách, RT tuyệt chiêu.",
@@ -57,7 +57,7 @@
         khungcui: { hp: 4000, than: 1.9, r: 2, day: 2.4, R: 7, co: 2, than0: { x: 0, y: 7, z: 8 }, xoa(A) { A.b.chi = null; },
           chon: (A, D, p) => [["thoi", 2.4], ["phach", D < 8 ? 3 : 1.2], ["kim", p > 1 ? 2.2 : 1.2], ["ret", 1.6], ["chi", 3.2]],
           don: { nghi: M.rinh({ giu: 6, v: 5.4, nhay: .5, nhip: .6 }), thoi: M.dan({ kieu: "thoi", dot: p => 2 + p, q: p => 1 + p, goc: .34, v: 14, dmg: 11, nhip: .44, r: .52 }), phach: M.quat({ T: .85, T2: .55, r: 6.6, go: 1.2, dmg: 15, n: p => p, met: 1.1, gan: 4.5 }), kim: M.mua({ T: .5, n: p => 5 + 3 * p, r: 1.5, src: "kim", dmg: 11 }), ret(A, dt, c) { ret(A, dt, c); giu(A.m, K.RA); },
-            /** cột chỉ vào chân hai con dê. Chạy vòng quanh khung cửi đủ một vòng hơn thì chỉ rối, khung cửi kẹt cứng */
+            /** the threads tie to the goats' legs. Run more than a full circle around the loom and the thread tangles, jamming the loom */
             chi(A, dt, c) {
               const b = A.b, m = A.m, T = .8 * c.N, S = 6; b.k = clamp(c.u / T); if (!b.chi) { b.chi = { g: 0, th: Math.atan2(m.y - b.y, m.x - b.x), n: 0, w: 0 }; ke(A, "bao", { don: "chi", loai: "loc" }); } const C = b.chi; C.w = b.k; const e = 1 - Math.exp(-dt * 2.4); b.x -= b.x * e; b.y -= b.y * e; b.z += (0 - b.z) * Math.min(1, 10 * dt); b.ha = b.a = turn(b.a, c.to, 3 * dt); const th = Math.atan2(m.y - b.y, m.x - b.x); if (c.u < T) { C.th = th; return; }
               if (!b.fired) { b.fired = true; ke(A, "ra", { don: "chi", loai: "loc" }); } C.g += wrap(th - C.th); C.th = th; if (Math.abs(C.g) > (A.giai ? 6 : 7.4)) { A.dem.roi = (A.dem.roi || 0) + 1; ke(A, "roichi"); A.hurtBoss(66, 22, b.x, b.y, 1.9, { nang: true, k: "phandon", chi: true, sen: 16 }); if (b.st === "chi") A.set("loang", 3.4); return; }
@@ -66,19 +66,19 @@
         sugia: { hp: 4300, than: 1.55, r: 1.6, day: 2.2, R: 7, co: 1, than0: { x: 0, y: 7, z: 9 },
           chon: (A, D, p) => [["dau", 2.2], ["lenh", 2], ["buoc", D > 7 ? 2.8 : 1.4], ["trong", p > 1 ? 2 : 1], ["qua", 3.4]],
           don: { nghi: M.rinh({ giu: 5.5, v: 6.4, quay: 3 }), dau: M.dam({ T0: .5, T: .85, r: 3.2, h: 5, dmg: 17, n: p => p, met: 1.2 }), lenh: M.net({ T: .6, kieu: "hang", n: p => 5 + 2 * p, src: "lenh", w: .85, dmg: 13, nhip: .3, Tb: 1.1 }), buoc: M.lao({ T: 1, T2: .7, v: 20, w: 1.7, dmg: 16, n: p => 1 + p, met: 1.1, lui: 0 }), trong: M.song({ T: .8, n: p => 2 + p, nhip: .7, dmg: 13, met: 1 }),
-            /** đi qua cầu: hai đầu cầu ở hai mép nam bắc. Đứng chặn được một đầu thì con kia chặn đầu còn lại, ông đành dừng */
+            /** crossing the bridge: its ends are on the north and south edges. Block one end and the other goat blocks the other, so he must stop */
             qua(A, dt, c) {
               const b = A.b, m = A.m, T = 3.7 * c.N; b.k = clamp(c.u / T); if (!b.vk) { const s = m.y > 0 ? 1 : -1; b.vk = [s, -s].map((q, i) => { const h = { id: ++A.id, k: "kin", x: 0, y: 14.5 * q, r: 3.4, t: 0, T, that: i === 0, cau: true, by: true }; A.h.push(h); return h; }); ke(A, "bao", { don: "qua", loai: "goi", vong: b.vk }); }
               const e = 1 - Math.exp(-dt * 1.6); b.x -= b.x * e; b.y -= b.y * e; b.ha = b.a = turn(b.a, b.vk[0].y > 0 ? Math.PI : 0, 4 * dt); b.toc = c.u > T * .6 ? 1 : 0; if (c.u < T) return; for (const h of b.vk) h.L = h.t + .4; const chan = b.vk.find(h => hyp(m.x - h.x, m.y - h.y) < h.r + .3);
               if (chan) { A.dem.chan = (A.dem.chan || 0) + 1; A.score += 500; ke(A, "chancau", { x: b.x, y: b.y }); A.hurtBoss(66, 24, b.x, b.y, 1.6, { nang: true, k: "phandon", chi: true, sen: 16 }); if (b.st === "qua") A.set("loang", 3.4); return; } b.fired = true; ke(A, "ra", { don: "qua", loai: "song", cuoi: true }); const st = b.st; A.hurtCat(20, b.x, b.y, "qua"); if (b.st === st) met(A, .7);
             } } },
         dedoi: { hp: 4400, than: 1.2, r: 1.5, day: 2, R: 7, co: 1, than0: { x: 0, y: 7, z: 7 }, khoi(A) { A.b.phaCu = 1; A.b.den = true; },
-          /** hết hồi thì đổi vai: lông đen thành trắng, trắng thành đen */
+          /** when the phase ends, swap roles: black coat turns white, white turns black */
           moi(A) { const b = A.b; if (b.pha !== b.phaCu) { b.phaCu = b.pha; b.den = !b.den; A.m.den = !b.den; ke(A, "doivai"); } else if (A.mode === "danh") b.den = !A.m.den; },
           trung(A, dmg, o) { const b = A.b; if (b.st !== "nhin" || !b.fired || o.loai === "tuyet") return dmg; A.dem.cung = (A.dem.cung || 0) + 1; ke(A, "chamtran", { x: b.x, y: b.y }); A.set("lao"); return dmg * .35; },
           chon: (A, D, p) => [["lao", D > 6 ? 3 : 1.8], ["hat", D < 7 ? 3 : 1], ["bo", 2], ["da", p > 1 ? 2 : 1], ["nhin", 3]],
           don: { nghi: M.rinh({ giu: 5.6, v: 8.6, ngang: 2.6 }), lao: M.lao({ T: .85, T2: .55, v: 26, w: 1.5, dmg: 17, n: p => p, met: 1.2, tuong: 1.6 }), hat: M.quat({ T: .75, T2: .48, r: 5.4, go: 1.1, dmg: 14, n: p => p, met: 1 }), bo: M.dam({ T0: .35, T: .8, r: 3, h: 6.4, dmg: 16, n: p => p }), da: M.dan({ kieu: "soi", dot: p => 1 + p, q: p => 3 + p, goc: .26, v: 13, dmg: 9 }),
-            /** nó đứng nhìn chằm chằm rồi tiến tới. Bước lùi đủ ba bước thì nó mất đà; húc vào thì nó húc lại */
+            /** it stands staring then advances. Step back three full steps and it loses balance; ram it and it rams back */
             nhin(A, dt, c) {
               const b = A.b, m = A.m, T = .55 * c.N, S = 3.9; b.k = clamp(c.u / T); if (!b.mo) { b.mo = true; b.lui = 0; b.buoc = 0; ke(A, "bao", { don: "nhin", loai: "nhin" }); } b.ha = b.a = turn(b.a, c.to, 6 * dt); if (c.u < T) return; if (!b.fired) { b.fired = true; ke(A, "ra", { don: "nhin", loai: "nhin" }); } if (c.D > 3) { K.di(b, b.a, 3.4 * dt); b.toc = 1; }
               const xa = m.vx * c.tx + m.vy * c.ty; if (xa > 3 && m.st !== "cao") b.lui += Math.min(xa, 10) * dt; if (b.lui > 2.5 * (b.buoc + 1)) { b.buoc++; ke(A, "buoclui", { x: m.x, y: m.y, n: b.buoc }); if (b.buoc >= 3) { A.dem.nhuong = (A.dem.nhuong || 0) + 1; ke(A, "nhuong"); A.hurtBoss(70, 24, b.x, b.y, 1.2, { nang: true, k: "phandon", chi: true, sen: 16, loai: "tuyet" }); if (b.st === "nhin") A.set("loang", 3.4); return; } } if (c.u > T + S) A.set("lao");

@@ -1,4 +1,4 @@
-// node thu_luat.js : người chơi giả lập chơi hết trận ở mọi độ khó, rất nhiều lần
+// node thu_luat.js : a simulated player plays full fights on every difficulty, many times
 const { Sim, LEVELS } = require("./sim.js"); const fs = require("fs"); const window = {}; eval(fs.readFileSync(__dirname + "/data/timeline.js", "utf8")); const D = window.HS_DATA;
 let seed = 7; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647, N = () => Math.sqrt(-2 * Math.log(R() + 1e-9)) * Math.cos(6.283 * R());
 function play(level, bot, { intro = true, limit = 400 } = {}) {
@@ -10,7 +10,7 @@ function play(level, bot, { intro = true, limit = 400 } = {}) {
   }
   return { mode: s.mode, t, rank: s.rank, hp: s.hp, miss: s.count.miss, score: s.score, taps: s.taps, bad, log, at: s.next, count: s.count };
 }
-// sai số bấm (giây), phản xạ tối thiểu, số lần nhấn mỗi giây
+// timing error (seconds), minimum reaction time, presses per second
 const human = (sd, react, tps, err = 0) => ({ revive: true, plan: () => ({ e: N() * sd, wrong: R() < err, next: 0 }), act(s, c, dt) {
   const q = s.Q; if (q.type === "mash") { if ((c.next -= dt) <= 0) { s.press(s.key); c.next = 1 / tps * (.8 + .4 * R()); } } else if (q.type === "hold") { if (s.age > react && !s.held) s.press(s.key); }
   else if (s.age >= react && s.toBeat <= c.e) s.press(c.wrong ? "JKL".replace(s.key, "")[0] : s.key); } });
@@ -27,8 +27,8 @@ const n = play("thuong", none, { intro: false }); ok(n.mode === "over" && n.miss
 const n2 = play("thuong", none); ok(n2.mode === "play" || n2.at === 0, "phan mo dau khong duoc tru mau"); ok(n2.hp === 100, "hp mo dau");
 const sp = Array.from({ length: 50 }, () => play("thuong", spam)); console.log("bam loan xa: truot trung binh", avg(sp.map(x => x.miss)).toFixed(1), "hang S", sp.filter(x => x.rank === "S").length); ok(!sp.some(x => x.rank === "S"), "bam loan khong duoc S");
 { const s = new Sim(D, "thuong"); s.reset(false); ok(s.next === 3, "bo qua mo dau"); }
-{ // giu nut: tha ra thi tut lai
+{ // hold button: letting go falls behind
   const s = new Sim(D, "thuong"); s.next = D.qte.findIndex(q => q.type === "hold"); s.g = D.qte[s.next].a - 1; while (s.mode !== "qte") s.step(.016); s.press("K"); for (let i = 0; i < 60; i++) s.step(.016); const u = s.u; s.release("K"); for (let i = 0; i < 30; i++) s.step(.016); ok(s.u < u && u > .4, "giu/tha"); }
-{ // chuong: nhan thi tien, buong thi lui
+{ // palm strike: press to advance, release to fall back
   const s = new Sim(D, "thuong"); s.next = D.qte.findIndex(q => q.type === "mash"); s.g = D.qte[s.next].a - 1; while (!s.push) s.step(.016); for (let i = 0; i < 15; i++) { s.press("J"); s.step(.05); } const a = s.pos, g = s.g; for (let i = 0; i < 90; i++) s.step(.016); ok(s.pos < a && s.g < g, "chuong lui " + a + ">" + s.pos + " " + g + ">" + s.g); }
 console.log(fail ? "CO " + fail + " LOI" : "DAT HET"); process.exit(fail ? 1 : 0);

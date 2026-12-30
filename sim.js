@@ -1,5 +1,5 @@
-/* Luật chơi (không đụng tới màn hình hay âm thanh, nên chạy thử tự động được bằng node).
-   Thời gian phim tính bằng "g" = số khung hình (24 khung một giây). */
+/* Game rules (never touches screen or sound, so it can be tested automatically in node).
+   Film time is measured by "g" = frame number (24 frames per second). */
 (function (root) {
   const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
   const lerpk = (g, pts) => {
@@ -10,7 +10,7 @@
     }
     return pts[pts.length - 1][1];
   };
-  // slow: tốc độ phim trong lúc chờ bấm; early: bấm sớm tối đa bao nhiêu giây; grace: được trễ bao lâu; drain: quái đẩy mạnh cỡ nào
+  // slow: film speed while waiting for input; early: how many seconds early a press may be; grace: how late it may be; drain: how hard the monster pushes
   const LEVELS = {
     de:     { ten: "Dễ",     slow: .72, early: 9,   perfect: .16, great: .34, grace: .50, dmg: 12, tap: .056, drain: .060, holdTime: 9 },
     thuong: { ten: "Thường", slow: 1,   early: .62, perfect: .12, great: .26, grace: .34, dmg: 20, tap: .046, drain: .110, holdTime: 6.5 },
@@ -34,7 +34,7 @@
     get Q() { return this.q >= 0 ? this.D.qte[this.q] : null; }
     get key() { return this.q >= 0 ? this.keys[this.q] : null; }
     get checkpoint() { return this.next; }
-    /** giây còn lại tới đúng nhịp (âm = đã trễ) */
+    /** seconds left to the beat (negative = late) */
     get toBeat() { const q = this.Q; return this.wait > 0 ? -this.wait : (q.p - this.g) / (this.D.fps * q.rate * this.L.slow); }
 
     get lead() { const q = this.Q; return (q.p - q.a) / (this.D.fps * q.rate * this.L.slow); }
@@ -49,7 +49,7 @@
         if (this.g <= this.back) { this.mode = "play"; this.clearQ(); this.emit("resume"); }
         return;
       }
-      if (this.mode === "dash") {                       // bấm trúng trước nhịp: phim lướt nhanh tới đúng điểm va chạm
+      if (this.mode === "dash") {                       // hit before the beat: the film speeds ahead to the impact point
         const p = this.dashTo, left = p - this.g; this.dashT -= dt;
         if (this.dashT <= 0 || left <= 0) { this.advance(Math.max(0, left)); this.mode = "play"; } else this.advance(left * Math.min(1, dt / this.dashT));
         return;
@@ -62,7 +62,7 @@
         if (this.g >= this.D.total - 1.01) { this.mode = "win"; this.emit("win"); }
         return;
       }
-      // ---- đang chờ người chơi
+      // ---- waiting for the player
       const q = this.Q; this.age += dt;
       if (q.type === "tap") {
         const left = q.p - this.g;
@@ -75,7 +75,7 @@
     }
     stepMash(dt, q) {
       const C = this.D.clash;
-      if (!this.push) {                                 // quái áp đảo trước; nhấn sớm được cộng trớn
+      if (!this.push) {                                 // the monster has the upper hand at first; an early press adds momentum
         this.advance(Math.min(q.low - this.g, this.D.fps * dt)); this.pos = lerpk(this.g, C);
         if (this.g >= q.low - 1e-3) { this.push = true; this.pos += Math.min(.16, this.taps0 * .012); this.emit("danger"); }
         return;
@@ -83,7 +83,7 @@
       this.pos -= this.L.drain * dt;
       if (this.pos >= .98) { this.advance(q.p - this.g); this.hit("perfect", "BỨT PHÁ!"); return; }
       if (this.pos <= .04) { this.miss("BỊ ĐẨY LÙI!"); return; }
-      // phim chạy theo vị trí luồng chưởng: bấm nhanh thì tiến, buông tay thì lùi
+      // the film follows the palm blast's position: mash fast to advance, let go to fall back
       const up = C.filter(c => c[0] >= q.low - .01), inv = up.map(c => [c[1], c[0]]), target = lerpk(this.pos, inv), gap = target - this.g;
       if (gap > 0) this.advance(Math.min(gap, 70 * dt)); else if (gap < -5) this.g = Math.max(q.low, this.g - 16 * dt);
     }
@@ -117,7 +117,7 @@
       const i = this.next, prev = i ? this.D.qte[i - 1].p : 0; this.q = -1; this.retries++;
       this.back = Math.max(prev + .01, this.D.qte[i].a - 14); this.mode = "rewind"; this.emit("rewind");
     }
-    /** chơi tiếp từ chỗ vừa thua */
+    /** resume from where you lost */
     revive() { this.hp = 60; this.score = Math.floor(this.score / 2); this.revived = (this.revived || 0) + 1; this.startRewind(); }
     get bossHp() { return lerpk(this.bossG, this.D.bhp); }
     get rank() {

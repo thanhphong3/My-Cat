@@ -1,5 +1,5 @@
-"""Bộ đồ nghề cho phim mở đầu kiểu sử thi (blender3d/mo_dau2.py): nhân vật lấy thẳng từ game, quân trời, núi đá, mây, sét, sương theo khoảng cách.
-   Nhân vật: _tam/xuat/<id>.json, ghi từ game đang chạy bằng _tam/xuat_vai2.js (hình khối và ma trận từng khung, 24 khung/giây)."""
+"""Toolkit for the epic-style opening film (blender3d/mo_dau2.py): characters taken straight from the game, heaven troops, rocky peaks, clouds, lightning, distance fog.
+   Characters: _tam/xuat/<id>.json, recorded from the running game with _tam/xuat_vai2.js (geometry and per-frame matrices, 24 frames/second)."""
 import bpy, os, json, math, random
 import numpy as np
 from math import sin, cos, pi, tau, exp
@@ -33,7 +33,7 @@ def moi(rong=1600, cao=672, mau=20):
     _M.clear(); _VAI.clear(); PUFF.clear(); _suong()
     return S
 
-# ---------------------------------------------------------------- sương theo khoảng cách, dùng chung cho mọi chất liệu
+# ---------------------------------------------------------------- distance fog, shared by all materials
 SUONG = {}
 def _suong():
     g = bpy.data.node_groups.new("Suong", "ShaderNodeTree")
@@ -48,14 +48,14 @@ def _suong():
     SUONG.update(g=g, d=mr, z=mz, e=e)
     suong("#101830", 1e5, 2e5)
 def suong(h, gan, xa, muc=1.0, sang=1.0, thap=None):
-    """h màu; gan..xa: khoảng cách mờ dần tới mức muc; thap=(z đáy, z đỉnh, mức): sương đọng dưới thấp"""
+    """h color; gan..xa: fade distance up to amount muc; thap=(bottom z, top z, amount): low-lying fog"""
     SUONG["e"].inputs[0].default_value = (*(lin(h) if isinstance(h, str) else h), 1); SUONG["e"].inputs[1].default_value = sang
     d = SUONG["d"].inputs; d[1].default_value, d[2].default_value, d[3].default_value, d[4].default_value = gan, xa, 0, muc
     z = SUONG["z"].inputs; a = thap or (-1e6, -1e6 + 1, 0); z[1].default_value, z[2].default_value, z[3].default_value, z[4].default_value = a[0], a[1], a[2], 0
 
 _M = {}
 def mat(ten, h="#888888", nham=.7, kim=0.0, sang=0.0, dom=0.0, h2=None, co=1.0, noi=0.0, conoi=6.0, mau=False, vien=None, vienk=0.0, co_suong=True):
-    """dom: loang sang màu h2 theo nhiễu cỡ co; noi: gồ ghề; mau: lấy màu từ thuộc tính; vien: viền sáng"""
+    """dom: blend toward color h2 by noise of size co; noi: bumpiness; mau: color from an attribute; vien: rim light"""
     if ten in _M: return _M[ten]
     m = bpy.data.materials.new(ten); m.use_nodes = True; T = m.node_tree; N, L = T.nodes, T.links; b = N["Principled BSDF"]; out = next(n for n in N if n.type == "OUTPUT_MATERIAL")
     b.inputs["Roughness"].default_value = nham; b.inputs["Metallic"].default_value = kim
@@ -86,7 +86,7 @@ def mat(ten, h="#888888", nham=.7, kim=0.0, sang=0.0, dom=0.0, h2=None, co=1.0, 
     L.new(s, out.inputs[0]); _M[ten] = m; return m
 
 def phat(ten, h, k):
-    """chất liệu tự phát sáng thuần"""
+    """pure emissive material"""
     if ten in _M: return _M[ten]
     m = bpy.data.materials.new(ten); m.use_nodes = True; T = m.node_tree; T.nodes.clear(); e = T.nodes.new("ShaderNodeEmission"); o = T.nodes.new("ShaderNodeOutputMaterial")
     e.inputs[0].default_value = (*lin(h), 1); e.inputs[1].default_value = k; T.links.new(e.outputs[0], o.inputs[0]); _M[ten] = m; m["e"] = 1; return m
@@ -105,13 +105,13 @@ def luoi(vs, fs, muot_=True, ten="l"):
     return me
 
 class Gop:
-    """gom nhiều khối vào một lưới, mỗi khối một chất liệu"""
+    """merge many parts into one mesh, one material per part"""
     def __init__(g): g.v, g.f, g.k, g.m = [], [], [], []
     def them(g, vs, fs, m):
         if m not in g.m: g.m.append(m)
         o = len(g.v); g.v += [tuple(v) for v in vs]; g.f += [tuple(i + o for i in f) for f in fs]; g.k += [g.m.index(m)] * len(fs); return g
     def xoay(g, D, m, n=16, p=(0, 0, 0), M=None):
-        """khối tròn xoay theo [(bán kính, cao)]"""
+        """surface of revolution from [(radius, height)]"""
         vs = [V((r * cos(tau * i / n), r * sin(tau * i / n), z)) for r, z in D for i in range(n)]
         if M: vs = [M @ v for v in vs]
         vs = [v + V(p) for v in vs]; fs = [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(len(D) - 1) for i in range(n)]
@@ -138,12 +138,12 @@ class Gop:
         for m in g.m: me.materials.append(m)
         me.polygons.foreach_set("material_index", g.k); me.update(); return me
 def goc_net(o, goc=.7):
-    """cạnh sắc giữ sắc, còn lại mượt"""
+    """keep sharp edges sharp, smooth the rest"""
     me = o.data; me.set_sharp_from_angle(angle=goc); return o
 
-# ---------------------------------------------------------------- nhân vật lấy từ game
+# ---------------------------------------------------------------- characters taken from the game
 _VAI = {}
-XOAY = Matrix.Rotation(pi / 2, 4, "X")          # game: y lên trời; Blender: z lên trời
+XOAY = Matrix.Rotation(pi / 2, 4, "X")          # game: y is up; Blender: z is up
 class Vai:
     def __init__(g, ten, vien="#9fc4ff", vienk=.8, nham=.62):
         if ten not in _VAI:
@@ -167,13 +167,13 @@ class Vai:
         g.doan, g.khung, LM = _VAI[ten]
         g.m = mat("vai_" + ten + vien, mau=True, nham=nham, noi=.12, conoi=26, vien=vien, vienk=vienk)
         g.goc = vat("vai_" + ten); g.o = {}
-        g.LM = LM; g.co = {L[0] for L in g.khung[g.doan['nghi' if 'nghi' in g.doan else 'loi0'][0]]['L']}      # chỉ giữ khối của chính nó, bỏ đối thủ lọt vào
+        g.LM = LM; g.co = {L[0] for L in g.khung[g.doan['nghi' if 'nghi' in g.doan else 'loi0'][0]]['L']}      # keep only its own meshes, drop any opponent that slipped in
     def _lay(g, i, n):
         k = (i, n)
         if k not in g.o: g.o[k] = vat("m", g.LM[i], g.goc, m=g.m)
         return g.o[k]
     def dien(g, doan, k, p, huong=0.0, co=1.0, nghieng=(0, 0), lap=True, dat_z=True):
-        """đặt nhân vật ở p, mặt quay theo huong (0: nhìn về -y), dáng ở khung k (số lẻ thì trộn) của đoạn ghi"""
+        """place a character at p, facing huong (0: toward -y), pose at frame k (fractional frames blend) of the recording"""
         a, n = g.doan[doan]; k = k % n if lap else kep(k, 0, n - 1.001); i0 = int(k); u = k - i0; f0, f1 = g.khung[a + i0], g.khung[a + (min(i0 + 1, n - 1) if not lap else (i0 + 1) % n)]
         dem = {}; hien = set()
         def ma(f, L):
@@ -192,10 +192,10 @@ class Vai:
     def an(g, a=True):
         for o in g.o.values(): o.hide_render = a
 
-# ---------------------------------------------------------------- mây: tấm mềm luôn quay về máy, sáng về phía đèn
+# ---------------------------------------------------------------- clouds: soft camera-facing cards, lit toward the light
 PUFF = []
 def mat_may(ten, sang, toi, k=1.0, day=1.0, rach=.9, co=1.6):
-    """sang, toi: màu phía đèn và phía khuất"""
+    """sang, toi: colors on the lit and shadowed sides"""
     if ten in _M: return _M[ten]
     m = bpy.data.materials.new(ten); m.use_nodes = True; m.surface_render_method = "BLENDED"; T = m.node_tree; N, L = T.nodes, T.links; N.clear()
     def n(t, **kw):
@@ -223,7 +223,7 @@ def may(m, p, r, a=1.0, det=1.0):
     if not me.materials: me.materials.append(m)
     o.material_slots[0].link = "OBJECT"; o.material_slots[0].material = m; o.color = (1, 1, 1, a); o.visible_shadow = False; o["q"] = random.uniform(-.5, .5) if det > .85 else random.uniform(-.08, .08); PUFF.append(o); return o
 def xoay_may(may_quay, troi_=0.0, den=None):
-    """quay mọi tấm mây về máy; den: vị trí nguồn sáng để mây sáng đúng phía"""
+    """turn all cloud cards to the camera; den: light position, so clouds are lit from the right side"""
     R = may_quay.rotation_euler.to_quaternion(); I = R.inverted()
     for o in PUFF:
         if not o.hide_render: o.rotation_euler = (R @ Euler((0, 0, o["q"])).to_quaternion()).to_euler()
@@ -234,16 +234,16 @@ def xoay_may(may_quay, troi_=0.0, den=None):
                 d = I @ (V(den) - may_quay.location); m.node_tree.nodes["huong"].inputs[1].default_value = V((d.x, d.y, 0)).normalized()
 
 def bien_may(m, R=260, n=170, cao=5.0, co=.035, z=0.0, tam=(0, 0)):
-    """mặt biển mây gồ ghề phía dưới lớp tấm mềm"""
+    """bumpy cloud sea under the soft cards"""
     vs = [];
     for j in range(n + 1):
         for i in range(n + 1):
             x, y = tam[0] + (i / n * 2 - 1) * R, tam[1] + (j / n * 2 - 1) * R; p = V((x * co, y * co, 3.3)); h = noise.noise(p) * .6 + abs(noise.noise(p * 2.3)) * .45 + abs(noise.noise(p * 5.1)) * .2 + abs(noise.noise(p * 11)) * .08; vs.append((x, y, z + h * cao))
     o = vat("bien", luoi(vs, [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(n) for i in range(n)]), m=m); o.visible_shadow = False; return o
 
-# ---------------------------------------------------------------- núi đá, bậc thang, cổng trời, quân trời
+# ---------------------------------------------------------------- rocky peaks, stairs, heaven gate, heaven troops
 def cot_da(R, H, hat, m, n=56, k=64, dinh=.55, phang=False, ro=1.0):
-    """một ngọn đá vôi dựng đứng"""
+    """a sheer limestone peak"""
     vs = []; q = V((hat * 7.3, hat * 3.1, hat))
     for j in range(k + 1):
         u = j / k
@@ -255,7 +255,7 @@ def cot_da(R, H, hat, m, n=56, k=64, dinh=.55, phang=False, ro=1.0):
     o = vat("da", luoi(vs, fs), m=m); goc_net(o, .75); return o
 
 def thong(g, p, h, la, than_, hat=0):
-    """cây thông thế bám vách"""
+    """windswept pine clinging to the cliff"""
     rd = random.Random(hat); D = [V(p)]; d = V((rd.uniform(-.4, .4), rd.uniform(-.4, .4), 1))
     for i in range(5): D.append(D[-1] + d * h / 5 + V((rd.uniform(-.1, .1) * h, rd.uniform(-.1, .1) * h, 0)))
     g.ong(D, [h * .045 * (1 - i / 7) for i in range(6)], than_, 6)
@@ -264,7 +264,7 @@ def thong(g, p, h, la, than_, hat=0):
             a = rd.uniform(0, tau); r = h * rd.uniform(.16, .34) * (1.3 - i * .12); c = D[i] + V((cos(a) * r, sin(a) * r, 0)); [g.cau(c + V((rd.gauss(0, 1), rd.gauss(0, 1), rd.gauss(0, .22))) * h * .10, (h * rd.uniform(.07, .13), h * rd.uniform(.07, .13), h * rd.uniform(.03, .05)), la, 8) for _ in range(6)]
 
 def mai(g, p, w, d, h, ngoi, vien_, cong=.35):
-    """mái cong đầu đao"""
+    """curved roof with upturned corners"""
     n = 14; p = V(p); vs = []
     for s in (0, 1):
         for j in range(n + 1):
@@ -277,7 +277,7 @@ def mai(g, p, w, d, h, ngoi, vien_, cong=.35):
         for sy in (-1, 1): g.ong([p + V((sx * w / 2 * u * (1 + .10 * u ** 6), sy * d / 2 * u * (1 + .10 * u ** 6), h * (1 - u) ** 1.25 + cong * h * u ** 4.8 + h * .03)) for u in [i / 10 for i in range(11)]] + [p + V((sx * w * .575, sy * d * .575, h * (cong + .22)))], [h * .045] * 11 + [h * .01], vien_, 6)
 
 def cong_troi(cao=60):
-    """Nam Thiên Môn: ba gian, ba tầng mái"""
+    """Southern Heaven Gate: three bays, three roof tiers"""
     g = Gop(); da = mat("cong_da", "#7b7f96", .8, dom=.7, h2="#4a4d63", co=.25, noi=.4, conoi=1.2); do = mat("cong_do", "#8f1f22", .45, dom=.5, h2="#4d0f14", co=.4); ng = mat("cong_ngoi", "#c98a2c", .35, .6, noi=.5, conoi=3); vg = mat("cong_vang", "#ffc24d", .25, .9, sang=.15)
     k = cao / 60
     for x in (-30, -11, 11, 30):
@@ -290,7 +290,7 @@ def cong_troi(cao=60):
     o = vat("cong", g.xong(), s=k); goc_net(o); return o
 
 def linh_troi():
-    """lính trời: giáp vảy, mũ chỏm, giáo dài"""
+    """heaven soldier: scale armor, pointed helmet, long spear"""
     g = Gop(); gi = mat("giap", "#8d6b3a", .34, .85, dom=.6, h2="#3c2c1c", co=5, noi=.3, conoi=14, vien="#a8c4ff", vienk=.25); vai_ = mat("vai_do", "#7c1a1f", .8, dom=.5, h2="#3a0c12", co=3); den = mat("den", "#15131c", .8); th = mat("thep", "#c9d4e8", .2, .95, vien="#cfe0ff", vienk=.25); mt = phat("mat_linh", "#8fd0ff", 7); go = mat("go", "#3a2418", .7)
     g.xoay([(.44, 0), (.42, .25), (.33, .7), (.27, .92)], vai_, 14); g.xoay([(.36, .62), (.35, .7), (.30, .95), (.36, 1.25), (.33, 1.46), (.16, 1.55)], gi, 16)
     for i in range(8): a = tau * i / 8; g.hop((cos(a) * .37, sin(a) * .37, .62), (.05, .22, .42), gi, Matrix.Rotation(a, 3, "Z"))
@@ -302,7 +302,7 @@ def linh_troi():
     me = g.xong("linh"); me.set_sharp_from_angle(angle=.8); return me
 
 class Co:
-    """cờ đuôi nheo phất gió, vài pha dùng chung cho cả rừng cờ"""
+    """pennants fluttering in the wind, a few phases shared by the whole flag forest"""
     def __init__(g, n=4, w=2.2, h=3.4, mau_="#9c1d22"):
         g.n, g.w, g.h = n, w, h; g.m = mat("co" + mau_, mau_, .75, dom=.4, h2="#3e0a10", co=1.2, vien="#ff9a70", vienk=.25); g.vg = mat("co_vien", "#e8b04a", .4, .6); g.can = mat("co_can", "#2b1c16", .7); g.me = []
         for q in range(n):
@@ -321,10 +321,10 @@ class Co:
         for q, me in enumerate(g.me): me.vertices.foreach_set("co", np.array(g._tinh(t, q)[0], np.float32).reshape(-1)); me.update()
 
 class Khan:
-    """dải khăn bay sau vai, tính theo đường đi"""
+    """scarf trailing behind the shoulders, computed from the path"""
     def __init__(g, m, dai_=2.6, rong=.34, n=22): g.n, g.d, g.w = n, dai_, rong; g.o = vat("khan", luoi([(0, 0, 0)] * (n + 1) * 3, [(i * 3 + j, i * 3 + j + 1, i * 3 + j + 4, i * 3 + j + 3) for i in range(n) for j in range(2)]), m=m)
     def bay(g, goc_, huong, t, manh=1.0, pha=0.0, ro=.10):
-        """goc_: chỗ buộc; huong: chiều gió"""
+        """goc_: tie point; huong: wind direction"""
         p = V(goc_); h = V(huong).normalized(); ben = h.cross(V((0, 0, 1))).normalized(); tr = ben.cross(h); vs = []
         for i in range(g.n + 1):
             u = i / g.n; q = p + h * u * g.d + tr * (sin(u * 7 - t * 9 + pha) * .24 * u * manh - .5 * u * u * (1.2 - manh)) + ben * (sin(u * 5 - t * 6.3 + pha * 2) * .26 * u); w = g.w * (1 - .45 * u) * (.5 + .5 * muot(0, .15, u)); x = (tr * cos(sin(u * 4 - t * 5 + pha) * .9) + ben * sin(sin(u * 4 - t * 5 + pha) * .9))
@@ -332,7 +332,7 @@ class Khan:
         g.o.data.vertices.foreach_set("co", np.array([tuple(v) for v in vs], np.float32).reshape(-1)); g.o.data.update()
 
 class Set_:
-    """tia sét gãy khúc, đổi dáng theo hạt giống"""
+    """forked lightning, shape varies with the seed"""
     def __init__(g, m, so=1): g.o = vat("set", luoi([(0, 0, 0)] * 3, [(0, 1, 2)]), m=m); g.m = m
     def danh(g, a, b, hat, r=.25, gay=.16, nhanh=4):
         rd = random.Random(hat); G = Gop()
@@ -348,7 +348,7 @@ class Set_:
         ve(a, b, r, 1); cu = g.o.data; g.o.data = G.xong("set"); g.o.hide_render = False; bpy.data.meshes.remove(cu)
     def tat(g): g.o.hide_render = True
 
-# ---------------------------------------------------------------- trời, đèn, máy quay
+# ---------------------------------------------------------------- sky, lights, camera
 def troi(chan, dinh, k=1.0, giua=.32, duoi=None):
     w = S.world or bpy.data.worlds.new("w"); S.world = w; w.use_nodes = True; T = w.node_tree; T.nodes.clear(); n = T.nodes.new; tc = n("ShaderNodeTexCoord"); x = n("ShaderNodeSeparateXYZ"); T.links.new(tc.outputs["Generated"], x.inputs[0]); r = n("ShaderNodeValToRGB"); T.links.new(x.outputs["Z"], r.inputs[0]); r.color_ramp.interpolation = "EASE"
     e = r.color_ramp.elements; e[0].position, e[1].position = 0, giua; e[0].color = (*lin(chan), 1); e[1].color = (*lin(dinh), 1); b = n("ShaderNodeBackground"); b.name = "nen"; b.inputs[1].default_value = k; T.links.new(r.outputs[0], b.inputs[0]); o = n("ShaderNodeOutputWorld"); T.links.new(b.outputs[0], o.inputs[0]); return b
@@ -371,13 +371,13 @@ def nhin(o, p, q, ong_=35, lat=0.0, net=None, khau=None):
     if net is not None: o.data.dof.focus_distance = net; o.data.dof.aperture_fstop = khau or 1.4
 def rung(t, k): return V((noise.noise(V((t * 9, 0, 1))), noise.noise(V((t * 9, 5, 2))), noise.noise(V((t * 9, 9, 3))))) * k
 def len_hinh(o, p):
-    """toạ độ trên hình 0..1 (gốc trên trái), và có ở trước máy không"""
+    """screen coordinates 0..1 (top-left origin), and whether it is in front of the camera"""
     from bpy_extras.object_utils import world_to_camera_view as w
     bpy.context.view_layer.update(); a = w(S, o, V(p)); return [a.x, 1 - a.y, a.z]
 def hat_bay(n, hat=1):
     rd = random.Random(hat); return [(V((rd.uniform(-1, 1), rd.uniform(-1, 1), rd.uniform(-1, 1))), rd.random(), rd.random()) for _ in range(n)]
 def bui(m, n, r):
-    """một đám hạt sáng trong một lưới; trả về hàm đặt vị trí"""
+    """a cluster of glowing particles in one mesh; returns a function to set positions"""
     vs = [(0, 0, 0)] * n * 6; fs = [tuple(i * 6 + j for j in f) for i in range(n) for f in ((0, 2, 4), (2, 1, 4), (1, 3, 4), (3, 0, 4), (2, 0, 5), (1, 2, 5), (3, 1, 5), (0, 3, 5))]; o = vat("bui", luoi(vs, fs, False), m=m); o.visible_shadow = False
     T = np.array([(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)], np.float32)
     def dat(P, R=None, K=None):

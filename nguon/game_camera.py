@@ -1,5 +1,5 @@
-"""blender -b tran_chien.blend --python game_camera.py -- plan | stills 0,20,40 DIR PHAN_TRAM | list 0,20,40 DIR (khong nhoe, du net) | frames A B DIR
-plan: tinh truoc duong may (luu game_cam.json). Cac che do khac doc file do."""
+"""blender -b tran_chien.blend --python game_camera.py -- plan | stills 0,20,40 DIR PERCENT | list 0,20,40 DIR (no blur, full sharpness) | frames A B DIR
+plan: precompute the camera path (saved to game_cam.json). The other modes read that file."""
 import bpy, json, math, os, random, sys, time
 from mathutils import Vector, Quaternion
 from bpy_extras.object_utils import world_to_camera_view
@@ -9,7 +9,7 @@ mode, *a = sys.argv[sys.argv.index("--") + 1:]
 sc = bpy.context.scene
 G = bpy.data.objects
 sc.timeline_markers.clear()
-for n in ("Doi0", "Doi1", "Doi2", "BauTroiSao", "CoLau"):          # troi va nui bao quanh du 4 phia de may xoay tu do
+for n in ("Doi0", "Doi1", "Doi2", "BauTroiSao", "CoLau"):          # sky and mountains surround all 4 sides so the camera can rotate freely
     for k in (1, 2, 3):
         o = G[n].copy(); o.rotation_euler = (0, 0, k * math.pi / 2)
         if n == "CoLau": o.location = (3, 4, 0); o.scale = (1.9, 1.9, 1.1)
@@ -18,7 +18,7 @@ cd = bpy.data.cameras.new("MayGame"); cam = bpy.data.objects.new("MayGame", cd);
 cd.clip_end, cd.clip_start = 400, .05
 cam.rotation_mode = "QUATERNION"
 Z = lambda x, y, z: Vector((x, y, z))
-# (frame canh bat dau, tam, goc quanh truc z (0 = nhin tu truoc man hinh), ban kinh, cao, diem nhin, lech nhin dau/cuoi, tieu cu, nghieng do)
+# (scene start frame, center, angle around z (0 = looking from the front of the screen), radius, height, look-at, look offset start/end, focal length, roll)
 SH = [
  (1, "cat", (70, 30), (4.2, 3.6), (.0, .1), "cat", Z(0, 0, .25), Z(0, 0, .25), (30, 32), (0, 0)),
  (12, "cat", (-70, -48), (5.6, 4.6), (.5, .1), "cat", Z(2.2, 1.6, .9), Z(3.4, 2.4, 1.9), (22, 21), (0, -3)),
@@ -79,7 +79,7 @@ if mode == "plan":
             kk += 1
         s = SH[kk]
         u = (i - cuts[kk]) / max(1, cuts[kk + 1] - 1 - cuts[kk])
-        e = .35 * u + .65 * (1 - (1 - u) ** 2.2)                    # vao nhanh roi troi cham, khong bao gio dung han
+        e = .35 * u + .65 * (1 - (1 - u) ** 2.2)                    # come in fast then drift slowly, never fully stopping
         foe = G["GiapUyen_Goc"]
         P0 = {"cat": G["MeoXoay"].matrix_world.translation + Z(0, 0, .14), "foe": Z(*foe.matrix_world.translation), "core": G["LoiGian"].matrix_world.translation.copy(),
               "knot": G["DiemCham"].matrix_world.translation.copy(), "pt": Z(0, 0, 0)}
@@ -95,7 +95,7 @@ if mode == "plan":
             az, rr = math.radians(mix(*s[2])), mix(*s[3])
             loc = sm[s[1]] + Z(rr * math.sin(az), -rr * math.cos(az), mix(*s[4]))
         aim = sm[s[5]] + s[6].lerp(s[7], e)
-        w = i / FPS                                                  # may cam tay + rung
+        w = i / FPS                                                  # handheld + shake
         loc += Z(math.sin(w * 2.3) + .5 * math.sin(w * 5.1), 0, math.sin(w * 2.9 + 1) + .4 * math.sin(w * 6.3)) * .028
         kick = 0
         for j, (amp, n) in sh_i:

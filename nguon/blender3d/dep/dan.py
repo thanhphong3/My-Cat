@@ -5,12 +5,12 @@ c = Chuong("dan")
 CAM, CAM2, NGA, VAN, SON, VANG = (1., .66, .22), (.86, .42, .12), (1, .96, .88), (.12, .08, .10), (.84, .14, .11), (.98, .76, .32)
 nen_ = loang_(CAM2, CAM, 5.); th = dict(bong=.5, vien=1, lop=LONG_)
 def soc(P, N, u, rong=.42, s=0, uon=.8, tan=3.2):
-    """vằn: u là toạ độ cắt ngang vằn; vằn thuôn hai đầu, uốn lượn"""
+    """stripes: u is the coordinate across the stripe; stripes taper at both ends and wave"""
     w = np.sin(u + uon * (nhieu(P, tan, s) - .5) * 4); m = rong + .5 * (nhieu(P, tan * 1.7, s + 4) - .5); return ss(m - .13, m + .13, w)
 def dau():
     def mau(P, N):
         x, y, z = P.T; ax = np.abs(x); q = nen_(P, N); tr_ = np.maximum(ss(.03, -.03, z - .125 + .5 * np.maximum(0, .24 - ax)) * ss(.25, -.05, y), ss(.02, -.02, kc(P, (0, -.40, .045), (1.15, 1., .8)) - .165)); q = tron(q, V3(*NGA), tr_); q = tron(q, V3(*NGA), ss(.014, -.014, np.abs(kc(np.stack([ax, y, z], 1), (.185, -.33, .395), (1.35, 1., .62)) - .0) - .062))
-        v = ss(.02, .10, z - .36) * soc(P, N, ax * 46 + 1.6, .30, 1, .25) * ss(.13, .06, ax - .10) * ss(.25, .1, y)      # vương trên trán
+        v = ss(.02, .10, z - .36) * soc(P, N, ax * 46 + 1.6, .30, 1, .25) * ss(.13, .06, ax - .10) * ss(.25, .1, y)      # "king" mark on the forehead
         v = np.maximum(v, ss(.27, .33, ax) * soc(P, N, z * 34 + ax * 8 + 1.2, .30, 2, .5) * ss(.28, .18, y) * ss(.0, .06, z)); v = np.maximum(v, ss(-.02, .10, y) * soc(P, N, y * 26 + ax * 4, .25, 3, .7) * ss(.08, .16, z)); v = np.maximum(v, ss(.012, .0, np.abs(x) - .016 - .03 * ss(.40, .52, z)) * ss(.36, .42, z) * ss(.2, .0, y)); q = tron(q, V3(*VAN), np.clip(v, 0, 1)); return tron(q, V3(1, .62, .52), (np.exp(-kc(np.stack([ax, y, z], 1), (.29, -.27, .115), .07) ** 2)) * .55)
     d = dict(mau=mau, **th); L = [bau((0, .03, .245), (.440, .390, .360), k=.02, **d), bau((0, -.30, .100), (.17, .14, .12), k=.08, **d), bau((0, -.33, -.055), (.105, .095, .060), k=.04, **d)] + soi([bau((.088, -.375, .060), (.105, .090, .080), k=.03, **d), bau((.26, -.09, .12), (.18, .22, .17), k=.08, **d), bau((.17, -.29, .405), (.11, .055, .040), k=.06, **d)] + [tum(a, b, r, k=.045, **d) for a, b, r in (((.33, -.08, .16), (.58, .01, .08), .095), ((.31, -.10, .08), (.52, .0, -.06), .090), ((.25, -.12, .01), (.38, -.04, -.17), .080), ((.36, -.04, .24), (.56, .04, .21), .070))] + [ongcong([(.0, -.462, .070), (.0, -.462, .045), (.045, -.455, .012), (.10, -.425, .020), (.135, -.38, .045)], .0075, tru=True, k=.012)])
     M = [dung(L, .0140, 9000, lan=3, lmin=.0045, toida=24000), luoi([bau((0, -.455, .108), (.052, .034, .032), mau=(.96, .50, .48), bong=1, k=.01), bau((0, -.458, .086), (.022, .024, .022), mau=(.96, .50, .48), bong=1, k=.015)], .007, 340)]
@@ -45,7 +45,7 @@ for i in range(5):
     if i == 4 or a.max() < .25: pass
     c.dat(f"dan.{6 + i}", lambda a=a, b=b: ho_con(a, b))
 c.dat("dan.5", lambda: luoi(soi([tum((.25 + .02 * i, .02 + .10 * i, .62 - .03 * i), (.37 + .02 * i, -.02 + .11 * i, .46), .055, mau=NGA, k=.02, **th) for i in range(3)]), .0115, 900))
-# cảnh: chùa trên núi
+# scene: mountain temple
 c.dat("dan.11", lambda: chat_(c.lay("dan.11"), NDAT, .5)); c.dat("dan.14", lambda: cay_thong(6.2, (.12, .28, .26), (.36, .58, .42), so=760)); c.dat("dan.15", lambda: gop([hon_da((1.0, .8, .75), (.32, .30, .37), (.60, .57, .62), 3, 520, .5), doi(hon_da((.55, .5, .5), (.32, .30, .37), (.56, .53, .60), 5, 260, .5), (.7, .3, -.1))]))
 c.dat("dan.13", lambda: nha_tranh(3.2, 2.4, 1.5, (.52, .42, .34), (.32, .21, .15), ((.26, .22, .20), (.52, .44, .34)), True, 4))
 for k, R, h, rg, kw in (("dan.17", 62, 27, .85, {}), ("dan.18", 48, 9, .35, dict(tu=-.95 * pi + .5, den=pi / 2 - .32)), ("dan.19", 48, 9, .35, dict(tu=pi / 2 + .32, den=pi + .1))): c.dat(k, lambda R=R, h=h, rg=rg, kw=kw, k=k: nui_(R, h, (.14, .20, .28) if R > 50 else (.12, .20, .20), (.42, .40, .54) if R > 50 else (.28, .38, .34), 22 if R > 50 else 10, 2.6 if R > 50 else 3.4, 4, rg, k=260 if R > 50 else 120, **kw))
@@ -68,11 +68,11 @@ c.dat("dan.12", cong_chua)
 def mieu():
     q = c.lay("dan.16"); L = [hopv((0, 0, .25), (1.6, .9, .25), (.52, .49, .54), .05, DA_, .5), hopv((0, .7, 1.4), (1.3, .15, 1.0), (.70, .26, .18), .03, DAT_), mai_ngoi(4.2, 3.2, 2.55, 1.0, (.40, .12, .09), (.76, .30, .20), .35, hang=.22), hopv((0, .52, 1.55), (1.08, .035, .70), (.97, .86, .62), .02, VAI_, e=(.16, .11, .04))] + [tru_(.12, .11, 2.1, SON, (s * 1.3, y, .5), 10, bong=.8) for s in (1, -1) for y in (-.6, .62)] + [hopv((0, -.6, 2.5), (1.5, .07, .10), (.56, .10, .08), .02, GO_, .8), tienv([(0, 0), (.14, 0), (.10, .10), (.17, .26), (.12, .34), (.13, .40), (0, .36)], VANG, (0, -.5, .5), 14, KIM, .7, bong=1)]
     T = tach(q, False)
-    for m in T[8:]:      # tranh năm con hổ
+    for m in T[8:]:      # the five tigers painting
         if m["v"][:, 1].max() < .56 and m["v"][:, 1].min() > .40 and np.ptp(m["v"], 0).max() < 1: L.append(dt(m["goc"], VAI_))
     return gop(L)
 c.dat("dan.16", mieu)
-# Bẫy Cọp
+# Tiger Trap
 def lop_bay(cc, g, i, m): return (KIM, .7) if g > .95 and cc[0] > .8 else (ROM, .5) if cc[2] > .45 and cc[0] < .82 and cc[1] > .55 else (VAI_, .5) if cc[0] > .7 and cc[1] < .3 else (GO_, .1) if np.ptp(m["v"], 0).argmax() == 2 else (GO_, .5) if np.ptp(m["v"], 0).argmax() == 1 else (GO_, .9)
 def mo_ho():
     m = lambda P, N: (lambda q: tron(q, V3(*VAN), soc(P, N, P[:, 2] * 22 + np.abs(P[:, 0]) * 8, .45, 3, .5, 3.) * ss(.16, .26, np.abs(P[:, 0])) + ss(.012, .0, np.abs(P[:, 0]) - .02) * ss(.24, .30, P[:, 2])))(tron(V3(.86, .62, .26), V3(1, .86, .48), np.clip(fbm(P * A(4, 4, 1), 5.) * 1.4 - .2, 0, 1))); d = dict(mau=m, lop=ROM, bong=.2, vien=.7); L = [bau((0, 0, 0), (.50, .44, .44), **d), bau((0, -.36, -.06), (.22, .12, .14), k=.06, **d)] + soi([bau((.33, 0, .38), (.14, .07, .14), k=.03, **d), bau((.17, -.40, .12), (.115, .06, .10), k=.03, tru=True)]) + [bau((0, -.44, -.20), (.24, .10, .065), k=.03, tru=True)]; K = [dung(L, .021, 5000, lan=2, lmin=.008), luoi(soi([bau((.17, -.365, .115), (.10, .05, .085), mau=(1, .92, .62), sang=(.9, .52, .14), k=.004), ongcong([(.07, -.435, .20), (.17, -.45, .27), (.30, -.37, .29)], [.025, .038, .012], mau=VAN, lop=ROM, k=.01)]), .013, 1100), luoi([bau((0, -.485, .01), (.055, .035, .038), mau=(.80, .22, .18), k=.005), bau((0, -.38, -.20), (.21, .05, .05), mau=(.60, .10, .08), k=.01)] + soi([bau((.17, -.418, .115), (.024, .012, .060), mau=(.05, .03, .03), k=.002)] + [tum((x, -.47, z), (x, -.475, z + g * .12), .028, mau=(1, .96, .86), lop=MEN, k=.003) for x, z, g in ((.05, -.15, -1), (.13, -.15, -1.3), (.09, -.26, 1))]), .0105, 1300), luoi([ong([(0, 0, .38), (0, 0, .86)], .032, mau=(.80, .66, .40), lop=ROM, k=.01), vanh((0, 0, .44), .06, .025, mau=(.80, .66, .40), lop=ROM, k=.01)], .016, 300)]; return khuat(gop(K), .3, .7)
@@ -80,7 +80,7 @@ c.dat("baycop.1", mo_ho)
 def chieng():
     m = lambda P, N: (lambda r: tron(V3(.98, .74, .30), V3(.55, .34, .12), np.maximum(ss(.022, .010, np.abs(r - .40)), ss(.018, .006, np.abs(r - .27)) * .8) + .35 * (np.sin(r * 160) > .3) * (r > .43)))(np.hypot(P[:, 0], P[:, 2] + .68)); return gop([tienv([(0, 0), (.50, 0), (.56, .03), (.585, .09), (.55, .12), (.50, .10), (.42, .115), (.22, .115), (.19, .17), (.12, .215), (0, .225)], m, (0, .06, -.68), 40, KIM, .9, R=(pi / 2, 0, 0), bong=1, e=(.10, .06, .01)), luoi([ong([(s * .3, 0, -.24), (s * .3, 0, .05)], .022, mau=SON, lop=VAI_, k=.004) for s in (1, -1)], .012, 200)])
 c.dat("baycop.4", chieng); c.tu_dong("baycop", lop_bay, tam=6500, mn=150, giu=lambda m, i: len(m["goc"]["i"]) < 160 and False)
-# Ma Trành: cô gái nón rách, mặt trắng, tóc dài
+# Ma Trành: a girl with a torn conical hat, white face, long hair
 TOC = (.10, .09, .14)
 def dau_ma():
     dd = V3(.90, .95, .94); m = lambda P, N: tron(dd, V3(.62, .80, .88), np.exp(-kc(np.stack([np.abs(P[:, 0]), P[:, 1], P[:, 2]], 1), (.12, -.29, .33), (.085, .1, .08)) ** 2) * .75); d = dict(mau=m, lop=THIT, bong=.4, vien=1, sang=(.03, .05, .06)); L = [bau((0, .02, .37), (.315, .315, .335), k=.02, **d), bau((0, -.08, .22), (.235, .215, .17), k=.09, **d), bau((0, -.20, .10), (.085, .08, .05), k=.07, **d), ong([(0, .02, .08), (0, .02, -.06)], [.085, .08], k=.04, **d), bau((0, -.315, .255), (.018, .024, .018), k=.02, **d)]; M = [luoi(L, .013, 3400), luoi([ongcong([(-.038, -.292, .165), (0, -.305, .160), (.038, -.292, .165)], [.003, .010, .003], mau=(.55, .20, .30), k=.003)], .005, 160)]

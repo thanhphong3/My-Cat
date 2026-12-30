@@ -1,14 +1,14 @@
-/* Lần đầu vào game: màn "Chạm để bắt đầu", phim mở đầu truyện (data/modau.mp4, dựng bằng blender3d/mo_dau2.py), rồi giới thiệu chương đầu trên bảng chọn chương.
-   Người đã chơi rồi thì không gặp. store "ftue": "" chưa xem phim, "1" xem rồi và đang giới thiệu chương đầu, "2" đã vào chương đầu, "3" xong hết phần chào. */
+/* First launch: the "Tap to start" screen, the story opening film (data/modau.mp4, built with blender3d/mo_dau2.py), then the first chapter is introduced on the chapter select.
+   Returning players don't see it. store "ftue": "" film not seen, "1" seen and introducing the first chapter, "2" entered the first chapter, "3" onboarding done. */
 (function (root) {
   "use strict";
   const TEP = "data/modau.mp4", DAI = 70;
-  /* phụ đề theo giây của phim */
+  /* subtitles by film second */
   const LOI = [[.8, 6.1, "Ngày xưa, mặt trời là một hạt sao."], [6.8, 13.7, "Đêm đêm, mười hai con giáp chuyền tay nhau ủ nó, để sáng ra trời lại sáng."],
     [14.5, 19.7, "Cho tới một đêm Trung Thu, có kẻ giữ trời lại."], [20.5, 28.6, "Thiên Lôi kéo cả đạo quân trời xuống đòi lại bình minh."], [29.3, 35.3, "Một con cọp bước ra, chặn giữa cầu thang."],
     [45.9, 48.5, "Rồi chuông chùa đánh một tiếng."], [52, 56.7, "Hạt sao rơi xuống, vỡ làm tám. Thời gian cũng vỡ theo."],
     [57.4, 62.2, "Mười hai con giáp bị đày xuống trần, mỗi con mang theo một lỗi của mình."], [63.4, 66.9, "Đêm đầu tiên thuộc về Tý."]];
-  const TUA = [67.3, 69.6];      // tên truyện hiện lên cùng tiếng trống cuối
+  const TUA = [67.3, 69.6];      // the title appears with the final drum beat
   const chuaChoi = store => { try { return !Object.keys(localStorage).some(k => k.startsWith("hatsao.") && !/^hatsao\.(ngu|tieng|kho|cai\.|hinhtu)/.test(k)); } catch { return !store.get("dahoc"); } };
 
   /** env: { store, T, lang(), doiNgu(k), batTieng(), tieng(), xong() } */
@@ -26,7 +26,7 @@
     const bayGio = () => gia ? (performance.now() - t0) / 1000 : v.currentTime;
     const ve = () => { if (het) return; const t = bayGio(), i = LOI.findIndex(([a, b]) => t >= a && t < b); if (i !== cau) { cau = i; p.classList.toggle("co", i >= 0); if (i >= 0) p.textContent = T(LOI[i][2]); } tua.classList.toggle("co", t >= TUA[0] && t < TUA[1]); if (gia && t >= DAI) ket(); };
     let dong = 0;
-    /* không mở được phim thì vẫn kể bằng chữ trên nền tranh, đúng mốc thời gian */
+    /* if the film can't be opened, still tell it in text over the painting background, on the same timings */
     const keChu = () => { if (gia || het) return; gia = true; t0 = performance.now(); v.remove(); o.classList.add("kho"); };
     const an = () => { if (document.hidden) { v.pause(); dungLuc = performance.now(); } else { if (gia) t0 += performance.now() - dungLuc; else v.play().catch(() => {}); } };
     nut.onclick = () => {

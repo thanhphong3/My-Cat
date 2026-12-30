@@ -5,7 +5,7 @@ c = Chuong("tuat")
 D1, D2, D3, REU, REU2, GO1, GO2, ONG, VOI, RM1, RM2, VANG, SON, KEM, MUC = (.72, .77, .82), (.46, .51, .60), (.93, .945, .93), (.50, .68, .30), (.26, .42, .20), (.60, .40, .26), (.28, .18, .14), (.80, .46, .32), (.90, .86, .76), (.92, .76, .44), (.56, .40, .22), (.98, .76, .32), (.88, .17, .14), (.98, .93, .84), (.12, .10, .15)
 th = dict(bong=.35, vien=.8, lop=DA_, tso=.15); kv = dict(mau=VANG, bong=1, lop=KIM)
 def da_(P, N, lung=1.):
-    """đá mài nhẵn có vân, rêu bám chỗ hứng mưa"""
+    """polished stone with grain, moss clinging where the rain hits"""
     q = tron(V3(*D2), V3(*D1), np.clip(.55 + .45 * N[:, 2] + (fbm(P, 5.) - .5) * .8, 0, 1)); v = np.abs(fbm(P, 3.2, 5) - .5); q = q * (1 - .20 * ss(.020, .0, v))[:, None]; r = ss(.60, .72, fbm(P, 4.2, 9) + .30 * (np.clip(N[:, 2] * .7 + N[:, 1] * .45, -.6, 1) - .45)) * lung; return tron(q, tron(V3(*REU2), V3(*REU), np.clip(fbm(P, 16.) * 1.5 - .2, 0, 1)), r)
 def dau():
     def m(P, N):
@@ -27,7 +27,7 @@ if c.can("tuat.duoi"): c.duoi(ong_duoi(lambda u: .052 + .070 * np.maximum(0, np.
 def vong_khoa():
     R = (.16, 0, 0); return gop([luoi([vanh((0, -.03, .625), .275, .036, R=R, mau=lambda P, N: tron(V3(.62, .08, .09), V3(.98, .26, .20), np.clip(.4 + .5 * N[:, 2], 0, 1)), bong=.7, lop=VAI_, k=.004)], .0135, 1000), luoi([bau((sin(a) * .312, -.03 - cos(a) * .312, .625 - cos(a) * .05), (.020,) * 3, k=.002, **kv) for a in np.linspace(-2.2, 2.2, 12)], .0095, 420), luoi([vanh((0, -.340, .500), .040, .0125, R=(pi / 2, 0, 0), k=.003, **kv), vanh((0, -.345, .400), .058, .0165, R=(pi / 2, 0, 0), k=.004, **kv), bau((0, -.345, .335), (.024, .020, .016), k=.004, **kv), ongcong([(0, -.345, .34), (0, -.345, .165)], .0175, k=.004, **kv), hop((.045, -.345, .190), (.040, .011, .016), .004, k=.004, **kv), hop((.040, -.345, .245), (.034, .011, .014), .004, k=.004, **kv), hop((.070, -.345, .190), (.012, .011, .028), .004, k=.004, **kv)], .0085, 1100)])
 c.dat("tuat.5", vong_khoa)
-# ---- trẻ con và người làng (một khối mỗi người)
+# ---- children and villagers (one mesh per person)
 def nguoi_nho(ao, quan, toc, chom=False, duoc=False, non=False):
     va = lambda q: dict(mau=lambda P, N, q=q: V3(*q) * (.86 + .22 * np.clip(N[:, 2], -1, 1) + .06 * np.sin(np.arctan2(P[:, 0], P[:, 1]) * 9))[:, None], lop=VAI_, bong=.2); D = dict(mau=(1, .80, .64), lop=THIT, bong=.35)
     L = [bau((0, 0, .50), (.185, .155, .20), k=.02, **va(ao)), ong([(0, 0, .40), (0, 0, .30)], [.185, .205], k=.04, **va(ao)), ong([(0, 0, .66), (0, 0, .78)], [.07, .07], k=.02, **D)] + soi([ong([(.09, 0, .34), (.095, 0, .10)], [.090, .078], k=.01, **va(quan)), bau((.095, -.045, .04), (.062, .10, .048), k=.01, **D)]); T = [[(.15, 0, .67), (.30, -.08, .70), (.30, -.16, .90)] if duoc else [(.15, 0, .67), (.28, -.04, .54), (.25, -.15, .44)], [(-.15, 0, .67), (-.28, -.04, .54), (-.25, -.15, .44)]]
@@ -48,11 +48,11 @@ try: ROM_
 except NameError: ROM_ = 13
 for k, a in {"tuat.6": ((.90, .32, .24), (.26, .24, .36), (.10, .08, .10), True), "tuat.7": ((.32, .60, .72), (.36, .28, .24), (.13, .10, .09)), "tuat.8": ((.98, .76, .32), (.24, .36, .34), (.10, .08, .10), True), "tuat.9": ((.54, .36, .26), (.20, .18, .26), (.10, .08, .09), False, True, True), "tuat.10": ((.36, .48, .40), (.20, .18, .26), (.12, .10, .10), False, True)}.items(): c.dat(k, lambda a=a: nguoi_nho(*a))
 c.dat("tuat.11", lambda: chat_(c.lay("tuat.11"), 0))
-# ---- cổng làng
+# ---- village gate
 def gach(P, N, gc=.30, gd=.62):
     d = np.where(np.abs(N[:, 1]) > np.abs(N[:, 0]), P[:, 0], P[:, 1]); q = (P[:, 2]) / gc; r = np.floor(q); f = q % 1; g = (d / gd + (r % 2) * .5 + 40) % 1; o = np.minimum(np.minimum(f, 1 - f) * gc, np.minimum(g, 1 - g) * gd); h = np.sin(r * 12.9 + np.floor(d / gd + (r % 2) * .5 + 40) * 78.2) * 43758.5; h = h - np.floor(h); return tron(V3(.72, .62, .52), tron(V3(.62, .30, .22), V3(.94, .56, .38), h), ss(.012, .030, o / (gc / .30)))
 def tuong_gach(x0, x1, y, z0, z1, day, k=1.):
-    """khối gạch: mặt trước sau và hai bên chia ô dày để vân gạch nét"""
+    """brick block: front, back and both sides finely subdivided so the brick pattern stays crisp"""
     M = []; H_z = int((z1 - z0) / .06 / k); W_ = .075 * k; gx = lambda P, n: gach(P, np.tile(A(*n), (len(P), 1)), .30 * k, .62 * k)
     for s in (1, -1): f = lambda u, w, s=s: np.stack([x0 + (x1 - x0) * w, np.full_like(u, y + s * day), z0 + (z1 - z0) * u], 1); M.append(_dung_mat(tam_(f, H_z, int((x1 - x0) / W_), lambda P, N, u, w: gx(P, (0, 1, 0)), DA_, .1), A(0, s, 0)))
     for s, x in ((-1, x0), (1, x1)): f = lambda u, w, x=x: np.stack([np.full_like(u, x), y - day + 2 * day * w, z0 + (z1 - z0) * u], 1); M.append(_dung_mat(tam_(f, H_z, max(1, int(2 * day / W_)), lambda P, N, u, w: gx(P, (1, 0, 0)), DA_, .1), A(s, 0, 0)))
@@ -64,7 +64,7 @@ voi = lambda P, N, *a_: tron(V3(.68, .60, .52), V3(.97, .93, .84), np.clip(fbm(P
 def cong_lang():
     M = []
     for s in (1, -1): M += [tuong_gach(*sorted((s * 3.35 - .62, s * 3.35 + .62)), 0, 0, 4.7, .75), hopv((s * 3.35, 0, .17), (.78, .92, .18), lambda P, N: tron(V3(*D2), V3(*D1), fbm(P, 2.)), .04, DA_), hopv((s * 3.35, 0, 4.55), (.74, .87, .08), **qv), hopv((s * 3.35, 0, 4.68), (.80, .93, .06), **qv)]
-    n = 36; V = []                                      # vòm cuốn đặc
+    n = 36; V = []                                      # solid arch
     def vom(u, w): a = pi * w; k = 1 + u * .34; return np.stack([-np.cos(a) * 2.75 * k, np.full_like(u, 0.), 3.35 + np.sin(a) * 1.25 * (1 + u * .5)], 1)
     for y, d in ((-.62, -1), (.62, 1)): M.append(_dung_mat(tam_(lambda u, w, y=y: vom(u, w) + A(0, y, 0), 5, 60, lambda P, N, u, w: tron(voi(P, N), V3(.70, .60, .52), ss(.06, .02, np.abs(((w * 17) % 1) - .5)) * .7), DAT_), A(0, d, 0)))
     M.append(tam_(lambda u, w: vom(np.zeros_like(u), w) + np.stack([0 * u, -.62 + 1.24 * u, 0 * u], 1), 4, 48, voi, DAT_)); M.append(hopv((0, 0, 5.05), (4.05, .725, .375), **qv)); M += [hopv((0, 0, z), (4.15, .80, .05), **qv) for z in (4.70, 5.40)]
@@ -102,7 +102,7 @@ c.dat("canhcong.10#176", lambda: gop([tienv([(0, 0), (.27, 0), (.27, .10), (.21,
 c.dat("canhcong.11#1963", lambda: nui_(66, 15, (.16, .18, .36), (.38, .36, .54), 14, 4, 6, .45, k=220))
 def den_cong(): return gop([m for s in (1, -1) for m in (day_([(s * 3.0, -17.85, 4.25), (s * 2.9, -17.6, 4.28), (s * 2.9, -17.6, 3.95)], .022, MUC, buoc=.02, tam=60), den_long(p=(s * 2.9, -17.6, 3.62), r=.27, h=.27, c1=(1, .40, .16), c2=(1, .78, .40), k=30))])
 c.dat("canhcong.12#384", den_cong); c.dat("canhcong.13#48", lambda: chat_(c.lay("canhcong.13#48"), 0))
-# ---- Cánh Cổng (boss)
+# ---- the Gate (boss)
 c.dat("canhcong.0#72", lambda: gop([hopv((0, 0, 0), (2.3, .15, .17), lambda P, N: go(P[:, [2, 1, 0]] * A(1, 1, 1), N), .035, GO_, .9, bong=.5)] + [hopv((x, 0, 0), (.07, .18, .20), VANG, .02, KIM, .5, bong=1) for x in (-2, -1, 1, 2)]))
 def vien_mat():
     return gop([tienv([(.24, 0), (.40, 0), (.46, .03), (.46, .08), (.40, .13), (.34, .15), (.27, .13), (.24, .08)], lambda P, N: tron(V3(.78, .50, .18), V3(1, .84, .42), np.clip(.5 - .5 * N[:, 1], 0, 1)), (0, .05, 0), 36, KIM, .5, R=(pi / 2, 0, 0), nap=False, bong=1), luoi([bau((sin(a) * .385, -.075, cos(a) * .385), (.036, .03, .036), k=.002, **kv) for a in np.arange(12) * tau / 12], .021, 420), tienv([(0, 0), (.26, 0)], (.16, .20, .20), (0, .02, 0), 24, 0, R=(pi / 2, 0, 0), nap=False)])
@@ -118,7 +118,7 @@ c.dat("canhcong.7#368", lambda: luoi([k for s in (1, -1) for k in (vanh((s * .45
 c.dat("canhcong.8#45", lambda: phien_la([(0, -.4, 0)], [(0, 1, .06)], [(0, 0, 1)], .80, .34, (.62, .56, .20), (.86, .80, .36), .10, None, 5, LA_, .4))
 VB = [((.76, .58, .36), (.94, .80, .56), (.80, .24, .18)), ((.50, .40, .36), (.72, .60, .50), (.30, .46, .54)), ((.70, .48, .36), (.90, .68, .50), (.40, .50, .26))]
 def bi_(i, mat_mo=False, mat_ngu=True, k=1., nut=True):
-    """cái bị cói đan, thắt cổ, vá miếng, mặt nhắm mắt"""
+    """woven sedge sack, tied at the neck, patched, a face with closed eyes"""
     c1, c2, cv = VB[i]
     def m(P, N):
         a = np.arctan2(P[:, 0], -P[:, 1]); s = np.sin(a * 34) * np.sin(P[:, 2] * 105); q = tron(V3(*c1), V3(*c2), np.clip(.5 + .7 * s + .25 * N[:, 2], 0, 1)); p = np.maximum(np.abs((a - 1.35 + 3 * i) % tau - pi) / .30, np.abs(P[:, 2] + .16) / .10); q = tron(q, V3(*cv), ss(1.03, .97, p)); q = tron(q, V3(*KEM), ss(.05, .02, np.abs(p - .84)) * (np.sin((a * 40 + P[:, 2] * 90)) > 0)); return tron(q, V3(*SON), ss(.012, .004, np.abs(P[:, 2] - .285) - .030))
@@ -133,7 +133,7 @@ c.dat("canhcong.9#255", lambda: doi(bi_(0, nut=False), (0, 0, .10), (0, 0, 0), (
 c.dat("canhcong.10#237", lambda: gop([tru_(.05, .05, 1.1, go, (0, 0, -.4), 10), tienv([(0, 0), (.08, 0), (.10, .10), (.15, .20), (.16, .24), (.12, .25), (0, .22)], VANG, (0, 0, .62), 18, KIM, .5, bong=1), ngon((0, 0, .80), .19, .64)]))
 def ngoi_1(): f = lambda u, w: np.stack([np.sin((w - .5) * 2.2) * (.36 - .06 * u), (u - .5) * .95, np.cos((w - .5) * 2.2) * .22 - .04 * u], 1); return tam_(f, 10, 16, lambda P, N, u, w: tron(V3(.58, .24, .16), V3(.88, .46, .30), np.clip(fbm(P, 9.) * 1.5 - .2, 0, 1)), GO_, .5, .045, .4)
 c.dat("canhcong.11#55", ngoi_1); c.dat("canhcong.12#48", lambda: hon_da((.13, .10, .09), D2, D1, 3, 180, .1))
-# ---- Ông Ba Bị
+# ---- Ông Ba Bị (the bogeyman)
 def than_vai(c1, c2, beo=.95, vay=0.):
     m = lambda P, N: tron(V3(*c2), V3(*c1), np.clip(.5 + .4 * N[:, 2] + (fbm(P, 6.) - .5) * .7, 0, 1)); d = dict(mau=m, lop=VAI_, bong=.2, k=.06); return luoi([bau((0, 0, .12), (.27, .23, .30), **d), bau((0, 0, .50), (.29, .22, .26), **d), ong([(0, 0, .66), (0, 0, .86)], [.17, .11], **d), vanh((0, 0, .06), .245, .032, mau=(.66, .24, .18), lop=VAI_, k=.01)], .024, 2600, gai=lambda P: .010 * np.sin(np.arctan2(P[:, 0], P[:, 1]) * 11 + P[:, 2] * 7))
 def ao_toi():
@@ -149,10 +149,10 @@ rom_ = lambda cc, g, i, m: (ROM_, .5) if cc[0] > .5 and cc[2] < .60 * cc[0] and 
 c.dat("babi.0", lambda: gop([than_vai((.42, .35, .32), (.30, .25, .27)), ao_toi()]))
 c.nguoi("babi", da=(.90, .70, .54), dau=dict(toc=(.84, .82, .80), kieu="troc", mo=.45, gia=True, mat=(.22, .16, .14), rau=(.92, .90, .88)), chan=("tran",), nam=.95, them_lop=rom_, than=False, dau_them=lambda: non_(.985, .74, .42, .02, 11))
 for i in range(3): c.dat(f"babibi.{i}", lambda i=i: bi_(i, mat_mo=i == 0))
-# ---- Đuốc Trời
+# ---- Sky Torch
 giap = lambda cc, g, i, m: (KIM, .5) if cc[0] > .85 and .6 < cc[1] < .82 and cc[2] < .5 else (THIT, .5) if (abs(cc[0] - .86) < .03 and abs(cc[1] - .66) < .04) else (GO_, .1) if .35 < cc[0] < .55 and cc[1] > .5 * cc[0] and cc[2] < .7 * cc[1] else (LONG_, .5) if cc.max() < .16 else None
 def vay_giap(z, r, dep, n, k, c1=(.62, .12, .11), c2=(.94, .30, .20), hang=5, l=.17, p=(0, 0, 0)):
-    """áo giáp vảy cá xếp hàng"""
+    """armour of rows of fish scales"""
     L = []
     for h in range(hang):
         for i in range(n): a = (i + .5 * (h % 2)) / n * tau; q = r(h / max(1, hang - 1)); L.append(((p[0] + sin(a) * q, p[1] - cos(a) * q * dep, p[2] + z - h * k), (sin(a) * .10, -cos(a) * .10, -1), l, tau * r(.5) / n * .60, c1, c2, .02, (sin(a), -cos(a) * dep, .1)))
@@ -178,6 +178,6 @@ def thung0(): return thung()
 for i in (12, 13, 14): c.dat(f"duoctroi.{i}", thung0)
 cu_ = dict(mau=lambda P, N: tron(V3(*RM2), V3(1, .84, .52), np.clip(.5 + .6 * np.sin(np.arctan2(P[:, 0], P[:, 1]) * 34 + P[:, 2] * 90), 0, 1)), lop=ROM_, bong=.3, k=.004)
 c.dat("duoctroi.15", lambda: luoi([vanh((0, 0, 0), .34, .045, **cu_), vanh((.04, .03, .055), .30, .036, **cu_), ongcong([(0, .34, 0), (.05, .62, .05), (-.06, .92, 0), (.04, 1.2, .06)], [.036, .034, .032, .020], **cu_)], .021, 1500))
-# ---- còn lại
+# ---- the rest
 c.tu_dong("duoctroi", lop_mau((VAI_, .5), them=giap), tam=1800, mn=70); c.tu_dong("babi", lop_mau((VAI_, .5), them=rom_), tam=1500, mn=70); c.tu_dong("tuat", lop_mau((GO_, .5)), tam=1500, mn=70)
 c.xong()

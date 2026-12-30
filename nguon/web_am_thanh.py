@@ -1,4 +1,4 @@
-"""Tach am thanh cho ban web: moi su kien thanh mot tieng rieng + vong nhac lap. python web_am_thanh.py RA_DIR"""
+"""Split audio for the web version: each event becomes its own sound, plus a looping track. python web_am_thanh.py RA_DIR"""
 import json, os, sys, wave
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = sys.argv[1]
@@ -22,7 +22,7 @@ def grp(f):
     return g
 for n in ("whoosh", "debris", "impact", "splash", "shimmer", "crackle", "bloom", "roar", "grind", "meow", "riser"): globals()[n] = grp(globals()[n])
 def render(items, t0, tail=1.2, wet=.75):
-    """tron cac am trong items, moc 0 = t0; phan truoc moc bi cat"""
+    """mix the sounds in items, mark 0 = t0; anything before the mark is cut"""
     items = [i for i in items if (i[1] - t0) * SR + len(i[2]) > 0]
     L = int(max((i[1] - t0) * SR + len(i[2]) for i in items)) + int(tail * SR) + 1; d, v = np.zeros((L, 2)), np.zeros((L, 2))
     for _, t, x, s in items:
@@ -32,7 +32,7 @@ def render(items, t0, tail=1.2, wet=.75):
     n = min(len(y), int(.12 * SR)); y[-n:] *= np.linspace(1, 0, n)[:, None]; return y
 DR = 1.15
 CL = {}
-# --- tieng gan voi hinh
+# --- sounds tied to visuals
 ev = cat("# ------------------------------------------------ INTRO", "# ------------------------------------------------ NUT BAM")
 bo = ("nuoc =", "nen =", "riser(K(172)", "d = K(239)", "pos = np", "am = 1", "dark =", "put(np.tanh(eq(dark", "lite =", "put(np.tanh(eq(lite", "siz =", "put(norm(eq(white(d), 40, 260)) * on", "riser(K(219)")
 ev = "\n".join(l for l in ev.split("\n") if not l.startswith(bo)) + "\nimpact(K(193), .8, .75)\n"
@@ -43,7 +43,7 @@ full = np.array(sorted(full)); bins = {}
 for r in REC: bins.setdefault(int(np.searchsorted(full, r[0] * FPS + 1.2, "right") - 1), []).append(r)
 cues = []
 for i, items in sorted(bins.items()): CL[f"c{i}"] = render(items, full[i] / FPS); cues.append([round(float(full[i]), 2), f"c{i}"])
-# --- tieng giao dien
+# --- interface sounds
 def one(name, fn, tail=1.0): REC.clear(); fn(); CL[name] = render(list(REC), 1.0, tail)
 exec(cat("def cham", "for i, (ty, k, lb"))
 one("hien", lambda: hien(1.0)); one("bamJ", lambda: bam(1.0, 880)); one("bamK", lambda: bam(1.0, 1046.5)); one("bamL", lambda: bam(1.0, 1174.7)); one("hoanhao", lambda: (bam(1.0, 1174.7, 1.1), shimmer(1.03, .5, 9, .05, D5)))
@@ -61,7 +61,7 @@ one("baodong", lambda: [put(np.sin(osc(740 if i % 2 else 622, .09)) * ad(.09, .0
 one("thang", lambda: ([put(bell(f, 1.8, 1.0), 1 + i * .09, .16, (-1) ** i * .3, .6) for i, f in enumerate((587.3, 740, 880, 1174.7))], impact(1.0, .4, .35, 0, False)))
 one("thua", lambda: ([put(bell(f, 1.8, .6), 1 + i * .22, .15, 0, .7) for i, f in enumerate((587.3, 466.2, 392, 293.7))], impact(1.0, 1.2, .5, 0, False)))
 one("chon", lambda: put(bell(880, .4, .8), 1.0, .12, 0, .3), .4)
-# --- tieng cho tran dau tu do
+# --- sounds for free combat
 src_cat = cat("def hiss", "meow(K(15)"); exec(src_cat)
 for i, v in enumerate((0, 1, 2)): one(f"cao{i}", lambda v=v: (whoosh(1.0, .24, 700 + 150 * v, 4200 + 500 * v, 900, .34, (-.3, .3), .35, .4), claw(1.03, .30)))
 one("trung", lambda: (impact(1.0, .32, .60, 0, True), put(bell(587.3, .5, 1.4), 1.0, .08, 0, .4)))
@@ -87,7 +87,7 @@ one("denno", lambda: (impact(1.0, .5, .55, 0, False), crackle(1.0, .5, 24, .14),
 one("canhbao", lambda: [put(bell(f, .3, 1.2), 1.0 + i * .07, .10, 0, .3) for i, f in enumerate((1396.9, 1046.5))], .3)
 one("dau", lambda: (impact(1.0, .5, .6, 0, False), meow(1.03, .26, 760, .18)))
 one("thaden", lambda: [put(bell(f, 2.4, .7), 1.0 + i * .22, .12, (-1) ** i * .5, .8) for i, f in enumerate((587.3, 698.5, 880, 1046.5, 1174.7, 1396.9, 1760))])
-# --- vong lap (lien mach: gap duoi vao dau)
+# --- loop (seamless: fold the tail into the head)
 LOOPS = {}
 def loop(name, L, fn, vol=1.0, drive=1.0):
     REC.clear(); fn(); n = int(L * SR); d, v = np.zeros((n * 3, 2)), np.zeros((n * 3, 2))
@@ -114,11 +114,11 @@ def nhac_gay():
         if b % 2 == 0: strings(tri[2] * 2, 1.05, .20, t, False, 2600)
         if b % 8 == 0: brass(root, 1.6, .28, t)
         for q in range(2): drum(t + q * .25 + .125, .16, 92, .4 * (-1) ** q)
-def cong(t, vol):                                                       # chieng va chum choe
+def cong(t, vol):                                                       # gong and cymbals
     for f, a in ((210, 1), (318, .7), (467, .5), (702, .35), (1130, .25)): put(np.sin(osc(f * (1 - .012 * T(1.4) / 1.4))) * ad(1.4, .003, 5), t, vol * a * .5, .2, .4)
 def che(t, vol): put(norm(eq(white(.16), 5200, 14000)) * ad(.16, .001, 6), t, vol, -.25, .3)
 def nhac_rong():
-    """trong mua lan: tung tung cac / tung cac tung"""
+    """lion dance drum: tung tung cac / tung cac tung"""
     TR = (1, 0, .5, 0, 1, 0, .35, .5, 1, 0, .6, .6, 1, .4, .7, .9); CA = (0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1); MEL = (587.3, 698.5, 784, 880, 1046.5, 880, 784, 698.5, 587.3, 784, 880, 1046.5, 1174.7, 1046.5, 880, 784)
     for b in range(8):
         for q in range(16):
@@ -134,14 +134,14 @@ def nhac_rong():
 VN = VOL_NHAC * .80
 loop("nhac_em", 8.0, nhac_em, VN); loop("nhac_danh", 16.0, nhac_danh, VN); loop("nhac_gay", 16.0, nhac_gay, VN); loop("nhac_rong", 16.0, nhac_rong, VN)
 def lp(fn, L=3.0): return lambda: put(fn(L), 0, 1, 0, .1)
-def xf(x, L):                                                          # noi dau duoi cho tieng on
+def xf(x, L):                                                          # join head and tail for noise
     n = int(L * SR); k = len(x) - n; w = np.linspace(0, 1, k); y = x[:n].copy(); y[:k] = y[:k] * np.sqrt(w) + x[n:] * np.sqrt(1 - w); return y
 def toi(L): d = L + .5; return xf(np.tanh(eq(sum(saw(f, d) for f in (41.2, 41.5, 61.9, 82.7)), 35, 900)) * .30 + norm(eq(white(d), 40, 260)) * .34, L)
 def sang(L): d = L + .5; return xf(np.tanh(eq(sum(saw(v, d) for v in (146.8, 147.6, 220.3, 294.2)), 130, 3000) * .8) * .26 + norm(eq(white(d), 3500, 11000)) * .10, L)
 def tu(L): d = L + .5; return xf((np.tanh(2 * saw(55.0, d)) * .4 + np.sin(osc(220, d)) * .6 + np.sin(osc(440, d)) * .3) * .22, L)
 loop("chuong_toi", 3.0, lp(toi)); loop("chuong_sang", 3.0, lp(sang)); loop("tuluc", 3.0, lp(tu))
 loop("ho_dem", 8.0, lambda: put(xf(norm(eq(white(8.6), 180, 900)), 8.0), 0, .05, 0, .1))
-# --- gop thanh mot file
+# --- combine into one file
 G = int(.08 * SR); pos, buf, meta = 0, [], {}
 for n, y in CL.items():
     pk = np.abs(y).max(); y = y * min(1, .97 / pk) if pk > .97 and n in LOOPS else np.clip(np.where(np.abs(y) > .8, np.sign(y) * (.8 + .18 * np.tanh((np.abs(y) - .8) / .18)), y), -.98, .98)

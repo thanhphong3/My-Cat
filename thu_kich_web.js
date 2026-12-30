@@ -1,4 +1,4 @@
-/* Chạy trong trang web (dán vào console hoặc nạp bằng thẻ script): dựng từng cảnh của mọi kịch bản điện ảnh, cả lúc bấm trúng lẫn lúc trượt, để bắt lỗi. window.THU_KICH(["dieu", …]) */
+/* Runs inside the web page (paste into the console or load with a script tag): builds every scene of every cinematic script, both hit and miss, to catch errors. window.THU_KICH(["dieu", …]) */
 window.THU_KICH = async function (CHI) {
   const luu = { ...localStorage }; const HS = window.HS, KI = window.HKich, GI = window.HGiap, loi = [], xong = []; window.HS_TEST = 1;
   for (const D of Object.values(HS.HT.DUONG)) HS.store.set(D.xong, String(D.chuong.length));
@@ -23,7 +23,7 @@ window.THU_KICH = async function (CHI) {
   localStorage.clear(); Object.assign(localStorage, luu);
   return { xong, loi };
 };
-/** dừng hình để chụp: dựng nhịp j của hồi id, bấm trúng rồi chạy tới giây thứ `giay` sau khi trúng (giay < 0: lúc đang chờ bấm) */
+/** freeze for screenshots: build beat j of act id, hit it, then run until `giay` seconds after the hit (giay < 0: while waiting for input) */
 window.XEM = function (quai, id, j = 0, giay = 0) {
   const HS = window.HS; window.HS_TEST = 1; window.requestAnimationFrame = () => 0;
   if (!HS.ar || HS.ar.quai !== quai || !HS.ar.tu) {
@@ -35,7 +35,7 @@ window.XEM = function (quai, id, j = 0, giay = 0) {
   const q = ar.tu.Q; let c = 0; while (ar.tu.gd === "qte" && c++ < 300) { if (q.type === "tap") { if (ar.tu.toBeat <= .03) ar.press(ar.tu.k); } else ar.press(ar.tu.k); HS.frame(1 / 30); }
   k = 0; while (ar.tu.gd === "trung" && ar.tu.t < giay && k++ < 900) HS.frame(1 / 30); return ar.tu.gd + " " + ar.tu.t.toFixed(2);
 };
-/** tấm ảnh ghép để soát mắt: muc = [[quai, idHoi, nhịp, giây, chữ]], mỗi ô một khung dừng hình, phủ lên trang (bấm vào để bỏ) */
+/** contact sheet for visual review: muc = [[quai, idHoi, beat, seconds, caption]], one frozen frame per cell, overlaid on the page (click to dismiss) */
 window.TAM = function (muc, cot = 4) {
   const W = innerWidth, H = innerHeight, w = W / cot | 0, h = w * H / W | 0, to = document.getElementById("tam") || document.body.appendChild(document.createElement("canvas")), nguon = [...document.querySelectorAll("canvas")].filter(c => c !== to), loi = [];
   to.id = "tam"; to.width = W; to.height = h * Math.ceil(muc.length / cot); to.style.cssText = "position:fixed;left:0;top:0;z-index:99999;background:#000;width:" + W + "px"; to.onclick = () => to.remove();

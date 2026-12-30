@@ -1,33 +1,33 @@
-/* Phim mở trận: mỗi đối thủ một đoạn ngắn bốn, năm cảnh, kể vì sao nó giữ mảnh sao. Lời và mốc giờ nằm ở HT.MO trong hanhtrinh.js.
-   Mượn máy quay và tư thế của dienanh.js (DA.kit); đạo cụ nặn trong blender3d/daocu.py.
-   Cốt truyện dặn: không có ánh ngày, và chỗ trống trên sân khấu của chú Tễu thì chỉ để người xem tự thấy. */
+/* Opening films: a short four- or five-shot piece per opponent, telling why it holds a star shard. Lines and timings are in HT.MO in hanhtrinh.js.
+   Borrows the camera and poses of dienanh.js (DA.kit); props modeled in blender3d/daocu.py.
+   The story requires: no daylight, and the empty spot on Chú Tễu's stage is left for viewers to notice on their own. */
 (function (root) {
 root.HDienMo = function (G) {
   const { THREE, C, K, KK, uT, goc, setG, mat, mg, cg, rong, AM, quad, burst, splash, ripple, glow, hat, chan, chop, flash, vong, DEN, THACH, AN, HN, DA, NB, tieng, tiLe } = G, T = root.HTudo, { clamp, lerp, ang, dir } = T, X = DA.kit, CB = HN.CB;
   const { TU, may, xoayM, bayM, meoO, cot, khi, hatNguoc, giotLen, qua, cuaO, gam, ease, out, doan, rongP, SM, them, NHIEU } = X, { sin, cos, PI, hypot, random, abs, min, max, floor } = Math, TAU = PI * 2, PH = PI / 2, rnd = (a = 1) => (random() - .5) * 2 * a, vaoN = u => clamp(u) ** 2.2;
 
-  /* ------------------------------------------------------------ đạo cụ */
+  /* ------------------------------------------------------------ props */
   const D = (root.HS_MODELS || {}).phu, luoi = (ten, m) => { const q = D && D.L["daocu." + ten], e = q ? new THREE.Mesh(root.HLuoi.giai(THREE, setG, D, q[1]), m) : new THREE.Object3D(); e.visible = false; e.frustumCulled = false; e.rotation.order = "ZYX"; goc.add(e); return e; };
   const mSao = mat(), mRoi = mat(), mDen = mat(), MANH = Array.from({ length: 8 }, () => luoi("manhsao", mSao)), DENMEO = luoi("denmeo", mDen), CON = ["ty", "suu", "dan", null, "thin", "ty2", "ngo", "mui", "than", "dau", "tuat", "hoi"], ROI = CON.map(k => k && luoi("roi_" + k, mRoi));
-  // vết nứt sáng tím toả trên mặt nước khi Giáp Uyên trở mình
+  // glowing purple cracks spreading on the water as Giáp Uyên stirs
   const NUT = them(new THREE.PlaneGeometry(1, 1).rotateX(-PH), SM({ uP: { value: 0 }, uA: { value: 0 } }, "varying vec2 vU;void main(){vU=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}", `uniform float uT,uP,uA;varying vec2 vU;${NHIEU}float nut(vec2 p){float r=length(p),a=atan(p.y,p.x)+(n(p*7.)-.5)*.9+(n(p*19.)-.5)*.28,k=a/6.28318*9.,d=abs(fract(k)-.5);float v=(.5-d)*r*4.4;float b=abs(n(p*9.+4.)-.5)*1.1+smoothstep(.1,.7,r)*.05;return min(v,b);}void main(){float r=length(vU);if(r>1.)discard;float d=nut(vU),e=smoothstep(.035,.0,d),h=smoothstep(.22,.0,d);float m=smoothstep(uP,uP-.16,r)*smoothstep(1.,.6,r);vec3 c=vec3(.62,.20,1.)*(h*.55+e*1.5)+vec3(1.,.8,1.)*e*e*.6;gl_FragColor=vec4(c*m*uA*(.85+.15*sin(uT*9.+r*14.)),1.);}`));
   const dat_ = (e, x, y, z, a = 0, s = 1, rx = 0, ry = 0) => { e.visible = true; e.position.set(x, y, z); e.rotation.set(rx, ry, a); e.scale.setScalar(s); };
-  /** mảnh sao thứ i, sáng và xoay chậm; g: độ sáng quầng */
+  /** star shard i, glowing and slowly spinning; g: halo intensity */
   const manh = (i, x, y, z, s = 1, g = 1) => { dat_(MANH[i], x, y, z, t * 1.3 + i, s, .25 * sin(t * 1.1 + i), .2 * cos(t * .9 + i)); glow(x, y, z, 2.4 * s * g, C.kim, .55 * g); glow(x, y, z, 1.0 * s, C.trang, .5 * g); glow(x, y, z, 1.7 * s, C.kim, .55 * g, 3, t * 1.2 + i); if (random() < .25 * g) hat(x + rnd(.3), y + rnd(.3), z + rnd(.3), rnd(.3), rnd(.3), .5, C.kim, .12, 1.1, 0, .2); };
-  /** mảnh sao rơi từ trời xuống (x, y, z) trong k = 0..1 */
+  /** star shard falling from the sky to (x, y, z) over k = 0..1 */
   const roi = (i, k, x, y, z = .5, { cao = 17, xa = 7, s = 1 } = {}) => { const q = vaoN(k), X_ = x + (1 - q) * xa, Y = y + (1 - q) * xa * 1.4, Z = lerp(cao, z, q); manh(i, X_, Y, Z, s, 1.2); if (k < 1) for (let j = 0; j < 3; j++) hat(X_ + rnd(.2), Y + rnd(.2), Z + rnd(.2), xa * .5, xa * .7, 4 + rnd(1), j ? C.kim : C.trang, .26, .55, 0, .3); return [X_, Y, Z]; };
   const den = (i, x, y, z, s, sang, a = 0) => { const e = DEN[i % DEN.length]; dat_(e, x, y, z, a, s, 0, .06 * sin(t * 1.3 + i * 2)); e.material.uniforms.uE.value = .02 + 1.5 * sang; e.material.uniforms.uDim.value = lerp(.26, 1, sang); e.material.uniforms.uFa.value = 0; if (sang > .03) { glow(x, y, z, 3.4 * s * (.6 + .4 * sang), C.lua, .42 * sang); glow(x, y, .05, 2.6 * s, C.lua, .14 * sang); } };
 
-  /* ------------------------------------------------------------ một khung hình */
+  /* ------------------------------------------------------------ one frame */
   let A, m, b, dt = 0, t = 0, u = 0, t0 = 0, Q = "", ngayT = false; const den1 = x => qua(t0 + x), tr = (a, c) => ease(doan(u, a, c)), hep = () => tiLe() < 1;
   const khongMeo = () => { Object.assign(m, { x: 0, y: -70, z: 0, st: "di", spd: 0 }); mg.visible = false; }, ngoi = (x, y, a, p = {}) => meoO(x, y, 0, a, { st: "ngoi", p }), giau = () => { Object.assign(b, { x: 0, y: 60, z: -30, st: "nghi" }); };
-  /** đặt boss của hai chương sau; với chương Tý thì ghi thẳng vào con đó */
+  /** place the boss for the two later chapters; for the Tý chapter, write directly to that one */
   const boss = (x, y, z, a, st = "nghi", o = {}) => { if (!A.D || !A.D.hang) { NB.bo(x, { y, z, a, st, ...o }); return; } const moi = b.st !== st; Object.assign(b, { x, y, z, a, ha: a, st, k: 0, fired: false, n: 0, s: 1, go: 0, toc: 0, pha: 1, mk: null, nh: 0, ...o }); b.t = o.t ?? (moi ? 0 : (b.t || 0) + dt); HN.dang(ngayT ? 0 : dt, A); };
   const keu = (v = 1) => tieng("keu", v), pm = (mood, o = {}) => Object.assign(KK.pm, { mood, trang: 0, mua: 0, den: 0, sang: 0, ngay: 0 }, o), bo_ = (x = 0, y = 5) => { if (random() < .35) hat(x + rnd(9), y + rnd(7), .3 + 4 * random(), rnd(.3), rnd(.3), .25, C.ngoc, .11, 2.2, 0, 0); };
   const m_ = (key, p, l, fov, o = {}) => may(Q + key, p, l, fov, { net: .2, ...o }), b_ = (key, a, c, k, o = {}) => bayM(Q + key, a, c, k, { net: .2, ...o });
 
   const CANH = {
-    /* ------------------------------------------------------------ hạt sao vỡ làm tám; Cóc Tía */
+    /* ------------------------------------------------------------ the star breaks into eight; Cóc Tía */
     coc: [() => {
       pm(.05); khongMeo(); giau(); const k = u / 1.9, P0 = [16, 44, 30], P1 = [1.5, 9, 7.5]; if (k < 1) { const q = vaoN(k), p = P0.map((v, i) => lerp(v, P1[i], q)); glow(...p, 3.4, C.kim, 1); glow(...p, 1.8, C.trang, 1); glow(...p, 5, C.kim, .8, 3, t * 3); for (let j = 0; j < 5; j++) hat(p[0] + rnd(.3), p[1] + rnd(.3), p[2] + rnd(.3), 4 + rnd(1), 9 + rnd(1), 6 + rnd(1), j % 2 ? C.kim : C.trang, .36, .8, 0, .2); }
       if (den1(.2)) tieng("laotoi", .7, .7); if (den1(1.9)) { quad(0, ...P1, 2, 22, .7, C.kim, .8, false, 2); quad(2, ...P1, 1, 14, .4, C.trang, 1); quad(3, ...P1, 1, 16, 1.1, C.kim, 1); burst(...P1, 90, C.kim, { v: 13, s: .3, l: 1.6, g: -5 }); chan(...P1, .07, .9, 1.1); flash.a = .22; K.sh = 1; tieng("thaden", 1, 1); tieng("hoanhao", .8, .7); }
@@ -64,7 +64,7 @@ root.HDienMo = function (G) {
       pm(.5); for (let i = 0; i < 10; i++) den(i, ...O(i), .62, 0, i); if (u < 2.3) { khongMeo(); glow(-15, 40, 7, 5, C.kim, .8); glow(-15, 40, 7, 2, C.trang, .5); bay(-3.6 + .2 * u, 7.6, 3.3 + .2 * sin(t * 1.4), PI + .35 - .5 * tr(1.2, 2.2)); b_("a", [2.2, -4.4, 1.5, -6.2, 16, 4.3, 44], [1.7, -3.2, 1.7, -6.6, 16, 4.4, 40], u / 2.3, { net: .12 }); return; }
       const v = u - 2.3; bay(1.6 - .5 * v, 5.4 - 1.0 * v, 3.1 - .2 * v, -.25, { st: v > 1.0 ? "gam" : "nghi" }); if (den1(3.3)) { NB.ke("xoe"); keu(.9); } ngoi(-1.5, -2.2, PI, { nod: -.14 }); glow(-2.25, -2.9, 1.25, 1.5 + .25 * sin(t * 4), C.hong, .75); m_("b", [.5 + .08 * v, -7.4, 1.0], [-.1, 2.4, 1.85], 46, { net: .25 });
     }]; })(),
-    /* ------------------------------------------------------------ Chú Tễu và vở mười hai người bạn */
+    /* ------------------------------------------------------------ Chú Tễu and the play of twelve friends */
     roi: [() => {
       pm(.05, { den: 1 }); khongMeo(); boss(0, 5, 0, 0); for (const x of [.4, .9, 1.15, 1.9, 2.4, 2.65, 3.2]) if (den1(x)) { tieng("trong", .8, x % 1 > .5 ? 1.15 : .9); ripple(0, 4.2, 1.2); } for (let i = 0; i < 6; i++) den(i, (i % 2 ? 1 : -1) * (3.4 + 1.5 * floor(i / 2)), 5.4 - .9 * floor(i / 2), 1.9 + .3 * floor(i / 2), .7, 1, i); bo_(); b_("a", [-.6, -13, 3.0, 0, 5, 1.2, 50], [0, -8.6, 1.4, 0, 5, 1.7, 46], u / 4.2, { net: .12 });
     }, () => {
@@ -76,7 +76,7 @@ root.HDienMo = function (G) {
     }, () => {
       pm(.15, { den: 1 }); const mo = u > .75; boss(0, 4.6, 0, 0, "nhin", { mo }); if (den1(.75)) { tieng("trong", 1, .8); tieng("vaocham", .7, 1.2); K.sh = .4; quad(1, 0, 3.8, 2.2, .6, 7, .5, C.kim, .8); } for (let i = 0; i < 4; i++) den(i, (i % 2 ? 1 : -1) * (3.2 + 1.8 * floor(i / 2)), 5.2 - .6 * floor(i / 2), 2.0, .7, 1, i); if (den1(2.3)) { keu(.9); K.sh = .3; } ngoi(-1.0, -3.2, PI, { nod: -.1, ear: mo ? .4 : 0 }); b_("a", [.9, -7.4, 1.05, -.1, 3, 1.75, 50], [.5, -6.2, 1.1, 0, 4, 1.95, 44], ease(doan(u, .6, 2.6)), { net: .22 });
     }],
-    /* ------------------------------------------------------------ Kim Quy canh gươm */
+    /* ------------------------------------------------------------ Kim Quy guarding the sword */
     rua: [() => {
       pm(.05); khongMeo(); boss(0, 6, 0, .15, "yen"); bo_(); b_("a", [-2.6, 1.4, 4.8, .1, 6.4, 4.4, 44], [-3.4, -2.4, 1.0, .2, 5.2, 1.7, 50], u / 4.2, { net: .3 });
     }, () => {
@@ -87,7 +87,7 @@ root.HDienMo = function (G) {
     }, () => {
       pm(.5); const g = u > 1.0; boss(0, 5, 0, 0, g && u < 3.2 ? "gam" : "nghi"); if (den1(1.05)) { NB.ke("guom0", { x: 0, y: 5 }); keu(); K.sh = .9; vong(0, 5, 2, 20, 1.8, 1.2, HN.MAU.rua); } if (g) { khi(0, 5.6, -.2, 3.6, HN.MAU.rua, .5); hatNguoc(0, 5, 2, HN.MAU.rua, 2, 5); } if (den1(.3)) { ripple(-1, -4.4, 1); tieng("buoc", .8, 1.2); } ngoi(-1.1, -5.6, PI, { nod: -.12 }); b_("a", [1.2, -10.2, 1.0, 0, 3, 2.0, 54], [.7, -9.2, 1.0, 0, 4, 2.2, 50], u / 4.4, { net: .16 });
     }],
-    /* ------------------------------------------------------------ Đăng Long: đám đèn bị bỏ quên */
+    /* ------------------------------------------------------------ Đăng Long: the forgotten lanterns */
     rong: (() => { const N = 15, O = i => { const a = i * 2.4, r = 1.6 + 1.55 * Math.sqrt(i) * 1.15; return [cos(a) * r + .8, 4.6 + sin(a) * r * .85, .34 + .04 * sin(t * 1.4 + i * 2)]; }, dem = (x, y, sang) => { dat_(DENMEO, x, y, .66 + .04 * sin(t * 1.3), .12 * sin(t * .5), .85, 0, .05 * sin(t * 1.1)); mDen.uniforms.uE.value = .1 + .9 * sang; mDen.uniforms.uDim.value = lerp(.45, 1, sang); if (sang > .05) { glow(x, y - .2, .66, 2.4, C.kim, .38 * sang); } }, le = f => { for (let i = 0; i < N; i++) den(i, ...O(i), .55, f(i), i * 1.7); }; return [() => {
       pm(.02); khongMeo(); giau(); const s = 1 - tr(1.2, 4.4); le(i => .75 * clamp(s * 2.4 - i * .09)); dem(-1.0, .2, s); bo_(); if (random() < .08) ripple(rnd(5), 3 + rnd(4), .4); b_("a", [2.6, -7.6, 3.2, .4, 5, .8, 50], [-.3, -3.4, .95, -.75, 1, .72, 46], ease(u / 4.4), { net: .28 });
     }, () => {
@@ -97,7 +97,7 @@ root.HDienMo = function (G) {
     }, () => {
       pm(.25); const g = ease((u - .9) / .5), v = out(u / 1.6); rong.visible = true; rongP(q => { const k = q + 20 * v - 20; if (k > -.01) return [.2, 3.2, 4.3 - .6 * g]; const a = -k / 4.4; return [.2 + 4.6 * sin(a), 3.2 + 4.0 * (1 - cos(a)), 4.3 - .6 * g * Math.exp(k * .4) + 2.6 * (1 - cos(a * .8)) + .2 * sin(t * 2 + k)]; }, 0, { jaw: .3 + .7 * g, E: 1 + .8 * g, nhin: 0, dz: 0 }); if (den1(1.15)) { tieng("gamrong", 1); chan(0, 2, 4, .05, .9, 1); quad(1, .2, 2.6, 4, 1, 14, .7, C.lua, .9); K.sh = 1; vong(0, 3, 2, 20, 1.6, 1.2, C.lua); } for (let i = 0; i < 2; i++) hat(rnd(7), 4 + rnd(5), .5 + 6 * random(), 0, 0, 1.2, C.lua, .14, 1.4, 0, 0); ngoi(-1.2, -4.6, PI, { nod: -.2 }); b_("a", [1.0, -9.0, 1.0, -.1, 2, 3.0, 56], [.6, -8.2, .9, 0, 3, 3.3, 54], u / 4.6, { net: .16 });
     }]; })(),
-    /* ------------------------------------------------------------ Giáp Uyên dưới đáy hồ */
+    /* ------------------------------------------------------------ Giáp Uyên at the bottom of the lake */
     cua: [() => {
       pm(.05); khongMeo(); giau(); const k = u / 1.1; if (k < 1) roi(6, k, 0, 3, .2); else { const w = doan(u, 1.1, 4.4), s = 1 - ease(w); glow(0, 3, .12, 1 + 4.6 * s, C.kim, .75 * s); glow(0, 3, .12, 1.2 + 1.2 * s, C.trang, .5 * s * s); if (den1(1.1)) { cot(0, 3, 1.2, 3.4, 1.4); splash(0, 3, 2.2); vong(0, 3, .5, 12, .8, 1.4, C.nuoc); tieng("songda", .5, 1.5); } for (const x of [1.7, 2.5, 3.4]) if (den1(x)) quad(1, 0, 3, .1, .5, 5, 1.3, C.kim, .6 * s, true); if (random() < .3 * s) hat(rnd(.5), 3 + rnd(.5), .1, 0, 0, .8, C.kim, .12, 1.2, 0, 0); } b_("a", [.6, -5.6, 2.4, .2, 3, 1.8, 52], [.1, -1.6, 3.2, 0, 3.1, 0, 48], tr(.8, 3.6), { net: .16 });
     }, () => {
@@ -118,7 +118,7 @@ root.HDienMo = function (G) {
     }, () => {
       pm(.42, { trang: 1 }); K.matBong = true; const k = tr(.2, 1.4); bong(1.5, 3.4, 0, PI - .39, { nod: -.15, h1: 0, eye: 1 }, "ngoi"); ngoi(-1.3, .4, PI + .2 - .5 * tr(1.2, 2.2), { nod: -.05 }); manh(7, 1.75, 4.3, lerp(.9, 2.5, k) + .07 * sin(t * 1.6), .95, 1.1); if (den1(.3)) tieng("hien", .7, .8); if (den1(1.4)) tieng("nosen", .4, .7); hat(1.7 + rnd(5), 6 + rnd(5), .2, 0, 0, .7, C.do, .11, 2, 0, 0); b_("a", [-1.7, -5.4, 1.25, .9, 5, 2.2, 50], [-1.4, -4.4, 1.15, 1.2, 5, 2.6, 46], u / 4.6, { net: .14 });
     }]; })(),
-    /* ------------------------------------------------------------ chương Tý: mười hai mảnh sổ và bàn tay gỗ */
+    /* ------------------------------------------------------------ Tý chapter: twelve ledger pieces and the wooden hand */
     manh: (() => { const cho = (i, k) => { const a = i * 2.4 + .4, r = 2.6 + 6.4 * ((i * 5 % 12) / 12); return [cos(a) * r, 3 + sin(a) * r * .8, k]; }, vay = (vui, chay = 0) => { for (let i = 0; i < 12; i++) { const a = PI * (.02 + .96 * i / 11), r = 3.4 + .7 * (i % 2) + chay * (9 + i % 3), x = cos(a) * r * 1.15, y = .6 + sin(a) * r * .8; CB.nguoi(i, x, y, chay > .02 && chay < .98 ? .16 * abs(sin(t * 14 + i)) : 0, chay > .02 ? ang(cos(a), sin(a)) : ang(-x, -1.6 - y), vui, 1.1); } }; return [() => {
       pm(.05); khongMeo(); giau(); for (let i = 0; i < 12; i++) { const q = out(doan(u, .1 + i * .13, 2.4 + i * .13)), [x, y] = cho(i), w = 5 * (1 - q), z = lerp(17, .3, q); CB.ve(CB.KMANH, x + sin(u * 3 + i) * w, y + 3 * (1 - q) + cos(u * 2.6 + i) * w, z, q < 1 ? .9 * sin(t * 2.4 + i) : .08, q < 1 ? .7 * cos(t * 2 + i) : 0, i + (1 - q) * 6, 1.15); glow(x + sin(u * 3 + i) * w, y + 3 * (1 - q) + cos(u * 2.6 + i) * w, z, 1.9, C.kim, .32); if (den1(2.3 + i * .13)) { splash(x, y, .6); if (i % 3 === 0) tieng("buoc", .6, 1.3); } } for (let i = 0; i < 8; i++) CB.nguoi(i, -5.4 + i * 1.5, -1.6 + .7 * (i % 3), 0, PI + .3 * sin(i), 0, 1.1); if (den1(.2)) tieng("quet", .5, .7); b_("a", [0, -9.4, 1.6, 0, 6, 6.6, 60], [0, -8.4, 2.6, 0, 4, 1.4, 56], tr(.6, 3.6), { net: .12 });
     }, () => {
@@ -128,7 +128,7 @@ root.HDienMo = function (G) {
     }, () => {
       const T0 = 1.0, q = vaoN(u / T0), chay = tr(.45, 1.5); pm(.4); vay(0, chay); boss(0, 6, lerp(17, 0, q), 0, "dap", { k: u < T0 ? .7 : 1 }); glow(0, 6, .1, 2 + 6 * q, [.05, .02, .02], .4); if (den1(.1)) { tieng("laotoi", .8, .5); K.sh = .3; } if (den1(T0)) { HN.on({ k: "tayxuong2", x: 0, y: 6 }, A); cot(0, 6, 3, 7, 1.8); chan(0, 6, 1, .08, .8, 1.1); K.sh = 1.4; tieng("songda", 1, .7); keu(); CB.tungGiay(0, 5, 1.5, 12, 8); } if (u > T0 && random() < .4) ripple(rnd(4), 5 + rnd(3), 1); ngoi(-1.0, -3.6, u > 2.0 ? PI - 2.6 * tr(2.0, 2.5) : PI, { nod: -.1, mouth: u > 2.5 ? .2 + .6 * abs(sin(t * 9)) : u > T0 ? .4 : .1, ear: .3 }); b_("a", [.9, -7.6, 1.0, 0, 5, 3.0, 58], [.5, -6.9, 1.05, -.2, 4, 2.0, 52], tr(.8, 2.4), { net: .16 });
     }]; })(),
-    /* ------------------------------------------------------------ Quan Mèo: đám cưới phải dâng lễ */
+    /* ------------------------------------------------------------ Quan Mèo: a wedding must bring tribute */
     quan: [() => {
       pm(.06, { den: 1 }); khongMeo(); boss(0, 9, 0, 0, "yen"); const q = u * .8; for (let i = 0; i < 9; i++) { const x = -7.6 + i * 1.25 + q, y = -.8 + .5 * sin(x * .5), j = i % 3 === 1; CB.nguoi(i, x, y, .12 * abs(sin(t * 6 + i)), PH + .1, 0, 1.15); if (j) CB.ve(CB.KHOM, x + .1, y + .95, .55 + .12 * abs(sin(t * 6 + i)), 0, .04 * sin(t * 6), PH, .62); } for (let i = 0; i < 6; i++) CB.con(i, -8.6 + i * .5 + q, -1.7 + .3 * (i % 2), 0, PH, 1.1, 1); for (const x of [.4, .9, 1.4, 1.65, 2.4, 2.9, 3.4, 3.65]) if (den1(x)) tieng("trong", .55, x % 1 > .5 ? 1.25 : 1); for (let i = 0; i < 6; i++) CB.ve(CB.KDEN, -7.5 + i * 3, 2.6, 3.5 + .1 * sin(t + i), 0, 0, i, .8), glow(-7.5 + i * 3, 2.6, 3.5, 2.6, C.lua, .4); b_("a", [-2.6, -7.8, 1.6, -.6, 3, 1.9, 54], [.4, -7.8, 1.6, .5, 4, 2.4, 54], u / 4.4, { net: .16 });
     }, () => {
@@ -138,7 +138,7 @@ root.HDienMo = function (G) {
     }, () => {
       pm(.45, { den: .2 }); const g = u > 1.5; boss(0, 6, 0, 0, g && u < 3.4 ? "gam" : "nghi", { t: max(0, u - 1.5) }); if (den1(.4)) tieng("tuongtia", .6, .6); if (u > .4) for (const s of [1, -1]) glow(s * .62, 4.5, 5.2, 1.5 * tr(.4, 1), [1, .45, .1], .7); if (den1(1.55)) { HN.on({ k: "meogo" }, A); keu(); K.sh = 1; vong(0, 6, 2, 20, 1.8, 1.2, CB.MAU.quan); } const c = tr(1.7, 3.0); for (let i = 0; i < 7; i++) { const x = i < 4 ? -5.1 + i * 1.2 : 2.5 + (i - 4) * 1.25, s = x < 0 ? -1 : 1; CB.nguoi(i, x + s * 6 * c, -2.2 + .5 * (i % 2), c > .02 && c < .98 ? .2 * abs(sin(t * 14 + i)) : 0, c > .02 ? s * PH : .1, 0, 1.12); } ngoi(.8, .6, PI, { nod: -.35, ear: .5 }); b_("a", [-1.4, -6.4, 1.1, .2, 5, 3.2, 56], [-.9, -5.4, 1.0, .1, 6, 3.7, 54], u / 4.2, { net: .16 });
     }],
-    /* ------------------------------------------------------------ Sổ Trời đòi lại một dòng */
+    /* ------------------------------------------------------------ the Heaven Ledger reclaims a line */
     so: [() => {
       pm(.15); khongMeo(); const k = tr(.2, 3.0), mo = u > 3.05; for (let i = 0; i < 12 && !mo; i++) { const a = i * TAU / 12 + 3.4 * u * (.4 + k), r = lerp(6.5, .35, k ** 1.4), z = lerp(.3, 2.5, ease(k * 1.3)) + .5 * sin(i * 2.4) * (1 - k); CB.ve(CB.KMANH, cos(a) * r, 4 + sin(a) * r, z, .8 * sin(t * 2 + i) * (1 - k), .5 * (1 - k), a, 1 - .3 * k); glow(cos(a) * r, 4 + sin(a) * r, z, 1.8, C.kim, .3); if (random() < .3) hat(cos(a) * r, 4 + sin(a) * r, z, 0, 0, 0, C.kim, .14, .7, 0); } if (mo) boss(0, 4, 2.5, 0, "an", { k: .2 }); else giau();
       if (den1(3.05)) { quad(2, 0, 4, 2.5, .5, 8, .3, C.trang, 1); quad(3, 0, 4, 2.5, 1, 12, .9, CB.MAU.so, 1); burst(0, 4, 2.5, 60, C.kim, { v: 10, s: .22, l: 1.2 }); CB.tungGiay(0, 4, 2.5, 10, 7); chan(0, 4, 2.5, .06, .7, 1); flash.a = .15; K.sh = .8; tieng("nosen", .9, .7); tieng("damda", .8, .6); } if (den1(.3)) tieng("quet", .5, .8); b_("a", [-2.4, -7.0, 1.2, 0, 4, 1.4, 56], [-.6, -5.6, 1.7, 0, 4, 2.4, 52], u / 4.4, { net: .14 });
@@ -151,13 +151,13 @@ root.HDienMo = function (G) {
     }],
   };
 
-  /* phim kết nằm ở dienhau.js, dùng chung đồ nghề với phim mở trận */
+  /* ending films are in dienhau.js, sharing tools with the opening films */
   const HAU = root.HDienHau(G, { manh, den, dat_, den1, tr, hep, khongMeo, ngoi, giau, boss, keu, pm, bo_, m_, b_, DENMEO, mDen, CON, ROI, mRoi, meoO, xoayM, cot, khi, hatNguoc, cuaO, gam, ease, out, doan, rongP, rnd });
-  HN.GP.noiPhim({ manh, den, dat_, den1, tr, hep, khongMeo, ngoi, giau, boss, keu, pm, bo_, m_, b_, DENMEO, mDen, roi, CON, ROI, meoO, xoayM, cot, khi, hatNguoc, gam, ease, out, doan, tieng, A: () => A, dt: () => dt });      // phim của mười chương con giáp nằm ở giap/*3d.js
-  /** dựng khung hình ở giây thứ T_ của phim; arena.phimL: "MO" là phim mở trận, "HAU" là phim kết */
+  HN.GP.noiPhim({ manh, den, dat_, den1, tr, hep, khongMeo, ngoi, giau, boss, keu, pm, bo_, m_, b_, DENMEO, mDen, roi, CON, ROI, meoO, xoayM, cot, khi, hatNguoc, gam, ease, out, doan, tieng, A: () => A, dt: () => dt });      // films for the ten zodiac chapters are in giap/*3d.js
+  /** render the film frame at second T_; arena.phimL: "MO" is the opening film, "HAU" the ending film */
   function ve(d, arena, T_) {
     if (arena.quai === "chua" && !arena.phimL) { const c = HN.GP.layChuong("chua"), { L, moc, k } = c.nhaPhim(arena), T1 = arena.gd === "tha" || arena.gd === "mo" ? arena.kt : 0; an(); A = arena; m = A.m; b = A.b; dt = d; t = uT.value; A.congPhim = null; let i = moc.findIndex((x, j) => T1 < moc[j + 1]); if (i < 0) i = L.length - 1; t0 = moc[i]; u = max(0, T1 - t0); ngayT = Q !== k + i; Q = k + i; DA.truyen(d, A, T1, () => L[i]({ u, t, dt, A, m, b, Q })); if (arena.gd !== "tha") c.nanTruoc(d, A); return; }
-    if (arena.phimL === "KE") { const k = arena.phimK, P = root.HHanh.KE[k], f3 = KE3 ||= root.HPhimKe3(HN.GP.kit), L = f3.F[k]; an(); A = arena; m = A.m; b = A.b; dt = d; t = uT.value; A.congPhim = null; if (T_ <= d * 1.5) f3.nanCa(k); let i = P.moc.findIndex((x, j) => T_ < P.moc[j + 1]); if (i < 0) i = L.length - 1; t0 = P.moc[i]; u = max(0, T_ - t0); ngayT = Q !== k + "e" + i; Q = k + "e" + i; if (ngayT) b.t = 0; DA.truyen(d, A, T_, () => { if (P.chuong && qua(P.chuong)) tieng("chuong", 1, 1); L[i]({ u, t, dt, A, m, b, Q }); }); return; }      // phim dài: kiểu tranh ở hau3d.js, hình ở phimke3d.js
+    if (arena.phimL === "KE") { const k = arena.phimK, P = root.HHanh.KE[k], f3 = KE3 ||= root.HPhimKe3(HN.GP.kit), L = f3.F[k]; an(); A = arena; m = A.m; b = A.b; dt = d; t = uT.value; A.congPhim = null; if (T_ <= d * 1.5) f3.nanCa(k); let i = P.moc.findIndex((x, j) => T_ < P.moc[j + 1]); if (i < 0) i = L.length - 1; t0 = P.moc[i]; u = max(0, T_ - t0); ngayT = Q !== k + "e" + i; Q = k + "e" + i; if (ngayT) b.t = 0; DA.truyen(d, A, T_, () => { if (P.chuong && qua(P.chuong)) tieng("chuong", 1, 1); L[i]({ u, t, dt, A, m, b, Q }); }); return; }      // long films: painting styles in hau3d.js, models in phimke3d.js
     const ket = arena.phimL === "HAU", L = (ket ? HAU : CANH)[arena.quai] || HN.GP.phim(arena.quai, ket), P = root.HHanh && root.HHanh[ket ? "HAU" : "MO"][arena.quai], q = arena.quai + (ket ? "k" : ""); if (!L || !P) return; an(); A = arena; m = A.m; b = A.b; dt = d; t = uT.value; A.congPhim = null; let i = P.moc.findIndex((x, j) => T_ < P.moc[j + 1]); if (i < 0) i = L.length - 1; t0 = P.moc[i]; u = max(0, T_ - t0); ngayT = Q !== q + i; Q = q + i; if (ngayT) { b.t = 0; } DA.truyen(d, A, T_, () => L[i]({ u, t, dt, A, m, b, Q }));
   }
   let KE3 = null; function an() { for (const e of MANH) e.visible = false; for (const e of ROI) if (e) e.visible = false; DENMEO.visible = NUT.visible = false; for (const e of DEN) e.material.uniforms.uDim.value = 1; } function xoa() { an(); Q = ""; }

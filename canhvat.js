@@ -1,16 +1,16 @@
-/* Cảnh vật quanh hồ, dựng hoàn toàn bằng mã: chùa Một Cột, núi đá vôi, đèn đá, liễu rủ, sen cao, hoa đăng, đèn trời, sương, mưa, tàn lửa.
-   Toạ độ giống Blender (z hướng lên), trừ mưa, sương và tàn lửa dùng toạ độ thế giới của three.js (y hướng lên). */
+/* Scenery around the pond, built entirely in code: One Pillar Pagoda, limestone crags, stone lanterns, weeping willows, tall lotus, floating lanterns, sky lanterns, mist, rain, embers.
+   Coordinates follow Blender (z up), except rain, mist and embers which use three.js world coordinates (y up). */
 (function (root) {
 root.HCanhVat = function (THREE, { goc, gfx, scFx, setG, mat, petals, ringP, senGeo, uT, uH0, uMood, uPx, RA }) {
   const { sin, cos, PI, abs, hypot, max, min, sqrt } = Math, TAU = PI * 2, lerp = (a, b, u) => a + (b - a) * u, V3 = (x, y, z) => new THREE.Vector3(x, y, z);
   const sr = (() => { let s = 77; return () => (s = (s * 16807) % 2147483647) / 2147483647; })(), rn = (a = 1) => (sr() - .5) * 2 * a;
-  const guong = new THREE.Group(), rieng = new THREE.Group(), troi = new THREE.Group(), den = []; goc.add(guong, rieng); scFx.add(troi);      // guong: vật có bóng dưới nước; den: đốm sáng [x, y, z, cỡ, màu, độ sáng]
+  const guong = new THREE.Group(), rieng = new THREE.Group(), troi = new THREE.Group(), den = []; goc.add(guong, rieng); scFx.add(troi);      // guong: objects reflected in the water; den: light dots [x, y, z, size, colour, brightness]
 
-  /* ---- thợ nặn: gom nhiều khối thành một lưới có màu ở đỉnh */
+  /* ---- sculptor: merge many shapes into one vertex-coloured mesh */
   const _e = new THREE.Euler(), dat = (x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, sx = 1, sy = sx, sz = sx) => new THREE.Matrix4().compose(V3(x, y, z), new THREE.Quaternion().setFromEuler(_e.set(rx, ry, rz, "ZYX")), V3(sx, sy, sz));
   function tho() {
     const P = [], N = [], C = [], E = [], G = [], T = {
-      /** c: màu, hoặc hàm (x, y, z, nz) trả về màu; phang: mặt phẳng kiểu đá đẽo */
+      /** c: colour, or a function (x, y, z, nz) returning a colour; phang: chiselled-stone style flat faces */
       them(g, m, c, { e = [0, 0, 0], bong = .15, vien = .45, phang = true, loang = .07 } = {}) {
         g = g.index ? g.toNonIndexed() : g.clone(); if (m) g.applyMatrix4(m); if (phang) g.computeVertexNormals(); const p = g.attributes.position.array, n = g.attributes.normal.array; for (let i = 0; i < p.length; i += 9) { const k = 1 + rn(loang); for (let j = 0; j < 9; j += 3) { const q = i + j, cc = typeof c === "function" ? c(p[q], p[q + 1], p[q + 2], n[q + 2]) : c; P.push(p[q], p[q + 1], p[q + 2]); N.push(n[q], n[q + 1], n[q + 2]); C.push(cc[0] * k, cc[1] * k, cc[2] * k); E.push(...e); G.push(bong, vien); } } return T;
       },
@@ -23,7 +23,7 @@ root.HCanhVat = function (THREE, { goc, gfx, scFx, setG, mat, petals, ringP, sen
   const rai = (g, m, n, f, cha = rieng) => { const im = new THREE.InstancedMesh(g, m, n), d = new THREE.Object3D(); for (let i = 0; i < n; i++) { f(i, d); d.updateMatrix(); im.setMatrixAt(i, d.matrix); } im.frustumCulled = false; cha.add(im); return im; };
   const mDa = mat({ ki: 1 }), mNui = mat({ ki: 1, su: [30, 185, .94] }), mLa = mat({ defines: { LAY: 1 } }), mNoi = mat({ defines: { NOI: 1 } });
 
-  /* ---- chùa Một Cột giữa hồ */
+  /* ---- One Pillar Pagoda mid-pond */
   function mai(T, R, H, nhon, z, c1, c2) {
     for (let s = 0; s < 4; s++) { const a = s * PI / 2, f = (u, v) => { const x = u * 2 - 1, w = lerp(R * .06, R, v); return [x * w, -w, z + H * (1 - v) ** 1.55 + nhon * abs(x) ** 4 * v * v]; }; T.them(luoi(18, 6, f), dat(0, 0, 0, 0, 0, a), (x, y) => { const q = cos(a) * x + sin(a) * y; return Math.floor((q / R + 1) * 13) % 2 ? c1 : c2; }, { phang: false, bong: .45, vien: .8 }); T.them(luoi(18, 1, (u, v) => { const p = f(u, 1); return [p[0] * (1 + .01 * v), p[1] * (1 + .01 * v), p[2] - .22 * v]; }), dat(0, 0, 0, 0, 0, a), [.92, .68, .34], { e: [.18, .10, .03], vien: .6 });
       const p = []; for (let i = 0; i <= 8; i++) { const v = i / 8, w = lerp(R * .06, R * 1.03, v); p.push(V3(w, -w, z + .1 + H * (1 - v) ** 1.55 + nhon * v * v + (i === 8 ? .25 : 0))); } T.them(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p), 12, R * .028, 5), dat(0, 0, 0, 0, 0, a), [.94, .72, .38], { e: [.14, .08, .02], vien: .6 }); }
@@ -39,45 +39,45 @@ root.HCanhVat = function (THREE, { goc, gfx, scFx, setG, mat, petals, ringP, sen
     for (let i = 0; i < 15; i++) T.them(hop(3.4, .62, .3), dat(0, -4.5 - i * .56, 5.3 - i * .38), da); for (const s of [-1, 1]) T.them(hop(.3, 9.8, .5), dat(s * 1.85, -8.6, 3, .59), da);
     const cx = -15, cy = 41, S = 1.5; lam(T.xong("ho.chua"), mat({ su: [40, 190, .75] }), cx, cy, 0, -.34, S); for (const d of den) { const x = d[0] * cos(-.34) - d[1] * sin(-.34), y = d[0] * sin(-.34) + d[1] * cos(-.34); d[0] = cx + x * S; d[1] = cy + y * S; d[2] *= S; d[3] *= S; } }
 
-  /* ---- núi đá vôi: nhô lên khỏi mặt nước, thấp dần về phía mặt trăng */
+  /* ---- limestone crags: rising from the water, getting lower toward the moon */
   { const T = tho(), trang = Math.atan2(.86, .36); for (let i = 0; i < 26; i++) { const a = TAU * (i + sr() * .8) / 26, r = 72 + sr() * 78, q = abs(((a - trang + PI) % TAU + TAU) % TAU - PI), H = (11 + sr() * 24) * min(1, .30 + q * 1.1), R = H * (.30 + sr() * .28), h = Array.from({ length: 40 }, () => sr()), n = 11, x0 = cos(a) * r, y0 = sin(a) * r;
       T.them(luoi(n, 9, (u, v) => { const s = Math.round(u * n) % n, k = Math.round(v * 9), w = R * (1 - .86 * v ** 3.1) * (.78 + .44 * h[(s * 3 + k * 7) % 40]) * (v > .99 ? .15 : 1) * (1 + .12 * sin(v * 9 + i)), t = -u * TAU; return [x0 + cos(t) * w * 1.2, y0 + sin(t) * w, -.5 + H * v * (.94 + .12 * h[(s + 5) % 40])]; }), null, (x, y, z, nz) => nz > .36 || z > H * .82 ? [.17, .34, .30] : z < 1 ? [.24, .29, .34] : [.35, .41, .46], { vien: .55, loang: .13 }); }
     lam(T.xong("ho.nui"), mNui); }
 
-  /* ---- đèn đá quanh vòng đấu */
+  /* ---- stone lanterns around the arena */
   { const T = tho(), da = [.50, .53, .60], R = tru; T.them(R(1.1, .8, .5, 7), dat(0, 0, -.1), da).them(R(.26, .2, 1.3, 6), dat(0, 0, .4), da).them(R(.3, .62, .28, 6), dat(0, 0, 1.6), da).them(R(.36, .36, .62, 6), dat(0, 0, 1.88), [1, .8, .5], { e: [1, .58, .22] }); for (let i = 0; i < 6; i++) { const a = i * TAU / 6; T.them(hop(.13, .13, .62), dat(cos(a) * .4, sin(a) * .4, 1.88), da); } T.them(R(.95, .12, .5, 6), dat(0, 0, 2.5), da).them(cau(.17, 1), dat(0, 0, 3.1), da);
     rai(T.xong("ho.den"), mDa, 12, (i, d) => { const a = TAU * (i + .5) / 12, r = RA + 2.7; d.position.set(cos(a) * r, sin(a) * r, 0); d.rotation.set(rn(.06), rn(.06), a); d.scale.setScalar(1.12); den.push([cos(a) * r, sin(a) * r, 2.45, 4.6, [1, .58, .22], .75]); }, guong); }
 
-  /* ---- cù lao có liễu rủ */
+  /* ---- islet with weeping willows */
   { const T = tho(), L = [], than_ = [.36, .30, .30]; T.them(cau(3.4, 2), dat(0, 0, -.25, 0, 0, 0, 1, .85, .26), (x, y, z) => z > .3 ? [.24, .44, .36] : [.42, .46, .50], { vien: .4 }); for (let i = 0; i < 7; i++) T.them(cau(.35 + sr() * .5, 0), dat(rn(3.2), rn(2.6), .15, sr() * 3, sr() * 3, 0), [.48, .52, .58]);
     const goc_ = [V3(0, 0, 0), V3(.35, .1, 1.6), V3(-.1, .3, 3.2), V3(.5, .1, 4.8), V3(.4, 0, 6)]; T.them(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(goc_), 10, .34, 7), null, than_, { loang: .15 });
     const P = [], N = [], C = [], E = [], G = [], I = []; for (let i = 0; i < 15; i++) { const a = i * 2.4, R = 1.6 + sr() * 2.3, z0 = 4.2 + sr() * 1.6, z1 = z0 + 1 + sr() * .9, tip = V3(cos(a) * R + .4, sin(a) * R, z1 - .5), c = new THREE.QuadraticBezierCurve3(V3(.4, .1, z0), V3(cos(a) * R * .5 + .4, sin(a) * R * .5, z1 + .5), tip); T.them(new THREE.TubeGeometry(c, 5, .08, 4), null, than_);
       for (let k = 0; k < 24; k++) { const q = c.getPoint(.3 + .7 * sr()), D = 1.6 + sr() * 3.2, w = .045 + sr() * .035, b = sr() * TAU, s0 = P.length / 3, xx = q.x + rn(.35), yy = q.y + rn(.35), n = 5, o = .15 + sr() * .3; for (let j = 0; j <= n; j++) { const t = j / n, z = max(.35, q.z - D * t), wj = w * (1.25 - t), x = xx + cos(a) * o * sin(t * 1.6) * 1.2, y = yy + sin(a) * o * sin(t * 1.6) * 1.2; for (const u of [-1, 1]) { P.push(x + cos(b) * wj * u, y + sin(b) * wj * u, z); N.push(cos(a) * .6, sin(a) * .6, .6); const m = .75 + .35 * t; C.push(.26 * m, .52 * m, .40 * m); E.push(0, .12 * t, .10 * t); G.push(.3, t); } if (j) { const v = s0 + 2 * (j - 1); I.push(v, v + 1, v + 3, v, v + 3, v + 2); } } } }
     const F = a => new Float32Array(a), B = (a, s) => new THREE.BufferAttribute(F(a), s), la = root.HLuoi.ten("ho.lieu", setG(new THREE.BufferGeometry(), F(P), B(N, 3), B(C, 3), [B(E, 3), B(G, 2)], new Uint16Array(I))), g = T.xong("ho.cu"); for (const [a, r, s, q] of [[2.62, 35, 1.35, 0], [.35, 38, 1.5, 2], [-2.2, 40, 1.4, 4], [-.75, 36, 1.25, 1], [1.62, 58, 1.7, 3]]) for (const [k, m] of [[g, mDa], [la, mLa]]) lam(k, m, cos(a) * r, sin(a) * r, 0, q, s); }
 
-  /* ---- sen cao: lá đứng, búp và bông trên cuống */
+  /* ---- tall lotus: standing leaves, buds and blooms on stalks */
   { const T = tho(), xanh = [.20, .46, .36]; T.them(tru(.03, .025, 1, 5), null, xanh).them(luoi(12, 3, (u, v) => { const a = -u * TAU, r = .52 * v * (1 + .06 * sin(a * 5)); return [cos(a) * r, sin(a) * r, 1 - .10 * (1 - v) + .10 * v * v + .05 * sin(a * 3) * v]; }), null, (x, y) => { const r = hypot(x, y) / .55; return [.16 + .08 * r, .44 + .12 * r, .36]; }, { phang: false, bong: .5 });
     const cho = i => { const a = sr() * TAU, r = RA + 2.2 + sr() ** 1.6 * 24; return [cos(a) * r, sin(a) * r]; }, cum = Array.from({ length: 34 }, cho); const dat_ = (i, d) => { const [x, y] = cum[i % 34]; d.position.set(x + rn(1.5), y + rn(1.5), 0); d.rotation.set(rn(.14), rn(.14), sr() * TAU); d.scale.set(1, 1, 1).multiplyScalar(.7 + sr() * .9); }; rai(T.xong("ho.la"), mat(), 150, dat_);
     const U = tho().them(tru(.028, .022, 1.15, 5), null, xanh).them(new THREE.SphereGeometry(.17, 7, 6).scale(1, 1, 1.75), dat(0, 0, 1.35), (x, y, z) => [.98, lerp(.70, .36, (z - 1.1) / .5), .55], { e: [.12, .04, .05], phang: false }); rai(U.xong("ho.bup"), mat(), 60, dat_); }
 
-  /* ---- hoa đăng thả trên mặt nước */
+  /* ---- floating lanterns on the water */
   { const g = root.HLuoi.ten("ho.dang", petals([...ringP(8, .62, .24, .1, .72, .16, [1, .62, .42], [.55, .26, .12]), ...ringP(7, .5, .2, .02, 1.2, .1, [1, .80, .52], [.95, .55, .22], .5)])), vt = []; for (let i = 0; i < 70; i++) { const g0 = i % 5, a = i < 30 ? 1.92 + rn(.42) : sr() * TAU, r = i < 30 ? 25 + sr() * 13 : RA + 3 + sr() * 26; vt.push([cos(a) * r, sin(a) * r, .55 + sr() * .5 + g0 * .02]); }
     rai(g, mNoi, 70, (i, d) => { const [x, y, s] = vt[i]; d.position.set(x, y, .08); d.rotation.set(0, 0, sr() * TAU); d.scale.setScalar(s); den.push([x, y, .5, 2.6 * s + .6, [1, .52, .22], .55]); }, guong); }
 
-  /* ---- đốm sáng tĩnh và đèn trời xa */
+  /* ---- static light dots and distant sky lanterns */
   const chung = "varying vec4 vC;uniform float uPx,uT;", FD = "varying vec4 vC;void main(){float d=length(gl_PointCoord-.5)*2.,a=pow(max(0.,1.-d),2.4);gl_FragColor=vec4(vC.rgb*vC.a*a+vC.a*smoothstep(.16,.0,d)*.35,1.);}", cong = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending };
   const diem = (P, C, S, vs, un = {}) => { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setAttribute("aCo", new THREE.Float32BufferAttribute(C, 4)); g.setAttribute("aS", new THREE.Float32BufferAttribute(S, 1)); const p = new THREE.Points(g, new THREE.ShaderMaterial({ uniforms: { uPx, uT, uMood, ...un }, ...cong, vertexShader: "attribute vec4 aCo;attribute float aS;uniform float uMood;" + chung + vs, fragmentShader: FD })); p.frustumCulled = false; return p; };
-  /** đốm sáng đứng yên từ danh sách [x, y, z, cỡ, màu, độ sáng] */
+  /** stationary light dots from a list [x, y, z, size, colour, brightness] */
   const dom = den => { const P = [], C = [], S = []; for (const [x, y, z, s, c, a] of den) { P.push(x, y, z); C.push(...c, a); S.push(s); } return diem(P, C, S, "void main(){vC=aCo;vC.a*=.86+.14*sin(uT*5.3+position.x*3.)*sin(uT*3.1+position.y);vec4 m=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*m;gl_PointSize=min(260.,aS*uPx/max(.5,-m.z));}"); }, domHo = dom(den); gfx.add(domHo);
   const uDen = { value: 0 }; { const P = [], C = [], S = []; for (let i = 0; i < 90; i++) { const a = i < 50 ? 1.4 + rn(1.2) : sr() * TAU, r = 45 + sr() * 90; P.push(cos(a) * r, sin(a) * r, sr() * 60); C.push(1, .48 + sr() * .2, .18, .9); S.push(1.5 + sr() * 1.8); } gfx.add(diem(P, C, S, "uniform float uDen;void main(){vec3 p=position;p.z=mod(p.z+uT*(.55+.3*fract(p.x)),60.);p.x+=sin(uT*.3+p.z*.2)*1.6;vC=aCo;vC.a*=uDen*smoothstep(0.,6.,p.z)*smoothstep(60.,42.,p.z);vec4 m=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*m;gl_PointSize=aS*uPx/max(.5,-m.z);}", { uDen })); }
 
-  /* ---- mưa, tàn lửa, sương: tính hoàn toàn trên card màn hình */
+  /* ---- rain, embers, mist: computed entirely on the graphics card */
   const uMua = { value: 0 }, uTan = { value: V3(1, .5, .2) }, hopQuanh = (v, b) => `vec3 bx=vec3(${b});vec3 p=position*bx+vec3(${v})*uT;p=mod(p-cameraPosition+bx*.5,bx)-bx*.5+cameraPosition;`;
   const NM = 1500, mua = (() => { const P = [], K = []; for (let i = 0; i < NM; i++) { const x = sr(), y = sr(), z = sr(); P.push(x, y, z, x, y, z); K.push(0, 1); } const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setAttribute("aK", new THREE.Float32BufferAttribute(K, 1)); const o = new THREE.LineSegments(g, new THREE.ShaderMaterial({ uniforms: { uT, uMua, uH0 }, ...cong, vertexShader: "attribute float aK;uniform float uT;varying float vA;void main(){" + hopQuanh("-5.,-36.,3.", "34.,20.,34.") + "p+=vec3(-5.,-36.,3.)*.021*aK;vA=(1.-aK)*step(0.,p.y)*smoothstep(1.2,4.,distance(p,cameraPosition));gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}", fragmentShader: "uniform float uMua;uniform vec3 uH0;varying float vA;void main(){gl_FragColor=vec4((uH0*.5+vec3(.35,.42,.5))*vA*uMua*.55,1.);}" })); o.frustumCulled = false; o.visible = false; troi.add(o); return o; })();
   { const P = [], C = [], S = []; for (let i = 0; i < 240; i++) { P.push(sr(), sr(), sr()); C.push(1, 1, 1, .5 + sr() * .5); S.push(.06 + sr() * .12); } const o = diem(P, C, S, "uniform vec3 uTan;void main(){" + hopQuanh(".5,1.1,.3", "46.,15.,46.") + "p.x+=sin(uT*.8+position.y*40.)*.7;p.z+=cos(uT*.6+position.x*40.)*.7;vC=vec4(uTan,aCo.a*uMood*smoothstep(0.,1.,p.y)*(.6+.4*sin(uT*7.+position.z*90.)));vec4 m=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*m;gl_PointSize=min(40.,aS*2.2*uPx/max(.6,-m.z));}", { uTan }); troi.add(o); }
   { const g = new THREE.PlaneGeometry(1, 1), n = 13; for (let i = 0; i < n; i++) { const a = TAU * (i + sr() * .5) / n, r = 34 + sr() * 62, w = 55 + sr() * 45, h = 7 + sr() * 8, o = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: { uT, uH0, uMood, uI: { value: i * 7.3 } }, transparent: true, depthWrite: false, side: THREE.DoubleSide, vertexShader: "varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}", fragmentShader: "uniform float uT,uI,uMood;uniform vec3 uH0;varying vec2 vU;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}void main(){vec2 p=vec2(vU.x*5.+uI+uT*.02,vU.y*1.6-uT*.012);float f=n(p)*.6+n(p*2.3+4.)*.4;float a=smoothstep(.30,.85,f)*smoothstep(0.,.22,vU.x)*smoothstep(1.,.78,vU.x)*smoothstep(1.,.25,vU.y)*smoothstep(0.,.06,vU.y);gl_FragColor=vec4(uH0*1.35+vec3(.05,.08,.08),a*.34*(1.-.35*uMood));}" })); o.position.set(cos(a) * r, h * .42, -sin(a) * r); o.lookAt(0, h * .42, 0); o.scale.set(w, h, 1); o.renderOrder = -9; troi.add(o); } }
 
-  /** o: { mua, den, tan } mục tiêu 0..1 và màu tàn lửa */
+  /** o: { mua, den, tan } targets 0..1 and the ember colour */
   return { guong, rieng, troi, dom, domHo, capNhat(dt, o) { const k = 1 - Math.exp(-dt * .9); uMua.value += (o.mua - uMua.value) * k; mua.visible = uMua.value > .02; mua.geometry.setDrawRange(0, 2 * Math.round(NM * min(1, uMua.value + .15) * (o.mat || 1))); uDen.value += (o.den - uDen.value) * k; uTan.value.set(...o.tan); }, get mua() { return uMua.value; } };
 };
 })(typeof self !== "undefined" ? self : this);

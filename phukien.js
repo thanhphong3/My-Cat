@@ -1,5 +1,5 @@
-/* Phụ kiện cho mèo: một món đội đầu, một món đeo cổ, mua bằng mảnh sao, chỉ để đẹp chứ không đổi sức mạnh.
-   DS là danh sách (chạy được bằng node); dung() nặn hình bằng phép tính rồi gắn vào khớp đầu và thân của mèo, không cần tệp mô hình nào. */
+/* Cat accessories: one for the head, one for the neck, bought with star pieces, purely cosmetic with no power change.
+   DS is the list (runs under node); dung() builds meshes by computation and attaches them to the cat's head and body joints, no model files needed. */
 (function (root) {
   const DS = [
     { id: "non", cho: "dau", ten: "Nón lá", ta: "Lá cọ khâu tay, chừa chỗ cho hai tai", gia: 400, mau: ["#dcc387", "#a98a52"] },
@@ -11,14 +11,14 @@
     { id: "ngoc", cho: "co", ten: "Chuỗi ngọc", ta: "Ngọc đáy hồ, tối tới đâu cũng sáng", gia: 1000, mau: ["#9ff5df", "#2f9c86"] },
     { id: "choang", cho: "co", ten: "Áo choàng đêm", ta: "Cắt từ một góc trời đầy sao", gia: 2000, mau: ["#3b3f8f", "#ffd166"] }];
   const theo = id => DS.find(x => x.id === id) || null;
-  /** đồ đang đeo, bỏ hết những gì chưa mua hoặc để sai chỗ */
+  /** equipped items, dropping anything not bought or placed in the wrong slot */
   const chuan = (deo, co) => { const r = {}; for (const c of ["dau", "co"]) { const x = theo(deo && deo[c]); r[c] = x && x.cho === c && co.includes(x.id) ? x.id : ""; } return r; };
 
-  /** o: { setG, mat, petals, ringP } mượn của canh3d.js; J: các khớp của mèo; uni: uniform chớp sáng dùng chung với thân mèo */
+  /** o: { setG, mat, petals, ringP } borrowed from canh3d.js; J: the cat's joints; uni: flash uniform shared with the cat's body */
   function dung(THREE, o, J, uni) {
     const { sin, cos, PI, max, min } = Math, TAU = PI * 2, V = (x, y, z) => new THREE.Vector3(x, y, z), M4 = (p, r = [0, 0, 0], s = 1) => new THREE.Matrix4().compose(V(...p), new THREE.Quaternion().setFromEuler(new THREE.Euler(...r)), typeof s === "number" ? V(s, s, s) : V(...s));
     const m = o.mat({ defines: { CHE: "0." } }); m.uniforms.uFa = uni.uFa; m.uniforms.uFc = uni.uFc;
-    /** gộp nhiều khối thành một: [hình, vị trí, màu hoặc hàm màu theo tâm mặt, sáng, [bóng, viền]] */
+    /** merge several meshes into one: [mesh, position, color or color function by face center, glow, [shadow, outline]] */
     function gop(L) {
       const P = [], N = [], K = [], E = [], G = []; for (const [g0, mt, mau, sang = [0, 0, 0], bo = [.35, .5]] of L) {
         const g = g0.index ? g0.toNonIndexed() : g0, p = g.attributes.position, n = g.attributes.normal, nm = new THREE.Matrix3().getNormalMatrix(mt), a = V(), b = V(), c = V(), t = V(), co = g.attributes.aC, e = g.attributes.aE, h = g.attributes.aG;
@@ -26,7 +26,7 @@
       } return lam(P, N, K, E, G);
     }
     const lam = (P, N, K, E, G, I) => { const F = (a, s) => new THREE.BufferAttribute(new Float32Array(a), s); return o.setG(new THREE.BufferGeometry(), new Float32Array(P), F(N, 3), F(K, 3), [F(E, 3), F(G, 2)], I ? new Uint16Array(I) : null); };
-    /** ống thuôn theo một đường cong; r: bán kính theo quãng đường 0..1 */
+    /** tapered tube along a curve; r: radius by distance 0..1 */
     function ong(ds, r, n = 14, k = 8) { const c = new THREE.CatmullRomCurve3(ds.map(p => V(...p))), f = c.computeFrenetFrames(n), P = [], N = [], I = []; for (let i = 0; i <= n; i++) { const q = c.getPointAt(i / n), R = r(i / n); for (let j = 0; j <= k; j++) { const a = TAU * j / k, d = f.normals[i].clone().multiplyScalar(cos(a)).addScaledVector(f.binormals[i], sin(a)); P.push(q.x + d.x * R, q.y + d.y * R, q.z + d.z * R); N.push(d.x, d.y, d.z); if (i && j) { const b = i * (k + 1) + j; I.push(b, b - 1, b - k - 2, b, b - k - 2, b - k - 1); } } } const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(N, 3)); g.setIndex(I); return g; }
     const cau = (r, a = 12, b = 9) => new THREE.SphereGeometry(r, a, b), vong = (R, r, a = 36, b = 8) => new THREE.TorusGeometry(R, r, b, a), I4 = new THREE.Matrix4();
     const tam = g => { const e = new THREE.Mesh(g, m); e.frustumCulled = false; return e; }, nhom = (...L) => { const g = new THREE.Group(); L.forEach(e => g.add(e.isBufferGeometry ? tam(e) : e)); return g; };
@@ -71,7 +71,7 @@
     };
     const kho = {}, dang = { dau: "", co: "" };
     return {
-      /** deo: { dau, co } là id của món đang đeo, để trống là không đeo gì */
+      /** deo: { dau, co } are ids of worn items, empty means nothing worn */
       mac(deo) { for (const c of ["dau", "co"]) { const id = (deo && deo[c]) || ""; if (dang[c] === id) continue; if (dang[c]) kho[dang[c]].visible = false; dang[c] = id; if (!id) continue; if (!kho[id]) { kho[id] = LAM[id](); (c === "dau" ? J.Dau : J.Co || J.MacLien_Than).add(kho[id]); } kho[id].visible = true; } },
       buoc(dt, t, p) { for (const c of ["dau", "co"]) { const f = buoc[dang[c]]; if (f) f(dt, t, p); } }, get dang() { return { ...dang }; }, m };
   }

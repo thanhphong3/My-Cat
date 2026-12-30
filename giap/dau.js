@@ -1,6 +1,6 @@
-/* Chương 10, Dậu: "Khoan gáy". Gà bán đồng hồ hỏng ở phố đèn lồng, tưởng tại mình nín nên trời không sáng.
-   Vai: đánh theo nhịp phố, bấm đúng nhịp thì đau gấp đôi. Lời nguyền: bấm tuyệt chiêu thì gà vươn cổ ra mà không có tiếng nào. Hết chương thì gáy được.
-   Nhịp: m.nhipT chạy từ 0 tới A.nhipP rồi quay lại; m.dungJ là nhát vừa bấm có đúng nhịp không; m.khop đếm số nhát đúng nhịp liền nhau. */
+/* Chapter 10, Dậu: "Don't crow yet". The rooster sells broken clocks on lantern street, thinking the sun won't rise because of its own silence.
+   Role: fight to the street's rhythm, pressing on the beat hits twice as hard. Curse: on the ultimate the rooster stretches its neck but no sound comes out. It can crow once the chapter ends.
+   Rhythm: m.nhipT runs from 0 to A.nhipP and wraps; m.dungJ says whether the last press was on beat; m.khop counts consecutive on-beat presses. */
 (function (root) {
   const G = typeof module !== "undefined" ? require("../giap.js") : root.HGiap, hyp = Math.hypot, { H } = G;
   const lech = (A, m) => Math.min(m.nhipT || 0, (A.nhipP || .62) - (m.nhipT || 0)), rong = A => ({ de: .17, kho: .115 })[A.levelId] || .14;
@@ -19,12 +19,12 @@
         if (k === "K2" && free && m.cdBan <= 0) { const n = Math.max(1, Math.min(3, Math.round((m.giuCu || 0) / A.nhipP))), q = 3 + 2 * n; H.theNem(A, true); for (let i = 0; i < q; i++) H.nem(A, { kieu: "long", big: i === (q - 1) / 2, dmg: m.dungJ ? 14 : 9, the: 1.7, lech: (i - (q - 1) / 2) * .13, v: 29 }); return true; }
         return false;
       },
-      st: { /** xoè cánh đỡ: đứng yên, gió không đẩy được */ xoe(A, m, dt) { m.ghi = .1; const f = Math.exp(-dt * 12); m.vx *= f; m.vy *= f; m.x += m.vx * dt; m.y += m.vy * dt; if (m.z > 0) { m.vz = Math.max(-3, m.vz - 20 * dt); m.z = Math.max(0, m.z + m.vz * dt); if (m.z <= 0) { m.vz = 0; m.nhay = 0; } } if (m.t >= m.d) H.xong(A); } },
-      /** gà rơi thì đập cánh, xuống chậm */
+      st: { /** spread wings to brace: stand still, the wind can't push */ xoe(A, m, dt) { m.ghi = .1; const f = Math.exp(-dt * 12); m.vx *= f; m.vy *= f; m.x += m.vx * dt; m.y += m.vy * dt; if (m.z > 0) { m.vz = Math.max(-3, m.vz - 20 * dt); m.z = Math.max(0, m.z + m.vz * dt); if (m.z <= 0) { m.vz = 0; m.nhay = 0; } } if (m.t >= m.d) H.xong(A); } },
+      /** when falling, flap to descend slowly */
       sau(A, m) { if (m.st === "di" && m.z > .3 && m.vz < -4.4) m.vz = -4.4; },
       chiu(A, dmg) { const m = A.m; if (m.st !== "xoe" || m.iv > 0) return dmg; m.hp = Math.max(A.tap ? 1 : 0, m.hp - Math.max(1, Math.round(dmg * A.L.dmg * A.dau * .4))); if (m.hp <= 0) { m.hp = 1; return dmg; } A.dem.do = (A.dem.do || 0) + 1; m.iv = .35; A.stop = .05; A.emit("vaichieu", "do"); return false; },
       danh(A) { const m = A.m; if (!m.dungJ) return .8; A.emit("vaichieu", "dung"); m.sen = Math.min(100, m.sen + 2); if (m.khop > 0 && m.khop % 4 === 0 && A.D && A.D.khop) A.D.khop(A); return 1.9; },
-      /** đang chờ đúng một tiếng gáy (Đồng Hồ Câm) thì nút tuyệt chiêu là gáy, còn lại là tuyệt chiêu như mọi con */
+      /** when a crow is awaited (the Mute Clock) the ultimate button crows, otherwise it is an ultimate like everyone's */
       u(A, m) { if (A.giai) return false; return !!(A.D && A.D.gay && A.D.gay(A)); },
       chu: { "Mặc Liên": "Dậu", "Mặc Liên kiệt sức": "Dậu kiệt sức", "Cào": "Mổ", "Ném sen": "Phóng lông", "Né": "Xoè cánh", "cào": "mổ", "né": "xoè cánh",
         "Chạm chỗ trống rồi kéo để chạy. J cào, K ném sen (giữ để tung chưởng), L né, ⤒ nhảy.": "Chạm chỗ trống rồi kéo để chạy. J mổ, K phóng lông (giữ ba nhịp rồi thả), L xoè cánh đỡ, ⤒ nhảy.", "Tay cầm: cần trái chạy, A nhảy, X cào, Y ném sen, B né, RT tuyệt chiêu.": "Tay cầm: cần trái chạy, A nhảy, X mổ, Y phóng lông, B xoè cánh, RT tuyệt chiêu.",
@@ -47,26 +47,26 @@
       const { met, ke, nghi, dir, giu, clamp, turn } = K;
       return {
         denkeo: { hp: 4200, than: 1.6, r: 1.6, day: 1.9, R: 7.5, co: 1, vaoKieu: "roi", nhipP: A => [.70, .60, .51][A.b.pha - 1],
-          /** bốn nhát đúng nhịp liền nhau: trục đèn kẹt, đèn đứng khựng */
+          /** four on-beat hits in a row: the lantern axle jams, the lantern stalls */
           khop(A) { const b = A.b; if ((b.khopT ?? -9) > A.t - 10 || b.st === "choang" || b.st === "vao") return; b.khopT = A.t; A.dem.khop = (A.dem.khop || 0) + 1; ke(A, "khop"); for (const h of A.h) if (h.by) h.L = 0; A.set("loang", 2.6); },
           moi(A, dt) { const b = A.b; b.quayV = (b.quayV || 0) + ((b.st === "loang" || b.st === "choang" ? 0 : 1.6 + 1.5 * b.pha) - (b.quayV || 0)) * Math.min(1, 3 * dt); b.quayA = (b.quayA || 0) + b.quayV * dt; },
           chon: (A, D, p) => [["bong", 3], ["lan", D > 6 ? 3 : 1.4], ["tua", D < 7 ? 3 : .8], ["lua", 2], ["tat", p > 1 ? 1.8 : .7]],
           don: { nghi: M.rinh({ giu: 5.4, v: 7.2, ngang: 2.4 }), bong: M.net({ kieu: "toa", T: .7, n: p => p, nhip: .85, Tb: 1.05, w: .7, dmg: 12, src: "bong", met: .9 }), lan: M.lao({ T: .9, v: 24, w: 1.7, dmg: 16, met: 1.2, tuong: 2 }), tua: M.quat({ T: .85, T2: .6, r: 5.8, go: 3.14, dmg: 14, n: p => p, met: 1.1 }), lua: M.dan({ kieu: "tanlua", dot: p => 1 + p, q: p => 7 + 2 * p, tron: true, v: 8.4, L: 3, dmg: 9, nhip: .7, met: .6 }), tat: M.kin({ T: 2.4, r: 3.4, n: p => p, dmg: 19, met: 1.8 }) } },
         ngutinh: { hp: 4300, than: 1.5, r: 1.7, day: 2.1, R: 8, co: 1, nhipP: () => .60, khoi(A) { A.tatDen = 0; },
           khop(A) { if (A.tatDen > 0) { A.tatDen--; ke(A, "sangden"); } },
-          /** đang ngửa cổ lấy hơi mà bị mổ đúng nhịp thì nghẹn */
+          /** pecked on beat while raising its neck to draw breath: it chokes */
           trung(A, dmg) { const b = A.b; if (b.st === "gay" && !b.fired && b.k > .12 && A.m.dungJ) { A.dem.nghen = (A.dem.nghen || 0) + 1; A.tatDen = Math.max(0, A.tatDen - 1); ke(A, "nghen"); A.set("loang", 2.7); return dmg * 1.4; } return dmg; },
           chon: (A, D, p) => [["gay", 2.8], ["phong", D > 6 ? 3 : 1.5], ["duoi", D < 7 ? 3 : .8], ["vay", 1.8], ["dap", 1.6], ["an", A.tatDen > 1 || p > 1 ? 2.4 : .5]],
           don: { nghi: M.rinh({ giu: 5.4, v: 7.8, nhay: .7, nhip: .5, ngang: 2.2 }),
             gay(A, dt, c) { const b = A.b, m = A.m, T = (b.n ? .85 : 1.15) * c.N; b.ha = b.a = turn(b.a, c.to, 3 * dt); b.k = clamp(c.u / T); if (!b.mo) { b.mo = true; b.fired = false; ke(A, "bao", { don: "gay", loai: "gay" }); } if (c.u >= T && !b.fired) { b.fired = true; A.tatDen = Math.min(3, (A.tatDen || 0) + 1); A.wave(b.x, b.y, 12, 17); m.nhipT = (m.nhipT + A.nhipP / 2) % A.nhipP; m.khop = 0; ke(A, "ra", { don: "gay", loai: "gay" }); ke(A, "tatden", { x: 0, y: 0 }); } if (c.u > T + .8) { if (++b.n < b.pha) { b.t = 0; b.mo = false; } else met(A, .9); } },
             phong: M.lao({ T: .85, v: 26, w: 1.5, dmg: 16, met: 1.1, tuong: 2 }), duoi: M.quat({ T: .8, T2: .5, r: 6.2, go: 1.3, dmg: 14, n: p => p, met: 1 }), vay: M.dan({ kieu: "vaybac", dot: p => 1 + p, q: p => 4 + p, goc: .22, v: 12, dmg: 9, nhip: .45 }), dap: M.dam({ r: 3.2, dmg: 16, n: p => p }), an: M.an({ n: p => p, dmg: 14 }) } },
         dongho: { hp: 4400, than: 1.9, r: 1.9, day: 2.4, R: 9, co: 2, vaoKieu: "roi", nhipP: () => .64,
-          /** còn chút máu cuối thì nhất định phải nghe tiếng gáy mới đổ; hụt bốn lượt thì thôi, nó tự hết cót */
+          /** at the last sliver of HP it must hear the crow to fall; after four misses, never mind, it winds down by itself */
           trung(A, dmg) { const b = A.b, F = b.max * .09; if ((b.hut || 0) >= 4 || A.giai || A.tap) return dmg; if (b.hp - dmg * 1.1 < F) { b.canGay = true; return Math.max(0, (b.hp - F) / 1.1); } return dmg; },
           gay(A) { const b = A.b, m = A.m; if (b.st !== "diem" || !b.cua) return false; A.dem.gay = (A.dem.gay || 0) + 1; m.ninT = 1.2; m.cdGay = 2; m.iv = Math.max(m.iv, 1); ke(A, "gaythat"); for (const h of A.h) h.L = 0; const cuoi = b.hp < b.max * .22; b.hut = 9; A.hurtBoss(cuoi ? b.max * .3 : 520, 30, b.x, b.y, 2, { nang: true, chi: true, k: "phandon", loai: "phandon", sen: 20 }); b.hut = 0; if (A.mode === "danh" && b.st !== "choang" && b.st !== "gam") A.set("loang", 3.2); return true; },
           chon: (A, D, p) => A.b.canGay ? [["diem", 1]] : [["kim", D < 8 ? 3 : 1.2], ["banh", 2], ["lac", 2], ["dam", D > 6 ? 2.4 : 1.4], ["roi", 1.6], ["diem", 2.6]],
           don: { nghi: M.rinh({ giu: 5.6, v: 6.4, quay: 3 }), kim: M.quat({ T: .95, T2: .64, r: 6.8, go: 1.15, dmg: 17, n: p => p, met: 1.2 }), banh: M.dan({ kieu: "rang", dot: p => 1 + p, q: p => 3 + p, goc: .3, v: 11, dmg: 10, nhip: .64, met: .6 }), lac: M.net({ kieu: "hang", T: .7, n: p => 4 + 2 * p, nhip: .32, w: .85, Tb: 1.05, dmg: 13, src: "lac", met: .8 }), dam: M.dam({ T0: .5, T: .9, r: 3.6, h: 4.8, dmg: 18, n: p => p, met: 1.3 }), roi: M.mua({ n: p => 4 + 3 * p, r: 1.9, dmg: 12, src: "dongho", met: .6 }),
-            /** mặt đồng hồ mở ra, kim đi qua mười hai canh giờ. b.gio: canh thứ mấy, b.cua: đang là giờ Mão */
+            /** the clock face opens and the hand passes through the twelve double-hours. b.gio: which watch, b.cua: it is now the hour of Mão */
             diem(A, dt, c) { const b = A.b, T = .9, G_ = .52 * (A.levelId === "de" ? 1.2 : A.levelId === "kho" ? .88 : 1), g = (c.u - T) / G_; b.k = clamp(c.u / T); b.ha = b.a = turn(b.a, c.to, 4 * dt); b.x -= b.x * 1.6 * dt; b.y -= b.y * 1.6 * dt; if (!b.mo) { b.mo = true; b.gio = -1; b.cua = false; A.m.no = Math.max(A.m.no, 100); A.m.cdGay = 0; ke(A, "bao", { don: "diem", loai: "diem" }); } if (g < 0) return; b.fired = true; b.kim = g; const i = Math.floor(g); if (i !== b.gio && i < 12) { b.gio = i; b.cua = i === 3; ke(A, i === 3 ? "giomao" : "tich", { gio: i }); if (i === 3) A.slow = Math.max(A.slow, .5); if (i % 3 === 0 && i !== 3 && i) A.wave(b.x, b.y, 12, 17); } if (g > 12.4) { b.cua = false; b.hut = (b.hut || 0) + 1; met(A, 1.6); } } },
           xoa(A) { A.b.cua = false; A.b.gio = -1; } },
       };

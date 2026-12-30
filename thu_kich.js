@@ -1,4 +1,4 @@
-/* node thu_kich.js [số trận] [đối thủ, cách nhau dấu phẩy]: người chơi giả lập bấm nhịp theo kịch bản điện ảnh của mọi boss các chương con giáp (Mặc Liên: thu_tuchay.js) */
+/* node thu_kich.js [number of fights] [opponents, comma-separated]: a simulated player taps the rhythm of the cinematic scripts of every zodiac-chapter boss (Mặc Liên: thu_tuchay.js) */
 const T = require("./tudo.js"), HH = require("./hanhtrinh.js"), HOI = require("./hoi.js"), KI = require("./kich.js"), { LEVELS } = require("./sim.js");
 let seed = 11; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647, N = () => Math.sqrt(-2 * Math.log(R() + 1e-9)) * Math.cos(6.283 * R()), dt = 1 / 60;
 function choi(D, i, lv, bot) {

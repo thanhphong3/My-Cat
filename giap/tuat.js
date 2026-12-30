@@ -1,17 +1,17 @@
-/* Chương 11, Tuất: "Tớ đợi". Con chó đá giữ cổng làng, tưởng tại mình mở cổng nên mới ra chuyện.
-   Vai: trận nào cũng là giữ cổng. Lời nguyền: đi quá xa cổng thì chân nặng dần rồi hoá đá. Hết chương thì chạy đâu cũng được.
-   Cổng ở A.cong { x, y, han }; m.nang: chân nặng tới đâu (0..1); m.hoi: đang đánh hơi; m.keoT: đang bị lôi đi. */
+/* Chapter 11, Tuất (Dog): "I'm waiting". The stone dog guarding the village gate thinks trouble happened because it opened the gate.
+   Role: every fight is guarding the gate. Curse: going too far from the gate makes the legs heavier then turns you to stone. After the chapter you can run anywhere.
+   The gate is at A.cong { x, y, han }; m.nang: how heavy the legs are (0..1); m.hoi: sniffing; m.keoT: being dragged off. */
 (function (root) {
   const G = typeof module !== "undefined" ? require("../giap.js") : root.HGiap, hyp = Math.hypot, { H } = G, CX = 0, CY = -18.6, K_ = { ke() {} };
   const keo = (A, t) => { A.b.keoT = t; }, xa = m => hyp(m.x - CX, m.y - CY), nuiDa = (A, m, t, s) => { H.vao(A, "dada", t, { sau: s }); A.emit("vaichieu", s ? "hoada" : "da"); };
-  /** đối thủ cũng nhắm vào cổng, nên không đứng mãi ngoài vạch vôi */
+  /** the opponent also targets the gate, so it doesn't stay beyond the lime line forever */
   const vaoCong = (A, dt) => { const b = A.b, l = xa(b); if (l > 13 && /^(nghi|met|loang)$/.test(b.st) && A.mode === "danh") { const v = Math.min(6, (l - 13) * 2.4) * dt; b.x += (CX - b.x) / l * v; b.y += (CY - b.y) / l * v; } };
   G.them({
     id: "tuat", vai: "cho", ten: "Tuất", mau: "#8fb7c9",
     V: { ten: "Chó", con: "Tuất", v: 10.2, nhay: [11.4, 10.2], ne: { v: 0, d: .46, iv: .56, cho: .70 }, gam: 0,
       cao: [{ d: .26, h: .10, dmg: 16, the: 2.6 }, { d: .26, h: .10, dmg: 16, the: 2.6 }, { d: .44, h: .14, dmg: 32, the: 7, nang: true }, { d: .46, h: .13, dmg: 66, the: 15, nang: true }, { d: .38, h: .12, dmg: 32, the: 8, nang: true }],
       dau(A, m) { A.cong = { x: CX, y: CY, han: 16.5 }; Object.assign(m, { y: -10, nang: 0, hoi: 0, keoT: 0, ngam: 0, cdDay: 0 }); },
-      /** càng xa cổng chân càng nặng, nặng hết cỡ thì hoá đá một lúc */
+      /** the farther from the gate the heavier the legs, at maximum you turn to stone for a while */
       truoc(A, m, inp, dt) {
         m.hoi -= dt; m.cdDay -= dt; if (A.giai) { m.nang = 0; return inp; } const h = A.cong.han + (A.tre || 0) * .8, d = xa(m) - h; if (d > 0 && m.st !== "dada") m.nang = Math.min(1, m.nang + dt * (.30 + .10 * d)); else if (m.st !== "dada") m.nang = Math.max(0, m.nang - dt * 1.1);
         if (m.nang >= 1 && m.st === "di" && m.z <= 0) { m.nang = .55; nuiDa(A, m, 1.5, true); } const k = 1 - .55 * m.nang; return { ...inp, x: inp.x * k, y: inp.y * k };
@@ -24,7 +24,7 @@
         return false;
       },
       st: {
-        /** hoá đá: không đau, không ai lôi đi được, mà cũng không nhúc nhích */
+        /** petrified: no pain, can't be dragged, but can't move either */
         dada(A, m, dt) { m.ghi = .1; m.vx = m.vy = 0; m.keoT = 0; if (m.z > 0) { m.vz -= 40 * dt; m.z = Math.max(0, m.z + m.vz * dt); if (m.z <= 0) { m.vz = 0; m.nhay = 0; A.emit("dap"); } } if (m.t >= m.d) H.xong(A); },
         can(A, m, dt) { m.vx *= .8; m.vy *= .8; if (m.t >= m.d) H.xong(A); } },
       sau(A, m, dt) {
@@ -32,9 +32,9 @@
         if (b.keoT > 0 && /^(nghi|met|loang)$/.test(b.st) && A.D.day) { b.keoT -= dt; const l = hyp(m.x - b.x, m.y - b.y) || 1; if (l > A.D.day + 1) { b.x += (m.x - b.x) / l * 8 * dt; b.y += (m.y - b.y) / l * 8 * dt; } }
         if (m.ngam > 0) { m.ngam -= dt; if (b.st === "nghi") b.t = Math.max(0, b.t - dt * .8); }
       },
-      /** cắn trúng nhát thứ ba thì ngoạm luôn, đối thủ khựng lại; đang đánh hơi thì cắn đâu trúng chỗ hiểm */
+      /** landing the third bite latches on, the opponent freezes; while sniffing, any bite hits the weak spot */
       danh(A, T, i) { const m = A.m; if (i === 2) { m.ngam = .7; A.emit("vaichieu", "ngam"); } return m.hoi > 0 ? 1.35 : 1; },
-      /** bị thòng lọng hay lính nắm thì đau ít mà bị lôi đi */
+      /** caught by a noose or soldiers hurts little but you get dragged */
       chiu(A, dmg, x, y, src) { const m = A.m; if (A.quai === "duoctroi" && m.iv <= 0 && /^(thong|linh|quet|lao)$/.test(src)) { m.keoT = 1.0; K_.ke(A, "bikeo", { x: m.x, y: m.y }); return dmg * .7; } return dmg; },
       chu: { "Mặc Liên": "Tuất", "Mặc Liên kiệt sức": "Tuất kiệt sức", "Cào": "Cắn", "Ném sen": "Sủa", "Né": "Hoá đá", "cào": "cắn", "né": "hoá đá",
         "Chạm chỗ trống rồi kéo để chạy. J cào, K ném sen (giữ để tung chưởng), L né, ⤒ nhảy.": "Chạm chỗ trống rồi kéo để chạy. J cắn, K sủa (giữ để đánh hơi), L hoá đá, ⤒ nhảy.", "Tay cầm: cần trái chạy, A nhảy, X cào, Y ném sen, B né, RT tuyệt chiêu.": "Tay cầm: cần trái chạy, A nhảy, X cắn, Y sủa, B hoá đá, RT tuyệt chiêu.",
@@ -64,7 +64,7 @@
         duoctroi: { hp: 4400, than: 1.6, r: 1.5, day: 1.8, R: 8, co: 1, vaoKieu: "chay", moi: vaoCong,
           chon: (A, D, p) => [["keo", 3], ["thong", 2.2], ["quet", D < 7 ? 2.8 : .7], ["hang", 1.6], ["mua", 1.4], ["xong", D > 6 ? 2.4 : 1.1]],
           don: { nghi: M.rinh({ giu: 6, v: 7.6, ngang: 2.2 }), thong: M.dan({ kieu: "thong", dot: p => 1 + p, q: p => 2 + p, goc: .26, v: 13, dmg: 9, nhip: .5, r: .6 }), quet: M.quat({ T: .85, T2: .58, r: 6.2, go: 1.2, dmg: 14, n: p => p, met: 1.1 }), hang: M.net({ kieu: "hang", T: .75, n: p => 4 + p, nhip: .34, w: 1, Tb: 1.1, dmg: 11, src: "linh", met: .8 }), mua: M.mua({ n: p => 4 + 3 * p, r: 1.7, dmg: 11, src: "duoc", met: .5 }), xong: M.lao({ T: .85, v: 24, w: 1.6, dmg: 14, met: 1.1, n: p => Math.min(2, p) }),
-            /** đứng về phía xa cổng, quàng ba sợi thừng rồi lôi. b.day: còn mấy sợi */
+            /** stands on the far side from the gate, throws three ropes and pulls. b.day: ropes left */
             keo(A, dt, c) {
               const b = A.b, m = A.m, T = 1.0 * c.N, S = 2.7; b.k = clamp(c.u / T); b.ha = b.a = turn(b.a, c.to, 6 * dt); if (!b.mo) { b.mo = true; b.day = 0; ke(A, "bao", { don: "keo", loai: "goi" }); }
               if (c.u < T) { const l = xa(m) || 1, q = giu({ x: m.x + (m.x - CX) / l * 6.4, y: m.y + (m.y - CY) / l * 6.4 }, 18.5), k = 1 - Math.exp(-dt * 3.2); b.x += (q.x - b.x) * k; b.y += (q.y - b.y) * k; b.toc = 1; return; }
@@ -75,7 +75,7 @@
           xoa(A) { A.b.day = 0; } },
         canhcong: { hp: 4400, than: 1.7, r: 2.0, day: 1.7, R: 8, co: 2, khoi(A) { A.b.dong = .15; A.b.daSap = 0; },
           vao(A) { const b = A.b, m = A.m; Object.assign(b, { x: 0, y: -17.4, z: 0, a: Math.PI, ha: Math.PI, dong: Math.min(.5, A.mt * .2) }); m.a = 0; if (A.mt > 2.05 && !b.fired) { b.fired = true; ke(A, "gamq"); } },
-          /** cổng khép dần; còn mở thì đồng hồ mới chạy, khép hơn nửa thì đỡ mệt, khép hẳn thì đau */
+          /** the gate slowly closes; the clock only runs while open, over half closed it's less tiring, fully closed it hurts */
           moi(A, dt) {
             const b = A.b, m = A.m; Object.assign(b, { x: 0, y: -17.4, z: 0, a: Math.PI, ha: Math.PI, vx: 0, vy: 0 }); if (A.mode !== "danh" || b.st === "vao") return; const dung = b.st === "choang" || b.st === "loang" || b.st === "gam"; if (!dung) b.dong = Math.min(1, (b.dong || 0) + dt * (.040 + .012 * b.pha)); if (b.dong > .55 && m.hp < m.max) m.hp = Math.min(m.max, m.hp + 1.2 * dt);
             if (b.dong > .72 && !b.canh) { b.canh = true; ke(A, "sapdong"); } if (b.dong < .5) b.canh = false;
@@ -85,7 +85,7 @@
           trung(A, dmg, o) { const b = A.b; b.dong = Math.max(0, (b.dong || 0) - .012 - dmg * .0004); if (o.nang) ke(A, "hemo"); return dmg * .24; }, biPhan(A) { A.b.dong = Math.max(0, A.b.dong - .2); },
           chon: (A, D, p) => [["sap", 2.6], ["gio", 2], ["la", 2], ["then", D < 7 ? 2.6 : .6], ["ngoi", 1.8]],
           don: { nghi(A) { A.b.k = 0; }, gio(A, dt, c) { GIO(A, dt, c); giu(A.m, K.RA - .02); }, la: M.dan({ kieu: "la", dot: p => 2 + p, q: p => 4 + p, goc: .24, v: 11, dmg: 9, nhip: .5, met: .4 }), then: M.quat({ T: .9, T2: .62, r: 6.4, go: 1.3, dmg: 15, n: p => Math.min(2, p), met: 1.1 }), ngoi: M.mua({ n: p => 4 + 3 * p, r: 1.8, dmg: 12, src: "ngoi", met: .5 }),
-            /** hai cánh giật ra sau rồi sập mạnh. Đứng sát mà hoá đá thì chặn được */
+            /** the doors jerk back then slam hard. Standing close and petrified blocks them */
             sap(A, dt, c) { const b = A.b, m = A.m, T = 1.35 * c.N; b.k = clamp(c.u / T); if (!b.mo) { b.mo = true; b.fired = false; b.mk = K.dam(A, 0, -15.6, 4.4, T, 0, "sap", 0, 3); b.mk.by = true; ke(A, "bao", { don: "sap", loai: "sap" }); } if (c.u >= T && !b.fired) { b.fired = true; const d = hyp(m.x, m.y + 15.6); if (d < 4.4 && m.st === "dada") { A.dem.chan = (A.dem.chan || 0) + 1; b.dong = Math.max(0, b.dong - .45); m.iv = Math.max(m.iv, .5); A.themNo(18); ke(A, "chancong", { x: m.x, y: m.y }); A.set("loang", 2.6); return; } b.dong = Math.min(.98, b.dong + .22); if (d < 4.4) A.hurtCat(18, 0, -18.6, "sap"); ke(A, "ra", { don: "sap", loai: "sap" }); A.wave(0, -16.5, 11, 15); } if (c.u > T + .7) met(A, .8); } } },
       };
     },

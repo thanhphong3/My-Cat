@@ -1,10 +1,10 @@
-"""Ngựa Sắt nặn lại: khối liền, mình ghép bằng tấm sắt (ô Voronoi), khe nào cũng đỏ lửa, chân to hơn.
-Khối gốc lấy từ game bằng _tam/ghi_ngua.js (_tam/nan_ngua.json).  blender -b --factory-startup --python blender3d/ngua.py  ra _tam/3d2/phu_nguasat.json; dong_goi.py gộp lại."""
+"""The Iron Horse re-sculpted: solid body of iron plates (Voronoi cells), fire glowing in every seam, bigger legs.
+Source blocks come from the game via _tam/ghi_ngua.js (_tam/nan_ngua.json).  blender -b --factory-startup --python blender3d/ngua.py  outputs _tam/3d2/phu_nguasat.json; dong_goi.py merges it."""
 import sys, os, json; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from phu import *
 
 def tam_sat(M, to_, sau):
-    """tô tấm sắt và khe lửa lên lưới đã nặn; vàng (dây, khoen) và mắt sáng thì giữ nguyên"""
+    """paint iron plates and fire seams onto the sculpted mesh; keep the gold (ropes, rings) and glowing eyes"""
     V, c, e = M["v"], M["c"], M["e"]
     d, i = o_vo(V + .06 * fbm(V, 4.0, 2)[:, None], to_, 7)
     khe = ss(sau, sau * .35, d)
@@ -13,7 +13,7 @@ def tam_sat(M, to_, sau):
     sang = np.clip((M["n"][:, 2] + 1) * .5, 0, 1)
     nen = A(.17, .18, .24) + (A(.38, .40, .50) - A(.17, .18, .24)) * (.55 * i + .45 * sang)[:, None]
     nen = nen * (.86 + .28 * fbm(V, 9.0, 4))[:, None]
-    # mép tấm hơi sáng cho nổi khối, sát khe thì ám đỏ
+    # plate edges slightly lit for volume, tinted red near the seams
     mep = ss(sau * 2.6, sau * 1.2, d) * (1 - khe)
     nen = nen + mep[:, None] * A(.10, .08, .07)
     m = np.where(sat, khe, 0)[:, None]

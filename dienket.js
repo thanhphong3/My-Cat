@@ -1,48 +1,48 @@
-/* Hồi kết: mỗi đối thủ bị hạ theo một kiểu riêng (Giáp Uyên đấu chưởng nằm trong dienanh.js). Chuỗi nút ở KET trong kich.js, mỗi nhịp là một hàm ở KET[đối thủ][j].
-     Đăng Long   cưỡi lên lưng, bám, cào dọc sống lưng, nện đầu xuống hồ       Nguyệt Ảnh  gạt, lách, gạt, một nhát trong im lặng
-     Cóc Tía     ném sen vào miệng, đấm bụng phồng, đá bay như bóng xì hơi      Kim Lý      rượt trên mặt nước, bật cột cổng, sút qua Vũ Môn
-     Chú Tễu     đấu trống theo nhịp, tiếng cuối bật tung lên trời              Kim Quy     cưỡi gươm, cướp gươm, chém đôi mặt hồ
-     Dạ Điệp     đạp đèn lồng mà lên, cuốn lốc, khoan từ mặt trăng xuống
-   Nhịp cuối nào cũng có ba đoạn: đòn quyết định, chuyện xảy ra với boss, rồi hai bên làm hoà; cảnh làm hoà cũng khác nhau.
-   Mượn đồ nghề của dienanh.js (X) và bộ điều khiển boss của dienhoi.js (H). */
+/* Finale: each opponent is finished off in its own way (Giáp Uyên's palm duel is in dienanh.js). Button chains are in KET in kich.js, each beat is a function in KET[opponent][j].
+     Đăng Long   ride its back, cling, claw down the spine, slam the head into the pond   Nguyệt Ảnh  parry, weave, parry, one cut in silence
+     Cóc Tía     throw a lotus into its mouth, punch the belly swollen, kick it off like a deflating balloon      Kim Lý      chase across the water, leap off the gate post, kick it over the Vũ Môn gate
+     Chú Tễu     drum duel to the beat, the last stroke flings him into the sky              Kim Quy     ride the sword, seize the sword, cleave the pond in two
+     Dạ Điệp     climb on the lanterns, whirl up, drill down from the moon
+   Every last beat has three parts: the deciding blow, what happens to the boss, then both make peace; the peace scenes differ too.
+   Borrows props from dienanh.js (X) and the boss controller from dienhoi.js (H). */
 (function (root) {
 root.HDienKet = function (G, H) {
   const { C, K, KK, uT, quad, burst, splash, ripple, glow, hat, slash, beam, chan, bongMa, chop, flash, vong, tieng, tiLe, DEN, LOC, AN, DA } = G, T = root.HTudo, { clamp, lerp, ang, dir } = T, X = DA.kit, { bo, guom, mon, truocTrang, giau, ke, keu, mau } = H;
   const { TU, may, gio, xoayM, vaiM, ngaM, meoO, meoLan, lienCao, vang, cu, cuNang, nuocVo, cot, vet, khi, vach, chuanBi, hatNguoc, giotLen, sao, qua, mauKhi, rongP, rongU } = X;
   const { sin, cos, PI, hypot, random, abs, min, max, floor } = Math, TAU = PI * 2, PH = PI / 2, ease = u => { u = clamp(u); return u * u * (3 - 2 * u); }, out = u => 1 - (1 - clamp(u)) ** 3, vaoN = u => clamp(u) ** 2.4, doan = (t, a, b) => clamp((t - a) / (b - a)), rnd = (a = 1) => (random() - .5) * 2 * a, tron = (a, b, u) => a.map((x, i) => lerp(x, b[i], u)), cung = (a, b, h, u) => { const p = tron(a, b, u); p[2] += h * sin(PI * u); return p; }, PHAN = [.80, .62, 1];
-  let A, m, b, s = {}, dt = 0, t = 0; const N = { L: 0, g: 0, taps: -1, dam: 9, rung: 0 };      // N: những thứ phải nhớ qua nhiều khung hình
+  let A, m, b, s = {}, dt = 0, t = 0; const N = { L: 0, g: 0, taps: -1, dam: 9, rung: 0 };      // N: things to remember across frames
   function khung(o) { A = o.A; m = o.m; b = o.b; if (o.s) s = o.s; dt = o.dt; t = o.t; }
-  /** chọn số theo hướng màn hình: ngang hay dọc */
+  /** pick a number by screen orientation: landscape or portrait */
   const mh = (ngang, doc) => tiLe() < 1 ? doc : ngang;
-  /** lần đầu vào hồi kết (không phải làm lại sau khi trượt) */
+  /** first time entering the finale (not a retry after a miss) */
   const dau = () => s.dan && s.nh.vao === s.T;
   const truot = (boss, x = m.x - 4, y = 0) => { boss(); if (N.ma !== s.k.ma) { N.ma = s.k.ma; N.xa = max(-9, x); } vang(N.xa, y); ngaM(N.xa, y); };
-  /** mèo đứng ở p, quay mặt về hướng a */
+  /** cat stands at p, facing direction a */
   const o_ = (p, a, o) => meoO(p[0], p[1], p[2], a, o);
   const KHOAN = { pitch: 2.35, sq: 1.26, f1: -2.9, p1: .22, f2: -2.9, p2: .22, e: 1, h1: -.3, h2: .1, fly: 1, ear: 1, brow: 1, mouth: 1, hk: .7, amp: .1 }, BAM = { pitch: 1.15, sq: .9, f1: -1.5, p1: .5, f2: -1.4, p2: .5, e: 1, h1: -.9, h2: .7, brow: 1, ear: 1, mouth: .5, amp: .4, fly: .5 };
   const phao = (x, y, z, c, k = 1) => { burst(x, y, z, 74 * k, c, { v: 9 * k, s: .46, l: 1.7, g: -3 }); burst(x, y, z, 14, C.trang, { v: 5, s: .2, l: .8, g: -2 }); quad(1, x, y, z, .5, 7 * k, .5, c, .9); glow(x, y, z, 5 * k, c, 1); tieng("denno", .7, 1 + rnd(.2)); }, hoaMua = (x, y, n = 1, c = C.hong) => { for (let i = 0; i < n; i++) hat(x + rnd(9), y + rnd(7), 7 + rnd(2), rnd(.6), rnd(.6), -1.3, random() < .6 ? c : mauKhi(), .18, 2.4, 0, 0); };
-  /** mèo ngồi yên khi mọi chuyện đã xong; v: số giây từ lúc cắt sang cảnh này; nhin: độ quay đầu về phía bạn */
+  /** cat sits still once it's all over; v: seconds since cutting to this scene; nhin: how far the head turns toward you */
   const ngoi = (x, y, z, a, v, nhin = 0) => { meoO(x, y, z, a, { st: "ngoi", p: { eye: v < 1.1 ? .1 : 1, nod: -.1, turn: nhin * ease((v - 1) / .5), sq: 1 + .02 * sin(t * 2) } }); if (z > .2) X.meoZ(z); };
-  /** đèn lồng thứ i ở điểm p, cỡ k */
+  /** lantern number i at point p, size k */
   const den = (i, p, k = .52, sang = 1.7) => { const e = DEN[i]; if (!e) return; e.visible = true; e.position.set(...p); e.rotation.set(0, .12 * sin(t + i), t * .4 + i); e.scale.setScalar(max(.01, k)); e.material.uniforms.uE.value = sang; e.material.uniforms.uFa.value = 0; glow(...p, 4.4 * k, C.kim, .35); };
-  /** gươm cầm tay: đứng im theo độ nghiêng dung (-1 mũi chỉ lên trời, 0 nằm ngang, 1 mũi chúc xuống) */
+  /** the handheld sword: held still at tilt dung (-1 tip to the sky, 0 level, 1 tip down) */
   const cam_ = (x, y, z, a, co, dung) => guom(x, y, z, a, co, dung || .001, 0);
-  /** hai vách nước dựng đứng, dùng khi mặt hồ bị chém đôi */
+  /** two upright walls of water, used when the pond is cleft in two */
   const TUONG = [1, -1].map(() => { const e = X.them(new X.THREE.PlaneGeometry(1, 1, 60, 1).rotateX(PH).translate(0, 0, .5), X.SM({ uA: { value: 0 }, uC: { value: new X.THREE.Vector3() } }, "varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}", `uniform float uT,uA;uniform vec3 uC;varying vec2 vU;${X.NHIEU}void main(){vec2 p=vec2(vU.x*34.,vU.y*3.-uT*3.4);float f=n(p)*.55+n(p*vec2(2.3,2.6)+4.)*.45,e=.80+.20*n(vec2(vU.x*20.,uT*1.6));float a=smoothstep(.20,.80,f)*.8+smoothstep(e-.16,e-.02,vU.y)*.9+.16;a*=smoothstep(e+.03,e-.04,vU.y)*smoothstep(0.,.05,vU.x)*smoothstep(1.,.95,vU.x);gl_FragColor=vec4((uC*(.35+.5*f)+vec3(.7,1.,.95)*pow(f,3.)*.8)*a*uA,1.);}`), X.gfx); return e; });
   const tuong = (x0, x1, H_, r, a = 1) => TUONG.forEach((e, i) => { const h = i ? -1 : 1; e.visible = a > .01 && H_ > .05; e.position.set((x0 + x1) / 2, h * r, -.1); e.scale.set(x1 - x0, 1, H_); e.rotation.x = -h * .16; e.material.uniforms.uA.value = a; e.material.uniforms.uC.value.set(.30, .85, .72); });
-  /** lốc xoáy quanh (x, y): hai lớp ống lửa đèn */
+  /** whirlwind around (x, y): two layers of lantern-fire tubes */
   const loc = (x, y, r, H_, a) => { for (let i = 0; i < 4; i++) { const e = LOC[i]; if (!e) break; const k = i < 2 ? 1 : .6; e.visible = true; e.position.set(x, y, 0); e.rotation.z = -t * (i % 2 ? 7 : 4.5) + i; e.scale.set(r * k, r * k, H_); e.material.uniforms.uA.value = a; } for (let i = 0; i < 4; i++) { const g = random() * TAU, z = random() * H_, q = r * (.32 + .95 * (z / H_) ** 1.35); hat(x + cos(g) * q, y + sin(g) * q, z, -sin(g) * 12, cos(g) * 12, 5, random() < .6 ? C.kim : C.lua, .22, .5, 0, 1); } if (random() < .3) splash(x + rnd(1.2), y + rnd(1.2), .8); };
-  /** cú chốt: loé đen trắng, khựng hình */
+  /** the finishing hit: black and white flash, frozen frame */
   const chot = (x, y, z, k = 1.4, c = mauKhi()) => { cuNang(x, y, z, c, k, true); KK.man = 1; flash.a = max(flash.a, .35); K.sh = max(K.sh, 1.1); tieng("trungnang", 1, .65); };
 
   const KET = {};
 
-  /* ============================================================ Đăng Long: cưỡi rồng */
+  /* ============================================================ Đăng Long: dragon riding */
   {
     const vong_ = q => { const g = (N.L + q) / 6.4; return [1 + 6.4 * sin(g), 2 - 6.4 * cos(g), 9.4 + 1.3 * sin(g * 2 + .5)]; }, huong = q => { const g = (N.L + q) / 6.4; return ang(cos(g), sin(g)); }, LUNG = .95;
     const thap = hx => q => { const x = hx - q; return [x, .9 + .5 * sin(x * .35), 1.9 + .4 * sin(x * .6 + 1) + max(0, -7 - x) * .5]; };
     const cuoi = sc => { const p = vong_(-sc); p[2] += LUNG; return p; };
-    /** máy bám sau lưng mèo khi đang bay vòng */
+    /** camera follows behind the cat while circling in flight */
     const duoi = (key, sc, lui, cao, fov, o) => { const p = cuoi(sc), c = vong_(-sc - lui), l = vong_(-sc + 4.5), nx = p[0] - 1, ny = p[1] - 2, r = hypot(nx, ny); may(key, [c[0] + nx / r * 1.6, c[1] + ny / r * 1.6, p[2] + cao], [l[0], l[1], l[2] + 1.0], fov, o); };
     KET.rong = [() => {
       const H0 = 1.3; if (s.cho) {
@@ -65,24 +65,24 @@ root.HDienKet = function (G, H) {
       const X0 = 4.6; if (s.cho || s.hong) {
         if (s.hong) { truot(() => X.treo(11.5, .3), -7, -1); return; } const u = s.dan ? out(s.t / s.T) : 1, z = lerp(9.5, 11.6, u); X.treo(z, .2 * u); meoO(X0 - .6, -.8, lerp(z + 5, z + 3.4, u) - .3 * s.q, PH, { p: { ...TU.vung, pitch: -.3 - .3 * s.q } }); khi(m.x, m.y, m.z - .5, 1.5 + .7 * s.q, mauKhi(), .4 + .5 * s.q); glow(m.x, m.y - .4, m.z - .2, 1 + 2.6 * s.q, mauKhi(), .8, 3, t * 5); hatNguoc(m.x, m.y, m.z, mauKhi(), 2); truocTrang("n", X0 - .4, 0, z + 2.5, 14.5 - 1.4 * s.q, { nghieng: .07 * s.q, lia: 0 }); return;
       }
-      KK.khung = 1; const u = s.t; if (u < 1.25) {      // đứng trên đầu rồng, cắm thẳng xuống
+      KK.khung = 1; const u = s.t; if (u < 1.25) {      // standing on the dragon's head, plunge straight down
         const w = doan(u, .3, 1.25), z = lerp(11.6, .4, w ** 1.8); rongU(X0 - .4, -.4, z, -PH, lerp(.3, -1.25, ease(u / .5)), { wz: .45, wy: .5, jaw: 1, E: .8, dz: lerp(-.3, -2.4, ease(u / .5)) }); const zm = u < .3 ? lerp(15, z + 1.2, vaoN(u / .28)) : z + 1.2; meoO(X0 - .4, lerp(-.7, -1.5, clamp(u * 3 - .9)), zm, PH, { p: u < .3 ? TU.bo : { ...TU.dap, mouth: 1, fly: .6 } }); vet(0, m.x, m.y, m.z + .5, .9, C.kem); if (u > .3) { vet(1, b.x, b.y, z + .3, 1.7, C.lua); khi(m.x, m.y, m.z - .8, 2.4, mauKhi(), 1); hat(m.x + rnd(1), m.y + rnd(1), z, rnd(3), rnd(3), 9, C.lua, .3, .5, 0); } if (qua(.29)) chot(X0 - .4, -.9, 12.8, 1.5);
         if (u < .3) truocTrang("n", X0 - .4, 0, 13.7, 13.1, {}); else xoayM("n1", [X0 - .4, 0, z + .4], -.55 + .45 * w, 8.8, z + 2.2 - 1.6 * w, 68 + 8 * w, { lia: .14, net: 0, nghieng: .16 * (1 - w) }); vach(.7); KK.quaD = .07; return;
       }
-      if (qua(1.25)) { nuocVo(X0, -.3, 1.7); cot(X0 - 3.6, -2.6, 1.8, 9, 1.5); cot(X0 + 3.2, -3, 2, 10, 1.6); chop(1); flash.a = .45; } if (u < 3.3) {      // rồng chìm; ánh đèn chạy vòng dưới nước, mặt hồ lặng đi
+      if (qua(1.25)) { nuocVo(X0, -.3, 1.7); cot(X0 - 3.6, -2.6, 1.8, 9, 1.5); cot(X0 + 3.2, -3, 2, 10, 1.6); chop(1); flash.a = .45; } if (u < 3.3) {      // the dragon sinks; lights race round underwater, the pond goes still
         const w = u - 1.25; rongP(() => [30, 30, -20], 0, {}); const l = doan(w, .1, .6); if (l < 1) meoO(lerp(X0, -.8, l), lerp(-.5, -3.4, l), 6 * sin(PI * (.35 + .65 * l)) * (l < 1 ? 1 : 0), PH, { p: { ...TU.bay, pitch: .4 }, spin: -TAU * ease(l) }); else { if (qua(1.86)) { splash(-.8, -3.4, 1.5); tieng("dap", .9, .8); } meoO(-.8, -3.4, 0, PH - .5, { p: { ...TU.dap, eye: w > 1.3 ? .95 : .08, nod: .05, brow: 0 } }); }
         for (let i = 0; i < 7; i++) { const g = u * 3.6 - i * .42, R = lerp(5, 1.6, ease(w / 2)); glow(X0 + cos(g) * R, sin(g) * R * .8, .05, 2.2 - .16 * i, C.lua, .55 * ease(w / .8)); if (!i && random() < .5) ripple(X0 + cos(g) * R, sin(g) * R * .8, 1.2); } giotLen(X0, 0, 5); if (qua(2.5)) tieng("laotoi", .9, .6); K.sh = max(K.sh, .3 * ease((w - 1.2) / .8)); if (w < .6) may("o", [-7.6, -9.4, .7], [X0 - 1, 0, 3.4], 64, { net: 0, nghieng: .05 }); else may("p", [-3.0 + .1 * w, -6.6, 1.5], [1.7, -.9, 1.1], 58 - 3 * w, { net: .06, nghieng: -.04 }); return;
       }
       const w = u - 3.3; if (s.don === 2) { flash.a = .6; for (const [i, c] of [[0, C.lua], [1, C.kim]]) { cot(X0, 0, 3.6 - i, 17 - 3 * i, 2.8, c); } burst(X0, 0, 1, 130, C.kim, { v: 17, s: .34, l: 1.8, up: 2, g: -5 }); vong(X0, 0, 1, 24, 2.8, 1.4, C.lua); chop(1.2); K.sh = 1.8; tieng("songda", 1, .7); keu(); }
-      if (w < 2.2) {      // rồng vọt lên xoắn ốc, đèn sáng lại từng chiếc
+      if (w < 2.2) {      // the dragon spirals up, lanterns relight one by one
         rongP(q => { const d = 15 * out(w / 2.4) + q, g = d * .52, r = 2.2 + .05 * max(0, d); return [X0 + r * cos(g), r * sin(g) * .9, -2.4 + d * .78]; }, 0, { jaw: .5, E: 1.3, calm: 1 }); meoO(-.8, -3.4, 0, PH - .5, { p: { ...TU.khoe, nod: -.4 } }); for (let i = 0; i < 3; i++) hat(X0 + rnd(7), rnd(5), 9 * random(), 0, 0, 2, random() < .5 ? C.kim : C.lua, .2, 1.4, 0, .2); const g = ease(w / 2.2); may("q", [-6.6 + .8 * g, -11.4, .7 + .8 * g], [X0 - 1.6, 0, 3.6 + 2.4 * g], 70 - 4 * g, { net: 0, nghieng: .06 * (1 - g) }); return;
       }
-      // hai bạn bay ngang mặt trăng
+      // the two friends fly across the moon
       const v = w - 2.2, U = [.922, -.386], f = q => { const d = -4.6 + 2.5 * v + q; return [d * U[0], d * U[1], 9.2 + .7 * sin(d * .55 + .6)]; }; rongP(f, 0, { jaw: .15, E: 1.3, calm: 1 }); const p = f(-1.9); ngoi(p[0], p[1], p[2] + LUNG - .05, ang(...U), v, -.5); X.meoZ(p[2] + LUNG - .05); for (let i = 0; i < 12; i++) den(i, [sin(i * 2.4) * 9, 2.5 + 4 * cos(i * 1.7), 5.4 + (i * 37 % 10) * .9 + .35 * v], .4); truocTrang("r", 0, 0, 9.6, 13.4 - .35 * v, { net: .05 });
     }];
   }
 
-  /* ============================================================ Nguyệt Ảnh: đấu tay đôi, một nhát */
+  /* ============================================================ Nguyệt Ảnh: a duel, one cut */
   {
     const S = (x, y, z, a, o) => bo(x, { y, z, a, ...o }), toe = (x, y, z) => { cu(x, y, z, C.kem, 1.4); quad(1, x, y, z, .5, 5, .3, C.trang, .8, false, 1); burst(x, y, z, 34, C.kim, { v: 13, s: .16, l: .5 }); slash(x, y - .4, z, 2.4, .6, mauKhi()); slash(x, y - .4, z, 2.4, -.8, C.do, -1); chan(x, y, z, .04, .4, .7); tieng("trungnang", .8, 1.4); }, canhHoa = (n = 1) => { for (let i = 0; i < n; i++) hat(rnd(9), rnd(6), 5 * random() + 1, 1.1, .3, -.7, random() < .5 ? C.hong : C.do, .15, 2.2, 0, 0); };
     KET.anh = [() => {
@@ -105,17 +105,17 @@ root.HDienKet = function (G, H) {
       }
       KK.khung = 1; const u = s.t; if (u < .16) { const w = vaoN(u / .16); meoO(lerp(-XM, XM, w), -.45, .2, PH, { p: { ...TU.dam, pitch: 1.2 } }); S(lerp(XM, -XM, w), .45, .2, -PH, { p: { ...TU.dam, pitch: 1.2 } }); vet(0, m.x, m.y, .8, .3, C.trang); vet(1, b.x, b.y, .8, .3, C.do); truocTrang("h", 0, 0, 1.8, 13.4, { net: 0 }); return; }
       if (s.don === 2) { KK.man = 1; flash.a = .7; K.sh = .5; AN.vetDai(-11, -.4, PH, 22, .35, 1.0, C.trang, .9); AN.vetDai(11, .4, -PH, 22, .35, .85, C.do, .8); tieng("cao2", 1, .6); tieng("quet", 1, .7); }
-      const sau = { ...TU.dap, eye: .08, nod: .1, brow: 0 }; if (u < 2.7) {      // cả hai đứng im, quay lưng vào nhau
+      const sau = { ...TU.dap, eye: .08, nod: .1, brow: 0 }; if (u < 2.7) {      // both stand still, backs to each other
         const w = u - .16; meoO(XM, -.45, 0, PH, { p: { ...sau, eye: w > 1.7 ? 1 : .08 } }); const q = ease((w - 1.2) / 1.1); S(-XM, .45, 0, -PH, { p: { ...sau, pitch: .72 + .2 * q, nod: .1 + .4 * q } }); canhHoa(random() < .35 ? 1 : 0); if (w < .8) { truocTrang("h", 0, 0, 1.8, 13.4 + .5 * w, { net: 0 }); return; } if (qua(1.9)) { sao(XM + .72, -.95, 1.2, .8); tieng("hien", .9, 1.2); } if (qua(2.5)) { quad(2, -XM, 0, .9, .3, 4, .3, C.trang, 1, false, .8); AN.vetDai(-XM - 2, .1, PH, 4, .14, .95, C.trang, .7); tieng("hoanhao", .8, 1.4); } const P = tiLe() < 1; xoayM("i", [XM - (P ? 1.4 : 1.6), -.3, 1.0], 1.22 - .10 * w, P ? 4.6 : 4.4, .7, 50, { net: .06, nghieng: -.03 }); return;
       }
-      const w = u - 2.7;       // bóng tan thành cánh hoa, bay về phía mặt trăng
+      const w = u - 2.7;       // the shadow dissolves into petals, drifting toward the moon
       if (qua(2.7)) { burst(-XM, .45, .9, 130, C.hong, { v: 5, s: .4, l: 2.6, g: .8 }); burst(-XM, .45, .9, 60, C.do, { v: 8, s: .22, l: 1.6, g: 0 }); tieng("tuongtia", .7, .7); } if (w < 2.6) { giau(); meoO(XM, -.45, 0, PH, { p: { ...TU.khoe, turn: -.5 * ease(w), nod: -.15 } }); const g = ease(w / 2.6); for (let i = 0; i < 12; i++) { const z = random(), a = z * 7 + t * 1.6, r = .4 + 2.6 * z * (1 - .3 * g), k = z * 9 * out(w / 1.4); hat(-XM + 5.6 * z * g + cos(a) * r, sin(a) * r + 3 * z, .3 + k, -sin(a) * 2.4, cos(a) * 2.4, 2, random() < .75 ? C.hong : C.do, .42, 1.1, 0, .2); } AN.diuMat(g); truocTrang("j", mh(-1.2, 0), 0, 3.6 + .6 * g, 14.6 - .8 * g, { net: 0 }); return; }
-      // hai con mèo ngồi cạnh nhau ngắm trăng, nhìn từ phía sau lưng
+      // the two cats sit side by side watching the moon, seen from behind
       const v = w - 2.6, a = ang(.386, .922); meoO(-.75, -.2, 0, a, { st: "ngoi", p: { turn: -.55 * ease((v - 1.2) / .6), tilt: .1 * sin(t) } }); AN.diuMat(1); S(.75, -.35, 0, a - .1, { ms: "ngoi", p: { turn: .6 * ease((v - .7) / .6), sq: lerp(.6, 1, ease(v / .7)) } }); if (v < .8) for (let i = 0; i < 3; i++) hat(.75 + rnd(1), -.35 + rnd(1), 1.6 * random(), 0, 0, .8, C.hong, .16, .8, 0, .1); canhHoa(1); glow(.75, -.35, .8, 3 * (1 - ease(v)), C.hong, .8 * (1 - ease(v))); if (qua(5.35)) tieng("nosen", .7, 1.3); truocTrang("k", 0, 0, 1.75, 7.6 - .25 * v, { net: .1 });
     }];
   }
 
-  /* ============================================================ Cóc Tía: nuốt bom sen, đấm bụng, đá bay */
+  /* ============================================================ Cóc Tía: swallows a lotus bomb, belly punch, kicked away */
   {
     const XB = 4.8, hut = () => bo(XB, { st: "hut", k: 1, fired: true, t: 1.4 }), bong = (x, y, z, r) => { glow(x, y, z, r * 1.5, C.trang, 1); glow(x, y, z, r * 2.6, mauKhi(), 1); glow(x, y, z, r * 3.6, mauKhi(), .9, 3, t * 3); }, bung = q => { glow(XB - 1.2, -.3, 1.1, 1.5 + 2.6 * q, mauKhi(), .35 + .3 * sin(t * 12)); };
     KET.coc = [() => {
@@ -134,23 +134,23 @@ root.HDienKet = function (G, H) {
       const lo = .55 + .18 * sin(t * 3); if (s.cho) { bo(XB, { st: "nuot", phong: 1.8 + .03 * sin(t * 9), z: lo, vat: .10 * sin(t * 2.3) }); bung(1); const u = s.dan ? ease(s.t / s.T) : 1; meoO(lerp(-.4, -1.6, u), -.4, 0, PH, { p: { ...TU.thu(s.q), yaw: .3 * s.q } }); chuanBi(); vaiM("g", 4.2 - .3 * s.q, 2.3, .5 - .1 * s.q, 5.4, 3.0, 68, { lia: .4, net: .06, nghieng: -.06 * s.q }); return; }
       if (s.hong) { truot(() => bo(XB, { st: "gam", phong: 1.5, z: .4 }), -7.4); return; }
       KK.khung = 1; const u = s.t; if (u < .12) { bo(XB, { st: "nuot", phong: 1.8, z: lo }); meoO(lerp(-1.6, XB - 3.8, vaoN(u / .12)), -.4, .5, PH, { p: TU.da }); vet(0, m.x, m.y, 1, .7, C.kem); vaiM("g", 4.2, 2.3, .5, 5.4, 3.0, 74, {}); vach(.8); return; }
-      if (s.don === 2 && u < 1) { chot(XB - 2.6, -.5, 1.8, 1.6); cot(XB, 0, 2.8, 8, 1.5); tieng("damda", 1, .5); } if (u < 3.3) {      // bay loạn trên trời, vừa bay vừa xì hơi
+      if (s.don === 2 && u < 1) { chot(XB - 2.6, -.5, 1.8, 1.6); cot(XB, 0, 2.8, 8, 1.5); tieng("damda", 1, .5); } if (u < 3.3) {      // zooming wildly about the sky, deflating as it flies
         const w = u - .12, q = w / 3.18, xi = doan(w, .75, 3.0), no = lerp(1.8, .62, xi), f = k => { const e = doan(k, .7, 3.0); return k < .7 ? cung([XB, 0, 1], [XB + .6, 1, 13], 0, out(k / .7)) : [XB + .6 + 7.6 * sin(e * 13) * sin(PI * min(1, e * 1.06)), 1 + 3.4 * sin(e * 8.4), 13 - 5.5 * e + 2.6 * sin(e * 19)]; }, p = f(w), p2 = f(max(0, w - .03)); bo(p[0], { st: xi > 0 ? "choang" : "nuot", y: p[1], z: p[2], phong: no, a: -PH + 14 * xi, vat: xi > 0 ? 2.4 * sin(w * 9) : 0, lat: xi > 0 ? 1.6 * sin(w * 7) : -.5 * w }); if (xi > 0) { const d = [p2[0] - p[0], p2[1] - p[1], p2[2] - p[2]], l = hypot(...d) || 1; vet(1, ...p, 1.0 * no, mau()); for (let i = 0; i < 5; i++) hat(p[0], p[1], p[2] + .8, d[0] / l * 9 + rnd(3), d[1] / l * 9 + rnd(3), d[2] / l * 9 + rnd(3), i % 2 ? C.kem : mauKhi(), .34, .8, 0); } for (const x of [.95, 1.35, 1.7, 2.05, 2.35, 2.65, 2.9]) if (qua(x)) tieng("quet", .9, 1.9 - .35 * (x - .9)); if (qua(2.95)) tieng("laotoi", .8, 1.5);
         const r = doan(u, .12, .7); meoO(XB - 3.4 - .6 * r, -.4, 1.6 * sin(PI * r), PH, r < 1 ? { p: TU.da, spin: -TAU * ease(r) } : { p: { ...TU.khoe, nod: -.55, turn: clamp((p[0] - 2) * .09, -.6, .6) } }); if (w < .55) may("h", [XB - 7.4, -5.6, .5], [XB - .4, 0, lerp(2.2, 11, ease(w / .5))], 68, { lia: .12, net: 0, nghieng: .1 }); else { const k = tiLe() < 1 ? 1.25 : 1; may("i", [-2.4, -13.4 * k, .9], [lerp(2.6, p[0], .3), 0, lerp(5.2, p[2], .35)], 74, { net: 0, nghieng: .04 * sin(w * 4) }); } return;
       }
       const w = u - 3.3, XR = 2.6; if (s.don === 2) { nuocVo(XR, 0, 1.3); chop(1.2); flash.a = .35; burst(XR, 0, 1, 60, C.kim, { v: 11, s: .28, l: 1.6, up: 2, g: -9 }); tieng("songda", 1, .7); }
       if (w < 2.0) { const q = ease((w - .45) / .7); bo(XR, { st: w < 1.5 ? "choang" : "yen", z: lerp(-2.6, 0, q) + .1 * sin(t * 3), a: -.35 }); if (w < .45) b.z = -6; for (let i = 0; i < 5; i++) if (w > .6 && w < 1.6) { const g = t * 5 + i * TAU / 5; glow(XR + cos(g) * 1.3, sin(g) * 1.1, 2.9 + .1 * sin(g * 2), .5, C.kim, 1, 2, g); } for (let i = 0; i < 3; i++) hat(XR + rnd(9), rnd(7), 9, 0, 0, -9, C.nuoc, .12, 1.0, -4); meoO(XR - 3.6, -.6, 0, PH, { p: { ...TU.khoe, tilt: .25, mouth: .5, turn: -.3 } }); if (qua(4.9)) { ke("keu"); tieng("keu", .5, 1.5); } may("j", [XR - 3.6 + .5 * w, mh(-8.2, -11) + .5 * w, 1.0], [XR - mh(.7, 1.6), 0, 1.5], 58, { net: .08, nghieng: .03 }); return; }
-      // cóc cho mèo ngồi trên đầu
+      // the toad lets the cat sit on its head
       const v = w - 2.0, p = .05 * sin(t * 2.2); bo(0, { st: "yen", a: -.25 }); ngoi(-.22, -.98, 2.42 + p, -.25, v, .35); X.meoZ(2.42 + p); if (qua(5.4)) tieng("nosen", .7, 1.3); if (v > 1.3 && random() < .3) hat(rnd(5), rnd(4), .3, 0, 0, 1.2, C.kim, .16, 2, 0, .1); for (let i = 0; i < 2; i++) hat(rnd(9), rnd(7), 8, 0, 0, -8, C.nuoc, .10, 1.1, -3); xoayM("k", [0, -.2, 2.35], -.45 + .14 * v, mh(8.9, 9.6) - .2 * v, 1.4, 46, { net: .2 });
     }];
   }
 
-  /* ============================================================ Kim Lý: rượt trên mặt nước, sút qua Vũ Môn */
+  /* ============================================================ Kim Lý: chase across the water, kick over the Vũ Môn gate */
   {
     const RC = 7, tr_ = (g, r) => [cos(g) * r, sin(g) * r], hg = g => ang(-sin(g), cos(g)), XG = 2.4;
-    /** hai bên rượt nhau theo vòng tròn: ga cá, gm mèo */
+    /** the two chase each other in a circle: ga the fish, gm the cat */
     const duoi = (key, g, o = {}) => { const [x, y] = tr_(g - .84, RC - 1.7), [u, v] = tr_(g + .34, RC - .1); may(key, [x, y, 1.05], [u, v, 1.35], 66, { net: 0, ...o }); }, caLuot = (g, r, z = -.12, st = "luot") => { const [x, y] = tr_(g, r); bo(x, { y, z, a: hg(g), st, fired: true, k: 1 }); if (random() < .9) splash(x + rnd(.4), y + rnd(.4), 1); for (let i = 0; i < 3; i++) hat(x + rnd(.8), y + rnd(.8), .2, sin(g) * 5 + rnd(3), -cos(g) * 5 + rnd(3), 3 + 4 * random(), C.nuoc, .22, .6, -12); };
-    const chay_ = () => { bo(5 * s.t - 1, { y: 1.4, z: -.12, a: PH, st: "luot", fired: true, k: 1 }); splash(b.x, b.y, 1); };      // bấm trượt: cá phóng vụt đi
+    const chay_ = () => { bo(5 * s.t - 1, { y: 1.4, z: -.12, a: PH, st: "luot", fired: true, k: 1 }); splash(b.x, b.y, 1); };      // missed press: the fish darts away
     KET.ly = [() => {
       if (s.cho) { if (dau() && s.t < 1.0) { N.g = 0; const [x, y] = tr_(.75, RC + .4), u = s.t; bo(x, { y, st: "gam", z: 0, a: hg(.75) + PI * .55 }); const [mx, my] = tr_(0, RC); meoO(mx, my, 0, hg(0), { p: TU.khoe }); if (qua(.15)) keu(); xoayM("a", [x, y, .9], .35 - .2 * u, 5.4 - .5 * u, .8, 56, { net: .14, nghieng: .06 }); return; }
         N.g += 1.75 * dt; const cach = s.dan ? .72 : lerp(.72, .16, s.a ** 1.6), q = s.dan ? 1 : 1 - s.a; caLuot(N.g + cach, RC + .15 + .9 * sin(t * 2.4) * q); const [x, y] = tr_(N.g, RC); meoO(x, y, 0, hg(N.g), { st: "di", spd: 11 }); splash(x, y, .5); khi(x, y, -.1, 1.4, mauKhi(), .4 + .4 * s.q); vet(0, x, y, .4, .35, mauKhi()); duoi("b", N.g, { lia: 0, nghieng: -.10 }); vach(.45); return; }
@@ -169,20 +169,20 @@ root.HDienKet = function (G, H) {
       const xc = XG - 3.6; if (s.cho) { mon(XG, 0); const u = s.dan ? ease(s.t / s.T) : 1, zc = lerp(9, 4.4, u) - .3 * s.a; bo(xc, { y: 0, z: zc, st: "choang", a: -PH, vat: t * 2, lat: .4 }); meoO(xc - 1.6, -.5, zc + lerp(-.4, .9, u), PH, { p: { ...TU.da, pitch: -.9 - .4 * s.q }, spin: 0 }); khi(m.x, m.y, m.z - .4, 1.5 + .6 * s.q, mauKhi(), .5 + .4 * s.q); glow(m.x + .5, m.y - .4, m.z - .2, .6 + 1.6 * s.q, mauKhi(), .9); may("f", [xc - 6.4 + .3 * s.q, -4.2, zc - 1.4], [XG - .9, 0, 5.0], 70, { net: 0, nghieng: -.09 * s.q, lia: .3 }); return; }
       if (s.hong) { truot(() => { mon(XG, 0); bo(xc, { st: "choang", z: max(0, 4 - 5 * s.t) }); }, -7, -1); return; }
       KK.khung = 1; const u = s.t; mon(XG, 0); if (u < .75) { const w = clamp((u - .16) / .59); if (s.don === 2 && u < .5) { chot(xc - .6, -.5, 4.6, 1.5); tieng("damda", 1, .8); } bo(lerp(xc, XG + 11, w), { z: lerp(4.1, 3.4, w), st: "nghi", a: PH, vat: 14 * w }); if (w > 0) { vet(1, b.x, 0, b.z + .7, 1.5, C.kim); for (let i = 0; i < 4; i++) hat(b.x - 1, rnd(1), b.z + .6 + rnd(1), -5, rnd(2), rnd(2), C.kim, .3, .8, 0); } if (qua(.32)) { quad(1, XG, 0, 3.8, 1, 15, .7, C.kim, 1); quad(1, XG, 0, 3.8, .5, 9, .4, C.trang, 1); burst(XG, 0, 3.8, 110, C.kim, { v: 14, s: .3, l: 1.8, g: -4 }); chan(XG, 0, 3.8, .1, 1, 1.2); flash.a = .3; tieng("hoanhao", 1, .8); K.sh = 1; } meoO(xc - 1.4, -.5, 5.3 - 2.0 * w * w, PH, { p: TU.da, spin: -TAU * ease(u / .5) }); may("g", [xc - 6.8, -3.8, 2.8], [XG + .6, 0, 4.5], 70 + 6 * w, { lia: .1, net: 0, nghieng: .06 }); vach(.7); KK.quaD = .06; return; }
-      if (s.don === 2 && u < 1.2) { tieng("songda", .8, 1.3); chop(1); } if (u < 2.9) {      // cá thành vệt sáng, lượn một vòng quanh trăng
+      if (s.don === 2 && u < 1.2) { tieng("songda", .8, 1.3); chop(1); } if (u < 2.9) {      // the fish becomes a streak of light, looping round the moon
         const w = (u - .75) / 2.15, g = -.5 + w * 4.4, c = [XG - .6, 0, 6.2], p = [c[0] + 6.6 * cos(g) * .922, c[1] - 6.6 * cos(g) * .386, c[2] + 3.6 * sin(g)]; const d = [-sin(g) * .922, sin(g) * .386]; bo(p[0], { y: p[1], z: p[2], st: "nghi", a: ang(...d), lat: 0 }); vet(1, p[0], p[1], p[2] + .6, 1.4, C.kim); glow(p[0], p[1], p[2] + .6, 5, C.kim, .7); glow(p[0], p[1], p[2] + .6, 2.4, C.trang, .6); for (let i = 0; i < 6; i++) hat(p[0] + rnd(.6), p[1] + rnd(.6), p[2] + .6 + rnd(.6), rnd(1), rnd(1), -1 - 2 * random(), C.kim, .24, 2.2, -1.5, .3); const l = doan(u, .75, 1.35); meoO(xc - 1.4 - 1.4 * l, -.5 - 2 * l, 3.3 * (1 - l * l), PH, l < 1 ? { p: TU.bay } : { p: { ...TU.khoe, nod: -.5 } }); if (qua(1.35)) splash(m.x, m.y, 1.6); truocTrang("h", XG - .6, 0, 5.6, 15.4, { net: 0 }); return;
       }
       const w = u - 2.9; if (s.don === 2) { splash(XG - 3, 1, 3); nuocVo(XG - 3.4, 1.6, .9); burst(XG, 0, 7.5, 140, C.kim, { v: 11, s: .3, l: 2.6, g: -3 }); flash.a = .4; tieng("nosen", 1, .8); }
       if (w < 2.2) { const g = .6 + w * 1.6; if (w > 1.55) b.cong = null; bo(XG - 3.2 + 2.6 * cos(g), { st: "yen", y: 1.4 + 1.6 * sin(g), z: 0, a: ang(-sin(g), cos(g) * .7) }); meoO(xc - 2.8, -2.5, 0, PH, { p: { ...TU.khoe, mouth: .5 } }); for (let i = 0; i < 4; i++) hat(XG + rnd(9), rnd(6), 9 * random(), 0, 0, -1.4, C.kim, .2, 2, -.6); if (random() < .25) ripple(b.x, b.y, 1); const e = ease(w / 2.2); may("i", [XG - 11 + 1.4 * e, -9.6, .8 + 1.2 * e], [XG - 1.6, 0, 3.4], 66 - 4 * e, { net: 0, nghieng: .05 * (1 - e) }); return; }
-      // mèo ngồi, cá nhảy cầu vồng qua đầu trước mặt trăng
+      // cat sits, the fish arcs like a rainbow overhead before the moon
       b.cong = null; const v = w - 2.2, q = clamp((v - .7) / 1.35), g = PI * (1 - q), px = mh(3.6, 2.3) * cos(g); ngoi(0, -.4, 0, ang(-.25, -1), v, .2); if (q > 0 && q < 1) { bo(px * .922 + .5, { y: -px * .386 + 1.2, z: 4.3 * sin(PI * q) - .3, st: "nghi", a: ang(.922, -.386) }); for (let i = 0; i < 3; i++) hat(b.x, b.y, b.z + .6, rnd(1), rnd(1), -.5, i ? C.nuoc : C.kim, .2, 1.2, -5); vet(1, b.x, b.y, b.z + .6, .8, C.kim); } else bo(q ? mh(3.9, 1.7) : mh(-3.0, -1.6), { st: "yen", y: q ? mh(0, 2.4) : 2.4, z: q ? -.25 : -1.5, a: ang(.922, -.386) }); if (qua(5.82)) { splash(-2.8, 2.6, 2); tieng("nhay", .7, .9); } if (qua(7.16)) { splash(3.8, -.2, 2.4); tieng("dap", .8, .8); } truocTrang("j", 0, 0, 2.1, 9.2 - .2 * v, { net: .05 });
     }];
   }
 
-  /* ============================================================ Chú Tễu: đấu trống */
+  /* ============================================================ Chú Tễu: drum duel */
   {
     const XT = 2.6, XM = XT - 1.62, MAU = [C.ngoc, C.kim, C.hong, C.ngoc, C.kim], tung = (i, manh = 1) => { const c = MAU[i % 5], g = i % 2; tieng("trong", 1, g ? 1.7 : [1, 1.1, 1.22][i >> 1] || 1); quad(1, XT, 0, .7, .8, 6 * manh, .45, c, 1, true); quad(1, XT - .6, -.4, 1.0, .3, 3.2, .25, C.kem, .9); vong(XT, 0, .8, 7 * manh, .8, .7, c); splash(XT, 0, 1.2); burst(XT - .7, -.4, 1.0, 14, c, { v: 8, s: .2, l: .7 }); K.sh = max(K.sh, .35); chan(XT, 0, .8, .03, .5, .8); };
-    /** góc máy đổi theo từng tiếng trống */
+    /** camera angle changes with each drum stroke */
     const GOC = [[-1.05, 5.4, .8, .05], [-.35, 4.9, .7, -.06], [-1.12, 5.2, 2.1, .07], [.25, 5.0, .75, -.05], [-.8, 4.6, .55, .06]], g_ = (j, q = 0) => { const [a, R, h, n] = GOC[j]; xoayM("abcde"[j], [XT - .7, -.1, 1.6], a + .1 * q, R + .8 - .3 * q, h, 60, { net: .08, nghieng: n }); };
     const nhip = j => () => {
       const roi_ = (z, tay) => { A.b.t = 0; bo(XT, { st: tay ? "trong" : "nghi", k: 1, z, vat: .12 * sin(t * 6 + j), a: -PH + .35 * sin(t * 3.4) }); };
@@ -196,22 +196,22 @@ root.HDienKet = function (G, H) {
       if (s.hong) { truot(() => bo(XT, { st: "gay", n: 1, k: 1, fired: true, nang: true }), XM - 5); return; }
       KK.khung = 1; const u = s.t; if (u < .3) { const w = vaoN(u / .28); bo(XT, { st: "nhin", mo: true }); meoO(lerp(XM + .5, XT - .7, w), -.35, lerp(5, .95, w), PH, { p: { ...TU.vung, pitch: lerp(-.6, 1.0, w) } }); vet(0, m.x, m.y, m.z + .5, .8, C.kem); may("p", [XT - 5.1, -3.8, .5], [XT - .3, 0, lerp(3.9, 1.5, w)], 72, { nghieng: .07 }); vach(.7); return; }
       if (s.don === 2 && u < 1) { chot(XT - .5, -.5, 1.0, 1.5, C.kim); tieng("trong", 1, .55); tieng("trong", 1, .8); splash(XT, 0, 3); vong(XT, 0, .8, 20, 1.8, 1.3, C.kim); quad(1, XT, 0, .8, 1, 20, .8, C.kim, .8, true); }
-      if (u < 3.5) {      // cả trống lẫn người bị nện chìm nghỉm, rồi bật lên như cái nút chai
+      if (u < 3.5) {      // drum and drummer are slammed under, then pop up like a cork
         const w = u - .3, z = w < .45 ? -3.4 * out(w / .25) : 10.5 * sin(PI * clamp((w - .45) / 2.75)) ** .8 - 3.4 * (1 - clamp((w - .45) / .2)); bo(XT, { st: "xoay", k: 1, fired: true, z, a: -PH + 16 * w, vat: .25 * sin(w * 5) }); if (qua(.75)) { cot(XT, 0, 1.8, 10, 1.6); splash(XT, 0, 3); tieng("nhay", 1, .6); } if (w > .5) { vet(1, XT, 0, z + .5, .9, mau()); for (let i = 0; i < 3; i++) { const g = random() * TAU; hat(XT + cos(g) * 1.4, sin(g) * 1.4, z + 1.4, -sin(g) * 8, cos(g) * 8, 0, i ? C.kim : mau(), .24, .8, -3); } }
         [.8, 1.15, 1.45, 1.7, 1.95, 2.15, 2.35, 2.55, 2.75, 2.95, 3.1, 3.25].forEach((x, i) => { if (qua(x)) { const g = i * 2.4; phao(XT - .5 + 6.4 * cos(g), 6 + 2 * sin(g), 6.4 + 3.6 * sin(g * 1.7), MAU[i % 5], .9 + .04 * i); tieng("trong", .7, 1 + .08 * (i % 4)); } }); const r = doan(u, .3, .75); meoO(lerp(XT - .7, XM - 1.6, r), -.35 - r, .95 * (1 - r) + 1.5 * sin(PI * r), PH, r < 1 ? { p: TU.bay, spin: -TAU * ease(r) } : { p: { ...TU.khoe, nod: -.5, f1: -1.4 - .6 * sin(t * 12), f2: -1.4 + .6 * sin(t * 12), mouth: .6 } }); if (w < .5) xoayM("q", [XT - .6, 0, 1.2], -.7 + .3 * w, 6.4, .6, 60, { net: .04, nghieng: -.06 }); else { const k = ease((w - .5) / .7); may("r", [XT - 7.4 - 1.5 * k, -9.6 - 2.4 * k, .7], [XT - .4, 1, lerp(3.4, 5.4, k)], 72, { net: 0, nghieng: .05 }); } return;
       }
       const w = u - 3.5; if (s.don === 2) { splash(XT, 0, 3); vong(XT, 0, .8, 14, 1.8, 1, C.kim); tieng("trong", 1, .6); flash.a = .3; for (let i = 0; i < 5; i++) phao(XT - 7 + 3.4 * i, 7, 8 + 1.6 * sin(i * 2.2), MAU[i], 1.3); }
       const mua_ = () => { for (let i = 0; i < 3; i++) hat(XT + rnd(9), rnd(7), 8 * random() + 1, rnd(.8), rnd(.8), -1.5, MAU[floor(random() * 5)], .18, 2.2, 0); };
       if (w < 1.9) { bo(XT, { st: w < .5 ? "choang" : "yen", a: -PH + .9 * ease(w / .8), z: .5 * abs(sin(w * 8)) * (1 - clamp(w / .7)) }); meoO(XM - .6, -.6, 0, PH - .5, { p: { ...TU.khoe, tilt: .2 } }); mua_(); if (w > .5 && random() < .06) phao(XT + rnd(8), 7, 7 + rnd(2), MAU[floor(random() * 5)], .9); may("s", [XT - 6 + .8 * w, -9.2 + .7 * w, 1.0], [XT - .8, .5, 3.0 - .5 * ease(w / 1.9)], 64, { net: 0, nghieng: .04 }); return; }
-      // hai nghệ sĩ cùng múa theo nhịp trống
+      // the two performers dance to the drumbeat
       const v = w - 1.9, n = v / .46, e = floor(n), f = n - e, nh = abs(sin(PI * n)), h = e % 2 ? 1 : -1; for (let i = 0; i < 7; i++) if (qua(5.4 + .02 + i * .46)) { tieng("trong", .55, i % 2 ? 1.6 : 1); if (i % 2) phao(-6 + 3 * i, 8, 7.5, MAU[i % 5], .8); vong(1.1, 0, .6, 4, .5, .5, MAU[i % 5]); } bo(1.2, { st: "yen", a: -.25 + .3 * h * ease(f * 2), z: .22 * nh, y: .2 }); meoO(-1.0, -.1, .30 * nh, .15 - .3 * h * ease(f * 2), { p: { ...TU.khoe, pitch: -.18, sq: 1.0 + .10 * nh, roll: .16 * h, tilt: .2 * h, f1: h > 0 ? -2.7 : -.6, f2: h > 0 ? -.6 : -2.7, mouth: .55, brow: 0, eye: 1.05, amp: .5 } }); mua_(); xoayM("t", [.2, 0, 1.4], .12 - .12 * v, mh(5.8, 6.6) - .12 * v, .9, 50, { net: .2, nghieng: .02 * h });
     }];
   }
 
-  /* ============================================================ Kim Quy: cưỡi gươm, cướp gươm, chém đôi mặt hồ */
+  /* ============================================================ Kim Quy: ride the sword, seize the sword, cleave the pond */
   {
     const XR = 6.6, CO = 1.7, XM = -4.4, vai = { st: "tran", matGuom: true }, rua = (o = {}) => bo(XR, { ...vai, ...o });
-    /** đường gươm bay sau khi mèo nhảy lên: lao thẳng, vòng một vòng rộng rồi quay lại; w từ 0 tới 1 */
+    /** the sword's path after the cat jumps up: straight out, a wide loop, then back; w from 0 to 1 */
     const bay = w => { const g = w * TAU * .92, R = 3.6; return [-2.6 - R * sin(g) * 1.05, R * (1 - cos(g)) * .9, 1.0 + 2.6 * ease(w * 1.2)]; }, hb = w => { const p = bay(w), q = bay(min(1.02, w + .01)); return ang(q[0] - p[0], q[1] - p[1]); };
     const tru = (q, x = XM + .3) => { const L = 6 + 20 * q; beam(x, -.2, 3.2, x, -.2, 3.2 + L, .10 + .34 * q, mau()); glow(x, -.2, 3.4, 3 + 3 * q, mau(), .8); };
     KET.rua = [() => {
@@ -229,23 +229,23 @@ root.HDienKet = function (G, H) {
       if (s.hong) { truot(() => rua({ st: "gam" }), -8); return; }
       KK.khung = 1; const u = s.t; if (u < .34) { const w = vaoN(u / .34), g = PH * (1 - w), L = 27; rua({ st: "lan", k: 1 }); beam(XM + .4, -.2, 1.4 + 1.6 * (1 - w), XM + .4 + L * cos(g), -.2, 1.0 + L * sin(g), .55, mau()); beam(XM + .4, -.2, 1.4 + 1.6 * (1 - w), XM + .4 + L * cos(g), -.2, 1.0 + L * sin(g), .2, C.trang); meoO(XM, 0, .6 * sin(PI * w), PH, { p: { ...TU.vung, pitch: lerp(-.5, 1.0, w), f1: lerp(-3, -1, w), f2: lerp(-3, -1, w) } }); cam_(XM + .5 + .9 * w, -.15, lerp(3.1, 1.0, w), PH, 2.6, lerp(-1.2, 0, w)); may("g", [XM - 5.2, -2.5, .7], [XR - 3, 0, 3.6 - 1.4 * w], 66 + 8 * w, { nghieng: -.07 }); vach(.7); return; }
       if (s.don === 2 && u < 1) { chot(XR - 2, -.4, 1.2, 1.7, mau()); flash.a = .8; H.AN.vetDai(XM, 0, PH, 27, .8, .4, mau(), 1.1); H.AN.vetDai(XM, 0, PH, 27, .3, .5, C.trang, .8); vong(XR, 0, 2, 22, 2.6, 1.2, mau()); tieng("songda", 1, .6); tieng("cao2", 1, .5); }
-      if (u < 3.6) {      // nước dựng thành hai vách, mọi thứ lặng đi
+      if (u < 3.6) {      // the water stands up into two walls, everything goes quiet
         const w = u - .34, h = 6.4 * out(w / .7) * (1 + .03 * sin(t * 3)); tuong(XM - 1, xt, h, 1.0 + 2.6 * out(w / .6), 1); if (w < .8) for (let i = 0; i < 6; i++) { const x = lerp(XM, xt, random()), c = random() < .5 ? 1 : -1; hat(x, c * 1.4, .3, rnd(1), c * 5, 9 + 6 * random(), C.nuoc, .28, 1.2, -14); } glow(lerp(XM, XR, .5), 0, .1, 6, mau(), .35); bo(XR, { st: "lan", k: 1, n: 1, fired: true, matGuom: true, z: .15 * sin(t * 2), vat: .06 * sin(t * 5) }); const l = ease((w - .9) / .6); const xa = XM + 1.2; meoO(xa, 0, 0, w < .9 ? PH : PH + .001 - PI * .82 * l, { p: w < .9 ? TU.dap : { ...TU.khoe, eye: w > 2.2 ? .95 : .08, nod: .08, brow: .2 } }); cam_(xa + lerp(1.4, .1, l), lerp(-.2, .75, l), lerp(1.0, 2.1, l), PH, lerp(2.6, 1.3, l), -l); if (qua(2.7)) { sao(xa - .1, -.7, 1.3, 1); tieng("hien", .9, 1.2); } if (w < 1.0) may("h", [XM - 4.6 + .5 * w, -1.1, 2.3], [XR, 0, 2.2], 74, { net: 0, nghieng: .04 }); else may("i", [xa - 4.2 + .25 * (w - 1), -2.5, 1.0], [xa + 1.6, -.1, 1.8], 62, { net: .04, nghieng: -.03 }); if (w > 2.4) K.sh = max(K.sh, .3); return;
       }
       const w = u - 3.6; if (s.don === 2) { for (const [x, y] of [[XR - 6, 1.5], [XR + 6, 1.5]]) cot(x, y, 2, 9, 1.5); nuocVo(XR - 3, 0, .9); flash.a = .4; chop(.8); tieng("songda", 1, .8); }
       if (w < 2.1) { const q = 1 - out(w / .5); tuong(XM - 1, xt, 6.4 * q, 3.6 * q + .3, q); const z = 5.2 * sin(PI * clamp(w / .95)); bo(XR, { st: w < 1.7 ? "lat" : "yen", matGuom: true, z: z + .12 * sin(t * 2.6), vat: w < .95 ? TAU * ease(w / .95) : .12 * sin(t * 4), xoay: 5 * (1 - clamp(w / 1.8)) ** 2 }); if (qua(4.55)) { splash(XR, 0, 3.4); vong(XR, 0, 1.4, 14, 2, 1, C.nuoc); tieng("dap", 1, .5); } for (let i = 0; i < 6; i++) hat(rnd(12) + 3, rnd(8), 9 + rnd(2), 0, 0, -8, i % 3 ? C.nuoc : mau(), .12, 1.2, -3); meoO(XM + 1.2, 0, 0, PH - .4, { p: { ...TU.khoe, puff: 1.1 } }); cam_(XM + 1.6, -.5, 1.9, PH, 1.3, -1); const g = ease(w / 2.1); may("j", [XM + .2 + g, mh(-8.6, -14) + .6 * g, .9 + 1.0 * g], [XR - mh(2.6, 4.2), 0, 2.9 - .9 * g], 66 - 4 * g, { net: 0, nghieng: .05 * (1 - g) }); return; }
-      // trả gươm: gươm chìm xuống hồ, mèo ngồi trên mai rùa trôi chầm chậm
+      // return the sword: it sinks into the pond, the cat sits on the turtle shell drifting slowly
       const v = w - 2.1, x = -.6 + .28 * v, h = .05 * sin(t * 1.6), z = lerp(3.4, -2.8, ease((v - .3) / 1.6)); bo(x, { st: "yen", y: .3, a: PH - .55, matGuom: true, z: h, di: 1.2 }); ngoi(x + .72, -.45, 2.05 + h, PH - 1.0, v, .2); X.meoZ(2.05 + h); if (z > -2.6) { cam_(4.2, -.6, z, PH, 1.8, 1); glow(4.2, -.6, max(.1, z), 3.4, mau(), .7); } for (const q of [5.95, 6.4, 6.9, 7.4]) if (qua(q + .1)) { ripple(4.2, -.6, 2); vong(4.2, -.6, .4, 7, .5, 1.3, mau()); } if (qua(6.5)) tieng("nosen", .8, 1.1); if (random() < .5) hat(4.2 + rnd(.6), -.6 + rnd(.6), .1, 0, 0, 2 + 2 * random(), mau(), .18, 1.4, 0, .1); if (random() < .2) ripple(x - 2, .5, 1); xoayM("k", [1.6, 0, 1.4], -.12 + .07 * v, mh(9.4, 12.4) - .2 * v, 1.6, 48, { net: .1 });
     }];
   }
 
-  /* ============================================================ Dạ Điệp: đạp đèn mà lên, cuốn lốc, khoan xuyên */
+  /* ============================================================ Dạ Điệp: climb the lanterns, whirl up, drill through */
   {
     const XB = 3.2, DP = [[-1.5, -1.0, 2.7], [5.6, -1.5, 5.2], [-.4, -1.2, 7.6]], BZ = [4.6, 4.8, 7.2, 7.6];
-    /** các đèn lồng lơ lửng quanh hồ; bo_: những đèn đang dùng làm bậc nhảy */
+    /** lanterns floating around the pond; bo_: the ones in use as jump steps */
     const troi = (r, z0, v, bo_ = []) => { for (let i = 3; i < 15; i++) { const g = i * 2.4 + t * v, q = r * (.75 + (i * 37 % 10) / 22); den(i, [XB + cos(g) * q, 1 + sin(g) * q, z0 + (i * 53 % 11) * .75 + .2 * sin(t * 1.3 + i)], .42); } DP.forEach((p, i) => { if (!bo_.includes(i)) den(i, [p[0], p[1], p[2] + .08 * sin(t * 2 + i)], .85); }); }, dungDen = i => { const p = DP[i]; return [p[0], p[1], p[2] + .72]; };
     const buom = (z, o = {}) => bo(XB, { st: "nghi", z: z + .15 * sin(t * 2.2), ...o });
-    const nhay = i => () => {      // từ đèn i đạp sang đèn i + 1
+    const nhay = i => () => {      // leap from lantern i to lantern i + 1
       const P = dungDen(i), Q = dungDen(i + 1), z0 = BZ[i + 1]; if (s.cho) { troi(7.5, 1.6, .15); buom(z0, { st: "gam", a: ang(P[0] - XB, P[1]) }); if (s.dan) o_(P, ang(XB - P[0], -P[1]), { p: TU.dap }); else { o_([P[0], P[1], P[2] - .12 * s.q], ang(XB - P[0], -P[1]), { p: TU.thu(1.1 * s.q) }); } khi(P[0], P[1], P[2] - .2, 1.2, mauKhi(), .4 + .4 * s.q); const h = i ? 1 : -1; may("bc"[i], [P[0] + h * 3.4, P[1] - 3.6 + .3 * s.q, P[2] - .5], [XB - h * .4, .2, z0 + .1], 66, { lia: .3, net: 0, nghieng: h * .07 * s.q }); return; }
       if (s.hong) { truot(() => { troi(7.5, 1.6, .15); buom(z0, { st: "gio", t: 1 }); }, -7, -1); return; }
       troi(7.5, 1.6, .15, [i]); const w = s.t / .45, H_ = [XB, -.4, z0]; if (qua(0)) { cu(P[0], P[1], P[2] - .5, C.lua, 1.1); tieng("nhay", 1, 1.05 + .12 * i); } if (w < 1) { const p = tron(DP[i], H_, vaoN(w) * .5 + w * .5); den(i, p, .85, 3); glow(...p, 3.6, C.lua, .9); vet(1, ...p, .9, C.lua); for (let j = 0; j < 3; j++) hat(p[0], p[1], p[2], rnd(2), rnd(2), rnd(2), C.lua, .26, .6, 0); buom(z0, { a: ang(P[0] - XB, P[1]) }); } else { const q = s.t - .45; buom(z0, { st: "loang", vat: .5 * sin(q * 20) * (1 - q * 2) }); b.x += .6 * out(q * 3) * (i ? -1 : 1); } if (s.don === 1) { cuNang(...H_, C.lua, 1.0); burst(...H_, 60, C.kim, { v: 11, s: .26, l: 1.1, g: -4 }); tieng("denno", 1, .9); } const l = clamp(s.t / .72); o_(cung(P, Q, 2.2, l), Q[0] > P[0] ? PH : -PH, l < 1 ? { p: TU.bay, spin: TAU * ease(l) } : { p: TU.dap }); if (qua(.72)) tieng("dap", .9, 1.3); vet(0, m.x, m.y, m.z + .4, .5, mauKhi()); may("de"[i], [XB + (i ? 2.4 : -2.4), -9.4, lerp(P[2], Q[2], .5) - .8], [XB - .6, 0, lerp(P[2], Q[2], .35 + .4 * l) + .4], 66, { lia: .2, net: 0, nghieng: i ? -.06 : .06 }); vach(.35);
@@ -260,13 +260,13 @@ root.HDienKet = function (G, H) {
       const zb = 7.4, ZT = 15.2; N.g += 11 * dt; const vongDen = (k = 1) => { for (let i = 0; i < 15; i++) { const g = N.g * .4 + i * TAU / 15; den(i, [XB + cos(g) * 3.3 * k, sin(g) * 3.3 * k, 4.2 + (i % 5) * 1.25], .46, 2.6); } }; if (s.cho) { loc(XB, 0, 3.5, 10.5, 1); vongDen(); buom(zb, { st: "choang", a: -N.g * .4 }); const u = s.dan ? out(s.t / s.T) : 1; meoO(XB - .2, -.3, lerp(9, ZT, u) + .1 * sin(t * 3), PH, { p: u < .9 ? { ...TU.bay, pitch: .15, nod: -.5 } : { ...KHOAN, pitch: lerp(.4, 2.35, ease(s.q * 1.6)) } }); khi(m.x, m.y, m.z - .4, 1.5 + .7 * s.q, mauKhi(), .5 + .5 * s.q); glow(m.x, m.y - .2, m.z - .5, .8 + 2 * s.q, C.trang, .9 * s.q); hatNguoc(m.x, m.y, m.z, mauKhi(), 2); truocTrang("h", XB - .2, 0, lerp(11.5, 13.2, u), 14.6 - 2.0 * s.q, { net: 0, nghieng: .06 * s.q }); return; }
       if (s.hong) { truot(() => buom(zb, { st: "gam" }), -7, -1); return; }
       KK.khung = 1; const u = s.t; if (u < .62) { const w = clamp(u / .6), z = lerp(ZT, -.6, w ** 1.5); loc(XB, 0, 3.5, 10.5, 1 - .4 * w); vongDen(1 + .4 * w); bo(XB, { st: "choang", z: zb - (u > .3 ? 2 * (u - .3) : 0), a: -PH, vat: u > .3 ? .6 : 0 }); if (z > .3) { meoO(XB - .15, -.35, z, PH, { p: KHOAN }); meoLan(u * 46); } vet(0, XB - .15, -.35, max(0, z) + .4, 1.0, C.trang); khi(m.x, m.y, m.z - .3, 2, mauKhi(), 1); if (s.don === 2) { chot(XB, -.5, zb, 1.8, C.kim); quad(1, XB, 0, zb, 1, 18, .8, C.kim, 1, true); quad(1, XB, 0, zb - 2, 1, 12, .7, PHAN, 1, true); } if (qua(.57)) { nuocVo(XB, -.3, 1.2); } if (z > 3) xoayM("i", [XB, 0, z - 1.2], -1.1 + .7 * w, 8.4, z + 2.4 - 3 * w, 72, { lia: .12, net: 0, nghieng: .16 }); else may("j", [XB - 8.4, -9.0, .7], [XB - .6, 0, 4.6], 68, { net: 0 }); vach(.8); KK.quaD = .08; return; }
-      if (u < 2.6) {      // bướm thu cánh lại, đèn tụ về thành một cái kén sáng
+      if (u < 2.6) {      // the butterfly folds its wings, lanterns gather into a glowing cocoon
         const w = (u - .62) / 1.98, k = ease(w); loc(XB, 0, 3.5 * (1 - k), 10.5 * (1 - .5 * k), .6 * (1 - k)); for (let i = 0; i < 15; i++) { const g = N.g * .3 + i * TAU / 15, r = lerp(4.6, .9, k); den(i, [XB + cos(g) * r, sin(g) * r, lerp(4.2 + (i % 5) * 1.25, 3.6 + .5 * sin(i), k)], lerp(.46, .30, k), 2 + 2 * k); } bo(XB, { st: "choang", z: lerp(6.8, 3.4, k), a: -PH + .4, vat: .2 * sin(t * 3) }); glow(XB, -.3, b.z, 3 + 5 * k, C.kim, .5 + .4 * k); glow(XB, -.3, b.z, 1 + 3.4 * k, C.trang, k); hatNguoc(XB, 0, b.z, C.kim, 3, 3); const xm = XB - 4.4, v = ease((u - .8) / .3); meoO(xm, -2.4, 0, PH - .55, { p: { ...TU.dap, sq: lerp(.6, .82, v), eye: w > .6 ? 1 : .08, nod: w > .6 ? -.4 : .05, brow: 0 } }); if (qua(.8)) splash(xm, -2.4, 2); if (qua(2.2)) tieng("laotoi", .7, 1.4); const g = ease(w); may("k", [xm - 3.4 + .4 * g, -5.6, 1.0], [XB - 1.9, 0, 2.6], 60 - 3 * g, { net: .03, nghieng: -.04 }); return;
       }
       const w = u - 2.6; if (s.don === 2) { flash.a = .5; burst(XB, 0, 3.5, 150, C.kim, { v: 13, s: .3, l: 2.2, g: -1 }); burst(XB, 0, 3.5, 70, PHAN, { v: 8, s: .34, l: 2, g: 0 }); quad(1, XB, 0, 3.5, 1, 22, 1, C.kim, .9); for (let i = 0; i < 26; i++) { const g = i * TAU / 26, v = 6 + 5 * (i % 3); hat(XB, 0, 3.5, cos(g) * v, .4 * sin(g * 3), sin(g) * v, i % 2 ? PHAN : C.kim, .9, 1.7, 0, .4); } vong(XB, 0, 1, 20, 1.6, 1.4, C.kim); chan(XB, 0, 3.5, .08, 1, 1.2); tieng("hoanhao", 1, .7); tieng("nosen", 1, .8); }
       const bui = () => { for (let i = 0; i < 2; i++) hat(b.x + rnd(2), b.y + rnd(1.5), b.z, 0, 0, -.8, i ? C.kim : PHAN, .18, 1.8, 0, .1); };
       if (w < 2.7) { const e = out(w / 2.4); for (let i = 0; i < 15; i++) { const g = N.g * .06 + i * 2.4, r = lerp(.8, 4.4 + (i * 37 % 10) * .5, e); den(i, [XB + cos(g) * r, 1.5 + sin(g) * r, 3 + (.8 + (i * 53 % 9) * .30) * w * 1.7], .5); } bo(XB, { st: "yen", z: 3.4 + 1.6 * e, a: -PH + .7 }); bui(); meoO(XB - 4.4, -2.4, 0, PH - .55, { p: { ...TU.khoe, nod: -.5 } }); may("l", [XB - 9.2 + .7 * e, -8.6, .7 + .5 * e], [XB - 1.4, 0, 3.4 + 1.2 * e], 70, { net: 0, nghieng: .05 * (1 - e) }); return; }
-      // bướm lượn trước trăng, mèo ngồi giữa những chiếc đèn trôi trên mặt nước
+      // the butterfly flits before the moon, the cat sits among lanterns drifting on the water
       const v = w - 2.7, g = -1.2 + v * .8; for (let i = 0; i < 15; i++) { const h = i * 2.4, r = 2.6 + (i * 37 % 10) * .8, noi = i % 3; den(i, noi ? [cos(h) * r * 1.3, 2 + sin(h) * r * .8, 4 + (i * 53 % 9) * .7 + .4 * v] : [cos(h) * r, .6 + sin(h) * r * .8, .22 + .05 * sin(t * 2 + i)], noi ? .42 : .36); } const px = mh(3.0, 1.6) * sin(g); bo(px * .922 + .4, { st: "yen", y: 2.4 - px * .386, z: 4.3 + .7 * cos(g * 1.6), a: -.2 - .35 * cos(g) }); bui(); meoO(-.6, -1.2, 0, ang(.3, .95), { st: "ngoi", p: { nod: -.35, turn: .45 * sin(g), tilt: .1 * sin(t) } }); truocTrang("n", 0, 0, 2.7, 9.6 - .25 * v, { net: .06 });
     }];
   }

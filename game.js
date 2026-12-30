@@ -1,17 +1,17 @@
-/* Hạt Sao bản web: tải dữ liệu, vẽ phim + giao diện, âm thanh, điều khiển.
-   Luật bấm nhịp: sim.js. Luật đánh tự do: tudo.js. Cảnh 3D thời gian thực: canh3d.js */
+/* Hạt Sao web version: loads data, draws the films + UI, audio, controls.
+   Rhythm-tapping rules: sim.js. Free-fight rules: tudo.js. Real-time 3D scene: canh3d.js */
 {
 const D = window.HS_DATA, { Sim, LEVELS, lerpk, clamp } = window.HSim, $ = i => document.getElementById(i), CH = window.HChu, T = CH.t, SO = CH.so;
 const MUC = "#0b0e1c", NGOC = "#3ff0c8", SANHO = "#ff7a6b", KIM = "#ffcf6a", KEM = "#fff1d6", TIM = "#e254e8", TRANG = "#ffffff";
 const MAU = { J: NGOC, K: KIM, L: SANHO, U: "#b99bff" }, TOI = { J: "#1f8f7b", K: "#9c7c3a", L: "#9c4a42", U: "#5f45a8" }, TAU = Math.PI * 2;
-/** ba cấp tuyệt chiêu: màu, màu sẫm, tên, lúc hiện tên trong cảnh và tên hiện bao lâu (giây) */
+/** the three ultimate levels: colour, dark colour, name, when the name shows in the scene and for how long (seconds) */
 const CAPNO = [null, [NGOC, "#1f8f7b", "LIÊN HOA PHÁO", .3, .85], ["#b99bff", "#5f45a8", "VẠN LIÊN TINH TRẢM", .5, .75], [KIM, "#9c6c1c", "HẠT SAO GIÁNG THẾ", 1.42, .85]];
-/** tên tuyệt chiêu theo con đang nhập vai; Mặc Liên giữ tên trong CAPNO */
+/** ultimate names by the character being played; Mặc Liên keeps the names in CAPNO */
 const tenTC = cap => { const c = ar && window.HGiap.theoVai(ar.vai), L = window.HTuyetRieng.TEN[c ? c.id : ar && ar.vai === "chuot" ? "chuot" : ""]; if (!L) return CAPNO[cap][2]; const [vi, en] = L[cap - 1]; window.HChu.EN[vi] = en; return vi; };
 const store = { get: k => { try { return localStorage.getItem("hatsao." + k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem("hatsao." + k, v); } catch {} } };
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, touch = matchMedia("(pointer: coarse)").matches;
 if (touch) document.body.classList.add("cham");
-/* tran = chế độ + đối thủ: "cua", "rong", "anh", "coc", "ly", "roi", "rua", "buom", "lien" (tự do); "nhip" (tự chạy, Giáp Uyên), còn lại thêm đuôi "tu" (tự chạy): "rongtu", "anhtu", "coctu"..., "lientu"; "dem" là Đêm Vô Tận; "lien" là Liên chiến, đánh lần lượt cả hai. Tự chạy đánh theo kịch bản điện ảnh trong kich.js; máy không mở được 3D thì "nhip" là phim dựng sẵn */
+/* tran = mode + opponent: "cua", "rong", "anh", "coc", "ly", "roi", "rua", "buom", "lien" (free fight); "nhip" (auto-run, Giáp Uyên), the others add the suffix "tu" (auto-run): "rongtu", "anhtu", "coctu"..., "lientu"; "dem" is the Endless Night; "lien" is the Gauntlet, fighting both in turn. Auto-run follows the cinematic script in kich.js; on devices that can't run 3D, "nhip" is a pre-rendered film */
 const T_ = window.HTudo, { Arena, MOC, KIET, TUYET } = T_, NC = window.HNang, TT = window.HThanhTich, VAI_ = window.HVai, HP = window.HPhuc, PKI = window.HPhuKien, HT = window.HHanh, BUA = window.HBua, HOI_ = window.HHoi.DS, TRAN = {
   cua: { ten: "Giáp Uyên", phu: "Hộ thần đáy hồ", ta: "Cua đá già hơn cả hồ sen. Nhắm lõi sáng mà đánh." },
   rong: { ten: "Đăng Long", phu: "Rồng đèn lồng", ta: "Rồng kết từ đèn lồng bị bỏ quên. Đánh trả đèn lửa về phía nó." },
@@ -28,34 +28,34 @@ const T_ = window.HTudo, { Arena, MOC, KIET, TUYET } = T_, NC = window.HNang, TT
   tap: { ten: "Phòng tập", phu: "Không gục, không tính điểm", ta: "Chọn đối thủ, chọn đòn, chọn tốc độ rồi tập tới khi quen tay." },
   hanh: { ten: "Hành trình", phu: "Mười hai con giáp đi chuộc lỗi", ta: "Mỗi chương nhập vai một con giáp, đi sửa lỗi của mình." },
   dem: { ten: "Đêm Vô Tận", phu: "Trụ được bao lâu thì trụ", ta: "Thắng một tầng, chọn một phúc sen. Boss mạnh dần, mỗi đêm một kiểu đánh." } };
-CH.lang = ["vi", "en"].includes(store.get("ngu")) ? store.get("ngu") : /^vi\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "") ? "vi" : "en"; let chang = 0, luot = null;      // chang: Liên chiến đang ở trận thứ mấy, tính từ 0; luot: đêm đang chơi trong Đêm Vô Tận
-const CHI = window.HChieu, DSQ = Object.keys(CHI.DON), tapQuai = () => DSQ.includes(store.get("tap.quai")) ? store.get("tap.quai") : "cua";      // tap: Phòng tập, bài tập nhớ trong tap.*
-/* hanh: Hành trình (hanhtrinh.js). hanh.vai là chương đang chọn ("ty" nhập vai Chuột, "mao" là Mặc Liên); số chặng đã xong và chặng đang chọn của mỗi chương nằm ở khoá riêng, xem DUONG. Người mới bắt đầu từ Tý, ai đã đi dở đường của mèo thì vẫn ở đó. Liên chiến có bản hai trận và bản cả tám boss (lien.dai), tự chạy chỉ có bản hai trận */
+CH.lang = ["vi", "en"].includes(store.get("ngu")) ? store.get("ngu") : /^vi\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "") ? "vi" : "en"; let chang = 0, luot = null;      // chang: which fight of the Gauntlet this is, from 0; luot: the night being played in the Endless Night
+const CHI = window.HChieu, DSQ = Object.keys(CHI.DON), tapQuai = () => DSQ.includes(store.get("tap.quai")) ? store.get("tap.quai") : "cua";      // tap: Practice room, the current exercise is kept in tap.*
+/* hanh: the Journey (hanhtrinh.js). hanh.vai is the selected chapter ("ty" plays as the Rat, "mao" as Mặc Liên); each chapter's cleared stage count and selected stage have their own keys, see DUONG. New players start at the Rat, anyone already partway down the cat's road stays there. The Gauntlet has a two-fight version and an all-eight-bosses version (lien.dai), auto-run only has the two-fight one */
 const cheatBoss = () => store.get("cheat.boss") === "1", soXong = D => cheatBoss() ? D.chuong.length : Math.min(D.chuong.length, Math.max(0, Math.floor(+store.get(D.xong) || 0))), meoXong = () => soXong(HT.DUONG.mao), ketMo = () => !HT.conThieu(soXong).length, tenMao = () => { if (HT.DUONG.ket) HT.DUONG.mao.ten = soXong(HT.DUONG.ket) >= HT.DUONG.ket.chuong.length ? "Mão" : "Mặc Liên"; }, moChuong = D => (!D.ket && (store.get("cheat.mo12") !== "0" || cheatBoss())) || HT.moDuoc(D, soXong), duong = () => { tenMao(); const D = HT.DUONG[store.get("hanh.vai")], L = Object.values(HT.DUONG); return D && moChuong(D) ? D : L.find(E => moChuong(E) && soXong(E) < E.chuong.length) || L[L.length - 1]; }, hanhXong = () => soXong(duong()), chuong = () => { const D = duong(), n = store.get(D.chon); return Math.min(D.chuong.length - 1, soXong(D), n ? Math.max(0, Math.floor(+n) || 0) : 9); }, lienDai = t => t === "lien" && store.get("lien.dai") === "8", dsLien = t => HT.LIEN[lienDai(t) ? "dai" : "ngan"];
 const docDs = k => { try { return JSON.parse(store.get(k) || "[]"); } catch { return []; } }, buaCo = () => BUA.loc(docDs("bua.co")), buaDeo = () => BUA.deo(buaCo(), docDs("bua.deo"));
 const laLien = t => t.startsWith("lien"), RIENG = ["dem", "tap", "hanh"], ghep = (che, quai) => RIENG.includes(quai) ? quai : quai === "lien" ? che === "do" ? "lien" : "lientu" : che === "do" ? quai : quai === "cua" ? "nhip" : quai + "tu", cheOf = t => t === "nhip" || t.endsWith("tu") ? "tu" : "do", quaiOf = t => t === "tap" ? tapQuai() : t === "hanh" ? duong().chuong[chuong()].quai : t === "dem" ? luot ? luot.quai : "cua" : laLien(t) ? dsLien(t)[Math.min(chang, dsLien(t).length - 1)] : t === "nhip" ? "cua" : t.replace(/tu$/, ""), doiOf = t => RIENG.includes(t) ? t : laLien(t) ? "lien" : quaiOf(t), smN = () => td ? ar && ar.tu : sim;
-/* tự chạy trong Hành trình, mười hai chương đều có và vẫn tính tiến độ chặng: chương Mặc Liên đánh theo kịch bản điện ảnh, các chương con giáp mỗi boss một kịch bản riêng trong kichban/. Lựa chọn nhớ ở hanh.tu; hồi kết là câu đố nên không có */
-const coTu = t => t === "hanh" && !duong().ket, cheNay = t => coTu(t) && store.get("hanh.tu") === "1" ? "tu" : cheOf(t), coKich = t => !(HOI_[quaiOf(t)] || {}).hang || !!window.HKich.KB[quaiOf(t)], tuc = () => ar && ar.tu;      // tuc: trận đang đánh kiểu chỉ bấm nhịp
-/* mười chương con giáp (giap.js, giap/*.js): tên, câu trên bảng thắng, màu, tiếng gầm đều lấy từ tệp của từng chương */
+/* auto-run within the Journey is available in all twelve chapters and still counts stage progress: the Mặc Liên chapter follows the cinematic script, the zodiac chapters have a script per boss in kichban/. The choice is remembered in hanh.tu; the finale is a puzzle so it has none */
+const coTu = t => t === "hanh" && !duong().ket, cheNay = t => coTu(t) && store.get("hanh.tu") === "1" ? "tu" : cheOf(t), coKich = t => !(HOI_[quaiOf(t)] || {}).hang || !!window.HKich.KB[quaiOf(t)], tuc = () => ar && ar.tu;      // tuc: the current fight is the tap-rhythm-only kind
+/* the ten zodiac chapters (giap.js, giap/*.js): names, win board line, colours and roars all come from each chapter's file */
 const GI = window.HGiap; for (const q in GI.QUAI) { const { ten, phu, ta, gian } = GI.QUAI[q]; TRAN[q] = { ten, phu, ta, gian }; } for (const id of GI.co()) Object.assign(HNhac.MUON, GI.CHUONG[id].nhac); const KET_ = GI.KET; HNhac.MUON.kien = HNhac.MUON.chua = "ru";
-/** người chơi đang nhập vai con nào, và cách gọi các chiêu theo vai đó (vai.js) */
+/** which character the player is, and what its moves are called (vai.js) */
 const vaiNay = () => td && ar ? ar.vai : (HOI_[quaiOf(tran)] || {}).vai || "meo", tv = s => VAI_.goi(vaiNay(), s), NAM = Object.keys(HOI_).filter(q => !HOI_[q].hang), tenGian = q => TRAN[q].gian || TRAN[q].ten;
 const DOB = "#ff4a5e", MAU_HOI = { coc: "#8fbcff", ly: "#ffc45a", roi: "#ff7a4a", rua: "#5dffa8", buom: "#bd92ff", manh: "#ffcf6a", quan: "#ff7a6b", so: "#8aa8ff" }, mauQuai = q => GI.QUAI[q] ? GI.QUAI[q].mau : MAU_HOI[q] ? MAU_HOI[q] : q === "cua" ? TIM : q === "anh" ? DOB : SANHO; let tran = "hanh", td = false, ar = null, view = null, no3d = false, dan = false; const phim3 = { x: 0, y: 0 }, giu = new Set();
 
-/* ---------------------------------------------------------------- cài đặt và mảnh sao */
+/* ---------------------------------------------------------------- settings and star shards */
 const CAI = { hinh: ["auto", "thap", "vua", "cao"], nhac: ["0", "1", "2", "3"], hieu: ["0", "1", "2", "3"], rung: ["0", "1", "2"], phim: ["0", "1"], mo: ["1", "2"] }, MACDINH = { phim: "0", mo: "2", hinh: "auto", nhac: "3", hieu: "3", rung: reduce ? "0" : "2" }, cai = k => CAI[k].includes(store.get("cai." + k)) ? store.get("cai." + k) : MACDINH[k], TO = [0, .35, .7, 1];
 const mucHinh = () => cai("hinh") !== "auto" ? cai("hinh") : ["thap", "vua", "cao"].includes(store.get("hinhtu")) ? store.get("hinhtu") : touch ? "vua" : "cao";
 const cap = () => { try { return NC.chuan(JSON.parse(store.get("nangcap") || "{}")); } catch { return NC.chuan({}); } }, sao = () => Math.max(0, Math.floor(+store.get("sao") || 0)), themSao = n => { store.set("sao", sao() + n); return n; };
 function apCai() { if (view) view.tuy({ rung: [0, .5, 1][cai("rung")], giam: reduce }); if (A.sfx) { A.sfx.gain.setTargetAtTime(TO[cai("hieu")], A.ctx.currentTime, .05); A.mus.gain.cancelScheduledValues(A.ctx.currentTime); A.mus.gain.setTargetAtTime(.85 * TO[cai("nhac")], A.ctx.currentTime, .05); } }
 
-/* ---------------------------------------------------------------- tải dữ liệu */
+/* ---------------------------------------------------------------- loading data */
 const unb64 = s => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
 const raw = new Array(D.total), cache = new Map(), busy = new Set(); let loaded = 0, audioBytes = null, failed = false;
 window.HS_PACK = (p, a) => a.forEach((s, i) => { raw[p * D.packSize + i] = s; });
 window.HS_AUDIO = s => { audioBytes = unb64(s); taiTieng(); };
 const load = src => new Promise((ok, no) => { const e = document.createElement("script"); e.src = src; e.onload = ok; e.onerror = no; document.body.append(e); });
-const NEED = 4;                                       // đủ hình cho phần đầu là vào xem được, phần sau tải tiếp ở nền
-/* phim dựng sẵn chỉ cần khi máy không mở được 3D, hoặc khi người chơi chọn xem cảnh hạt sao nở */
+const NEED = 4;                                       // enough images for the first part lets you start watching, the rest keeps loading in the background
+/* the pre-rendered films are only needed when the device can't run 3D, or when the player chooses to watch the star-bloom scene */
 let tien3 = 0, phimTai = false; const canPhim = () => no3d || (cai("phim") === "1" && doiOf(tran) === "cua"), ready = () => no3d ? loaded >= NEED : view && (!canPhim() || loaded >= NEED);
 async function load3d() {
   try { await get("https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"); tien3 = .35; tick(); await get("data/mohinh.js"); tien3 = .85; tick(); await new Promise(r => setTimeout(r, 30)); view = window.HCanh(window.THREE, $("ba"), window.HS_MODELS, mucHinh()); view.long(HP.long(longMac())); view.deo(pkDeo()); view.nghe = (n, v, rate) => { if (n === "sam") sam(v); else if (n === "keu") gam(ar.quai, v); else if (n === "trong") trongCai(v, rate); else if (n === "gaysang") gaySang(v); else if (n === "chuong") chuongChua(v, rate); else if (screen === "choi" || screen === "phim" && phimMo) once(n, .05, v, rate * (.97 + Math.random() * .06)); }; apCai(); fit(); record(); }
@@ -77,7 +77,7 @@ function want(g, dir) {
   if (cache.size > 44) for (const [k, b] of [...cache].sort((a, b) => Math.abs(b[0] - c) - Math.abs(a[0] - c)).slice(0, cache.size - 36)) { b.close(); cache.delete(k); }
 }
 
-/* ---------------------------------------------------------------- âm thanh */
+/* ---------------------------------------------------------------- audio */
 const A = { ctx: null, buf: null, loops: {}, on: store.get("tieng") !== "0" };
 async function audioStart() {
   if (A.ctx) { A.ctx.resume(); return; }
@@ -87,7 +87,7 @@ async function audioStart() {
     A.sfx = A.ctx.createGain(); A.sfx.connect(A.master); A.sfx.gain.value = TO[cai("hieu")]; A.mus = A.ctx.createGain(); A.mus.gain.value = .85 * TO[cai("nhac")]; A.mus.connect(A.master); A.ctx.resume(); taoMua();
   } catch (e) { console.warn("Không bật được âm thanh", e); A.ctx = null; return; } taiTieng();
 }
-/** tệp tiếng tải ở nền: có thể vào trận trước, tiếng tới lúc nào thì bật lúc đó */
+/** audio files load in the background: you can start a fight early, each sound turns on once it arrives */
 async function taiTieng() {
   if (!A.ctx || A.buf || A.dang || !audioBytes) return; A.dang = true;
   try {
@@ -102,7 +102,7 @@ function play(n, vol = 1, rate = 1, bus = "sfx") {
   if (!A.buf || !D.clips[n]) return; const [o, d] = D.clips[n], s = A.ctx.createBufferSource(), g = A.ctx.createGain(); s.buffer = A.buf; s.playbackRate.value = rate; g.gain.value = vol;
   s.connect(g).connect(A[bus]); s.start(0, o, d); live.add(s); s.onended = () => live.delete(s); return { s, g };
 }
-/** mưa và sấm được tổng hợp từ tiếng ồn, không cần tệp âm thanh */
+/** rain and thunder are synthesised from noise, no audio files needed */
 function taoMua() {
   const x = A.ctx, n = x.sampleRate * 3, b = x.createBuffer(1, n, x.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; A.on_ = b;
   const s = x.createBufferSource(), hp = x.createBiquadFilter(), lp = x.createBiquadFilter(); s.buffer = b; s.loop = true; hp.type = "highpass"; hp.frequency.value = 700; lp.type = "lowpass"; lp.frequency.value = 5200; A.mua = x.createGain(); A.mua.gain.value = 0; s.connect(hp).connect(lp).connect(A.mua).connect(A.sfx); s.start();
@@ -111,13 +111,13 @@ function sam(v = 1) {
   if (!A.on_ || screen !== "choi" && !(screen === "phim" && phimMo)) return; const x = A.ctx, t = x.currentTime + .08 + Math.random() * .5, s = x.createBufferSource(), f = x.createBiquadFilter(), g = x.createGain(); s.buffer = A.on_; s.playbackRate.value = .5 + Math.random() * .2; f.type = "lowpass"; f.frequency.setValueAtTime(1500, t); f.frequency.exponentialRampToValueAtTime(70, t + 2.2);
   g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.75 * v, t + .03); g.gain.exponentialRampToValueAtTime(.25 * v, t + .35); g.gain.linearRampToValueAtTime(.38 * v, t + .6); g.gain.exponentialRampToValueAtTime(.001, t + 2.8); s.connect(f).connect(g).connect(A.sfx); s.start(t, Math.random()); s.stop(t + 3);
 }
-/** tiếng sét phóng gần và tiếng băng, cũng tổng hợp */
+/** close lightning strikes and the ice sound, also synthesised */
 function xet(v = 1) {
   if (!A.on_) return; const x = A.ctx, t = x.currentTime, s = x.createBufferSource(), f = x.createBiquadFilter(), g = x.createGain(), o = x.createOscillator(), h = x.createGain(); s.buffer = A.on_; f.type = "bandpass"; f.Q.value = .7; f.frequency.setValueAtTime(4200, t); f.frequency.exponentialRampToValueAtTime(700, t + .3); g.gain.setValueAtTime(0, t); for (let i = 0; i < 9; i++) { g.gain.linearRampToValueAtTime(.95 * v * (1 - i / 9), t + .004 + i * .032); g.gain.linearRampToValueAtTime(.18 * v * (1 - i / 9), t + .02 + i * .032); } g.gain.linearRampToValueAtTime(.0001, t + .36);
   o.type = "sawtooth"; o.frequency.setValueAtTime(210, t); o.frequency.exponentialRampToValueAtTime(42, t + .25); h.gain.setValueAtTime(.26 * v, t); h.gain.exponentialRampToValueAtTime(.001, t + .28); s.connect(f).connect(g).connect(A.sfx); o.connect(h).connect(A.sfx); s.start(t, Math.random() * 2); s.stop(t + .4); o.start(t); o.stop(t + .3);
 }
 function tiengBang(v = 1) { if (!A.on_) return; const x = A.ctx, t = x.currentTime; [1960, 2637, 3520, 4699].forEach((q, i) => { const o = x.createOscillator(), g = x.createGain(); o.frequency.value = q * (.98 + Math.random() * .04); g.gain.setValueAtTime(0, t + i * .035); g.gain.linearRampToValueAtTime(.10 * v, t + i * .035 + .005); g.gain.exponentialRampToValueAtTime(.0008, t + i * .035 + .7); o.connect(g).connect(A.sfx); o.start(t); o.stop(t + .9); }); }
-/* ---- nhạc riêng của từng đối thủ (nhac.js): tính lúc vào trận, ba lớp chạy khớp nhau, chỉ giữ ba bài gần nhất cho đỡ tốn bộ nhớ */
+/* ---- per-opponent music (nhac.js): computed when the fight starts, three layers running in sync, only the last three tracks are kept to save memory */
 const HN = window.HNhac, BN = new Map(), KEU = {}, CHOK = {}; BN.hien = null;
 const boDem = ch => { const b = A.ctx.createBuffer(ch.length, ch[0].length, HN.SR); ch.forEach((c, i) => b.copyToChannel(c, i)); return b; };
 const baiOf = q => HN.MUON[q] || q;
@@ -128,7 +128,7 @@ async function soanNhac(q) {
   try { b.lop = (await Promise.all([0, 1, 2].map(i => HN.viec("lam", [q, i])))).map(boDem); } catch (e) { console.warn("Không soạn được nhạc", q, e); b.loi = true; }
 }
 function dungNhac(b) { if (!b || !b.g) return; const t = A.ctx.currentTime; b.g.forEach((g, i) => { g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, .25); b.s[i].stop(t + 1.5); }); b.g = b.s = null; }
-/** chỉnh độ to ba lớp của bài đang cần; đổi bài thì bài cũ lịm dần */
+/** adjust the volume of the three layers of the wanted track; on a track change the old one fades out */
 function mixRieng(q, v) {
   if (BN.hien !== q) { for (const b of BN.values()) dungNhac(b); BN.hien = q; } if (!q) return; const b = BN.get(q); if (!b) { soanNhac(q); return; } if (!b.lop) return;
   if (!b.g) { const t = A.ctx.currentTime + .06; b.s = b.lop.map(x => { const s = A.ctx.createBufferSource(); s.buffer = x; s.loop = true; return s; }); b.g = b.s.map(s => { const g = A.ctx.createGain(); g.gain.value = 0; s.connect(g).connect(A.mus); s.start(t); return g; }); }
@@ -140,7 +140,7 @@ const level = (n, v, k = .25) => { const l = A.loops[n]; if (l) l.g.gain.setTarg
 function duck(d = .45, t = .5) { if (!A.mus) return; const n = A.ctx.currentTime, g = A.mus.gain; g.cancelScheduledValues(n); const v = .85 * TO[cai("nhac")]; g.setTargetAtTime(v * (1 - d), n, .02); g.setTargetAtTime(v, n + .12, t); }
 function setSound(on) { A.on = on; store.set("tieng", on ? "1" : "0"); if (A.master) A.master.gain.setTargetAtTime(on ? .9 : 0, A.ctx.currentTime, .03); $("song").setAttribute("d", on ? "M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" : "M17 9.5l5 5M22 9.5l-5 5"); $("tieng").setAttribute("aria-label", T(on ? "Tắt âm thanh" : "Bật âm thanh")); danhCai("am", on ? "1" : "0"); }
 
-/* ---------------------------------------------------------------- trạng thái */
+/* ---------------------------------------------------------------- state */
 let screen = "mo", now = 0, fx = [], shake = 0, punch = 0, flash = [0, TRANG], tapAt = -9, inited = false, dmgSeen = {}, lagHp = 1, lagBoss = 1, attract = 0;
 const sim = new Sim(D, LEVELS[store.get("kho")] ? store.get("kho") : "thuong", on);
 const add = (type, life, o = {}) => fx.push({ type, life, t: now, ...o });
@@ -161,24 +161,24 @@ function on(n, a, b) {
   else if (n === "over") { play("thua"); setTimeout(() => showOver(), 500); }
   else if (n === "win") { showWin(); }
 }
-/* ---------------------------------------------------------------- trận tự do */
+/* ---------------------------------------------------------------- free fight */
 const lastS = {}; const once = (n, gap, vol, rate) => { if (now - (lastS[n] ?? -9) > gap) { lastS[n] = now; play(n, vol, rate); } };
 const bao = (t, col, s = 54, y = null, l = 1.15) => { fx = fx.filter(f => f.type !== "bao"); add("bao", l, { text: t, col, s, y }); };
-let soLan = 0, tenPha = [-9, 0]; const leSo = k => k === "tuyet" ? (Math.random() - .5) * 190 : (view && view.cam.ben < 0 ? -1 : 1) * (doc3 ? 40 + 16 * (soLan++ % 3) : 66 + 26 * (soLan++ % 3));      // số sát thương hiện chếch về phía boss, khỏi đè lên mèo
-/** số sát thương: những đòn nhẹ nối nhau cộng dồn vào một con số thay vì mỗi đòn một số; đòn mạnh có số riêng, số cũ nhường chỗ */
+let soLan = 0, tenPha = [-9, 0]; const leSo = k => k === "tuyet" ? (Math.random() - .5) * 190 : (view && view.cam.ben < 0 ? -1 : 1) * (doc3 ? 40 + 16 * (soLan++ % 3) : 66 + 26 * (soLan++ % 3));      // damage numbers appear offset toward the boss, so they don't cover the cat
+/** damage numbers: light hits in a row add up into one number instead of one each; heavy hits get their own, older numbers make room */
 function soDon(d, nhom, o = {}) {
   const T0 = nhom === "nang" ? 0 : .6, cu = nhom && fx.find(f => f.type === "so3" && f.nhom === nhom && now - f.t < T0 && now - f.t0 < 2.2); if (cu) { cu.dmg = Math.round(+cu.dmg + +d.dmg); cu.cm = cu.cm || d.cm; cu.t = now; cu.lan++; Object.assign(cu, { x: d.x, y: d.y, z: d.z }); return; }
   if (nhom === "nang") for (const f of fx) if (f.type === "so3" && f.nhom === "nang") f.t = Math.min(f.t, now - f.life * .72); const ben = view && view.cam.ben < 0 ? -1 : 1, z = doc3 ? .62 : 1, cho = { nhe: [98, -20], nang: [62, 62], phu_lua: [132, -66], phu_sen: [60, -74], phu_set: [152, 22], phu_bong: [-66, 78], phu_bang: [0, 118] }[nhom];
   add("so3", nhom === "nhe" ? .75 : .85, { ...d, dmg: Math.round(d.dmg), nhom, t0: now, lan: 1, dx: cho ? ben * cho[0] * z : leSo(d.k), y0: cho ? cho[1] * z : 0, ...o });
 }
 const HEMAU = { lua: "#ff8a3a", set: "#a9c9ff", bong: "#c39aff", sen: NGOC, bang: "#9fe6ff", trang: KIM, mau: "#ff5470" };
-/** âm thanh và số sát thương của phúc sen, đòn mới, phong độ */
+/** sounds and damage numbers for lotus boons, new moves, form */
 function tiengPhep(n, d) {
   if (n === "phu") { if (d.k === "set") { xet(d.no ? 1 : .6); if (d.no) { play("trungnang", .8, .75); lac(120, .7, .7); } } else if (d.k === "lua") once("phunlua", 1.4, .16, 1.7); else if (d.k === "bong") once("cao1", .05, .8, .72); else if (d.k === "sen") once("nosen", .1, .3, 1.5); else { tiengBang(1); play("songda", .8, 1.3); bao("BĂNG VỠ!", HEMAU.bang, 60); lac(200, 1, .8); } if (d.dmg >= 1) soDon(d, "phu_" + d.k, { nang: d.no || d.k === "bang" || d.k === "set", nho: d.k === "lua" || d.k === "sen", col: HEMAU[d.k] }); }
   else if (n === "luot") { play("cao2", .9, 1.3); play("ne", .5, 1.3); store.set("dahocluot", "1"); } else if (n === "bo") { play("nhay", .8, .7); store.set("dahocbo", "1"); } else if (n === "bodat") { play("dap", 1, .75); once("damda", .1, .55, 1.35); duck(.3, .3); lac(110, .8, .5); if (navigator.vibrate) navigator.vibrate(25); }
   else if (n === "phongdo") { pdLen = now; play("hoanhao", .22 + .07 * d, .68 + .1 * d); } else if (n === "bang") tiengBang(1); else if (n === "giapvo") { play("songda", .55, 1.7); tiengBang(.6); bao(d ? "VỎ ĐÁ ĐỠ ĐÒN!" : "KHIÊN SEN ĐỠ ĐÒN!", NGOC, 44); } else if (n === "giapmoc") play("hien", .6, 1.4); else return n === "khat"; return true;
 }
-/** âm thanh và chữ báo của Nguyệt Ảnh */
+/** sounds and notices for Nguyệt Ảnh */
 function tiengAnh(d) {
   const k = d.k, r = .94 + Math.random() * .12;
   if (k === "ha") { play("songda", .9, .9); play("dap", 1, .7); lac(260, .7, .7); } else if (k === "ngam") once("canhbao", .2, .55, 1.25); else if (k === "luot") { play("ne", .8, .72); play("laotoi", .45, 1.5); } else if (k === "vung") { play("cao" + (d.nang ? 2 : d.n % 2), d.nang ? 1 : .8, d.nang ? .62 : .78 * r); if (d.nang) play("quet", .5, 1.2); }
@@ -188,22 +188,22 @@ function tiengAnh(d) {
   else if (k === "bong") { play("tuongtia", .6, 1.4); once("canhbao", .1, .5); } else if (k === "chem") { play("cao2", .9, .8 * r); play("ne", .5, .8); } else if (k === "nguyet") { play("gamrong", .7, 1.5); play("tuongtia", .8, .7); duck(.4, .8); } else if (k === "ve") play("cao1", .7, .6); else if (k === "xet") { if (d.h.dai) once("cao2", .06, 1, .55); if (d.h.dai) once("trungnang", .1, .5, 1.5); }
   else if (k === "tung") { play("nhay", .8, .6); bao("TUNG LÊN KHÔNG!", KIM, 46, null, .8); } else if (k === "nenxuong") { play("songda", .8, 1); lac(160, .9, .6); } else if (k === "tra") { play("trung", .8, 1.1 + .16 * d.qua); play("cao0", .7, 1 + .12 * d.qua); bao(CH.qua(d.qua), d.qua > 2 ? KIM : DOB, 34 + 8 * d.qua, null, .7); } else if (k === "thangtra") { play("hoanhao", 1, .9 + .1 * d.qua); bao("THẮNG LƯỢT TRẢ ĐÒN!", KIM, 52); }
 }
-/** tiếng gầm của từng con. nhac.js có tiếng riêng thì dùng, chưa tính xong thì mượn hai tiếng gầm có sẵn, đổi cao độ cho hợp vóc dáng */
+/** each creature's roar. Uses nhac.js's own voice if there is one, until it's computed it borrows the two existing roars, repitched to fit the size */
 const GAM = { cua: ["gamcua", 1], rong: ["gamrong", 1], anh: ["gamrong", 1.6], coc: ["gamcua", 1.45], ly: ["gamrong", 1.3], rua: ["gamcua", .72], buom: ["gamrong", 2], manh: ["choang", .6], quan: ["gamcua", 1.7], so: ["gamrong", 1.8] }, gam = (q, v = 1) => { if (q === "roi") { trongCai(v); trongCai(v * .8, 1.3, .14); trongCai(v, .9, .28); play("hien", .6 * v, 1.2); } else if (KEU[q]) phatKeu(q, v); else { const [n, r] = GAM[q] || (GI.QUAI[q] || {}).gam || GAM.cua; play(n, v, r); } };
-/** tiếng trống cái của Chú Tễu: mặt trống trầm xuống dần, thêm tiếng dùi chạm da; tre: gõ trễ mấy giây */
+/** Chú Tễu's big drum: the drumhead sinks in pitch, plus the stick hitting skin; tre: seconds of delay before the hit */
 function trongCai(v = 1, cao = 1, tre = 0) { if (!A.on_) return; const x = A.ctx, t = x.currentTime + tre, o = x.createOscillator(), g = x.createGain(), p = x.createOscillator(), h = x.createGain(); o.frequency.setValueAtTime(168 * cao, t); o.frequency.exponentialRampToValueAtTime(62 * cao, t + .16); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.85 * v, t + .004); g.gain.exponentialRampToValueAtTime(.001, t + .5); p.type = "triangle"; p.frequency.setValueAtTime(720 * cao, t); p.frequency.exponentialRampToValueAtTime(180 * cao, t + .05); h.gain.setValueAtTime(.30 * v, t); h.gain.exponentialRampToValueAtTime(.001, t + .07); o.connect(g).connect(A.sfx); p.connect(h).connect(A.sfx); o.start(t); p.start(t); o.stop(t + .55); p.stop(t + .1); }
-/** lời nhắc cho chiêu riêng của từng con: chỉ hiện tới khi người chơi đã hoá giải được vài lần */
+/** hints for each creature's special move: shown only until the player has countered it a few times */
 const nhac = (id, s) => { if ((+store.get("dahoc." + id) || 0) < 3) { fx = fx.filter(f => f.type !== "bao2"); add("bao2", 2.1, { text: s, col: KEM, s: 28 }); } }, giai = (id, s) => { store.set("dahoc." + id, (+store.get("dahoc." + id) || 0) + 1); fx = fx.filter(f => f.type !== "bao2"); play("hoanhao", .9, 1.1); play("songda", .7, 1.4); bao(s, KIM, 62); duck(.4, .5); lac(160, .9, .7); };
-/** tiếng chuông chùa: một bản ghi duy nhất, mỗi phim dài gọi đúng một lần */
+/** the temple bell: a single recording, rung exactly once per long film */
 let chuongC = null; function chuongChua(v = 1, r = 1) { if (!A.ctx || !A.on) return; if (!chuongC) chuongC = boDem([HN.CU.chuong(196), HN.CU.chuong(196.7)].map(y => { const z = new Float32Array(Math.ceil(HN.SR * 7)); for (let i = 0; i < z.length; i++) { const t = i / HN.SR; z[i] = (y[i] || 0) * .5 + .42 * Math.sin(2 * Math.PI * 98 * t + .4 * Math.sin(2 * Math.PI * .9 * t)) * Math.exp(-t * .62) * Math.min(1, t * 90) + .16 * Math.sin(2 * Math.PI * 233 * t) * Math.exp(-t * 1.1) * Math.min(1, t * 120); } return z; })); const s = A.ctx.createBufferSource(), g = A.ctx.createGain(); s.buffer = chuongC; s.playbackRate.value = r; g.gain.value = .8 * v; s.connect(g).connect(A.sfx); s.start(); live.add(s); s.onended = () => live.delete(s); duck(.6, 2.4); }
-/** gà gáy sáng: bốn âm ò ó o o, âm sau ngân dài rồi rơi xuống */
+/** the dawn rooster crow: four "cock-a-doodle-doo" notes, the last one held and then falling */
 function gaySang(v = 1) { if (!A.on_) return; const x = A.ctx, t0 = x.currentTime + .02, o = x.createOscillator(), o2 = x.createOscillator(), g = x.createGain(), f1 = x.createBiquadFilter(), f2 = x.createBiquadFilter(), t = x.createGain(); o.type = "sawtooth"; o2.type = "triangle"; f1.type = f2.type = "bandpass"; f1.frequency.value = 1150; f1.Q.value = 1.6; f2.frequency.value = 2500; f2.Q.value = 2.2; g.gain.setValueAtTime(0, t0); for (const [a, b, c, d, to] of [[0, .20, 420, 520, .55], [.26, .20, 620, 760, .75], [.52, .42, 800, 900, 1], [.98, 1.05, 940, 430, .9]]) { for (const [q, k] of [[o, 1], [o2, .5]]) { q.frequency.setValueAtTime(c * k, t0 + a); q.frequency.linearRampToValueAtTime(Math.max(c, d) * k, t0 + a + b * .35); q.frequency.linearRampToValueAtTime(d * k, t0 + a + b); } g.gain.setValueAtTime(.0001, t0 + a); g.gain.linearRampToValueAtTime(to * v, t0 + a + .03); g.gain.setValueAtTime(to * v * .8, t0 + a + b * .7); g.gain.linearRampToValueAtTime(.0001, t0 + a + b); } o.connect(f1).connect(g); o.connect(f2).connect(g); t.gain.value = .25; o2.connect(t).connect(g); g.connect(A.sfx); o.start(t0); o2.start(t0); o.stop(t0 + 2.2); o2.stop(t0 + 2.2); }
-/** tiếng chuột chít và tiếng gõ gỗ, tính tại chỗ */
+/** mouse squeaks and wood knocking, computed on the spot */
 function chit(v = .5, cao = 1) { if (!A.on_) return; const x = A.ctx; [0, .085].forEach((tre, i) => { const t = x.currentTime + tre, o = x.createOscillator(), g = x.createGain(); o.type = "triangle"; o.frequency.setValueAtTime(2100 * cao, t); o.frequency.linearRampToValueAtTime((3000 + 400 * i) * cao, t + .03); o.frequency.linearRampToValueAtTime(1900 * cao, t + .07); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.12 * v, t + .008); g.gain.exponentialRampToValueAtTime(.001, t + .075); o.connect(g).connect(A.sfx); o.start(t); o.stop(t + .09); }); }
 function goGo(v = .6, cao = 1, tre = 0) { if (!A.on_) return; const x = A.ctx, t = x.currentTime + tre; for (const [f, a, l] of [[430, .5, .11], [660, .28, .06], [1500, .16, .025]]) { const o = x.createOscillator(), g = x.createGain(); o.type = "triangle"; o.frequency.setValueAtTime(f * cao * 1.25, t); o.frequency.exponentialRampToValueAtTime(f * cao, t + .02); g.gain.setValueAtTime(a * v, t); g.gain.exponentialRampToValueAtTime(.001, t + l); o.connect(g).connect(A.sfx); o.start(t); o.stop(t + l + .02); } }
-/* Tý nghe được đòn sắp tới: bong bóng lời trên đầu chuột, thỉnh thoảng cả phố đáp lại. Lời nằm ở HT.NGHE */
+/* the Rat hears the next attack: a speech bubble over the rat's head, sometimes the whole street answers. Lines are in HT.NGHE */
 let noiC = null, lanNghe = 0; const noi = (s, da = null) => { noiC = { t: now, s, da, ben: noiC && noiC.ben > 0 ? -1 : 1 }; chit(.6); };
-/** âm thanh và chữ báo của ba chặng chương Tý; trả về false thì để tiengHoi lo tiếp */
+/** sounds and notices for the three stages of the Rat chapter; returns false to let tiengHoi handle it */
 function tiengTy(d, k, q, r) {
   if (k === "nghe") { const s = HT.NGHE.don[q][d.don], L = HT.NGHE.xao[Math.min(2, ar.b.pha - 1)]; if (s) noi(s, !ar.tap && lanNghe++ % 3 === 0 ? L[Math.floor(Math.random() * L.length)] : null); }
   else if (k === "vai") { play("ban", .5, 1.7); play("ne", .7, 1.4); } else if (k === "tayxuong") { gam(q); lac(200, .6, .7); } else if (k === "tayxuong2") { play("dap", 1, .7); play("songda", .5, 1.3); goGo(.9, .7); lac(130, .8, .5); } else if (k === "quettay") { play("quet", 1, .7); play("laotoi", .7, .7); } else if (k === "taymac") { play("choang", .5, .8); [0, .09, .2].forEach((x, i) => goGo(.8, .8 + .15 * i, x)); if (ar.manh.some(x => x.kieu === "chan" && !x.het)) nhac("manh", "TAY GỖ MẮC LẠI RỒI! GẶM MẢNH NÓ NẮM"); }
@@ -213,7 +213,7 @@ function tiengTy(d, k, q, r) {
   else if (k === "mosach") gam(q); else if (k === "trang") { play("ne", .8, 1.6 * r); play("ban", .4, 1.8); } else if (k === "dongan") { play("songda", .6, .7); trongCai(.45, .7); lac(180, .9, .6); } else if (k === "muc") { once("ban", .05, .4, .6 * r); once("cao1", .05, .3, .6); } else if (k === "gap") { play("dap", 1, .9); play("songda", .6, 1.5); lac(120, .8, .5); } else if (k === "doi") { play("canhbao", .8, .8); play("tuongtia", .6, .8); nhac("so", "SỔ NÓI DỐI! CHẠY VÀO VÒNG ĐỎ"); } else if (k === "doino") { play("thaden", .7, 1); if (d.trong) giai("so", "BIẾT NGAY LÀ NÓI DỐI!"); else bao("TIN NHẦM RỒI!", DOB, 46, null, .9); } else if (k === "loctrang") { play("laotoi", .9, 1.2); play("ne", .7, .7); }
   else return false; return true;
 }
-/** âm thanh và chữ báo của mười chương con giáp. Mỗi chương kê bảng su: { "đối thủ.sự kiện" hoặc "sự kiện": { tieng: [[tên, to, cao]], gam, nhac: lời nhắc, giai: chữ mừng khi làm đúng mẹo, bao: chữ báo, them: vẫn chạy tiếp phần chung } } */
+/** sounds and notices for the ten zodiac chapters. Each chapter lists a su table: { "opponent.event" or "event": { tieng: [[name, volume, pitch]], gam, nhac: hint, giai: praise for doing the trick right, bao: notice, them: also run the shared part } } */
 const suGiap = (k, q, id) => { const B = (GI.CHUONG[id] || KET_).su || {}, s = B[q + "." + k] || B[k]; if (!s) return false; (s.tieng || []).forEach(([n, v, r]) => once(n, .05, v ?? .8, r ?? 1)); if (s.gam) gam(q, s.gam); if (s.nhac) nhac(q, s.nhac); if (s.giai) giai(q, s.giai); if (s.bao) bao(s.bao, s.xau ? DOB : mauQuai(q), 46, null, .9); return !s.them; };
 function tiengGiap(d, k, q, r) {
   const L = d.loai; if (suGiap(k === "bao" ? "bao." + d.don : k === "ra" ? "ra." + d.don : k, q, ar.D.giap)) return true;
@@ -222,7 +222,7 @@ function tiengGiap(d, k, q, r) {
   else if (k === "buocq") { if (ar.D.co > 0) once("damda", .1, .22 + .16 * ar.D.co, (1.1 - .2 * ar.D.co) * r); } else if (k === "gamq") gam(q); else if (k === "dap2") { play("songda", .9, .8); lac(200, .9, .7); } else if (k === "bien" || k === "hien2") once("hien", .1, .7, k === "bien" ? 1.4 : 1.1); else if (k === "tuong") { play("songda", 1, .7); play("choang", .8, .8); lac(220, .9, .7); }
   else return ["nen", "xet", "chan"].includes(k) ? false : (once("ban", .1, .4, 1.2), true); return true;
 }
-/** âm thanh và chữ báo của năm đối thủ hội hồ sen */
+/** sounds and notices for the five opponents of the lotus pond festival */
 function tiengHoi(d) {
   const k = d.k, q = ar.quai, r = .94 + Math.random() * .12; if (k === "doivai" && tran === "hanh") store.set("ket.kien", d.i); if (ar.D.giap ? tiengGiap(d, k, q, r) : ar.D.hang && tiengTy(d, k, q, r)) return;
   if (k === "xet") { if (d.h.src === "guom") once("cao2", .05, .7, 1.35 * r); else if (d.h.dai) once("cao2", .06, 1, .55); } else if (k === "ngam") once("canhbao", .2, .5, { coc: .9, ly: 1.2, roi: 1.3, rua: .75, buom: 1.5 }[q]); else if (k === "nen") { play("songda", d.to ? 1 : .8, d.to ? .8 : 1.15); lac(d.to ? 220 : 130, .8, .6); } else if (k === "roi" || k === "nhu") play("damda", .9, .9); else if (k === "tanbui") once("ne", .1, .8, 1.3);
@@ -233,7 +233,7 @@ function tiengHoi(d) {
   else if (k === "guom0") { gam(q); play("hien", .8, .7); play("hoanhao", .5, .7); } else if (k === "chem") { play("cao2", 1, .55 * r); play("songda", .6, 1.4); lac(120, .7, .6); } else if (k === "quet") { play("quet", 1, .8); play("cao2", .7, .7); } else if (k === "giam") { play("songda", 1, .8); lac(180, .9, .6); } else if (k === "thu" || k === "doi") { once("choang", .2, .5, .7); if (k === "thu") nhac("rua", "RÙA SẮP LĂN! PHẢN ĐÒN HOẶC TUNG CHƯỞNG"); } else if (k === "lan" || k === "cham") { play("damda", 1, .8); if (k === "cham") lac(110, .7, .6); } else if (k === "lat") giai("rua", "LẬT NGỬA!"); else if (k === "day") play("dap", 1, .6);
   else if (k === "xoe") { gam(q, .8); play("hien", .8, 1.2); } else if (k === "lao") play("laotoi", .8, 1.6); else if (k === "rac") once("ban", .1, .4, 1.8 * r); else if (k === "gio") play("ne", .9, .5 * r); else if (k === "ao") { play("tuongtia", .7, 1.5); play("hien", .7, .8); nhac("buom", "CHỈ CON CÓ ĐÈN SÁNG LÀ THẬT!"); } else if (k === "that") giai("buom", "ĐÚNG CON THẬT!"); else if (k === "gia") { play("truot", .7, 1.2); bao("NHẦM RỒI!", MAU_HOI.buom, 44, null, .7); } else if (k === "aolao" || k === "xoan0") { play("canhbao", .7, 1.3); play("tuongtia", .6, 1.2); } else if (k === "ao1") play("ne", .8, .8 * r); else if (k === "xoan") once("ban", .2, .3, 1.6 * r);
 }
-let pdLen = -9, canhHG = false;      // canhHG: đang chiếu cảnh hạ gục hoặc tuyệt chiêu, máy ngang thì tạm ẩn nút cảm ứng
+let pdLen = -9, canhHG = false;      // canhHG: a finisher or ultimate scene is playing, on landscape screens hide the touch buttons for now
 function onTd(n, d) {
   if (view) view.on(n, d); if (ar && ar.tu && onTu(n, d)) return; if (n === "daybuoc" || n === "dayxong") { onDay(n); return; } if (ar && ar.tap && !ar.day) { const c = n === "vung" ? d === 2 && "cao" : n === "ban" ? d && "chuong" : { nechuan: "ne", phandon: "phandon", luot: "luot", bodat: "bo", tram: "tram", tuyet: "tuyet" }[n]; if (c) tapGhi(c); } else if (ar && tran === "hanh") { if (n === "bodat") lamDuoc.add("bo"); else if (n === "luot" || n === "tram" || n === "phandon") lamDuoc.add(n); } const isC = ar && ar.quai === "cua", rr = .94 + Math.random() * .12;
   if (n === "anh") { tiengAnh(d); return; } if (n === "hoi") { tiengHoi(d); return; } if (n === "vaichieu") { const c = GI.theoVai(ar.vai); if (c && !suGiap("vai." + d, ar.quai, c.id)) once("ne", .1, .6, .9); return; }
@@ -256,7 +256,7 @@ function onTd(n, d) {
   else if (n === "ket") { gam(ar.quai, 1); flash = [reduce ? .3 : .8, TRANG]; fx = []; giu.clear(); pads(); }
   else if (n === "over") { play("thua"); setTimeout(showOver, 1100); } else if (n === "win") { if (luot) moPhuc(); else if (laLien(tran) && chang < dsLien(tran).length - 1) { noiT = now; ar.sau = dsLien(tran)[chang + 1]; soanNhac(ar.sau); fx = []; pads(); play("thang", .7); duck(.5, 1); } else if (tran === "hanh" && HT.PHIM[ar.quai]) chieuPhim(); else hetTranHanh(); }
 }
-/** tự chạy: ít chữ, ít chớp; âm thanh của từng cú đánh do cảnh dàn sẵn gọi */
+/** auto-run: little text, few flashes; the sound of each hit is called by the staged scene */
 function onTu(n, d) {
   if (n === "don") { once(d.nang ? "trungnang" : "trung", .04, [.6, .8, 1][d.nang], [1.1, 1, .8][d.nang] * (.95 + Math.random() * .1)); if (d.nang) { duck(.2 + .15 * d.nang, .3); lac(90 * d.nang, .4 * d.nang, .5); if (navigator.vibrate) navigator.vibrate(12 * d.nang); } }
   else if (n === "prompt") { play("hien", .8); if (d.q.type === "tap") play("vaocham", .6); hoc.tu = d.i > 3 ? 1 : 0; pads(); }
@@ -265,20 +265,20 @@ function onTu(n, d) {
   else if (n === "dau") { play("dau"); flash = [reduce ? .06 : .16, SANHO]; duck(.5, .5); lac(180, .9, .6); if (navigator.vibrate) navigator.vibrate(50); }
   else if (n === "pha") { duck(.4, .8); lac(400, .6, .9); } else if (n === "noday") { play("hoanhao", .7, .75); pads(); } else return n === "hoi" || n === "thuctinh" || n === "phaket"; return true;
 }
-/** mặt con giáp ở góc màn hình, vẽ bằng các hình đơn giản. L: ["d", dx, dy, bán kính, màu] là hình tròn, ["p", [[dx, dy]...], màu] là mảng, ["m", dx, dy, bán kính, màu] là mắt (nhắm lại khi trúng đòn); toạ độ tính từ giữa mặt, y hướng lên; mục nào có số lạ ở cuối bằng 1 thì vẽ thêm bản đối xứng */
+/** the zodiac face in the screen corner, drawn with simple shapes. L: ["d", dx, dy, radius, colour] is a circle, ["p", [[dx, dy]...], colour] a polygon, ["m", dx, dy, radius, colour] an eye (closes when hit); coordinates from the face centre, y up; an item with an extra trailing 1 is also drawn mirrored */
 function veMat(L, x, y, mo) { for (const [k, ...a] of L) for (const s of a[a.length - 1] === 1 ? [-1, 1] : [1]) { if (k === "d") disc(x + s * a[0], y + a[1], a[2], a[3]); else if (k === "p") poly(a[0].map(([u, v]) => [x + s * u, y + v]), a[1]); else if (mo) { disc(x + s * a[0], y + a[1], a[2], a[3] || MUC); disc(x + s * a[0] + a[2] * .3, y + a[1] + a[2] * .35, a[2] * .33, TRANG); } else bar(x + s * a[0] - 5, y + a[1] - 1, 10, 2.5, MUC, 1, 0); } }
 const hoc = { di: 0, cao: 0, ne: 0, chuong: 0, phan: 0 };
-/** tuỳ chọn riêng của từng chế độ, xem đầu Arena trong tudo.js; "Đêm nay" thì tháo bùa cho công bằng, còn bùa là của mèo nên vai khác không đeo */
+/** per-mode options, see the top of Arena in tudo.js; "Tonight" removes charms for fairness, and charms belong to the cat so other characters don't wear them */
 const tuyTran = () => ({ bua: luot && luot.ngay || (HOI_[quaiOf(tran)] || {}).vai ? [] : buaDeo(), ...(tran === "hanh" && quaiOf(tran) === "kien" ? { doan: Math.min(11, Math.max(0, +store.get("ket.kien") || 0)) } : {}), ...(tran === "tap" ? { tap: baiTap(), ...((HOI_[tapQuai()] || {}).vai ? { cap: 2 } : {}) } : tran === "hanh" ? HT.tran(chuong(), hanhXong(), duong()) : laLien(tran) ? HT.lien(lienDai(tran), chang) : {}) });
 let lamDuoc = new Set();
-/** Liên chiến: xong một trận thì nghỉ một nhịp rồi vào thẳng trận sau, mang theo máu, nộ và điểm */
+/** Gauntlet: after a fight, pause a beat and go straight into the next, carrying over health, rage and score */
 let noiT = 0; const NOI = 4.2; function noiTran() { const cu = ar; chang++; batDauTd(); ar.noi(cu, ...HT.noi(lienDai(tran), chang)); lagHp = ar.m.hp / ar.m.max; }
 function batDauTd() { tenPha = [-9, 0]; noiC = null; view.hoi.CB.boPhim = false; ar = new Arena(quaiOf(tran), muc(), LEVELS[muc()], onTd, Math.random, cheNay(tran) === "tu" && (tran !== "hanh" || coKich(tran)), luot && luot.ngay ? {} : cap(), luot && luot.tran, { ...tuyTran() }); lamDuoc = new Set(); daThuong = false; pdLen = -9; td = true; dan = false; fx = []; lagHp = lagBoss = 1; flash = [.9, MUC]; BN.hien = null; if (ar.tap) tapNay = new Set(); giu.clear(); phim3.x = phim3.y = 0; if (store.get("dahoc")) hoc.di = hoc.cao = hoc.ne = hoc.chuong = 1; view.reset(); if (canDay()) ar.day = new HDay.Lop(ar); go("choi"); hienMeo(false); soanNhac(ar.quai); if (!HOI_[ar.quai] && !(ar.tu && ar.quai === "anh")) gam(ar.quai, .9); }
-/* ---- tập chiêu ở chặng đầu của mỗi chương (daychieu.js), học xong một lần thì thôi */
+/* ---- move tutorial at the first stage of each chapter (daychieu.js), once learned it's done */
 const canDay = () => tran === "hanh" && !tuc() && !duong().ket && chuong() === 0 && hanhXong() === 0 && !store.get("day." + duong().id), dangDay = () => !!(ar && td && ar.day && !ar.day.xong);
 function onDay(n) { if (n === "daybuoc") { play("hien", .8); pads(); } else if (n === "dayxong") { store.set("day." + duong().id, "1"); store.set("dahoc", "1"); store.set("dahoctuyet", "1"); hoc.di = hoc.cao = hoc.ne = hoc.chuong = 1; for (const k in padB) padB[k].classList.remove("day"); lagHp = lagBoss = 1; pads(); play("hoanhao", 1); bao(T("XONG BÀI! ĐÁNH THẬT THÔI"), NGOC, 46, null, 2); } }
 const tenBuoc = b => b.id.startsWith("tuyet") ? [tv(tenTC(+b.id[5])), "Đầy bấy nhiêu vạch nộ thì bấm một cái là tung."] : b.ten ? [tv(b.ten), tv(b.ta)] : [tv(CHI.theo(b.id).ten), tv(CHI.theo(b.id).ta)];
-/** bảng tên chiêu ở trên, nút cần bấm có vòng khép lại ở dưới */
+/** move name board on top, the button to press with a closing ring below */
 function hudDay() {
   const L = ar.day, b = L.buoc; for (const k in padB) padB[k].classList.toggle("day", !!b && L.can === k); if (!b || ar.mode !== "danh") return; const [ten, ta] = tenBuoc(b), y = doc3 ? 150 : 190 + VY, w = Math.min(300, 640 - VX - 12), le = 2 * (640 - VX - w) + 40;
   poly([[-w, y - 44], [w - 10, y - 44], [w, y + 44], [-w + 10, y + 44]], MUC, .72); text(`${T("Tập chiêu")} ${L.i + 1}/${L.tong}`, 0, y + 24, 14, KIM, 1); text(ten, 0, y - 2, vuaKhung(ten, 26, le), KEM, 1); text(ta, 0, y - 26, vuaKhung(ta, 15, le), "#c4cfe8", 1);
@@ -287,29 +287,29 @@ function hudDay() {
   if (MAU[k]) button(k, x, yy, .85, 0, 1, 0); else { disc(x, yy, 40, "#4a6d9c", .95); text("⤒", x, yy, 46, KEM, 1); }
   const phimPC = { N: T("Cách") }[k] || k, loi = giu_ ? u >= 1 ? "THẢ RA!" : "GIỮ..." : b.giu ? (touch ? "Giữ nút" : `${T("Giữ phím")} ${phimPC}`) : touch ? "Chạm nút" : `${T("Bấm")} ${phimPC}`; text(T(loi), x, yy - 84, 26, KIM, 1, { out: 3 });
 }
-/* ---- mẹo đánh và lời nguyền: hiện lúc vào trận, trong bảng tạm dừng và lúc gục */
+/* ---- fighting tips and curses: shown at the start of a fight, on the pause board and on defeat */
 const loiNguyen = () => tran === "hanh" && GI.CHUONG[duong().id] && !(ar && ar.giai) ? GI.CHUONG[duong().id].nguyen : "", meoTran = () => tran === "hanh" && ar && TRAN[ar.quai] ? TRAN[ar.quai].ta : "";
-/* mẹo và lời nguyền: một thẻ nhỏ góc trên bên trái (#meo), hiện 12 giây lúc vào trận, giữ lại lúc tạm dừng hoặc gục để khỏi che màn hình */
+/* tips and curses: a small card at the top left (#meo), shown for 12 seconds at the start of a fight, kept while paused or defeated so it doesn't cover the screen */
 let meoHen = 0;
 const mucMeo = () => [...(loiNguyen() ? [T("Lời nguyền") + ": " + T(loiNguyen())] : []), ...(meoTran() ? [T("Mẹo") + ": " + T(meoTran())] : [])];
 function hienMeo(giu) { let d = $("meo"); if (!d) { d = el("div"); d.id = "meo"; d.setAttribute("aria-live", "polite"); document.body.append(d); } const L = mucMeo(); d.replaceChildren(...L.map(s => el("p", s))); d.hidden = !L.length; clearTimeout(meoHen); if (!giu && L.length) meoHen = setTimeout(() => { d.hidden = true; }, 12000); }
 function anMeo() { const d = $("meo"); if (d) d.hidden = true; clearTimeout(meoHen); }
-/** chia một đoạn dài thành các dòng vừa bề ngang w */
+/** split a long passage into lines that fit width w */
 function ngatDong(s, co, w) { c.font = `900 ${co}px "Be Vietnam Pro","Segoe UI",system-ui,sans-serif`; const L = []; let d = ""; for (const tu of s.split(" ")) { const t = d ? d + " " + tu : tu; if (d && c.measureText(t).width > w) { L.push(d); d = tu; } else d = t; } if (d) L.push(d); return L; }
-/** thẻ ở đầu trận, đứng 10 giây; trả về true khi đang hiện để các câu nhắc khác nhường chỗ */
+/** the card at the start of a fight, stays 10 seconds; returns true while showing so other prompts make way */
 function hudMeo() {
   if (tuc() || ar.mode !== "danh" || !meoTran()) return false; if (ar.meoT == null) ar.meoT = ar.t; if (ar.t - ar.meoT > 10) return false;
   const co = K > 1.3 ? 23 : 20, w = Math.min(760, 2 * (640 - VX) - 60), L = [...(loiNguyen() ? ngatDong(T("Lời nguyền") + ": " + T(loiNguyen()), co, w).map(s => [s, KIM]) : []), ...ngatDong(T("Mẹo") + ": " + T(meoTran()), co, w).map(s => [s, KEM])], h = co * 1.4, y0 = -150 + VY, cao = L.length * h;
   poly([[-w / 2 - 18, y0 - h * .7], [w / 2 + 18, y0 - h * .7], [w / 2 + 18, y0 + cao - h * .3], [-w / 2 - 18, y0 + cao - h * .3]], MUC, .76); L.forEach(([s, col], i) => text(s, 0, y0 + (L.length - 1 - i) * h, co, col, 1, { out: 0 })); return true;
 }
-/* ---- Phòng tập */
+/* ---- Practice room */
 let tapNay = new Set(), tapDu = -99; const baiTap = () => { const q = tapQuai(), d = store.get("tap.don"), t = CHI.TOC.find(x => x[0] === store.get("tap.toc")) || CHI.TOC[2]; return { don: d === "yen" || CHI.DON[q].some(x => x[0] === d) ? d : null, pha: Math.min(3, Math.max(1, +store.get("tap.pha") || 1)), toc: t[2] }; };
 const tapCo = () => { try { const r = JSON.parse(store.get("tap.co") || "[]"); return CHI.CHIEU.filter(c => Array.isArray(r) && r.includes(c.id)).map(c => c.id); } catch { return []; } };
-/** vừa làm được một chiêu: đánh dấu trong bài tập này và nhớ luôn cho lần sau */
+/** just performed a move: tick it in this exercise and remember it for next time */
 function tapGhi(id) {
   if (!ar || !ar.tap || tapNay.has(id)) return; tapNay.add(id); const c = CHI.theo(id), co = tapCo(); play("hoanhao", .7, 1 + .06 * tapNay.size); bao(T(tv(c.ten)).toUpperCase() + " ✓", NGOC, 50); if (!co.includes(id)) store.set("tap.co", JSON.stringify([...co, id])); if (tapNay.size === CHI.CHIEU.length) { tapDu = now; play("thang", .6); }
 }
-/** câu nhắc và danh sách chiêu trong Phòng tập */
+/** prompt and move list in the Practice room */
 function hudTap() {
   const t = ar.tap, sau = CHI.CHIEU.find(c => !tapNay.has(c.id) && CHI.lamDuoc(c.id, ar.quai, t.don)); if (now - tapDu < 5) veGoiY("Đủ tám chiêu rồi! Tạm dừng để đổi đòn của đối thủ."); else if (sau) veGoiY(T(tv(sau.ten)) + ": " + T(sau.goi));
   if (touch || doc3 || VY > 40) return; CHI.CHIEU.forEach((c, i) => { const co = tapNay.has(c.id), y = 40 - i * 34, x = -612 + VX; disc(x, y, 9, MUC, .8); ring(x, y, 9, 2.5, co ? NGOC : "#7f8bb0", 1); if (co) disc(x, y, 5, NGOC); text(tv(c.ten), x + 20, y, 20, co ? NGOC : KEM, co ? .75 : .95, { out: 2.4, align: "left" }); });
@@ -319,7 +319,7 @@ function dieuKhien() {
   let x = phim3.x + tay.x, y = phim3.y + tay.y; if (giu.has("KeyA") || giu.has("ArrowLeft")) x--; if (giu.has("KeyD") || giu.has("ArrowRight")) x++; if (giu.has("KeyW") || giu.has("ArrowUp")) y++; if (giu.has("KeyS") || giu.has("ArrowDown")) y--; const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } if (l > .2) hoc.di += 1 / 90;
   const a = view.yaw, cx = Math.cos(a), sx = Math.sin(a); return { x: cx * y + sx * x, y: sx * y - cx * x };
 }
-let duTruoc = false; const duNo = () => td && !!ar && ar.mode === "danh" && !(ar.tu && ar.tu.cuoi && ar.tu.gd === "trung") ? ar.capNo : 0;      // cấp tuyệt chiêu đang có sẵn, 0 là chưa có
+let duTruoc = false; const duNo = () => td && !!ar && ar.mode === "danh" && !(ar.tu && ar.tu.cuoi && ar.tu.gd === "trung") ? ar.capNo : 0;      // the ultimate level currently available, 0 means none
 let ngheo = 0, prS = 1.5, veLai = false, daThuong = false;
 function frameTd(dt) {
   if (screen === "phuc") { chonP.t += dt; if (chonP.nhan >= 0 && (chonP.tn += dt) > 1.15) { tangSau(); return; } view.frame(dt, ar, "phuc"); }
@@ -329,14 +329,14 @@ function frameTd(dt) {
   else if (screen === "phim") { view.frame(dt, ar, "thang"); if ((phimT = view.thangT) >= HT.PHIM[ar.quai].dai) xongPhim(); }
   else if (screen === "thang") view.frame(dt, ar, "thang"); else if (screen === "thua") view.frame(dt, ar, ""); else if (veLai) { veLai = false; view.frame(1e-4, ar, ""); }
 }
-/** máy yếu thì giảm độ nét cho khỏi giật */
+/** weak devices lower the resolution to avoid stutter */
 function doNet(ms) {
   if (!view || document.hidden || !((td && screen === "choi") || (screen === "mo" && audioBytes))) return; ngheo = ngheo * .97 + Math.min(60, ms) * .03; if (ngheo < 23) return; ngheo = 12; const h = mucHinh();
   if (cai("hinh") === "auto" && h === "cao") { store.set("hinhtu", "vua"); view.mucDo("vua"); } else if (prS > 1) { prS = Math.max(1, prS - .25); fit(); } else if (cai("hinh") === "auto" && h === "vua") { store.set("hinhtu", "thap"); view.mucDo("thap"); } else if (prS > .7) { prS = Math.max(.7, prS - .15); fit(); }
 }
 function hitFx(f, h) { shake = Math.max(shake, f === "243" ? 1.4 : .5); duck(f === "243" ? .75 : .4, f === "243" ? 1.2 : .3); const base = { 126: 1280, 135: 1640, 144: 2350, 154: 4120, 243: 38888 }[f], v = Math.round(base * sim.power); add("so", .95, { v: SO(v), h, big: f === "243", crit: f === "243" || f === "154" }); }
 
-/* ---------------------------------------------------------------- vẽ giao diện: gốc toạ độ ở giữa, y hướng lên, khung 1280 x 720 */
+/* ---------------------------------------------------------------- UI drawing: origin at the centre, y up, 1280 x 720 frame */
 const FC = $("phim").getContext("2d", { alpha: false }), HC = $("hud"), c = HC.getContext("2d"); let S = 1, K = 1, dayPx = 0;
 function fit() { const r = HC.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); HC.width = Math.max(1, Math.round(r.width * d)); HC.height = Math.max(1, Math.round(r.height * d)); S = Math.max(HC.width / 1280, HC.height / 720); dayPx = 0; K = clamp(780 / r.width, 1, 1.75); if (view && r.width > 1) { view.size(r.width, r.height, Math.min(prS, devicePixelRatio || 1)); veLai = true; } }
 new ResizeObserver(fit).observe(HC);
@@ -351,7 +351,7 @@ const lotus = (x, y, r, col, a = 1, n = 8, rot = 0, w = .3, r0 = .42) => { for (
 const text = (s, x, y, size, col, a = 1, { align = "center", out = 2.2, rot = 0 } = {}) => {
   if (a <= .004) return; s = T(s); al(a); c.save(); c.translate(x, -y); if (rot) c.rotate(-rot); c.font = `900 ${size}px "Be Vietnam Pro","Segoe UI Black","Segoe UI",system-ui,sans-serif`; c.textAlign = align; c.textBaseline = "middle"; c.lineJoin = "round";
   if (out) { c.strokeStyle = MUC; c.lineWidth = out * 2.4; c.strokeText(s, 0, out * .5); } c.fillStyle = col; c.fillText(s, 0, 0); c.restore(); };
-const at = (x, y, k, fn) => { c.save(); c.translate(x, -y); c.scale(k, k); c.translate(-x, y); fn(); c.restore(); };       // phóng to quanh một điểm neo (cho màn hình nhỏ)
+const at = (x, y, k, fn) => { c.save(); c.translate(x, -y); c.scale(k, k); c.translate(-x, y); fn(); c.restore(); };       // zoom around an anchor point (for small screens)
 const paw = (x, y, s, a = 1, rot = .5) => { c.save(); c.translate(x, -y); c.rotate(-rot); c.scale(s, s); al(a); for (const [k, col] of [[1.24, MUC], [1, KEM]]) { c.fillStyle = col; c.beginPath(); c.ellipse(0, 4, 13 * k, 10.5 * k, 0, 0, TAU); c.fill(); for (const [u, v] of [[-14, -8], [-5, -15], [5, -15], [14, -8]]) { c.beginPath(); c.arc(u, v, 5.2 * k, 0, TAU); c.fill(); } } c.restore(); };
 function button(k, x, y, s, press = 0, a = 1, rot = 0) {
   s *= 1 - .14 * press; const m = MAU[k]; disc(x, y - 5 * s * (1 - press), 50 * s, MUC, a * .55);
@@ -361,12 +361,12 @@ function button(k, x, y, s, press = 0, a = 1, rot = 0) {
 const seeded = n => { let s = n * 9301 + 49297; return () => (s = (s * 9301 + 49297) % 233280) / 233280; };
 function focus(a, col) { if (reduce) a *= .5; const r = seeded(Math.floor(now * 12) + 1); for (let i = 0; i < 44; i++) { const t = TAU * (i + r()) / 44, q = 430 + 210 * r(), w = .006 + .014 * r(); poly([[q * Math.cos(t), q * .66 * Math.sin(t)], [900 * Math.cos(t - w), 700 * Math.sin(t - w)], [900 * Math.cos(t + w), 700 * Math.sin(t + w)]], col, a * (.10 + .24 * r())); } }
 const HINH = { lua: "M0-11C2-6 8-3 8 4A8 8 0 0 1-8 4C-8 0-5-2-4-5C-2-3-1-2-1 0C1-3 1-7 0-11Z", set: "M3-11L-7 2H-1L-3 11L7-3H1Z", bong: "M-9-10L-4-6H4L9-10L10 1C10 7 5 10 0 10S-10 7-10 1Z", sen: "M0-10C4-6 4-1 0 4C-4-1-4-6 0-10ZM-11-3C-5-4-2-1 0 5C-5 7-9 4-11-3ZM11-3C5-4 2-1 0 5C5 7 9 4 11-3ZM-6 8H6V10.5H-6Z", trang: "M3-10.5A10.5 10.5 0 1 0 10.5 4A8.5 8.5 0 0 1 3-10.5Z", mau: "M0-11C5-4 8-1 8 3.5A8 8 0 0 1-8 3.5C-8-1-5-4 0-11Z", bang: "M-1.6-11H1.6V-2.8L8.7-6.9L10.3-4.1L3.2 0L10.3 4.1L8.7 6.9L1.6 2.8V11H-1.6V2.8L-8.7 6.9L-10.3 4.1L-3.2 0L-10.3-4.1L-8.7-6.9L-1.6-2.8Z" }, HINH2 = {};
-/** biểu tượng một hệ phúc sen trên HUD, kèm số bậc */
+/** icon of one lotus-boon school on the HUD, with its tier */
 function veHe(he, x, y, r, n = 0, he2) { HINH2[he] = HINH2[he] || new Path2D(HINH[he]); disc(x, y, r * 1.38, MUC, .8); ring(x, y, r * 1.38, 2, HEMAU[he], .9, he2 ? .5 : 1); if (he2) { c.save(); c.translate(x, -y); c.scale(-1, 1); c.translate(-x, y); ring(x, y, r * 1.38, 2, HEMAU[he2], .9, .5); c.restore(); } al(1); c.save(); c.translate(x, -y); c.scale(r / 12.5, r / 12.5); c.fillStyle = HEMAU[he]; c.fill(HINH2[he]); c.restore(); for (let i = 0; i < n; i++) disc(x + (i - (n - 1) / 2) * 7, y - r * 1.5, 2.6, KIM); }
-/** vòng nộ chia ba vạch, mỗi vạch một màu; no: 0 tới 3 */
+/** rage ring split into three segments, each its own colour; no: 0 to 3 */
 function vongNo(x, y, r, w, no) { ring(x, y, r, w + 3.5, MUC, .85); const toi = ar ? ar.capToi : 3, day = no >= toi - 1e-6; for (let i = 0; i < 3; i++) { const u = clamp(no - i), [m, t] = CAPNO[i + 1], a0 = -Math.PI / 2 + TAU * i / 3 + .07, L = TAU / 3 - .14; for (const [v, col, a] of [[1, m, i < toi ? .2 : .05], [u, u >= 1 ? day && Math.floor(now * 8) % 2 ? TRANG : m : t, 1]]) { if (v <= 0) continue; al(a); c.strokeStyle = col; c.lineWidth = w; c.lineCap = "butt"; c.beginPath(); c.arc(x, -y, r, a0, a0 + L * v); c.stroke(); } } }
-/** thang phong độ: chữ hạng, thanh đầy dần, hệ số điểm */
-/** bong bóng lời: nghiêng như các bảng khác, có đuôi chỉ xuống người nói. toi: bong bóng sẫm của đám đông */
+/** form meter: rank letter, filling bar, score multiplier */
+/** speech bubble: slanted like the other boards, with a tail pointing down at the speaker. toi: the dark bubble of the crowd */
 function bongNoi(s, x, y, co, a, toi, duoi) {
   s = T(s); c.font = `900 ${co}px "Be Vietnam Pro","Segoe UI",system-ui,sans-serif`; const w = c.measureText(s).width / 2 + co * .7, h = co * .86, m = 640 - VX - w - 12, X = clamp(x, -Math.max(0, m), Math.max(0, m)), n = toi ? "#2c2148" : KEM, v = toi ? "#7d62b8" : MUC, L = (e) => [[X - w - e - 5, y - h - e], [X + w + e - 5, y - h - e], [X + w + e + 5, y + h + e], [X - w - e + 5, y + h + e]];
   poly(L(3.5), v, a); if (duoi) { const g = clamp(x, X - w * .6, X + w * .6); poly([[g - 12, y - h], [g + 13, y - h], [g + (x > X ? 9 : -9), y - h - co * .95]], v, a); poly(L(0), n, a); poly([[g - 7, y - h + 2], [g + 8, y - h + 2], [g + (x > X ? 7 : -7), y - h - co * .66]], n, a); } else poly(L(0), n, a); text(s, X, y - co * .04, co, toi ? "#eadcff" : MUC, a, { out: 0 });
@@ -375,19 +375,19 @@ function veNoi() {
   if (!noiC) return; const a = now - noiC.t, m = ar.m, z = K > 1.3 ? 1.12 : 1; if (a > 2.4) { noiC = null; return; } if (a < 1.75) { const [x, y, ok] = viTri(m.x, m.y, m.z + 2.0); if (ok) bongNoi(noiC.s, x, Math.min(y + (doc3 ? 26 : 44), doc3 ? 58 : 236 - VY), (doc3 ? 16.5 : 25 * z) * (1.25 - .25 * smooth(a / .12)), smooth(a / .06) * (1 - smooth((a - 1.45) / .3)), false, true); }
   if (noiC.da && a > .55) bongNoi(noiC.da, (doc3 ? -1 : noiC.ben) * (640 - VX), doc3 ? 128 : 96, (doc3 ? 15.5 : 22 * z) * (1.25 - .25 * smooth((a - .55) / .12)), smooth((a - .55) / .06) * (1 - smooth((a - 2.05) / .3)), true, false);
 }
-/* phim kết chương: hai dải đen trên dưới, lời hiện từng câu theo HT.PHIM */
-/* kiểu tranh của phim dài nằm ở lớp hậu kỳ, nên máy đang để mức hình thấp cũng được nâng lên vừa trong lúc xem */
+/* chapter-ending film: black bands top and bottom, lines appear one by one per HT.PHIM */
+/* the long films' art style lives in the post-processing layer, so a device on low graphics is also raised to medium while watching */
 const mucKe = o => { if (mucHinh() === "thap") view.mucDo(o ? "vua" : "thap"); };
 let phimT = 0, phimMo = null, ketCho = false;
-/** chỉ phim đã xem trọn một lần mới được bỏ qua; boPhim là lối người chơi bấm (nút, phím, tay cầm), còn xongPhim là phim tự hết */
+/** only a film watched to the end once can be skipped; boPhim is the player's way out (button, key, gamepad), while xongPhim is the film ending by itself */
 const duocBo = () => !!ar, boPhim = () => { if (screen === "phim" && duocBo()) xongPhim(); };
 const chieuPhim = () => { phimT = 0; fx = []; noiC = null; play("nosen", .5, .7); duck(.3, 1.2); go("phim"); }, xongPhim = dut => { if (screen !== "phim") return; if (phimMo) { const f = phimMo, k = KHOA_PHIM[ar.phimL], q = ar.phimK || ar.quai; phimMo = null; ketCho = false; mucKe(false); const L = docDs(k); if (dut !== true && !L.includes(q)) store.set(k, JSON.stringify([...L, q])); live.forEach(s => { try { s.stop(); } catch {} }); f(); return; } const da = docDs("phim.xem"); if (dut !== true && !da.includes(ar.quai)) store.set("phim.xem", JSON.stringify([...da, ar.quai])); view.hoi.CB.boPhim = true; showWin(); };
-/* phim mở trận (dienmo.js, lời ở HT.MO): chiếu trước trận đơn và chặng Hành trình; "Chơi lại" thì vào đánh luôn. sau: làm gì khi hết phim hoặc bấm Bỏ qua */
+/* pre-fight film (dienmo.js, lines in HT.MO): plays before single fights and Journey stages; "Replay" goes straight to fighting. sau: what to do when the film ends or Skip is pressed */
 const KHOA_PHIM = { MO: "mo.xem", HAU: "hau.xem", KE: "ke.xem" }, phimNay = () => HT[ar.phimL][ar.phimK || ar.quai], canMo = (loai = "MO") => !!view && !["dem", "tap"].includes(tran) && !laLien(tran) && !!HT[loai][quaiOf(tran)] && (cai("mo") === "2" || cai("mo") === "1" && !docDs(KHOA_PHIM[loai]).includes(quaiOf(tran)));
-/** phim kết sau khi thắng: chiếu trên một đấu trường riêng, xong thì trả lại trận vừa đánh để tính điểm */
-/** rời trang giữa phim kết: tính điểm ngay để không mất trận thắng; phim chưa xem hết nên lần thắng sau vẫn chiếu lại */
+/** ending film after a win: plays on a separate arena, then restores the fight just played to score it */
+/** leaving the page mid ending film: score right away so the win isn't lost; the film wasn't finished so it plays again next win */
 let roiTrang = false; const luuThang = () => { if (screen === "phim" && (ketCho || !phimMo)) { roiTrang = true; xongPhim(true); roiTrang = false; } };
-/** hết trận: phim kết của trận, rồi phim dài nếu vừa xong chặng cuối của chương, rồi mới tới bảng điểm */
+/** fight over: the fight's ending film, then the long film if the chapter's last stage was just cleared, and only then the score board */
 const keCuaChang = (D, i) => { const k = D.ket ? { tho: "ket1", chua: "ket2" }[D.chuong[i].quai] : i === D.chuong.length - 1 ? D.id : null; return k && HT.KE[k] ? k : null; }, keCua = () => tran === "hanh" ? keCuaChang(duong(), chuong()) : null, canKe = k => !!view && !!k && (cai("mo") === "2" || cai("mo") === "1" && !docDs("ke.xem").includes(k));
 function hetTranHanh() { if (ar.quai === "kien") store.set("ket.kien", 0); const L = []; if (td && canMo("HAU")) L.push(["HAU"]); const k = td && keCua(); if (canKe(k)) L.push(["KE", k]); if (L.length) ketHau(L); else showWin(); }
 function ketHau(L = [["HAU"]]) { const cu = ar, tiep = i => { ketCho = true; chieuMo(() => { ar = cu; if (i + 1 < L.length && !roiTrang) { tiep(i + 1); return; } view.reset(); fx = []; showWin(); }, ...L[i]); }; tiep(0); }
@@ -395,13 +395,13 @@ function chieuMo(sau, loai = "MO", ke = null) { ar = new Arena(ke ? "chua" : qua
 function hudKet() {
   const P = phimMo ? phimNay() : HT.PHIM[ar.quai], h = VY < 1 ? 62 : 34, day = 360 - VY; for (const q of [-1, 1]) poly([[-645, q * 365], [645, q * 365], [645, q * (day - h)], [-645, q * (day - h)]], "#05060c"); for (const [t0, t1, s, noi_] of P.loi) { const a = Math.min(smooth((phimT - t0) / .35), smooth((t1 - phimT) / .35)); if (a > 0) loiDuoi(s, noi_, a, h); }
 }
-/** một câu lời ở mép dưới màn hình; h: bề dày dải đen bên dưới */
+/** one line of dialogue at the bottom edge of the screen; h: thickness of the black band below */
 function loiDuoi(s, noi_, a, h, nang = 0) { const day = 360 - VY - nang;
-    const dung = 2 * (640 - VX) < 760, co = dung ? 20 : K > 1.3 ? 34 : 30, w = 2 * (640 - VX) - (dung ? 40 : 60); c.font = `900 ${co}px "Be Vietnam Pro","Segoe UI",system-ui,sans-serif`; const nd = (noi_ ? `“${T(s)}”` : T(s)).split(" "), xep = be => { const R = []; let l = ""; for (const x of nd) { const t = l ? l + " " + x : x; if (l && c.measureText(t).width > be) { R.push(l); l = x; } else l = t; } R.push(l); return R; }; let L = xep(Math.min(w, 980)); if (L.length > 1) for (let k = .95; k > .5; k -= .05) { const R = xep(Math.min(w, 980) * k); if (R.length > L.length) break; L = R; }      // các dòng dài gần bằng nhau, không để rớt một chữ xuống dòng cuối
+    const dung = 2 * (640 - VX) < 760, co = dung ? 20 : K > 1.3 ? 34 : 30, w = 2 * (640 - VX) - (dung ? 40 : 60); c.font = `900 ${co}px "Be Vietnam Pro","Segoe UI",system-ui,sans-serif`; const nd = (noi_ ? `“${T(s)}”` : T(s)).split(" "), xep = be => { const R = []; let l = ""; for (const x of nd) { const t = l ? l + " " + x : x; if (l && c.measureText(t).width > be) { R.push(l); l = x; } else l = t; } R.push(l); return R; }; let L = xep(Math.min(w, 980)); if (L.length > 1) for (let k = .95; k > .5; k -= .05) { const R = xep(Math.min(w, 980) * k); if (R.length > L.length) break; L = R; }      // lines of nearly equal length, so no single word drops to the last line
     L.forEach((x, i) => text(x, 0, -day + h + (dung ? 30 : 34) + (L.length - 1 - i) * co * 1.3, co, noi_ ? KIM : KEM, a, { out: 2.6 })); }
 const PDM = ["#7f8db0", "#8fd8d0", NGOC, KIM, "#ffa23c", SANHO, "#f28bff"], PDT = ["", "KHÉO", "SẮC BÉN", "DỮ DỘI", "SIÊU PHÀM", "SẤM DẬY", "SEN THẦN"]; let pdV = 0, moBao = 1;
 function phongDo(dt) {
-  const p = ar.pd, i = ar.pdi; pdV += ((p > .15 ? 1 : 0) - pdV) * Math.min(1, dt * 6); moBao += ((doc3 && fx.some(f => f.type === "bao" && now - f.t < f.life * .8) ? 0 : 1) - moBao) * Math.min(1, dt * 14); if (pdV < .02) return; const a = pdV * moBao,      /* màn dọc: chữ báo lớn hiện thì số liên hoàn và hạng nhường chỗ */
+  const p = ar.pd, i = ar.pdi; pdV += ((p > .15 ? 1 : 0) - pdV) * Math.min(1, dt * 6); moBao += ((doc3 && fx.some(f => f.type === "bao" && now - f.t < f.life * .8) ? 0 : 1) - moBao) * Math.min(1, dt * 14); if (pdV < .02) return; const a = pdV * moBao,      /* portrait: while a big notice shows, the combo count and rank make way */
      nay = clamp(1 - (now - pdLen) / .28), x = doc3 ? 596 - VX : 566 - VX, nho = touch && !doc3, y = doc3 ? dayThanh - 64 : nho ? 12 : -62, z = nho ? .64 : doc3 ? .62 : K > 1 ? 1.1 : 1, s = T_.HANG[i], w = 128, u = i === 6 ? clamp(p - 6) : p - i, run = i >= 5 ? Math.sin(now * 38) * (i - 4) * .8 : 0;
   at(x, y, z, () => { const r = x + 14; if (nay > 0) ring(r - 62, y + 8, 60 + 70 * (1 - nay), 9 * nay, PDM[i], a * nay); if (i > 3) lotus(r - 62, y + 8, 78 + 5 * Math.sin(now * 6), PDM[i], a * .20, 8, now * .8, .3, .2); text(s, r - 62 + run, y + 8, (s.length > 2 ? 74 : s.length > 1 ? 88 : 98) * (1 + .7 * nay * nay), PDM[i], a, { out: 4.4, rot: .07 }); bar(r - 62 - w / 2 - 4, y - 66, w + 8, 14, MUC, a * .85); bar(r - 62 - w / 2, y - 63, w * u, 8, PDM[i], a); if (nho) return; if (!doc3) text("x" + ar.nhan.toFixed(2).replace(/0$/, ""), r - 62 - w / 2 - 14, y - 59, 21, KEM, a, { align: "right" }); if (PDT[i]) text(PDT[i], r - 62, y - (doc3 ? 90 : 86), doc3 ? 25 : 18, PDM[i], a); });
 }
@@ -422,10 +422,10 @@ function panel(o) {
   GA = o.a2 * (o.mo_ || 1);
   if (GA > 0) at(R, 360 - VY, KP, () => {
     const W = doc3 ? (vis - 70) / KP : WB, j = fx.some(f => f.type === "so" && now - f.t < .3) ? 1 : 0, x = R - (doc3 ? 30 : 44) - W + (Math.random() - .5) * 12 * j, y = top - (doc3 ? 108 : 0) + (Math.random() - .5) * 7 * j, h = o.boss; if (o.the != null) { bar(x - 14, y - 22, W + 8, 9, MUC, .85); bar(x - 12 + W * (1 - o.the), y - 20, W * o.the, 5, o.the > .8 ? TRANG : KIM); }
-    text(o.ten, x + W + 2, y + 31, 25, KEM, 1, { align: "right" }); if (o.tang && (doc3 || VY >= 40)) text(o.tang, x - 2, y + 31, 22, KIM, 1, { align: "left" }); if (o.nguyen) (doc3 ? [o.nguyen.map(T).join(" · ")] : o.nguyen).forEach((n, i) => text(n, doc3 ? x - 2 : x + W + 2, y - (doc3 ? 30 : 38) - 23 * i, 18, SANHO, .95, { align: doc3 ? "left" : "right" })); /* màn dọc: nép bên trái, bên phải là các nút tròn */ bar(x - 4, y - 8, W + 10, 20, MUC, .85); bar(x + W * (1 - lagBoss), y - 5, W * lagBoss, 14, TRANG, .8); bar(x + W * (1 - h), y - 5, W * h, 14, o.mau || TIM); bar(x + W * (1 - h) + 3, y + 3, W * h - 3, 5, TRANG, .28); for (const v of o.moc || [.25, .5, .75]) bar(x + W * (1 - v), y - 7, 3, 18, MUC);
+    text(o.ten, x + W + 2, y + 31, 25, KEM, 1, { align: "right" }); if (o.tang && (doc3 || VY >= 40)) text(o.tang, x - 2, y + 31, 22, KIM, 1, { align: "left" }); if (o.nguyen) (doc3 ? [o.nguyen.map(T).join(" · ")] : o.nguyen).forEach((n, i) => text(n, doc3 ? x - 2 : x + W + 2, y - (doc3 ? 30 : 38) - 23 * i, 18, SANHO, .95, { align: doc3 ? "left" : "right" })); /* portrait: hug the left, the round buttons are on the right */ bar(x - 4, y - 8, W + 10, 20, MUC, .85); bar(x + W * (1 - lagBoss), y - 5, W * lagBoss, 14, TRANG, .8); bar(x + W * (1 - h), y - 5, W * h, 14, o.mau || TIM); bar(x + W * (1 - h) + 3, y + 3, W * h - 3, 5, TRANG, .28); for (const v of o.moc || [.25, .5, .75]) bar(x + W * (1 - v), y - 7, 3, 18, MUC);
   }); GA = 1;
 }
-const gonX = x => { const m = Math.max(0, 640 - VX - (doc3 ? 160 : 185)); return clamp(x, -m, m); };            // màn hẹp: kéo nút vào trong khung
+const gonX = x => { const m = Math.max(0, 640 - VX - (doc3 ? 160 : 185)); return clamp(x, -m, m); };            // narrow screens: pull the button inside the frame
 function prompt() {
   const sm = smN(); if (!sm) return; const q = sm.Q, k = sm.key; if (!q || sm.mode !== "qte") return; const s0 = pop((sm.age + .04) / .2), vis = 2 * (640 - VX), scale = (doc3 ? Math.min(1.1, vis / 430) : K > 1 ? 1 + (K - 1) * .55 : 1) * (td && tuc() ? .8 : 1), tu = td && tuc(), px = tu ? 0 : gonX(q.x * (K > 1 ? .72 : 1)), py = tu ? tuY() : doc3 ? doc3Y : q.y + (K > 1 ? q.type === "mash" ? 62 : 28 : 0) + VY * .9, vua = (t, s) => doc3 ? Math.min(s, vuaKhung(t, s * scale, 30) / scale) : s;
   hot = { x: px, y: py, r: 120 * scale };
@@ -451,17 +451,17 @@ function prompt() {
     }
   });
 }
-let hot = null, VX = 0, VY = 0, doc3 = false, dayThanh = 0, dayNut = 0; const doc3Y = -100, tuY = () => doc3 ? -150 : -196 + VY + (K > 1 ? 12 : 0);      // tự chạy: nút luôn ở một chỗ, dưới giữa khung hình
+let hot = null, VX = 0, VY = 0, doc3 = false, dayThanh = 0, dayNut = 0; const doc3Y = -100, tuY = () => doc3 ? -150 : -196 + VY + (K > 1 ? 12 : 0);      // auto-run: the button always sits in one place, bottom centre of the frame
 const viTri = (x, y, z) => { const p = view.project(x, y, z); return [p.x * HC.width / 2 / S, p.y * HC.height / 2 / S, p.truoc]; };
 function theTen(u, ten, phu, col) { if (!(u >= 0 && u <= 1)) return; const p = smooth(u * 5) * smooth((1 - u) * 6), y0 = VY; c.save(); if (K > 1.3) c.scale(.8, .8); poly([[-420 * p, -262 + y0], [440 * p, -262 + y0], [420 * p, -178 + y0], [-440 * p, -178 + y0]], MUC, .72 * p); poly([[-420 * p, -264 + y0], [440 * p, -264 + y0], [439 * p, -260 + y0], [-421 * p, -260 + y0]], col, p); poly([[-440 * p, -180 + y0], [420 * p, -180 + y0], [419 * p, -176 + y0], [-441 * p, -176 + y0]], col, p); { const s = T(ten).toUpperCase(); text(s, 0, -206 + y0, vuaKhung(s, 54, 40) * (1.25 - .25 * p), KEM, p); } text(phu, 0, -246 + y0, vuaKhung(T(phu), 24, 50), "#e6d8f0", p, { out: 1.5 }); c.restore(); }
-const vuaKhung = (t, s, le) => { t = T(t); c.font = `900 ${s}px "Be Vietnam Pro","Segoe UI",system-ui,sans-serif`; return s * Math.min(1, (2 * (640 - VX) - le) / c.measureText(t).width); };      // chữ dài tự co cho vừa màn hẹp
+const vuaKhung = (t, s, le) => { t = T(t); c.font = `900 ${s}px "Be Vietnam Pro","Segoe UI",system-ui,sans-serif`; return s * Math.min(1, (2 * (640 - VX) - le) / c.measureText(t).width); };      // long text shrinks to fit narrow screens
 function goiY() {
   if (ar.mode !== "danh" || !hoc || (tuc() && tuc().gd !== "mo" && tuc().gd !== "qte")) return; const b = ar.b; const m = ar.m; if (m.combo === 2) hoc.cao = 1; const L = tuc() ? tuc().n < 4 && !store.get("dahoctu") ? [["tu", "Bấm đúng nút khi vòng tròn khép vừa khít"]] : [] : touch ? [["di", "Chạm chỗ trống rồi kéo để chạy"], ["cao", "Chạm J ba lần để cào thành chuỗi"], ["ne", "Chạm L khi vùng đỏ sắp đầy để né chuẩn"], ["chuong", "Giữ K rồi thả để tung chưởng sen"]] : [["di", "W A S D để chạy, phím cách để nhảy"], ["cao", "Bấm J ba lần để cào thành chuỗi"], ["ne", "Bấm L khi vùng đỏ sắp đầy để né chuẩn"], ["chuong", "Giữ K rồi thả để tung chưởng sen"]];
   const n = L.find(([k]) => !(hoc[k] >= 1)); if (!n) { if (tuc()) { if (tuc().n > 3) store.set("dahoctu", "1"); return; } if (!store.get("dahoc")) store.set("dahoc", "1"); if (ar.capNo && !store.get("dahoctuyet")) veGoiY(touch ? "Chạm nút sao để tung tuyệt chiêu" : "Bấm U để tung tuyệt chiêu"); else if (ar.capNo === 1 && ar.capToi > 1 && store.get("dahoctuyet") && !store.get("dahoccap") && (hoc.gc = (hoc.gc || 0) + 1) < 600) veGoiY("Để dành đủ 2, 3 vạch nộ, tuyệt chiêu mạnh hơn"); else if (ar.capNo > 1 && !store.get("dahoccap")) store.set("dahoccap", "1"); else if (!hoc.phan && !ar.khoa.has("phandon") && !store.get("dahocphan") && (b.st === "dam" || b.st === "quet" || b.st === "lao") && !b.fired) veGoiY(touch ? "Chạm J đúng lúc đòn giáng xuống để phản đòn" : "Bấm J đúng lúc đòn giáng xuống để phản đòn"); else if (!tuc() && !ar.khoa.has("luot") && !store.get("dahocluot") && (hoc.gl = (hoc.gl || 0) + 1) < 900) veGoiY(touch ? "Né rồi chạm J ngay để lướt cào" : "Né rồi bấm J ngay để lướt cào"); else if (!tuc() && !ar.khoa.has("bo") && store.get("dahocluot") && !store.get("dahocbo") && (hoc.gb = (hoc.gb || 0) + 1) < 900) veGoiY(touch ? "Nhảy, cào ba nhát rồi chạm J lần nữa để bổ nhào" : "Nhảy, cào ba nhát rồi bấm J lần nữa để bổ nhào"); return; } if (n[0] === "chuong" && m.sen < ar.giaSen) return; veGoiY(n[1]); }
 function veGoiY(s_) { const n = [0, tv(s_)], y = tuc() ? doc3 ? Math.min(tuY() + 250, dayNut - 54 * HC.height / (S * (HC.clientHeight || 1)) - 26) : 214 - VY : -250 + VY, s = vuaKhung(n[1], K > 1.3 ? 27 : 25, 64); c.font = `900 ${s}px "Be Vietnam Pro","Segoe UI",system-ui,sans-serif`; const w = c.measureText(T(n[1])).width / 2 + 26; poly([[-w, y - 22], [w - 8, y - 22], [w + 8, y + 22], [-w + 16, y + 22]], MUC, .74); text(n[1], 4, y, s, KEM, 1, { out: 0 });
 }
 let khungD = 36;
-/** hai chặng không có trận đánh của hồi kết: chỉ còn lời kể, một dòng nhắc, và trong chùa thì chỉ còn nút K */
+/** the two finale stages with no fight: only narration, one line of prompt, and inside the temple only the K button */
 const loiKet = h => { const l = ar.loiK; if (l) loiDuoi(l.s, l.n, Math.min(smooth(l.t / .3), smooth((l.T - l.t) / .35)), h, touch && screen === "choi" && ar.quai !== "chua" ? doc3 ? 250 : 40 : 0); };
 function hudHoiKet(dt) {
   if (ar.quai === "chua") { document.body.classList.toggle("chok", ar.mode === "danh" && (ar.gd === "cho" || ar.gd === "giu")); const h = VY < 1 ? 62 : 34; for (const q of [-1, 1]) poly([[-645, q * 365], [645, q * 365], [645, q * (360 - VY - h)], [-645, q * (360 - VY - h)]], "#05060c"); loiKet(h); if (ar.mode === "danh" && (ar.gd === "cho" || ar.gd === "giu")) { const giu_ = ar.gd === "giu", x = 0, y = doc3 ? -360 + VY + 60 : touch ? -110 + VY : -222 + VY, p = smooth(ar.kt / .8); if (!touch) button("K", x, y, 1.05 + (giu_ ? 0 : .05 * Math.sin(now * 3)), giu_ ? 1 : 0, p * (giu_ ? .75 : 1), 0); if (!giu_) text(tv("Giữ K"), x, y - 74, 26, KEM, p, { out: 2 }); else if (ar.kt > 6) text("Thả ra khi con muốn về", x, y - 74, doc3 ? 20 : 22, KEM, .75 * smooth((ar.kt - 6) / 2), { out: 2 }); } return; }
@@ -508,7 +508,7 @@ function hudPhim(dt) {
 }
 function veFx(dt) {
   const g = sim.g;
-  const dBao = fx.find(f => f.type === "bao" && now - f.t < f.life * .85), yBao = dBao ? dBao.y ?? (doc3 ? 90 : 150) - VY * .3 : 0, dPhu = fx.find(f => f.type === "bao2" && now - f.t < f.life * .85), yPhu = dBao ? yBao - dBao.s * .5 - 24 : doc3 ? 92 : 214 - VY * .3 - (touch && luot ? 30 : 0), ne = (X, Y, s) => { if (Math.abs(X) > 360) return Y; if (dBao && Math.abs(Y - yBao) < (dBao.s + s) * .5) Y = yBao - (dBao.s + s) * .5; if (dPhu && Math.abs(Y - yPhu) < (dPhu.s + s) * .5) Y = yPhu - (dPhu.s + s) * .5 - 4; return Y; };      // số tránh hai dòng chữ báo ở giữa
+  const dBao = fx.find(f => f.type === "bao" && now - f.t < f.life * .85), yBao = dBao ? dBao.y ?? (doc3 ? 90 : 150) - VY * .3 : 0, dPhu = fx.find(f => f.type === "bao2" && now - f.t < f.life * .85), yPhu = dBao ? yBao - dBao.s * .5 - 24 : doc3 ? 92 : 214 - VY * .3 - (touch && luot ? 30 : 0), ne = (X, Y, s) => { if (Math.abs(X) > 360) return Y; if (dBao && Math.abs(Y - yBao) < (dBao.s + s) * .5) Y = yBao - (dBao.s + s) * .5; if (dPhu && Math.abs(Y - yPhu) < (dPhu.s + s) * .5) Y = yPhu - (dPhu.s + s) * .5 - 4; return Y; };      // the numbers avoid the two notice lines in the middle
   for (const f of fx) {
     const a = now - f.t, p = a / f.life;
     if (f.type === "so3") { const [x, y, ok] = viTri(f.x, f.y, f.z); if (ok) { const o = 1 - smooth((p - .6) / .4), z = K > 1 ? 1.2 : 1, don = f.lan > 1, s = (f.cm ? 72 : f.nang ? 58 : f.nho ? 25 : 36 + Math.min(18, 2 * (f.lan || 0))) * z * (don ? 1.22 - .22 * smooth(a / .1) : 1.7 - .7 * smooth(a / .12)), X = clamp(x + f.dx, -600 + VX, 600 - VX); let Y = clamp(y + 30 + (f.y0 || 0) + (f.nhom && f.nhom !== "nang" ? 26 * smooth((p - .45) / .55) : 70 * out3(p)), -320 + VY, 300 - VY); Y = ne(X, Y, s);
@@ -526,7 +526,7 @@ function veFx(dt) {
   if (stalled) text("Đang tải cảnh tiếp theo", 0, 0, 34, KEM);
 }
 let lastImg = -1, stalled = false;
-/* quầng sáng và chỉnh màu cho cảnh phim, để đoạn phim hợp với trận 3D: thu nhỏ, giữ phần sáng, phủ lại bằng "screen" */
+/* glow and colour grading for film scenes, to match the 3D fights: downscale, keep the bright parts, overlay back with "screen" */
 const LOE = [160, 40].map(w => { const e = document.createElement("canvas"); e.width = w; e.height = w * 9 / 16; return e.getContext("2d"); });
 function loeFilm() {
   if (mucHinh() === "thap") return; let src = $("phim"); for (const l of LOE) { l.imageSmoothingQuality = "high"; const w = l.canvas.width, h = l.canvas.height; l.globalCompositeOperation = "copy"; l.drawImage(src, 0, 0, w, h); if (src === $("phim")) { l.globalCompositeOperation = "multiply"; l.drawImage(l.canvas, 0, 0); l.drawImage(l.canvas, 0, 0); } src = l.canvas; }
@@ -536,7 +536,7 @@ function drawFilm(g, dt, blend) {
   $("phim").hidden = !cache.size && lastImg < 0;
   const i = clamp(Math.floor(g), 0, D.total - 1); let k = i; while (k > i - 6 && !cache.has(k)) k--; if (!cache.has(k)) { k = i; while (k < i + 4 && !cache.has(k)) k++; } if (!cache.has(k)) return;
   shake *= Math.exp(-dt * 5.5); punch *= Math.exp(-dt * 7); const s = reduce ? .15 : 1, z = 1 + .045 * punch * s + .02 * shake * s, dx = (Math.random() - .5) * 30 * shake * s, dy = (Math.random() - .5) * 24 * shake * s, live_ = screen === "choi" && sim.mode === "qte" && sim.Q.type === "mash" && !reduce ? (Math.random() - .5) * 5 : 0;
-  // màn hình dọc ở menu: cắt lấy vùng có nhân vật
+  // portrait screen on the menu: crop to the area with the characters
   FC.globalAlpha = 1; const w = 1280 * z, h = 720 * z, x = (1280 - w) / 2 + dx + live_, y = (720 - h) / 2 + dy + live_; FC.drawImage(cache.get(k), x, y, w, h);
   const f = g - i; if (blend && k === i && f > .02 && cache.has(i + 1) && !D.cuts.includes(i + 1)) { FC.globalAlpha = f; FC.drawImage(cache.get(i + 1), x, y, w, h); FC.globalAlpha = 1; } lastImg = k; loeFilm();
 }
@@ -555,7 +555,7 @@ const mua = v => { if (A.mua) A.mua.gain.setTargetAtTime(.13 * v, A.ctx.currentT
 let shown = 0; const nenAr = {}; let nenQ = "";
 function frame(dt) {
   now += dt; fx = fx.filter(f => now - f.t < f.life); tayCam(); const nen = (screen === "mo" || (tamMo() && !quayDung)) && view, b3 = (td && screen !== "mo") || nen; if ($("ba").hidden === !!b3) $("ba").hidden = !b3;
-  if (b3) { if (nen) { const n = laLien(tran) ? dsLien(tran)[Math.floor(now / 9) % dsLien(tran).length] : tran === "dem" ? ["cua", "anh", "rong", ...NAM][Math.floor(now / 9) % 8] : screen === "long" && (HOI_[quaiOf(tran)] || {}).vai ? "cua" : quaiOf(tran); /* tủ đồ là của mèo */ if (n !== nenQ) { if (nenQ) view.reset(); nenQ = n; } nenAr[n] = nenAr[n] || new Arena(n, "de", LEVELS.de); nenAr[n].gan = screen === "long"; nenAr[n].giua = menuM !== "tran" && screen !== "truyen"; nenAr[n].cao = tran === "dem"; view.frame(dt, nenAr[n], "nen"); } else frameTd(dt); if (td || nen) { hud(dt); mix(); return; } }
+  if (b3) { if (nen) { const n = laLien(tran) ? dsLien(tran)[Math.floor(now / 9) % dsLien(tran).length] : tran === "dem" ? ["cua", "anh", "rong", ...NAM][Math.floor(now / 9) % 8] : screen === "long" && (HOI_[quaiOf(tran)] || {}).vai ? "cua" : quaiOf(tran); /* the wardrobe belongs to the cat */ if (n !== nenQ) { if (nenQ) view.reset(); nenQ = n; } nenAr[n] = nenAr[n] || new Arena(n, "de", LEVELS.de); nenAr[n].gan = screen === "long"; nenAr[n].giua = menuM !== "tran" && screen !== "truyen"; nenAr[n].cao = tran === "dem"; view.frame(dt, nenAr[n], "nen"); } else frameTd(dt); if (td || nen) { hud(dt); mix(); return; } }
   if (dan && screen === "choi" && sim.g >= 230) { batDauTd(); return; }
   if (screen === "choi") {
     const dir = sim.mode === "rewind" ? -1 : 1; want(sim.g, dir); stalled = !raw[Math.min(D.total - 1, Math.floor(sim.g) + 2)];
@@ -568,9 +568,9 @@ function frame(dt) {
 }
 let last = 0; const loop = t => { const dt = Math.min(.05, (t - last) / 1000 || 0); doNet(t - last); last = t; frame(dt); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
 
-/* ---------------------------------------------------------------- màn hình & điều khiển */
+/* ---------------------------------------------------------------- screens & controls */
 const quaiKia = () => { const k = { cua: "rong", rong: "anh", anh: "coc", coc: "ly", ly: "roi", roi: "rua", rua: "buom", buom: "lien", lien: "dem", dem: "cua" }[doiOf(tran)]; return [{ cua: "Đấu Giáp Uyên", rong: "Đấu Đăng Long", anh: "Đấu Nguyệt Ảnh", coc: "Đấu Cóc Tía", ly: "Đấu Kim Lý", roi: "Đấu Chú Tễu", rua: "Đấu Kim Quy", buom: "Đấu Dạ Điệp", lien: "Thử Liên chiến", dem: "Thử Đêm Vô Tận" }[k], () => { chang = 0; chonTran(ghep(cheOf(tran), k)); if (ready()) begin(); else home(); }]; };
-/* thành tích đã đạt */
+/* unlocked achievements */
 const dsTich = () => { let r = []; try { r = JSON.parse(store.get("tich") || "[]"); } catch {} return TT.DS.filter(d => !d.an || (Array.isArray(r) && r.includes(d.id))); };
 const daTich = () => { try { const r = JSON.parse(store.get("tich") || "[]"); return Array.isArray(r) ? r.filter(x => TT.DS.some(d => d.id === x)) : []; } catch { return []; } };
 const ghiTich = r => { const co = daTich(), moi = TT.xet(r, co); if (moi.length) { store.set("tich", JSON.stringify(co.concat(moi.map(x => x.id)))); themSao(moi.reduce((a, x) => a + x.sao, 0)); } return moi; };
@@ -578,8 +578,8 @@ const theMoi = moi => { const e = el("div", null, "moi"); for (const x of moi.sl
 const padB = {};
 const hop = $("hop"), el = (tag, txt, cls) => { const e = document.createElement(tag); if (txt != null) e.textContent = T(txt); if (cls) e.className = cls; return e; };
 const HOA = (col, dark, ch, size = 46) => `<svg class="hoa" viewBox="-80 -80 160 160" aria-hidden="true">${[[dark, 22.5, 74], [col, 0, 64]].map(([f, r, L]) => Array.from({ length: 8 }, (_, i) => `<path fill="${f}" stroke="${MUC}" stroke-width="4" transform="rotate(${r + i * 45})" d="M0-26C22-${L * .5} 18-${L * .8} 0-${L}C-18-${L * .8}-22-${L * .5} 0-26Z"/>`).join("")).join("")}<circle r="36" fill="${MUC}" stroke="${col}" stroke-width="4"/><text y="${size * .36}" text-anchor="middle" font-family="Be Vietnam Pro,Segoe UI,sans-serif" font-weight="900" font-size="${size}" fill="${col}">${ch}</text></svg>`;
-let quayDung = false; const tamMo = () => screen === "cai" || screen === "nang" || screen === "tich" || screen === "long" || screen === "chieu" || screen === "tap" || screen === "truyen";      // các bảng mở tạm; quayDung: đang tạm dừng trận, đóng bảng thì về lại màn tạm dừng
-/* menu chính để trống cho thấy cảnh: menuM là bảng con đang mở, "" là không mở, "tran" là Chọn trận, "meo" là Mèo của bạn. nham: đưa con trỏ bàn phím vào bảng vừa mở, hoặc về nút đã mở nó */
+let quayDung = false; const tamMo = () => screen === "cai" || screen === "nang" || screen === "tich" || screen === "long" || screen === "chieu" || screen === "tap" || screen === "truyen";      // temporarily opened boards; quayDung: a fight is paused, closing the board returns to the pause screen
+/* the main menu is left empty to show the scene: menuM is the open sub-board, "" is none, "tran" is Pick a fight, "meo" is Your cat. nham: move keyboard focus into the just-opened board, or back to the button that opened it */
 let menuM = "", lucMo = -1e4; const BANG = { tran: "btran", meo: "bmeo" };
 function moMenu(m, nham) {
   const cu = menuM; menuM = m; if (m === "tran") lucMo = performance.now(); $("mo").dataset.m = m; for (const k in BANG) { $(BANG[k]).hidden = k !== m; $("m" + k).setAttribute("aria-expanded", String(k === m)); } if (!nham) return;
@@ -590,23 +590,23 @@ function box(title, body, btns, nham) { hop.replaceChildren(); if (typeof title 
 function begin() { if (store.get("ftue") === "1") store.set("ftue", "2"); const moi = screen === "mo" || screen === "truyen"; ketDem(); audioStart(); play("chon"); chang = 0; luot = tran === "dem" && view ? moLuot() : null; daThuong = false; td = false; dan = false; if (view && !canPhim()) { if (moi && canMo()) chieuMo(batDauTd); else batDauTd(); return; } dan = !!view; sim.setLevel(muc()); sim.reset(cai("phim") === "1" || !view); fx = []; dmgSeen = {}; lagHp = lagBoss = 1; shake = punch = 0; flash = [0, TRANG]; go("choi"); }
 const home = () => { ketDem(); luot = null; td = false; chang = 0; dan = false; quayDung = false; moMenu(""); go("mo"); record(); };
 const dongBang = () => { if (quayDung) { quayDung = false; pause(true); } else { go("mo"); record(); } };
-/* ---- bảng cài đặt */
+/* ---- settings board */
 const TENCAI = { nhac: ["Nhạc", ["Tắt", "Nhỏ", "Vừa", "To"]], hieu: ["Hiệu ứng âm thanh", ["Tắt", "Nhỏ", "Vừa", "To"]], hinh: ["Hình ảnh", ["Tự động", "Thấp", "Vừa", "Cao"]], rung: ["Rung màn hình", ["Tắt", "Nhẹ", "Đủ"]], mo: ["Phim câu chuyện boss", ["Lần đầu gặp", "Luôn chiếu"]], phim: ["Cảnh hạt sao nở trước trận Giáp Uyên", ["Tắt", "Bật"]] };
 const coFull = !!document.documentElement.requestFullscreen, doiFull = () => { try { const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); if (p) p.catch(() => {}); } catch {} };
-/** đánh dấu lại nút đang chọn của một hàng trong bảng cài đặt, khi thứ đó đổi từ chỗ khác: phím M, phím Esc thoát toàn màn hình */
+/** re-mark the selected button of a settings row when the value changed elsewhere: the M key, Esc leaving fullscreen */
 const danhCai = (id, v) => { if (screen === "cai") for (const b of hop.querySelectorAll(`[data-k^="${id}."]`)) b.setAttribute("aria-pressed", String(b.dataset.k === id + "." + v)); };
 function moCai(nham) {
   if (screen === "cai" && !nham) return; if (screen === "choi") pause(); if (screen !== "cai") { quayDung = screen === "dung"; if (!["mo", "dung"].includes(screen)) return; go("cai"); } const g = el("div", null, "cd");
   const hang = (id, ten, L, dang, chon) => { const n = el("span", ten, "nhan"), r = el("div", null, "hang"); n.id = "cd" + id; r.setAttribute("role", "group"); r.setAttribute("aria-labelledby", n.id); for (const [k, t] of L) { const b = el("button", t, "xien nho"); b.dataset.k = id + "." + k; if (id === "ngu") b.lang = k; b.setAttribute("aria-pressed", String(k === dang)); b.onclick = () => { play("chon"); chon(k); }; r.append(b); } g.append(n, r); }, TB = [["0", "Tắt"], ["1", "Bật"]];
-  if (!quayDung) hang("ngu", "Ngôn ngữ", [["en", "English"], ["vi", "Tiếng Việt"]], CH.lang, k => { CH.lang = k; store.set("ngu", k); record(); tick(); setSound(A.on); moCai("ngu." + k); });      // đang tạm dừng trận thì không đổi ngôn ngữ
+  if (!quayDung) hang("ngu", "Ngôn ngữ", [["en", "English"], ["vi", "Tiếng Việt"]], CH.lang, k => { CH.lang = k; store.set("ngu", k); record(); tick(); setSound(A.on); moCai("ngu." + k); });      // no language change while a fight is paused
   hang("am", "Âm thanh", TB, A.on ? "1" : "0", k => setSound(k === "1"));
   for (const k in TENCAI) { if ((k === "phim" || k === "mo") && no3d) continue; const [t, L] = TENCAI[k]; hang(k, t, L.map((x, i) => [CAI[k][i], x]), cai(k), v => { store.set("cai." + k, v); if (k === "hinh") { store.set("hinhtu", ""); prS = 1.5; ngheo = 0; if (view) view.mucDo(mucHinh()); fit(); } if (k === "phim") { taiPhim(); tick(); } apCai(); danhCai(k, v); }); if (k === "hinh" && coFull) hang("full", "Toàn màn hình", TB, document.fullscreenElement ? "1" : "0", v => { if ((v === "1") !== !!document.fullscreenElement) doiFull(); }); }
-  if (!quayDung) hang("mo12", "Gian lận: mở 12 con giáp", TB, store.get("cheat.mo12") !== "0" ? "1" : "0", v => { store.set("cheat.mo12", v); record(); tick(); moCai("mo12." + v); });      // chỉ mở khoá để vào chơi, không tính chương nào là đã xong
-  if (!quayDung) hang("boss", "Gian lận: mở mọi trận boss (12 giáp + hồi kết)", TB, cheatBoss() ? "1" : "0", v => { store.set("cheat.boss", v); record(); tick(); moCai("boss." + v); });      // chỉ đổi cách hiển thị tiến độ khi bật: không ghi đè tiến độ đã lưu
+  if (!quayDung) hang("mo12", "Gian lận: mở 12 con giáp", TB, store.get("cheat.mo12") !== "0" ? "1" : "0", v => { store.set("cheat.mo12", v); record(); tick(); moCai("mo12." + v); });      // only unlocks for playing, no chapter counts as cleared
+  if (!quayDung) hang("boss", "Gian lận: mở mọi trận boss (12 giáp + hồi kết)", TB, cheatBoss() ? "1" : "0", v => { store.set("cheat.boss", v); record(); tick(); moCai("boss." + v); });      // only changes how progress is displayed while on: saved progress isn't overwritten
   box("Cài đặt", [g], [["Xong", dongBang]], nham ? g.querySelector(`[data-k="${nham}"]`) : null);
 }
 document.addEventListener("fullscreenchange", () => danhCai("full", document.fullscreenElement ? "1" : "0"));
-/* ---- bảng chiêu: phím bấm hiện theo thứ đang dùng, bàn phím, màn chạm hay tay cầm */
+/* ---- move list board: keys shown match what's in use, keyboard, touch or gamepad */
 const PHIMTAY = { J: ["X", ""], K: ["Y", "k"], L: ["B", "l"], U: ["RT", "u"], N: ["A", "w"] }, PHIMCH = { N: ["⤒", "w"], U: ["★", "u"] }, PHIMPC = { N: ["Cách", "w"] };
 function dayPhim(L) { const e = el("span", null, "dp"); for (const x of L) { const giu_ = x.endsWith("_"), k = x[0], [t, c_] = tay.co ? PHIMTAY[k] : touch && PHIMCH[k] || PHIMPC[k] || [k, k === "J" ? "" : k.toLowerCase()]; if (giu_) e.append(el("i", "giữ")); e.append(phim(t, c_)); } return e; }
 function moChieu() {
@@ -614,23 +614,23 @@ function moChieu() {
   const D = duong(), khoa = []; for (const c of CHI.CHIEU) { const kh = khoa.includes(c.id), d = el("div", null, "xien" + (kh ? " khoa" : co.includes(c.id) ? " co" : "")); d.append(el("b", tv(c.ten)), kh ? el("span", CH.hocO(D.chuong.findIndex(x => x.mo.chieu === c.id || c.id === "tuyet" && x.mo.cap) + 1), "dp") : dayPhim(c.phim), el("small", tv(c.ta))); g.append(d); } if (td || tran === "hanh" || !RIENG.includes(doiOf(tran))) { const p = el("p", null, "phu"); p.append(el("b", TRAN[q].ten), ": " + T(TRAN[q].ta)); body.push(p); }
   box("Bảng chiêu", [...body, g], [[quayDung ? "Quay lại" : "Xong", dongBang]]);
 }
-/* ---- bảng chọn bài tập */
+/* ---- exercise picker */
 function moTap(nham) {
   if (screen !== "tap") { quayDung = screen === "dung"; if (!["mo", "dung"].includes(screen)) return; go("tap"); } const q = tapQuai(), bt = baiTap(), g = el("div", null, "cd tapc");
   const hang = (id, ten, L, dang, chon, anh) => { const n = el("span", ten, "nhan"), r = el("div", null, "hang"); n.id = "tp" + id; r.setAttribute("role", "group"); r.setAttribute("aria-labelledby", n.id); for (const [k, t] of L) { const b = el("button", anh ? null : t, anh ? "mat" : "xien nho"); if (anh) { b.setAttribute("aria-label", T(t)); b.dataset.q = k; const i = el("img"); i.src = `img/${k}.webp`; i.alt = ""; b.append(i); } b.dataset.k = id + k; b.setAttribute("aria-pressed", String(k === dang)); b.onclick = () => { play("chon"); chon(k); moTap(id + k); }; r.append(b); } g.append(n, r); };
   hang("q", "Đối thủ", DSQ.map(x => [x, TRAN[x].ten]), q, x => { store.set("tap.quai", x); store.set("tap.don", ""); if (!quayDung && view) view.reset(); }, true); hang("d", "Đòn", [["", "Ngẫu nhiên"], ["yen", "Chỉ đi lại"], ...CHI.DON[q]], bt.don || "", x => store.set("tap.don", x)); hang("p", "Giai đoạn", [["1", "1"], ["2", "2"], ["3", "3"]], String(bt.pha), x => store.set("tap.pha", x)); hang("t", "Tốc độ", CHI.TOC, CHI.TOC.find(x => x[2] === bt.toc)[0], x => store.set("tap.toc", x));
   box("Phòng tập", [el("p", T(TRAN[q].ten) + ": " + T(TRAN[q].ta), "phu"), g], [["Vào tập", begin], quayDung ? ["Về màn hình chính", home] : ["Xong", dongBang]], nham ? g.querySelector(`[data-k="${nham}"]`) : null);
 }
-/* ---- Hành trình: kể chuyện trước trận, thắng thì qua chặng sau */
+/* ---- Journey: a story before each fight, win to advance to the next stage */
 const SEN_THU = ["", "nhất", "hai", "ba", "tư", "năm", "sáu", "bảy", "tám", "chín", "mười", "mười một", "mười hai"].map(s => s && "Cánh sen thứ " + s), tenMo = m => m.ten ? T(m.ten) : m.chieu ? T(CHI.theo(m.chieu).ten) : m.cap ? CH.tuyetCap(m.cap) : m.giap ? T("Vỏ Đá") : m.sen ? T(SEN_THU[m.sen]) : CH.boLong(T(HP.long(m.long).ten)), taMo = m => m.ta ? m.ta : m.chieu ? CHI.theo(m.chieu).ta : m.cap ? GI.theoVai(duong().vai) ? GI.theoVai(duong().vai).tamCo[m.cap - 1] : duong().vai === "chuot" ? m.cap > 1 ? "Đủ hai vạch nộ thì cả kinh thành dâng lên thành một ngọn sóng chuột." : "Gọi được cả phố chuột ra giúp. Đầy một vạch nộ rồi bấm nút tuyệt chiêu." : "Để dành đủ vạch nộ rồi tung ra, mạnh hơn hẳn cấp trước." : m.giap ? "Đòn đầu tiên trúng mèo trong mỗi trận Hành trình bị chặn lại." : m.sen ? "Một trong mười hai cánh. Con giáp nào sửa xong lỗi thì cánh của con đó nở." : "Mặc được ngay trong Tủ đồ.";
-const chuongSau = D => { const L = Object.values(HT.DUONG), S = L[L.indexOf(D) + 1]; return S && S.ket ? ketMo() ? S : HT.conThieu(soXong)[0] : S; }, hocMo = m => !!(m.chieu || m.cap);      // chiêu và cấp tuyệt chiêu có sẵn từ đầu nên bảng thắng chỉ báo cánh sen, vỏ đá, bộ lông
+const chuongSau = D => { const L = Object.values(HT.DUONG), S = L[L.indexOf(D) + 1]; return S && S.ket ? ketMo() ? S : HT.conThieu(soXong)[0] : S; }, hocMo = m => !!(m.chieu || m.cap);      // moves and ultimate levels are available from the start, so the win board only reports lotus petals, stone armour, coats
 const doan = L => { const d = el("div", null, "tr"); L.forEach(x => d.append(el("p", x))); return d; }, sangChuong = i => { const D = duong(); store.set(D.chon, Math.min(D.chuong.length - 1, i)); home(); }, doiDuong = id => { store.set("hanh.vai", id); home(); };
-/* ---- bảng nâng cấp */
+/* ---- upgrade board */
 const SAO = '<svg class="sao" viewBox="-12 -12 24 24" aria-hidden="true"><path fill="#ffcf6a" d="M0-11L3-3L11 0L3 3L0 11L-3 3L-11 0L-3-3Z"/></svg>';
-/** hình từng lá bùa, vẽ trên mảnh giấy đỏ */
+/** picture of each charm, drawn on a red paper slip */
 const HINHBUA = { gio: "M-5 2C-5-5-3-7 0-7S5-5 5 2L7 4H-7ZM-1.7 5.4H1.7V8.4H-1.7Z", guong: "M0-8A8 8 0 1 0 0 8A8 8 0 1 0 0-8ZM0-5A5 5 0 1 1 0 5A5 5 0 1 1 0-5ZM-3.6 1.2L1.2-3.6L2.6-2.2L-2.2 2.6Z", trang: "M2-8A8 8 0 1 0 8 3A6.4 6.4 0 0 1 2-8Z", sen: "M0-8C3-5 3-1 0 3C-3-1-3-5 0-8ZM-9-3C-4-3-2-1 0 4C-4 6-7 3-9-3ZM9-3C4-3 2-1 0 4C4 6 7 3 9-3ZM-5 6.4H5V8.4H-5Z", lienchau: "M-8.4-3A2.9 2.9 0 1 0-2.6-3A2.9 2.9 0 1 0-8.4-3ZM2.6-3A2.9 2.9 0 1 0 8.4-3A2.9 2.9 0 1 0 2.6-3ZM-2.9 4.4A2.9 2.9 0 1 0 2.9 4.4A2.9 2.9 0 1 0-2.9 4.4Z", chuon: "M-1-8H1V9H-1ZM-1.6-4L-9-7.5V-3.4L-1.6-1.2ZM1.6-4L9-7.5V-3.4L1.6-1.2ZM-1.6.4L-7.6 2V5L-1.6 2.6ZM1.6.4L7.6 2V5L1.6 2.6Z", chi: "M-8-3.4C-8-8-1.4-8 0-2.4C1.4-8 8-8 8-3.4C8 1.6 2 3 0 1.4C-2 3-8 1.6-8-3.4ZM-1.2 2.6H1.2L4 9H1.6L0 5.6L-1.6 9H-4Z", nen: "M0-9.4C3-6.4 3-3.4 0-2.2C-3-3.4-3-6.4 0-9.4ZM-3.2-1H3.2V8.6H-3.2Z" };
 const veBua = id => `<svg viewBox="-13 -17 26 34" aria-hidden="true"><path fill="#b8322f" stroke="#ffcf6a" stroke-width="1.6" d="M-10-15H10V12L5 15L0 12L-5 15L-10 12Z"/><path fill="#fff1d6" fill-rule="evenodd" transform="translate(0 -1.5) scale(.86)" d="${HINHBUA[id]}"/></svg>`;
-/** hàng chọn thẻ trên đầu bảng: nâng cấp hay bùa */
+/** card tabs at the top of the board: upgrades or charms */
 const tabNang = t => { const h = el("div", null, "hang tab"); h.setAttribute("role", "group"); for (const [k, ten, f] of [["nang", "Nâng cấp", moNang], ["bua", "Bùa", moBua]]) { const b = el("button", ten, "xien nho"); b.setAttribute("aria-pressed", String(k === t)); b.onclick = () => { play("chon"); f(); }; h.append(b); } return h; };
 function moBua(chon) {
   if (screen !== "mo" && screen !== "nang") return; if (screen !== "nang") go("nang"); const co = buaCo(), deo = buaDeo(), s0 = sao(), g = el("div", null, "nc bx"), tien = el("p", null, "tien"); tien.innerHTML = SAO; tien.append(CH.sao(s0));
@@ -645,9 +645,9 @@ function moNang(chon, moi = []) {
     b.append(el("b", u.ten), bac, t, m, p); b.onclick = () => { const r = NC.mua(cap(), sao(), u.id); if (!r) return; store.set("nangcap", JSON.stringify(r.cap)); store.set("sao", r.sao); play("hoanhao", .9); moNang(u.id, ghiTich({ cap: r.cap })); }; g.append(b); }
   box("Nâng cấp", [tabNang("nang"), tien, ...(moi.length ? [theMoi(moi)] : []), el("p", "Đánh thắng để nhận mảnh sao. Nâng cấp có tác dụng trong mọi trận 3D.", "phu"), g], [["Xong", dongBang]], chon ? g.querySelector(`[data-u="${chon}"]:not(:disabled)`) : null);
 }
-/* ---- bộ lông */
+/* ---- coats */
 const longCo = () => { let r = []; try { r = JSON.parse(store.get("long.co") || "[]"); } catch {} return HP.LONG.filter(x => x.hanh ? meoXong() >= x.hanh : !x.gia || (Array.isArray(r) && r.includes(x.id))).map(x => x.id); }, longMac = () => longCo().includes(store.get("long")) ? store.get("long") : "mac";
-/* phụ kiện: hình nhỏ trên thẻ, m là màu chính, n là màu phụ */
+/* accessories: small picture on the card, m is the main colour, n the secondary */
 const HINHPK = { non: (m, n) => `<path d="M0-9L12 5Q0 11-12 5Z" fill="${m}" stroke="${n}" stroke-width="1.4"/><path d="M-8.600 1Q0 5 8.600 1M-5-3.200Q0-1 5-3.200" fill="none" stroke="${n}" stroke-width="1.2"/>`,
   vongsen: (m, n) => `<ellipse cy="1" rx="10" ry="5.500" fill="none" stroke="${n}" stroke-width="2.6"/>${[[-10, 1], [-6, 5.4], [0, 7], [6, 5.4], [10, 1]].map(([x, y]) => `<path d="M${x - 3.6} ${y - 2}Q${x - 1.6} ${y - 3} ${x} ${y - 5}Q${x + 1.6} ${y - 3} ${x + 3.6} ${y - 2}Q${x} ${y + 4.4} ${x - 3.6} ${y - 2}Z" fill="${m}" stroke="#fff6" stroke-width=".6"/>`).join("")}`,
   trang: (m, n) => `<path d="M4-10A10.500 10.500 0 1 0 10 5A8.500 8.500 0 1 1 4-10Z" fill="${m}" stroke="${n}" stroke-width="1.2"/>`, sung: (m, n) => [1, -1].map(q => `<path transform="scale(${q} 1)" d="M2.500 10Q3 2 7-2Q9.500-5 8.500-11M4.200 3.500Q2.500-1 3-5.500M7-2Q11-2.500 12-6.500" fill="none" stroke="${m}" stroke-width="3" stroke-linecap="round"/>`).join("") + `<path d="M-5 9.500H5" stroke="${n}" stroke-width="2.6" stroke-linecap="round"/>`,
@@ -657,7 +657,7 @@ const HINHPK = { non: (m, n) => `<path d="M0-9L12 5Q0 11-12 5Z" fill="${m}" stro
   choang: (m, n) => `<path d="M-5-10Q0-7 5-10L11 9Q5.500 6.500 0 10Q-5.500 6.500-11 9Z" fill="${m}" stroke="${n}" stroke-width="1.6"/><g fill="${n}"><circle cx="-3" cy="-1" r=".9"/><circle cx="3.500" cy="2" r="1.1"/><circle cx="-1" cy="5" r=".8"/></g>` };
 const pkCo = () => { try { const r = JSON.parse(store.get("pk.co") || "[]"); return Array.isArray(r) ? r.filter(PKI.theo) : []; } catch { return []; } }, pkDeo = () => { let d = {}; try { d = JSON.parse(store.get("pk.deo") || "{}") || {}; } catch {} return PKI.chuan(d, pkCo()); };
 const tabLong = t => { const h = el("div", null, "hang tab"); h.setAttribute("role", "group"); for (const [k, ten] of [["long", "Bộ lông"], ["dau", "Đội đầu"], ["co", "Đeo cổ"]]) { const b = el("button", ten, "xien nho"); b.setAttribute("aria-pressed", String(k === t)); b.onclick = () => { play("chon"); if (view) { view.long(HP.long(longMac())); view.deo(pkDeo()); } if (k === "long") moLong(); else moPhuKien(k); }; h.append(b); } return h; };
-/** thẻ phụ kiện: rê vào thì mèo đeo thử, bấm thì mua hoặc đeo, bấm lại món đang đeo thì tháo ra */
+/** accessory card: hover and the cat tries it on, click to buy or wear, click the worn item again to take it off */
 function moPhuKien(cho, chon) {
   if (screen !== "long") return; const co = pkCo(), deo = pkDeo(), s0 = sao(), g = el("div", null, "al"), tien = el("p", null, "tien"), thu = id => { if (view) view.deo({ ...pkDeo(), [cho]: id }); }; tien.innerHTML = SAO; tien.append(CH.sao(s0));
   for (const x of PKI.DS) { if (x.cho !== cho) continue; const c_ = co.includes(x.id), dang = deo[cho] === x.id, b = el("button", null, "xien ao1"), i = el("i"), p = el("span", null, "gia"); b.dataset.u = x.id; b.setAttribute("aria-pressed", String(dang)); i.innerHTML = `<svg viewBox="-13 -13 26 26" aria-hidden="true">${HINHPK[x.id](...x.mau)}</svg>`;
@@ -665,7 +665,7 @@ function moPhuKien(cho, chon) {
     b.onclick = () => { if (!c_) { if (x.gia > sao()) { play("truot", .5); thu(x.id); return; } themSao(-x.gia); store.set("pk.co", JSON.stringify([...co, x.id])); play("hoanhao", .9); } else play("chon"); store.set("pk.deo", JSON.stringify({ ...deo, [cho]: dang ? "" : x.id })); if (!dang && x.id === "chuong") lengKeng(1); thu(pkDeo()[cho]); moPhuKien(cho, x.id); }; g.append(b); }
   g.onpointerleave = () => thu(pkDeo()[cho]); box("Tủ đồ", [tabLong(cho), tien, el("p", "Chỉ để đẹp, không đổi sức mạnh. Rê hoặc chạm vào để đeo thử.", "phu"), g], [["Xong", () => { thu(pkDeo()[cho]); dongBang(); }]], chon ? g.querySelector(`[data-u="${chon}"]`) : null);
 }
-/** tiếng chuông vàng ở cổ, tổng hợp một lần rồi giữ lại */
+/** the golden collar bell sound, synthesised once and kept */
 let chuongB = null; function lengKeng(v = .5) { if (!A.ctx || !A.on || pkDeo().co !== "chuong") return; if (!chuongB) chuongB = boDem([HN.CU.chuong(1760)]); for (const [t, r, k] of [[0, 1, 1], [.07, 1.12, .6]]) { const s = A.ctx.createBufferSource(), g = A.ctx.createGain(); s.buffer = chuongB; s.playbackRate.value = r * (.97 + Math.random() * .06); g.gain.value = .22 * v * k; s.connect(g).connect(A.sfx); s.start(A.ctx.currentTime + t); live.add(s); s.onended = () => live.delete(s); } }
 const veLong = x => { const m = (x.mau || [.05, .05, .09]).map(v => Math.round(255 * Math.min(1, v * 1.25) ** .4545)).join(), v = x.vuot.map(q => Math.round(255 * q)).join(); return `<svg viewBox="-13 -13 26 26" aria-hidden="true"><path d="${HINH.bong}" fill="rgb(${m})" stroke="rgb(${v})" stroke-width="1.6"/><circle cx="-4" cy="1" r="1.9" fill="rgb(${v})"/><circle cx="4" cy="1" r="1.9" fill="rgb(${v})"/></svg>`; };
 function moLong(chon) {
@@ -675,11 +675,11 @@ function moLong(chon) {
   g.onpointerleave = () => thu(longMac()); box("Tủ đồ", [tabLong("long"), tien, g], [["Xong", () => { thu(longMac()); dongBang(); }]], chon ? g.querySelector(`[data-u="${chon}"]`) : null);
 }
 
-/* ---------------------------------------------------------------- Đêm Vô Tận: mở đêm, chọn phúc, tầng sau, hết đêm */
+/* ---------------------------------------------------------------- Endless Night: opening a night, choosing boons, next floor, end of night */
 const soChuongXong = () => Object.values(HT.DUONG).filter(D => !D.ket && soXong(D) >= D.chuong.length).length, moDem = () => Math.max(0, Math.floor(+store.get("dem.xa") || 0)), loaiDem = () => store.get("dem.loai") === "ngay" ? "ngay" : "tudo", homNay = () => { try { const r = JSON.parse(store.get("dem.nay") || "{}"); return r && r.n === HP.ngay() ? r : { n: HP.ngay() }; } catch { return { n: HP.ngay() }; } };
-/** "Đêm nay" dùng hạt giống của ngày và mở sẵn mọi phúc, để ai cũng gặp cùng một đêm */
+/** "Tonight" uses the day's seed with all boons unlocked, so everyone gets the same night */
 function moLuot() { const ng = loaiDem() === "ngay", L = new HP.Luot(ng ? HP.ngay() : Math.floor(Math.random() * 4294967296), ng ? 99 : moDem()); L.ngay = ng ? HP.ngay() : 0; return L; }
-/** chốt sổ một đêm: kỷ lục, mảnh sao, mở khoá, thành tích. Gọi khi gục, khi bỏ giữa chừng hoặc khi chơi lại; mỗi đêm chỉ chốt một lần */
+/** close the books on a night: records, star shards, unlocks, achievements. Called on defeat, on quitting midway or on replay; each night is closed only once */
 function ketDem() {
   if (!luot || !ar || luot.ket) return luot && luot.ket; const l = ar.levelId, t = luot.tang, xa = moDem(), k = "dem." + l, cu = +store.get(k) || 0, dc = +store.get("diem.dem." + l) || 0, R = luot.ket = { sao: HP.thuong(l, luot.xong), moi: HP.moKhoa(xa, Math.max(xa, t)), long: HP.LONG.filter(x => x.tang > xa && x.tang <= t), kyluc: t > cu, cu, best: Math.max(cu, t) };
   if (t > cu) store.set(k, t); if (t > xa) store.set("dem.xa", t); if (ar.score > dc) store.set("diem.dem." + l, ar.score); if (luot.ngay) { const h = homNay(); if (luot.ngay === h.n) { h[l] = Math.max(h[l] || 0, t); store.set("dem.nay", JSON.stringify(h)); } } if (R.sao) themSao(R.sao); R.tich = ghiTich({ dvt: true, tang: t, phuc: luot.phuc, ngay: luot.ngay, dem: ar.dem, best: ar.best, muc: l, cap: {} }); return R;
@@ -695,7 +695,7 @@ function moPhuc() {
 }
 function nhanPhuc(i) { if (screen !== "phuc" || !chonP || chonP.nhan >= 0 || chonP.t < .7 || (i < 3 && !chonP.L[i])) return; chonP.nhan = i; chonP.tn = 0; hop.classList.add("tan"); play(i > 2 ? "nosen" : "hoanhao", .9, i > 2 ? 1 : .85); play("hien", .7, .8); if (document.activeElement) document.activeElement.blur(); }
 function tangSau() { const cu = ar, k = chonP, nghi = k.nhan > 2; luot.sang(nghi ? null : k.L[k.nhan].id); chonP = null; batDauTd(); ar.noiDem(cu, HP.HOI + (k.sach ? .08 : 0) + (nghi ? HP.NGHI : 0)); lagHp = ar.m.hp / ar.m.max; }
-/** màn kết quả của một đêm */
+/** result screen of a night */
 function showDem() {
   const R = ketDem(), t = luot.tang, l = ar.levelId, s = Math.round(ar.t), d = ar.dem; go("thua"); hop.classList.add("trai", "kq"); const f = el("div", null, "dau"), dl = el("dl"), tt = el("div"); f.innerHTML = HOA(KIM, "#7d5f28", t, t > 99 ? 38 : 54); tt.append(el("h2", CH.gucTang(t)), el("p", R.kyluc ? R.cu ? CH.kyLuc(R.cu) : "Kỷ lục đầu tiên của bạn" : CH.conCach(R.best - t, R.best), "phu")); f.append(tt);
   [["Điểm", SO(ar.score)], ["Mảnh sao", "+" + R.sao], ["Thời gian đánh", `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`], ["Phong độ cao nhất", T_.HANG[d.pd]], ["Chuỗi dài nhất", ar.best], ["Né chuẩn", d.nechuan], ["Phản đòn", d.phandon]].forEach(([a, b]) => dl.append(el("dt", a), el("dd", String(b)))); const P = Object.keys(luot.phuc), body = [dl];
@@ -707,7 +707,7 @@ async function chiaSe(t, l, R) {
   const E = { lua: "🔥", set: "⚡", bong: "🐈‍⬛", sen: "🪷", trang: "🌙", mau: "🩸", bang: "❄️" }, P = Object.keys(luot.phuc).map(id => E[HP.theo(id).he].repeat(luot.phuc[id])).join(""), u = location.origin + location.pathname, s = CH.chiaSe({ t, muc: T({ de: "Dễ", thuong: "Thường", kho: "Khó" }[l]), ngay: luot.ngay, diem: SO(ar.score), pd: T_.HANG[ar.dem.pd] }) + (P ? "\n" + P : ""), b = [...hop.querySelectorAll(".hang button")][1];
   try { if (touch && navigator.share) { await navigator.share({ text: s, url: u }); return; } await navigator.clipboard.writeText(s + "\n" + u); } catch (e) { if (e && e.name === "AbortError") return; const a = document.createElement("textarea"); a.value = s + "\n" + u; document.body.append(a); a.select(); try { document.execCommand("copy"); } catch {} a.remove(); } if (b && b.isConnected) { b.textContent = T("Đã chép"); setTimeout(() => { if (b.isConnected) b.textContent = T("Chép kết quả"); }, 1800); }
 }
-/* ---- bảng thành tích */
+/* ---- achievement board */
 function moTich() {
   if (screen !== "mo") return; go("tich"); const co = daTich(), g = el("div", null, "tt"), dem = el("p", null, "tien"); dem.textContent = CH.tich(co.length, dsTich().length);
   for (const x of dsTich()) { const c_ = co.includes(x.id), d = el("div", null, "xien" + (c_ ? " co" : "")), h = document.createElement("template"), s = el("span"); h.innerHTML = c_ ? HOA(NGOC, "#1f8f7b", "✓", 50) : HOA("#4a5578", "#262e4c", "", 50); s.textContent = c_ ? T("Đã đạt") : "+" + x.sao; d.append(h.content, el("b", x.ten), s, el("small", x.ta)); g.append(d); }
@@ -716,13 +716,13 @@ function moTich() {
 function pause(lai) { if (screen !== "choi" && lai !== true) return; sim.release("*"); if (ar) ar.release("K"); go("dung"); hienMeo(true); if (A.ctx) film.forEach(s => { try { s.stop(); } catch {} }); box("Tạm dừng", [],[["Chơi tiếp", () => { last = performance.now(); go("choi"); }], ...(ar && td && ar.tap && !ar.day ? [["Đổi bài tập", () => moTap()]] : [["Chơi lại từ đầu", begin]]), ["Bảng chiêu", moChieu], ["Cài đặt", moCai], ["Về màn hình chính", home]]); }
 function showOver() { if (luot) { if (ar.mode === "over" && screen === "choi") showDem(); return; } if (td ? ar.mode !== "over" || screen !== "choi" : sim.mode !== "over") return; go("thua"); const them = daThuong ? 0 : themSao(NC.thuong(td ? ar.levelId : sim.levelId, "C", false)); daThuong = true; const ps = el("p", null, "tien"); if (them) { ps.innerHTML = SAO; ps.append(CH.nhanSao(them)); } const con = td ? ar.conHoiSinh : sim.levelId === "kho" ? 1 - (sim.revived || 0) : Infinity;
   hienMeo(true); box(tv("Mặc Liên kiệt sức"), [...(them ? [ps] : []), ...(con > 0 ? [el("p", "Chơi tiếp thì hồi lại 60 máu, điểm bị chia đôi và hạng cao nhất chỉ còn C.", "phu")] : []), ...(con < 9 ? [el("p", con > 0 ? "Độ khó Khó chỉ cho chơi tiếp một lần mỗi trận." : "Lần chơi tiếp duy nhất của độ khó Khó đã dùng rồi.", "phu")] : [])], [...(con > 0 ? [["Chơi tiếp từ đây", () => { go("choi"); if (td) ar.revive(); else sim.revive(); }]] : []), ["Chơi lại từ đầu", begin], ["Về màn hình chính", home]]); }
-/** ba mặt làm nên hạng, mỗi mặt một ô: hạng của mặt đó và còn thiếu gì để lên hạng kế */
+/** the three sides that make up the rank, one cell each: that side's rank and what's missing for the next */
 function baMat() {
   const g = el("div", null, "ba"), h = ar.hangBa; for (const [k, ten] of [["ne", "Né đòn"], ["nhanh", "Tốc độ"], ["dep", "Phong độ"]]) { const { h: i, them: t } = h[k], c = "SABC"[i], len = "SABC"[i - 1], d = el("div"), m = [KIM, NGOC, "#8fc7ff", "#8892b0"][i], v = document.createElement("template"); v.innerHTML = HOA(m, "#262e4c", c, 58); d.append(v.content, el("b", ten), el("small", i ? CH.lenHang(k, t, len) : CH.dinh(k, ar.dem.bidanh))); g.append(d); }
   return [g, ...(ar.dem.hoisinh ? [el("p", "Đã chơi tiếp giữa trận nên hạng dừng ở C.", "phu")] : [])];
 }
 function showWin() {
-  play("thang"); const k = sim.count, tuCh = !!(td && tuc() && !ar.tdo), diem = td ? ar.score : sim.score, lv = td ? ar.levelId : sim.levelId, rank = td ? ar.rank : sim.rank, ln = td && laLien(tran), hj = td && tran === "hanh", DG = duong(), ci = hj ? chuong() : 0, dai = ln && lienDai(tran), kk = (td ? (tuCh ? "kich." : "") + (hj ? "hanh." : "") + (ln ? dai ? "lien8" : "lien" : ar.quai) + "." : "") + lv, key = "diem." + kk, old = +store.get(key) || 0, best = diem > old; if (best) store.set(key, diem); const hcu = store.get("hang." + kk); if (!hcu || "SABC".indexOf(rank) < "SABC".indexOf(hcu)) store.set("hang." + kk, rank);      // điểm và hạng cao nhất giữ riêng: lần sau điểm hơn mà hạng kém thì vẫn còn hạng cũ
+  play("thang"); const k = sim.count, tuCh = !!(td && tuc() && !ar.tdo), diem = td ? ar.score : sim.score, lv = td ? ar.levelId : sim.levelId, rank = td ? ar.rank : sim.rank, ln = td && laLien(tran), hj = td && tran === "hanh", DG = duong(), ci = hj ? chuong() : 0, dai = ln && lienDai(tran), kk = (td ? (tuCh ? "kich." : "") + (hj ? "hanh." : "") + (ln ? dai ? "lien8" : "lien" : ar.quai) + "." : "") + lv, key = "diem." + kk, old = +store.get(key) || 0, best = diem > old; if (best) store.set(key, diem); const hcu = store.get("hang." + kk); if (!hcu || "SABC".indexOf(rank) < "SABC".indexOf(hcu)) store.set("hang." + kk, rank);      // best score and best rank are kept separately: a later higher score with a lower rank still keeps the old rank
   const moiMo = hj && ci === hanhXong(); if (moiMo) store.set(DG.xong, ci + 1); if (hj) store.set(DG.chon, ci);
   go("thang"); attract = 0; const f = el("div", null, "dau"); f.innerHTML = HOA(KIM, "#7d5f28", rank, 58); const dl = el("dl");
   const moi = td ? ghiTich({ thang: true, pd: ar.dem.pd, quai: ar.quai, lien: ln, tu: tuCh, muc: lv, hang: rank, t: ar.t, best: ar.best, dem: ar.dem, miss: tuCh ? tuc().count.miss : 0, cap: cap(), lien8: dai, hanh: hj && DG.id === "mao" ? meoXong() : 0, ht: hj, bua: ar.bua.size }) : [], dSao = ["Mảnh sao", "+" + themSao(Math.round(NC.thuong(lv, rank) * (dai ? 6 : ln ? 2.4 : 1)))], diemS = SO(diem) + (best && old ? ` (${T("kỷ lục mới")})` : "");
@@ -734,10 +734,10 @@ function showWin() {
   f.append(el("h2", "Chiến thắng")); box([f], [dl], [["Chơi lại", begin], ...(no3d ? [] : [quaiKia()]), ["Về màn hình chính", home]]);
 }
 function chonTran(t) { if (no3d && t !== "nhip") return; const doi = quaiOf(t) !== quaiOf(tran); tran = t; store.set("tran", t); if (doi && view) view.reset(); record(); taiPhim(); tick(); fit(); }
-/* ---- chào người mới: phim mở đầu rồi giới thiệu chương đầu, xem modau.js */
+/* ---- welcoming new players: the opening film then an introduction to the first chapter, see modau.js */
 function theChao(ten, loi, mai) { boChao(); const d = el("div"); d.id = "chao"; d.setAttribute("role", "status"); const b = el("button", T("Đã hiểu"), "xien nhe"), bo = el("button", T("Bỏ qua hướng dẫn"), "xien nhe"); b.onclick = () => { play("chon"); boChao(); if (mai) mai(); }; bo.onclick = () => { play("chon"); store.set("ftue", "3"); boChao(); record(); }; d.append(el("b", ten), el("p", loi), el("div", null, "chao-hang")); d.lastChild.append(b, bo); document.body.append(d); }
 const boChao = () => { const d = $("chao"); if (d) d.remove(); };
-/** gọi mỗi lần vẽ lại menu */
+/** call every time the menu is redrawn */
 function chaoMenu() {
   const f = store.get("ftue"); if (screen !== "mo" || HMoDau.dang) return;
   if (f === "1") theChao(CH.chuong(HT.DUONG.ty), T("Bấm Vào trận để bắt đầu đêm đầu tiên."));
@@ -749,7 +749,7 @@ function chaoMoi() {
     xong: () => { if (A.ctx) A.master.gain.setTargetAtTime(A.on ? .9 : 0, A.ctx.currentTime, .3); moMenu("tran"); record(); } });
 }
 const phim = (k, cl = "") => { const e = document.createElement("kbd"); e.textContent = T(k); e.className = cl; return e; };
-/** vẽ lại toàn bộ menu theo lựa chọn và ngôn ngữ hiện tại */
+/** redraw the whole menu for the current choices and language */
 function record() {
   const l = muc(), q = doiOf(tran), che = cheNay(tran), hj = q === "hanh", DG = duong(), NC_ = DG.chuong.length, ci = chuong(), dai = lienDai(tran), kk = (no3d ? "" : (che === "tu" ? "kich." : "") + (dai ? "lien8" : hj ? "hanh." + quaiOf(tran) : q) + ".") + l, dem = q === "dem", tapp = q === "tap", ngay = dem && loaiDem() === "ngay", s = dem ? (ngay ? homNay()[l] : +store.get("dem." + l)) || 0 : +store.get("diem." + kk), h = store.get("hang." + kk); document.documentElement.lang = CH.lang;
   document.querySelectorAll("[data-i]").forEach(e => { e.textContent = T(tv(e.dataset.i)); }); document.querySelectorAll("[data-ia]").forEach(e => e.setAttribute("aria-label", T(e.dataset.ia)));
@@ -757,27 +757,27 @@ function record() {
   chon("#che button", b => b.dataset.c === che, b => b.dataset.c === "do" ? no3d : (tapp || hj && !!DG.ket) && !!(HOI_[quaiOf(tran)] || {}).hang); chon("#dem button", b => (b.dataset.d === "ngay") === ngay); chon("#lien button", b => (b.dataset.d === "8") === dai); $("hanh").hidden = $("duong").hidden = !hj; for (const b of $("duong").children) { const D = HT.DUONG[b.dataset.d]; b.setAttribute("aria-pressed", String(D === DG)); const ten = (CH.lang === "vi" ? ZI : CON_EN)[D.id] || "✦"; b.replaceChildren(el("span", ten)); if (D === DG) { const s = $("duong").style; s.setProperty("--chon-hien", D.ket ? "0" : "1"); if (!D.ket) s.setProperty("--chon", (D.so - 1) * 30 + "deg"), s.setProperty("--chon-mau", b.style.getPropertyValue("--mau")); } b.disabled = !moChuong(D); b.setAttribute("aria-label", ten + " · " + CH.chuong(D) + (b.disabled ? (CH.lang === "vi" ? " · chưa mở" : " · locked") : soXong(D) >= D.chuong.length ? (CH.lang === "vi" ? " · đã xong" : " · done") : "")); b.classList.toggle("co", soXong(D) >= D.chuong.length); b.classList.toggle("moi", !b.disabled && !D.ket && soXong(D) === 0); if (D.ket) { b.disabled = !ketMo(); b.title = ketMo() ? "" : T("Xong đủ mười hai chương thì đi được."); } } [...$("hanh").children].forEach((b, i) => { if (b.hidden = i >= NC_) return; b.setAttribute("aria-pressed", String(i === ci)); b.disabled = i > hanhXong(); b.classList.toggle("co", i < hanhXong()); b.setAttribute("aria-label", `${CH.chang(i + 1, NC_)}: ${T(TRAN[DG.chuong[i].quai].ten)}`); }); chon("#quai button", b => b.dataset.q === q, b => no3d && b.dataset.q !== "cua"); $("n3").hidden = $("n3").nextElementSibling.hidden = !no3d; $("quai").hidden = !no3d; document.querySelector("#quai .lon").hidden = true; chon("#kho button", b => b.dataset.l === l);
   for (const b of document.querySelectorAll("#quai button")) { const k = b.dataset.q, o = (che === "tu" ? "kich." : "") + (k === "lien" && che !== "tu" && store.get("lien.dai") === "8" ? "lien8" : k) + "." + l, v = k === "tap" ? "" : k === "hanh" ? hanhXong() ? hanhXong() + "/" + NC_ : "" : k === "dem" ? store.get("dem." + l) || "" : +store.get("diem." + o) ? store.get("hang." + o) || "C" : ""; if (v) { b.firstElementChild.dataset.h = v; b.setAttribute("aria-label", `${T(b.dataset.ia)}, ${CH.kyCu(v, k)}`); } else delete b.firstElementChild.dataset.h; }
   $("tenquai").textContent = T(TRAN[hj ? quaiOf(tran) : q].ten); $("phuquai").textContent = hj ? CH.chang(ci + 1, NC_) : T(dai ? "Tám trận trong một đêm" : TRAN[q].phu); $("ta").replaceChildren(...(hj ? [el("span", TRAN[quaiOf(tran)].ta), ...(hocMo(DG.chuong[ci].mo) ? [] : [el("span", " " + T(ci < hanhXong() ? "Đã nhận" : "Thắng thì nhận được") + ": " + tenMo(DG.chuong[ci].mo) + ".", "thuongt")])] : [el("span", dai ? "Đủ tám boss, mỗi con bớt máu. Giữa hai trận chỉ hồi được một ít." : ngay ? "Ai chơi hôm nay cũng gặp đúng những boss này. Nâng cấp tạm tắt cho công bằng." : TRAN[q].ta)])); $("chemo").textContent = T(tv(che === "tu" ? "Nhân vật tự di chuyển. Bạn bấm đúng nút khi vòng tròn khép lại." : "Bạn tự chạy, nhảy, né và cào khắp mặt hồ.")); $("mo").dataset.q = q; $("loi3d").hidden = !no3d; $("long").hidden = no3d;
-  { const m = T({ de: "Dễ", thuong: "Thường", kho: "Khó" }[l]), ten = T(TRAN[hj || tapp ? quaiOf(tran) : q].ten), kieu = hj ? `${T("Hành trình")} ${ci + 1}/${NC_}` : tapp ? T("Phòng tập") : T(dem ? ngay ? "Đêm nay" : "Đêm ngẫu nhiên" : che === "tu" ? "Tự chạy" : "Tự do"), c = $("mtran").querySelector("small"), e = $("mmeo").querySelector("small"), p = [el("span", " · " + kieu, "phan"), ...(tapp ? [] : [el("span", " · " + m, "phan muc")])], v = CH.so(sao());      // hai nút ở màn chính cho biết đang chọn gì; màn dọc hẹp thì giấu bớt phần sau
+  { const m = T({ de: "Dễ", thuong: "Thường", kho: "Khó" }[l]), ten = T(TRAN[hj || tapp ? quaiOf(tran) : q].ten), kieu = hj ? `${T("Hành trình")} ${ci + 1}/${NC_}` : tapp ? T("Phòng tập") : T(dem ? ngay ? "Đêm nay" : "Đêm ngẫu nhiên" : che === "tu" ? "Tự chạy" : "Tự do"), c = $("mtran").querySelector("small"), e = $("mmeo").querySelector("small"), p = [el("span", " · " + kieu, "phan"), ...(tapp ? [] : [el("span", " · " + m, "phan muc")])], v = CH.so(sao());      // the two main-screen buttons show the current selection; on narrow portrait screens the latter part is hidden
     c.replaceChildren(ten, ...p); $("mtran").querySelector(".hinh").innerHTML = hj || tapp ? `<img src="img/${quaiOf(tran)}.webp" alt="">` : document.querySelector(`#quai [data-q=${q}] .hinh`).innerHTML.replace(/\bgd\b/g, "gd2"); e.innerHTML = SAO; e.append(v, el("span", CH.sao(sao()).slice(v.length), "phan")); $("mmeo").querySelector(".hinh").innerHTML = veLong(HP.long(longMac())); }
   $("nang").lastChild.textContent = CH.so(sao()); $("tich").lastChild.textContent = `${daTich().length}/${dsTich().length}`; $("long").lastChild.textContent = `${longCo().length + pkCo().length}/${HP.LONG.length + PKI.DS.length}`; $("diemcao").textContent = s ? dem ? CH.tang(s) : SO(s) : T("Chưa có kỷ lục"); $("diemcao").className = s ? "co" : ""; $("hangcao").innerHTML = HOA(s ? KIM : "#4a5578", s ? "#7d5f28" : "#262e4c", s ? dem ? s : "SABC".includes(h) ? h : "C" : "–", 50);
   if (tapp) { const n = tapCo().length; $("diemcao").previousElementSibling.textContent = T("Chiêu đã tập"); $("diemcao").textContent = `${n}/${CHI.CHIEU.length}`; $("diemcao").className = n ? "co" : ""; $("hangcao").innerHTML = HOA(n ? NGOC : "#4a5578", n ? "#1f8f7b" : "#262e4c", n || "–", 50); }
   const H = $("huongdan"); H.replaceChildren(); if (tay.co) H.textContent = T(tv("Tay cầm: cần trái chạy, A nhảy, X cào, Y ném sen, B né, RT tuyệt chiêu.")); else if (touch) H.textContent = T(tv(che === "tu" ? "Chạm đúng nút hoa sen khi vòng tròn khép vừa khít." : "Chạm chỗ trống rồi kéo để chạy. J cào, K ném sen (giữ để tung chưởng), L né, ⤒ nhảy.")); else for (const [ks, t] of che === "tu" ? [[[["J"], ["K", "k"], ["L", "l"]], "bấm khi vòng tròn khép vừa khít"]] : [[[["W A S D", "w"]], "chạy"], [[["Cách", "w"]], "nhảy"], [[["J"]], "cào"], [[["K", "k"]], "ném sen, giữ để tung chưởng"], [[["L", "l"]], "né"], [[["U", "u"]], "tuyệt chiêu"]]) { const e = document.createElement("span"); ks.forEach(k => e.append(phim(...k))); e.append(T(tv(t))); H.append(e); }
   document.body.classList.toggle("nen3", !!view && (screen === "mo" || (tamMo() && !quayDung))); for (const k in padB) padB[k].setAttribute("aria-label", k === "N" ? T("Nhảy") : k === "U" ? T("Tuyệt chiêu") : T("Nút") + " " + k); chaoMenu();
 }
-document.querySelectorAll("#che button").forEach(b => b.onclick = () => { play("chon"); if (coTu(tran)) { store.set("hanh.tu", b.dataset.c === "tu" ? "1" : "0"); record(); return; } chonTran(ghep(b.dataset.c, b.dataset.c === "tu" && RIENG.includes(tran) ? quaiOf(tran) : doiOf(tran))); });      // Hành trình, Đêm Vô Tận, Phòng tập không có bản tự chạy: chuyển sang đánh tự chạy với boss đang hiện
+document.querySelectorAll("#che button").forEach(b => b.onclick = () => { play("chon"); if (coTu(tran)) { store.set("hanh.tu", b.dataset.c === "tu" ? "1" : "0"); record(); return; } chonTran(ghep(b.dataset.c, b.dataset.c === "tu" && RIENG.includes(tran) ? quaiOf(tran) : doiOf(tran))); });      // Journey, Endless Night and Practice have no auto-run version: switch to auto-run against the boss being shown
 document.querySelectorAll("#quai button").forEach(b => b.onclick = () => { play("chon"); chonTran(ghep(cheOf(tran), b.dataset.q)); });
 document.querySelectorAll("#dem button").forEach(b => b.onclick = () => { store.set("dem.loai", b.dataset.d); play("chon"); record(); });
 document.querySelectorAll("#lien button").forEach(b => b.onclick = () => { store.set("lien.dai", b.dataset.d); play("chon"); record(); });
 for (let i = 0; i < Math.max(...Object.values(HT.DUONG).map(D => D.chuong.length)); i++) { const b = document.createElement("button"); b.textContent = i + 1; b.onclick = () => { play("chon"); const cu = quaiOf(tran); store.set(duong().chon, i); if (view && cu !== quaiOf(tran)) view.reset(); record(); }; $("hanh").append(b); }
-const ZI_MAU = { ty: "#f2d27a", suu: "#8fc7a4", dan: "#f0a35a", mao: "#cfc6ec", thin: "#7fd3e0", ti: "#c58ad8", ngo: "#f2c14e", mui: "#e9d9c0", than: "#e8b04a", dau: "#ff8f5c", tuat: "#8fb7c9", hoi: "#f2a0a8" }, ZI = { ty: "Tý", suu: "Sửu", dan: "Dần", mao: "Mão", thin: "Thìn", ti: "Tỵ", ngo: "Ngọ", mui: "Mùi", than: "Thân", dau: "Dậu", tuat: "Tuất", hoi: "Hợi" }, CON_EN = { ty: "Rat", suu: "Ox", dan: "Tiger", mao: "Cat", thin: "Dragon", ti: "Snake", ngo: "Horse", mui: "Goat", than: "Monkey", dau: "Rooster", tuat: "Dog", hoi: "Pig" };      // vòng mười hai con giáp: ghế của mỗi chương quay theo so, màu lấy từ chương
+const ZI_MAU = { ty: "#f2d27a", suu: "#8fc7a4", dan: "#f0a35a", mao: "#cfc6ec", thin: "#7fd3e0", ti: "#c58ad8", ngo: "#f2c14e", mui: "#e9d9c0", than: "#e8b04a", dau: "#ff8f5c", tuat: "#8fb7c9", hoi: "#f2a0a8" }, ZI = { ty: "Tý", suu: "Sửu", dan: "Dần", mao: "Mão", thin: "Thìn", ti: "Tỵ", ngo: "Ngọ", mui: "Mùi", than: "Thân", dau: "Dậu", tuat: "Tuất", hoi: "Hợi" }, CON_EN = { ty: "Rat", suu: "Ox", dan: "Tiger", mao: "Cat", thin: "Dragon", ti: "Snake", ngo: "Horse", mui: "Goat", than: "Monkey", dau: "Rooster", tuat: "Dog", hoi: "Pig" };      // the twelve-zodiac wheel: each chapter's seat rotates by so, colour taken from the chapter
 $("duong").style.setProperty("--trong", HConGiap.anh(HConGiap.trong()));
 for (const id in HT.DUONG) { const b = el("button", null, "xien"); b.dataset.d = id; if (id === "ket") b.classList.add("tam"); else b.style.setProperty("--a", (HT.DUONG[id].so - 1) * 30 + "deg"); b.style.setProperty("--mau", id === "ket" ? "#ffd98a" : (GI.CHUONG[id] || {}).mau || ZI_MAU[id] || "#c9b6ff"); b.style.setProperty("--hinh", HConGiap.anh(HConGiap.svg(id))); b.onclick = () => { play("chon"); const cu = quaiOf(tran); store.set("hanh.vai", id); if (view && cu !== quaiOf(tran)) view.reset(); record(); }; $("duong").append(b); }
 $("boqua").onclick = () => boPhim();
-$("bohoc").onclick = () => { if (dangDay()) { play("chon"); ar.day.het(); } $("bohoc").blur(); };      // bỏ qua bài tập chiêu: coi như đã học xong, không có thưởng
+$("bohoc").onclick = () => { if (dangDay()) { play("chon"); ar.day.het(); } $("bohoc").blur(); };      // skipping the move tutorial: counts as learned, no reward
 document.querySelectorAll("#kho button").forEach(b => b.onclick = () => { store.set("kho", b.dataset.l); if (!store.get("kho")) sim.setLevel(b.dataset.l); play("chon"); record(); });
 for (const k in BANG) $("m" + k).onclick = () => { audioStart(); play("chon"); moMenu(menuM === k ? "" : k, true); };
-document.querySelector("#btran .dong").onclick = () => { play("chon"); moMenu("", true); }; $("mo").addEventListener("click", e => { if (menuM && e.target === $("mo")) moMenu(""); });      // bấm ra ngoài bảng, vào chỗ cảnh, thì đóng bảng
-$("vao").onclick = () => { if (performance.now() - lucMo < 400) return; if (!ready()) { if (failed) location.reload(); return; } if (tran === "tap") { audioStart(); play("chon"); moTap(); } else begin(); $("vao").blur(); };      // bảng Chọn trận vừa mở thì nút Vào trận dời tới đúng chỗ vừa bấm, nên bỏ qua cú bấm đúp
+document.querySelector("#btran .dong").onclick = () => { play("chon"); moMenu("", true); }; $("mo").addEventListener("click", e => { if (menuM && e.target === $("mo")) moMenu(""); });      // clicking outside the board, onto the scene, closes it
+$("vao").onclick = () => { if (performance.now() - lucMo < 400) return; if (!ready()) { if (failed) location.reload(); return; } if (tran === "tap") { audioStart(); play("chon"); moTap(); } else begin(); $("vao").blur(); };      // when the Pick a fight board has just opened, the Enter fight button moves right where the click was, so ignore double clicks
 $("dung").onclick = () => pause(); $("cai").onclick = e => { e.currentTarget.blur(); audioStart(); moCai(); }; $("nang").onclick = () => { audioStart(); play("chon"); moNang(); }; $("chieu").onclick = () => { audioStart(); play("chon"); moChieu(); }; $("tich").onclick = () => { audioStart(); play("chon"); moTich(); }; $("long").onclick = () => { audioStart(); play("chon"); moLong(); }; $("tieng").onclick = e => { setSound(!A.on); e.currentTarget.blur(); }; $("full").onclick = e => { e.currentTarget.blur(); doiFull(); };
 if (!coFull) $("full").hidden = true;
 const CODE = { KeyJ: "J", KeyK: "K", KeyL: "L", ArrowLeft: "J", ArrowDown: "K", ArrowRight: "L" };
@@ -788,13 +788,13 @@ addEventListener("keydown", e => {
 });
 addEventListener("keyup", e => { giu.delete(e.code); const k = CODE[e.code]; if (k && !(td && !tuc() && e.code.startsWith("Arrow"))) tha(k); });
 const nhan = k => { if (screen !== "choi") return; if (td) { if (dangDay()) ar.day.nhan(k); else ar.press(k); } else if (k !== "N" && k !== "U") sim.press(k); }, tha = k => { if (td) { if (dangDay()) ar.day.tha(k === "*" ? "K" : k); else ar.release(k === "*" ? "K" : k); } else sim.release(k); };
-/** nút tuyệt chiêu trên màn chạm: số cấp ở giữa, chừng ấy ngôi sao phía trên, vành ngoài đầy dần tới cấp kế */
+/** the ultimate button on touch screens: level number in the middle, that many stars above, the outer ring fills toward the next level */
 const nutSao = n => { const [m, t] = CAPNO[n || 1]; return HOA(m, t, "").replace(/<text.*<\/text>/, `<circle class="nap" r="36" fill="none" stroke="#fff" stroke-width="5" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90)"/><g text-anchor="middle" font-family="Be Vietnam Pro,Segoe UI,sans-serif" font-weight="900" fill="${m}"><text y="25" font-size="42">${n || 1}</text><text y="-12" font-size="15">${"★".repeat(n || 1)}</text></g>`); };
 let napU = -1; function veNap() { const v = ar && ar.capNo && ar.capNo < ar.capToi ? Math.round(ar.m.no % 100) : 0; if (v !== napU) { napU = v; const e = padB.U.querySelector(".nap"); if (e) e.setAttribute("stroke-dasharray", v + " 100"); } }
 const pad = $("pad");
 for (const k of "JKLNU") { const b = el("button"); b.className = "p" + k;  b.innerHTML = k === "N" ? HOA("#8fc7ff", "#4a6d9c", "⤒") : k === "U" ? nutSao(1) : HOA(MAU[k], TOI[k], k); b.addEventListener("pointerdown", e => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch {} b.classList.add("an"); nhan(k); }); for (const n of ["pointerup", "pointercancel"]) b.addEventListener(n, () => { b.classList.remove("an"); tha(k); }); b.addEventListener("contextmenu", e => e.preventDefault()); pad.append(b); padB[k] = b; }
 function pads() { const s = smN(), free = td && !s; for (const k in padB) padB[k].classList.toggle("goi", screen === "choi" && (k === "U" || (!!s && s.mode === "qte" && s.key === k))); document.body.classList.toggle("tay", free); document.body.classList.toggle("motk", free && !!ar && ar.quai === "chua"); const n = duNo(); if (n && n !== padB.U.cap) { padB.U.innerHTML = nutSao(padB.U.cap = n); napU = -1; } document.body.classList.toggle("du", !!(duTruoc = n)); }
-/* tay cầm: A nhảy, X cào, Y ném sen, B né, RT tuyệt chiêu, Start tạm dừng; ở menu dùng cần trái hoặc phím chữ thập để chọn */
+/* gamepad: A jump, X scratch, Y throw lotus, B dodge, RT ultimate, Start pause; in menus use the left stick or d-pad to select */
 const tay = { x: 0, y: 0, rx: 0, co: false, cu: [], cho: 0 }, NUT = { 0: "N", 1: "L", 2: "J", 3: "K", 5: "L", 6: "K", 7: "U" }, layTay = () => { try { return navigator.getGamepads ? [...navigator.getGamepads()].find(g => g && g.connected && g.mapping === "standard") : null; } catch { return null; } };
 function lac(ms, manh, nhe) { if (!tay.co || cai("rung") === "0") return; const g = layTay(), v = g && g.vibrationActuator; if (v && v.playEffect) try { const p = v.playEffect("dual-rumble", { duration: ms, strongMagnitude: manh, weakMagnitude: nhe }); if (p) p.catch(() => {}); } catch {} }
 function chonKe(dx, dy) {
@@ -808,7 +808,7 @@ function tayCam() {
   else { const dx = (bam[15] || tay.x > .6) - (bam[14] || tay.x < -.6), dy = (bam[13] || tay.y < -.6) - (bam[12] || tay.y > .6); if (!dx && !dy) tay.cho = 0; else if (now > tay.cho) { chonKe(dx, dx ? 0 : dy); tay.cho = now + .22; } if (moi(0)) { const a = document.activeElement; if (a && a.click && a !== document.body) a.click(); else chonKe(0, 1); } else if (moi(1) && tamMo()) dongBang(); else if (moi(1) && screen === "mo" && menuM) moMenu("", true); else if (moi(9) && screen === "dung") hop.querySelector("button").click(); }
   tay.cu = bam;
 }
-/* cần ảo cho điện thoại: chạm vào chỗ trống nào thì núm hiện ngay dưới ngón tay ở đó, kéo xa quá thì núm trôi theo; đang chạy mà chạm thêm ngón nữa vào chỗ trống thì xoay góc nhìn */
+/* virtual stick for phones: touch any empty spot and the knob appears right under the finger, drag too far and the knob drifts along; a second finger on empty space while running turns the camera */
 { const can = $("can"), num = can.firstElementChild; let id = null, x0 = 0, y0 = 0, R = 46, xoay = null, xx = 0;
   const dat = () => { can.style.left = x0 + "px"; can.style.top = y0 + "px"; }, tha0 = () => { id = null; phim3.x = phim3.y = 0; num.style.transform = can.style.left = can.style.top = ""; can.classList.remove("cam"); };
   document.addEventListener("pointerdown", e => {
@@ -820,28 +820,28 @@ function tayCam() {
     let x = e.clientX - x0, y = e.clientY - y0; const l = Math.hypot(x, y); if (l > R * 1.35) { const d = 1 - R * 1.35 / l; x0 += x * d; y0 += y * d; dat(); x -= x * d; y -= y * d; } const k = Math.max(R, Math.hypot(x, y)); phim3.x = x / k; phim3.y = -y / k; num.style.transform = `translate(${x / k * 40}px,${y / k * 40}px)`;
   });
   for (const n of ["pointerup", "pointercancel"]) addEventListener(n, e => { if (e.pointerId === id) tha0(); else if (e.pointerId === xoay) xoay = null; }); }
-/* chuột: trái cào, phải giữ để ném sen */
+/* mouse: left scratches, hold right to throw lotus */
 $("san").addEventListener("pointerdown", e => { if (!td || screen !== "choi" || tuc() || e.pointerType !== "mouse" || e.target.closest("button")) return; e.preventDefault(); nhan(e.button === 2 ? "K" : "J"); }); addEventListener("pointerup", e => { if (td && e.pointerType === "mouse" && e.button === 2) tha("K"); });
 $("san").addEventListener("pointerdown", e => { if (screen !== "choi" || !hot || e.target.closest("button")) return; const r = HC.getBoundingClientRect(), s = S * r.width / HC.width, x = (e.clientX - r.left - r.width / 2) / s, y = -(e.clientY - r.top - r.height / 2) / s; if (Math.hypot(x - hot.x, y - hot.y) < hot.r) { e.preventDefault(); nhan("*"); } });
 for (const n of ["pointerup", "pointercancel"]) addEventListener(n, e => { if (!e.target.closest || !e.target.closest("#pad")) { sim.release("*"); if (td && tuc()) ar.release("*"); } });
 addEventListener("blur", () => { sim.release("*"); if (!window.HS_TEST) pause(); }); document.addEventListener("visibilitychange", () => { if (document.hidden && !window.HS_TEST) { pause(); luuThang(); if (A.ctx) A.ctx.suspend(); } else if (A.ctx) A.ctx.resume(); });
 document.addEventListener("contextmenu", e => { if (touch || (td && screen === "choi")) e.preventDefault(); });
 
-/* Safari trên iPhone vẫn phóng to trang khi chạm đúp hoặc khi hai ngón cùng chạm, kể cả lúc đã có touch-action, nên chặn thêm ở đây.
-   Lỡ trang đã bị phóng to thì thả ra để người chơi chụm hai ngón thu lại. */
+/* Safari on iPhone still zooms the page on double tap or two-finger taps, even with touch-action, so block it here too.
+   If the page is already zoomed, let go so the player can pinch to zoom back out. */
 { const vv = window.visualViewport, phong = () => !!vv && vv.scale > 1.02, chan = e => { if (e.cancelable && !phong()) e.preventDefault(); }, tuy = { passive: false }; let cu = -1e4;
   if (vv) vv.addEventListener("resize", () => document.documentElement.classList.toggle("phong", phong()));
   for (const n of ["gesturestart", "gesturechange", "dblclick"]) document.addEventListener(n, chan, tuy);
   document.addEventListener("touchmove", e => { if (e.touches.length > 1) chan(e); }, tuy);
   document.addEventListener("touchend", e => { const nhanh = e.timeStamp - cu < 400, t = e.target; cu = e.timeStamp; if ((nhanh || screen === "choi") && !(t.closest && t.closest("button,label,input,select,a") && !t.closest("#pad"))) chan(e); }, tuy); }
 
-/* trang được cập nhật khi đang chơi: giữ lại ván dở */
+/* page updated while playing: keep the unfinished run */
 const hotk = window.claude && window.claude.hot, KEEP = ["g", "next", "hp", "score", "streak", "best", "count", "keys", "taps", "retries", "revived", "bossG", "levelId"];
 if (hotk && hotk.snapshot) hotk.snapshot(() => !td && !dan && (screen === "choi" || screen === "dung") ? { van: Object.fromEntries(KEEP.map(k => [k, sim[k]])) } : {});
 const restore = d => { if (d && d.van && LEVELS[d.van.levelId]) { sim.setLevel(d.van.levelId); sim.reset(); Object.assign(sim, d.van); sim.back = Math.max(0, sim.g - 1); go("choi"); pause(); } };
 if (hotk && hotk.ready) hotk.ready(restore);
 $("cai").hidden = false; setSound(A.on); record(); fit(); loadAll(); chaoMoi();
-addEventListener("pagehide", () => { ketDem(); luuThang(); });      // đóng trang giữa đêm vẫn giữ được kỷ lục và mảnh sao
+addEventListener("pagehide", () => { ketDem(); luuThang(); });      // closing the page mid-night still keeps records and star shards
 window.HS = { chieuMo, ketHau, canMo, set phimT(v) { phimT = v; }, get phimMo() { return phimMo; }, moMenu, duong, meoXong, noi, tv, vaiNay, chieuPhim, xongPhim, get phimT() { return phimT; }, get menuM() { return menuM; }, HT, BUA, boPhim, moBua, buaDeo, chuong, hanhXong, get chang() { return chang; }, set chang(v) { chang = v; }, store, showWin, chu: CH, moChieu, moTap, tapGhi, soanNhac, BN, KEU, mix, pause, HP, moLong, moPhuKien, pkCo, pkDeo, lengKeng, moPhuc, nhanPhuc, showDem, begin, home, ketDem, get luot() { return luot; }, get chonP() { return chonP; }, moCai, moNang, moTich, ghiTich, themSao, go, record, sim, frame, onTd, batDauTd, chonTran, hoc, get ar() { return ar; }, get view() { return view; }, get td() { return td; }, get ready() { return !!ready(); }, get tran() { return tran; }, get screen() { return screen; }, get cached() { return cache.size; }, get audio() { return A; }, get img() { return lastImg; }, get loaded() { return loaded; } };
 }
 

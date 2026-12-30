@@ -36,7 +36,7 @@ def dom_lua():
     m = lambda P, N: tron(V3(1, .60, .20), V3(1, .90, .50), np.clip(.5 - .8 * P[:, 1], 0, 1)); d = dict(mau=m, sang=(.46, .26, .05), lop=GIAY, bong=.4); L = [bau((0, 0, 0), (.235, .235, .255), k=.02, **d), ongcong([(0, .10, .10), (0, .34, .24), (.10, .52, .08), (-.02, .72, .18)], [.15, .10, .055, .006], k=.06, **d)] + [tum((x, .02, .16), (x * 2.2, .10, .38 - abs(x)), .055, k=.03, **d) for x in (-.09, 0, .09)]; return gop([luoi(L, .021, 1300)] + [mat9((s * .085, -.195, .05), .045, .058, .035, (.30, .14, .08), 0, xoay=s * .35, lat=1, n=14) for s in (1, -1)] + [luoi([ongcong([(-.03, -.238, -.055), (0, -.242, -.070), (.03, -.238, -.055)], .008, mau=(.5, .16, .14), k=.002)], .008, 90)])
 c.dat("than.8", dom_lua)
 c.dat("than.7", lambda: gop([luoi([bau((0, 0, 0), (.152, .152, .165), mau=lambda P, N: tron(V3(.88, .22, .14), V3(1, .66, .24), np.clip(.5 + P[:, 2] * 3, 0, 1)), bong=.95, lop=LA_, k=.01), bau((0, 0, .17), (.03, .03, .03), k=.04, tru=True), ong([(0, 0, .12), (.01, 0, .26)], [.012, .015], mau=GO1, lop=GO_, k=.004)], .0145, 520), phien_la([(.0, 0, .22), (0, 0, .20)], [(1, .2, .3), (-.8, -.4, .2)], [(0, 0, 1)] * 2, .17, .10, (.24, .46, .16), (.60, .80, .30), .3, None, 3, CO_)]))
-# ---- rừng già
+# ---- old forest
 c.dat("than.9", lambda: chat_(c.lay("than.9"), NCO, .5))
 def dai_thu(k):
     r = _r(k + 7); h = 15 + 3 * k; m = lambda P, N: tron(tron(V3(*GO2), V3(*GO1), np.clip(fbm(P * A(1, 1, .28), 1.5, k) * 1.9 - .45, 0, 1)), V3(*REU), np.clip(ss(.62, .80, fbm(P * A(1, 1, .7), .8, 9)) * ss(7., 1., P[:, 2]) + ss(.4, .9, N[:, 2]) * ss(3., .5, P[:, 2]) * .8, 0, 1)); d = dict(mau=m, lop=GO_, tso=.1, bong=.12, vien=.4); X = lambda z: .8 * sin(z / h * 2.4 + k); L = [ongcong([(X(z), 0, z) for z in (-.3, h * .2, h * .45, h * .7, h * .92)], [1.75, 1.35, 1.12, 1.0, .75], k=.5, **d)]
@@ -68,7 +68,7 @@ def re_nhon():
     for i in range(6): a = i * tau / 5; l = .7 + .35 * r.random() if i else 1.25; L.append(ongcong([(cos(a) * .25, sin(a) * .25, -.2), (cos(a) * .42, sin(a) * .42, .7 * l), (cos(a + .7) * .25, sin(a + .7) * .25, 1.5 * l), (cos(a + 1.2) * .10, sin(a + 1.2) * .10, 2.1 * l)], [.23, .18, .10, .012], mau=m, lop=GO_, tso=.1, bong=.15, k=.06))
     return luoi(L, .042, 1500, gai=lambda P: .03 * (fbm(P * A(1, 1, .3), 7.) - .5))
 c.dat("than.17", re_nhon)
-# ---- Gánh Hát: mặt nạ tuồng tô nét
+# ---- The Troupe: painted tuồng opera masks
 def mat_na(ve_, them=None):
     def f(u, w): az = (w - .5) * 2.7; el = (u - .5) * 2.35; mui = .055 * np.exp(-((az / .16) ** 2)) * np.exp(-(((u - .46) / .13) ** 2)); go = .022 * np.exp(-(((np.abs(az) - .42) / .3) ** 2) - ((u - .40) / .10) ** 2); r = .437 + mui + go; return np.stack([np.sin(az) * np.cos(el * .82) * r, -np.cos(az) * np.cos(el * .82) * r, .335 + np.sin(el) * .47], 1)
     M = [tam_(f, 74, 92, lambda P, N, u, w: ve_(P[:, 0] / .43, (P[:, 2] - .335) / .47), MEN, .15, .018, .85, .6)]; return khuat(gop(M + (them or [])), .3, .4)
@@ -89,7 +89,7 @@ def quat():
 c.dat("ganhhat.19", quat)
 tuong = lambda cc, g, i, m: (THIT, .5) if (abs(cc[0] - .96) < .03 and abs(cc[1] - .78) < .04) else (LONG_, .5) if cc.max() < .16 else (GO_, .1) if .3 < cc[0] < .75 and .5 * cc[0] < cc[1] < .8 * cc[0] and cc[2] < .66 * cc[0] else None
 c.nguoi("ganhhat", da=(.98, .82, .70), dau=dict(toc=(.10, .07, .10), kieu="ngan", mo=.4, mat=(.18, .10, .10), mieng=(.80, .16, .16), ma_hong=1.), chan=("hai", (.20, .14, .24)), nam=.8, them_lop=tuong)
-# ---- Mộc Tinh: cây cổ thụ có mặt
+# ---- The Old Tree: an ancient tree with a face
 vo = lambda P, N: (lambda q: tron(q, V3(*REU), np.clip(ss(.62, .84, fbm(P, 1.7, 9)) * .6 + ss(.3, .9, N[:, 2]) * .5, 0, 1)))(tron(V3(.24, .16, .13), V3(.66, .47, .32), np.clip(fbm(P * A(1, 1, .30), 3.6, 2) * 2.0 - .5, 0, 1)))
 gv = lambda a=.05, t=4.2: lambda P: a * ((1 - np.abs(2 * nhieu(P * A(1, 1, .22), t, 3) - 1)) ** 2 - .4)
 go = dict(mau=vo, lop=GO_, tso=.1, bong=.14, vien=.5)
@@ -117,7 +117,7 @@ c.dat("moctinh.3", lambda: tay_tren(1)); c.dat("moctinh.5", lambda: tay_tren(-1)
 def re_():
     return luoi([ongcong([(-.25, 0, .12), (.45, 0, .14), (.85, .08, -.36), (1.38, .16, -.72)], [.32, .24, .16, .05], k=.05, **go), ongcong([(.70, .03, -.18), (1.0, -.25, -.56), (1.18, -.47, -.74)], [.13, .09, .025], k=.06, **go), ongcong([(.55, .05, -.05), (.75, .30, -.48), (.92, .48, -.74)], [.12, .08, .02], k=.06, **go)], .036, 1500, gai=gv(.055))
 for i in range(7, 14): c.dat(f"moctinh.{i}", re_)
-# ---- Tiếng Vọng
+# ---- The Echo
 c.nguoi("tiengvong", da=MAT_D, dau=None, chan=("tran",), nam=.3, b=(2, 6), lop=(LONG_, .5))
 c.tu_dong("than", lop_mau((VAI_, .5), them=tuong), tam=1800, mn=70); c.tu_dong("moctinh", lambda *a: (LA_, .5))
 c.xong()

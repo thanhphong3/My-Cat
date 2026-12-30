@@ -1,9 +1,9 @@
-/* Tập chiêu ở chặng đầu của mỗi chương: một đoạn dàn sẵn như Tự chạy. Đối thủ đứng yên, mình được đưa vào đúng chỗ, thời gian chậm lại chờ bấm,
-   thử lần lượt hết chiêu của con đang nhập vai, rồi trả hai bên về như cũ và đánh thật. Không đụng tới màn hình nên chạy thử được bằng node (thu_day.js).
-   Đòn "đánh thử" (để né chuẩn và phản đòn) do bài tự ra ngay sau khi bấm, nên bấm lúc nào cũng trúng nhịp. */
+/* Move practice in the first stage of each chapter: a staged segment like Auto. The opponent stands still, you are placed correctly, time slows while waiting for input,
+   try every move of your current animal in turn, then both sides reset and fight for real. Doesn't touch the screen, so it can be tested in node (thu_day.js).
+   "Practice attacks" (for perfect dodge and counter) are launched by the lesson right after the press, so any press time lands on beat. */
 (function (root) {
-  const hyp = Math.hypot, CHAM = .25;      // CHAM: tốc độ thế giới trong lúc chờ bấm
-  /* id: tên chiêu trong chieu.js ("nhay" và "tuyet1..3" đặt riêng); phim: nút phải bấm lần lượt; xa: đứng cách đối thủ bao xa; don: sau lần bấm thứ mấy thì đối thủ đánh thử, bằng kiểu gì */
+  const hyp = Math.hypot, CHAM = .25;      // CHAM: world speed while waiting for input
+  /* id: move name in chieu.js ("nhay" and "tuyet1..3" are special); phim: buttons to press in order; xa: distance from the opponent; don: after which press the opponent attacks, and how */
   const BUOC = [
     { id: "cao", phim: ["J", "J", "J"], xa: 2.2 },
     { id: "nem", phim: ["K"], xa: 7, ten: "Ném sen", ta: "Bấm nhanh một cái để đánh từ xa." },
@@ -19,42 +19,42 @@
     { id: "tuyet3", phim: ["U"], xa: 6, no: 3 }];
 
   class Lop {
-    constructor(A) { this.A = A; this.i = -1; this.n = 0; this.xong = false; this.cho = 0; this.lang = 0; this.hen = []; this.tu = null; this.t = 0; this.giai = A.giai; A.giai = true; A.tap = { don: "yen", pha: 1, toc: 1 }; }      // giai: trong bài thì tạm gỡ án của con giáp, khỏi chân hoá đá hay đi lệch giữa chừng
+    constructor(A) { this.A = A; this.i = -1; this.n = 0; this.xong = false; this.cho = 0; this.lang = 0; this.hen = []; this.tu = null; this.t = 0; this.giai = A.giai; A.giai = true; A.tap = { don: "yen", pha: 1, toc: 1 }; }      // giai: during the lesson, lift the zodiac curse, so legs don't petrify or drift midway
     get buoc() { return this.i >= 0 && !this.xong ? BUOC[this.i] : null; }
     get tong() { return BUOC.length; }
-    /** nút đang cần bấm, null là đang xem đòn chạy */
-    get can() { const b = this.buoc; const m = this.A.m, duoc = m.st === "di" || this.n > 0 && /^(cao|ban|ne)$/.test(m.st);      // bấm lúc mình còn bận thì không ăn, nên chỉ nhắc khi ra được đòn
+    /** the button to press now, null while watching the move play out */
+    get can() { const b = this.buoc; const m = this.A.m, duoc = m.st === "di" || this.n > 0 && /^(cao|ban|ne)$/.test(m.st);      // presses while busy don't register, so only prompt when a move can be made
       return b && !this.tu && this.n < b.phim.length && !m.nap && !this.A.buf && duoc ? b.phim[this.n] : null; }
     sang() {
       const A = this.A; this.i++; this.n = 0; this.hong = 0; this.cho = 0; this.lang = 0; this.hen = []; if (this.i >= BUOC.length) { this.het(); return; }
       A.emit("daybuoc", this.i); this.dua();
     }
-    /** đưa mình tới đúng chỗ của bước này, đổ đầy những thanh cần dùng */
+    /** move you to this step's position and fill the needed meters */
     dua() {
       const A = this.A, m = A.m, b = BUOC[this.i], f = A.focus, r = (A.D && A.D.r) || 1.6, dx = m.x - f.x, dy = m.y - f.y, l = hyp(dx, dy) || 1, d = b.xa + r, ux = l > .5 ? dx / l : 0, uy = l > .5 ? dy / l : -1;
-      let x = f.x + ux * d, y = f.y + uy * d; const R = hyp(x, y) / 18; if (R > 1) { x = f.x - ux * d; y = f.y - uy * d; const k = Math.max(1, hyp(x, y) / 18); x /= k; y /= k; }      // sát mép hồ thì đứng sang phía bên kia
+      let x = f.x + ux * d, y = f.y + uy * d; const R = hyp(x, y) / 18; if (R > 1) { x = f.x - ux * d; y = f.y - uy * d; const k = Math.max(1, hyp(x, y) / 18); x /= k; y /= k; }      // near the edge of the lake, stand on the other side
       this.tu = { x0: m.x, y0: m.y, x, y, t: 0 }; A.h = []; m.hp = m.max; m.sen = 100; m.cdBan = m.cdNe = m.cdLuot = 0; m.combo = -1; m.comboT = 0; A.buf = null; m.no = (b.no || 0) * 100;
     }
     nhan(k) {
       const A = this.A; if (A.mode !== "danh" || k !== this.can) return false; const b = this.buoc;
-      A.press(k); this.lang = 0; if (b.giu) return true;      // chiêu giữ: tính lúc thả
+      A.press(k); this.lang = 0; if (b.giu) return true;      // hold moves: counted on release
       this.n++; if (b.don && b.don[this.n]) this.hen.push({ t: .05, src: b.don[this.n] }); return true;
     }
     tha(k) { const A = this.A, b = this.buoc; if (b && b.giu && k === "K" && A.m.nap) { if (A.m.giu >= A.tuGiu) this.n++; this.lang = 0; } A.release(k); }
-    /** dt: giây thật; inp: cần điều khiển, bài tự quyết nên không dùng */
+    /** dt: real seconds; inp: controls, unused since the lesson decides */
     step(dt) {
       const A = this.A, m = A.m; if (this.xong) return; if (A.mode === "vao") { A.step(dt); return; }
       if (this.i < 0) this.sang(); if (this.xong) return; const b = BUOC[this.i], ranh = A.mode === "danh" && m.st === "di" && !A.buf;
       if (this.tu) { const s = this.tu; s.t += dt; const u = Math.min(1, s.t / .45), e = u * u * (3 - 2 * u); m.x = s.x0 + (s.x - s.x0) * e; m.y = s.y0 + (s.y - s.y0) * e; m.z = 0; m.vx = m.vy = m.vz = 0; m.nhay = 0; m.a = Math.atan2(A.focus.x - m.x, m.y - A.focus.y); A.step(dt * CHAM, { x: 0, y: 0 }); if (u >= 1) this.tu = null; return; }
       const dang = !ranh || m.nap || this.hen.length || this.n >= b.phim.length, k = dang ? 1 : CHAM, d = dt * k; let inp = { x: 0, y: 0 };
       if (b.toi && this.n === 1) { const f = A.focus, l = hyp(f.x - m.x, f.y - m.y) || 1; inp = { x: (f.x - m.x) / l, y: (f.y - m.y) / l }; }
-      // nút bấm lúc chưa ra đòn được thì sắp hết hạn chờ: coi như chưa bấm
+      // pressed while unable to attack and the wait is about to expire: treat as not pressed
       if (A.buf && A.buf.t <= d && this.n > 0) { this.n--; this.hen = []; }
       A.step(d, inp); if (A.mode === "danh") A.h = [];
       for (const h of this.hen) if ((h.t -= d) <= 0) { if (h.src === "dam") m.iv = 0; A.hurtCat(8, A.b.x, A.b.y, h.src); } this.hen = this.hen.filter(h => h.t > 0);
       const yen = A.mode === "danh" && m.st === "di" && m.z <= .35 && !A.buf && !m.nap && !this.hen.length;
       if (this.n >= b.phim.length) { if ((this.cho += yen ? dt : 0) > .7) this.sang(); return; }
-      // chuỗi bị đứt giữa chừng (đã đáp đất, hết cửa sổ) thì làm lại từ đầu bước; đứt ba lần thì cho qua bước, không để kẹt
+      // chain broken midway (landed, window closed): restart the step; after three breaks skip it to avoid getting stuck
       if (b.lien && this.n > 0 && yen) { if ((this.lang += d) > .9) { this.n = 0; this.lang = 0; if (++this.hong >= 3) this.sang(); else this.dua(); } } else this.lang = 0;
     }
     het() {

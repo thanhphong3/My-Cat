@@ -1,10 +1,10 @@
-# Linh thu "Mac Lien": meo den nguyen ban, vong co canh sen, chom sao tren tran, chop duoi la bup sen.
-# Duoc build_hat_sao.py nap vao, dung chung cac ham tien ich o do.
+# Familiar "Mac Lien": original black cat, lotus-petal collar, constellation on the forehead, lotus-bud tail tip.
+# Loaded by build_hat_sao.py and shares the helper functions there.
 PET_SCALE = 1.2
 PET = obj("MacLien_Goc", None, C_PET)
 BODY = obj("MacLien_Than", None, C_PET, PET)
 M_FUR = pbr("LongMuc", (.006, .006, .014), .46, emit=(.13, .15, .36), power=.05)
-ft = M_FUR.node_tree                                  # vien sang nhe de long den tach khoi nen dem
+ft = M_FUR.node_tree                                  # soft rim light so the black fur stands out from the night background
 lw, pw, ad = (ft.nodes.new(n) for n in ("ShaderNodeLayerWeight", "ShaderNodeMath", "ShaderNodeMath"))
 pw.operation, ad.operation, pw.inputs[1].default_value, ad.inputs[1].default_value = "POWER", "ADD", 3.4, .015
 lw.inputs["Blend"].default_value = .5
@@ -24,7 +24,7 @@ M_BUD = pbr("BupDuoi", (1, .72, .34), .35, emit=(1, .66, .25), power=2.4)
 
 
 def lathe(name, prof, mat, parent, loc=(0, 0, 0), rot=(0, 0, 0), scale=(1, 1, 1), seg=32, mats=None, split=None):
-    """prof = danh sach (ban kinh, cao)."""
+    """prof = list of (radius, height)."""
     v, f, mi = [], [], []
     for rr, z in prof:
         v += [(rr * math.cos(2 * math.pi * j / seg), rr * math.sin(2 * math.pi * j / seg), z) for j in range(seg)]
@@ -36,7 +36,7 @@ def lathe(name, prof, mat, parent, loc=(0, 0, 0), rot=(0, 0, 0), scale=(1, 1, 1)
     return obj(name, mesh(name, v, f, mats or [mat], mat_idx=mi), C_PET, parent, loc, rot, scale)
 
 
-# than ngoi, dui, chan
+# sitting torso, thighs, legs
 N = 22
 lathe("Than", [(max(.002, (.35 - .17 * (i / N)) * math.sin(math.pi * min(1, .10 + .90 * i / N)) ** .45 if 0 < i < N else .002),
                 .03 + .74 * i / N) for i in range(N + 1)], M_FUR, BODY, loc=(0, .08, 0), rot=(.10, 0, 0))
@@ -47,7 +47,7 @@ for s in (-1, 1):
     ball(f"ChanTruoc{s}", .085, M_FUR, C_PET, BODY, loc=(s * .115, -.21, .25), scale=(1, 1, 2.9), rot=(-.10, 0, 0))
     ball(f"BanChan{s}", .095, M_SOFT, C_PET, BODY, loc=(s * .12, -.27, .06), scale=(.95, 1.2, .66))
 
-# vong co canh sen
+# lotus-petal collar
 for i in range(11):
     a = 2 * math.pi * i / 11 - math.pi / 2
     v, f = [], []
@@ -61,7 +61,7 @@ for i in range(11):
             loc=(.19 * math.cos(a), .17 * math.sin(a) - .02, .665), rot=(0, 0, a))
     p.modifiers.new("DoDay", "SOLIDIFY").thickness = .018
 
-# dau
+# head
 HEAD = obj("Dau", None, C_PET, BODY, loc=(0, -.06, .70))
 HC, HR = Vector((0, 0, .23)), Vector((.445, .375, .345))
 
@@ -82,7 +82,7 @@ for s in (-1, 1):
     for i in range(3):
         ball(f"Ria{s}{i}", .0065, M_WHISK, C_PET, HEAD, loc=(s * .265, -.335, .125 - .035 * (i - 1)), scale=(23, .8, .8),
              rot=(0, s * (.16 * (i - 1)), s * .30), seg=8, rings=8)
-    # tai to, hoi cong ra ngoai
+    # big ears, curving outward
     ear = obj(f"Tai{s}", None, C_PET, HEAD, loc=(s * .245, .02, .455), rot=(-.06, s * .36, 0))
     cone = [(.185 * (1 - (i / 12) ** 1.35) + .004, -.05 + .43 * i / 12) for i in range(13)]
     lathe(f"TaiNgoai{s}", cone, M_FUR, ear, scale=(1, .48, 1))
@@ -90,7 +90,7 @@ for s in (-1, 1):
     key(ear, "rotation_euler", {POP: s * .95, POP + 10: s * .15, POP + 20: s * .60, POP + 28: s * .30, 184: s * .36, 192: s * .36,
                                 195: s * .52, 199: s * .30, 212: s * .42, 224: s * .36, 227: s * .55, 231: s * .36, END: s * .36}, index=1)
 ball("Mui", .030, M_CORAL, C_PET, HEAD, loc=(0, -.413, .158), scale=(1.25, .7, .8), seg=16, rings=10)
-# chom sao rieng tren tran: nam sao va cac duong noi manh
+# own constellation on the forehead: five stars and thin connecting lines
 stars = [(-.115, .400, .013), (-.045, .455, .018), (.012, .392, .023), (.080, .445, .014), (.135, .395, .011)]
 pts = [Vector(on_head(x, z, .004)) for x, z, _ in stars]
 for i, (p_, st) in enumerate(zip(pts, stars)):
@@ -102,7 +102,7 @@ for i, (p_, st) in enumerate(zip(pts, stars)):
         o.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
 key(HEAD, "rotation_euler", {LAND_AT: 0.0, 182: 0.0, 190: .20, 197: 0.0, 212: 0.0, 224: -.24, 234: -.20, END: -.18}, index=1)
 
-# duoi cong chu S, chop la bup sen phat sang
+# S-curved tail, tipped with a glowing lotus bud
 tail = obj("Duoi", None, C_PET, BODY, loc=(.06, .34, .14))
 NL, NC = 30, 14
 cs = [Vector((.62 * math.sin(t * 2.5) * t ** .5 + .05 * t, .12 * math.sin(math.pi * t), 1.02 * t - .10 * math.sin(math.pi * 2 * t)))

@@ -1,7 +1,7 @@
-/* Kiểm tra Phòng tập và bảng chiêu: node thu_chieu.js
-   Mỗi đòn trong bảng phải lặp lại đúng khi chọn, mèo không gục, boss không kiệt sức, giữ đúng giai đoạn; cột "phản được" phải khớp với luật thật. */
+/* Tests the Practice Room and move table: node thu_chieu.js
+   Every attack in the table must repeat correctly when selected, the cat doesn't go down, the boss doesn't exhaust, the phase holds; the "counterable" column must match the real rules. */
 const T = require("./tudo.js"), C = require("./chieu.js"), CH = require("./chu.js"), { LEVELS } = require("./sim.js"); let hong = 0, so = 0; const ok = (c, s) => { if (!c) { hong++; console.log("  HONG: " + s); } };
-/* đòn cố ý nối sang đòn khác: đứng nhìn hết giờ hoặc bị đánh thì lao tới; nhại hết giờ thì hét */ const NOI = { "dedoi.nhin": "lao", "tiengvong.theo": "het" };
+/* attacks that deliberately chain into another: stare-down timing out or being hit leads to a lunge; mimicry timing out leads to a shout */ const NOI = { "dedoi.nhin": "lao", "tiengvong.theo": "het" };
 let hat = 5; const R = () => (hat = (hat * 16807) % 2147483647) / 2147483647, FPS = 60;
 const mo = (q, tap, ev = () => {}) => { const A = new T.Arena(q, "thuong", LEVELS.thuong, ev, R, false, {}, null, { tap }); while (A.mode === "vao") A.step(1 / FPS / (tap.toc || 1)); return A; };
 ok(Object.keys(C.DON).join() === Object.keys(T.QUAI).filter(q => !(require("./giap.js").QUAI[q] || {}).ket).join(), "phai du moi doi thu, tru hoi ket");

@@ -1,4 +1,4 @@
-# Linh thu "Dom La". Duoc build_hat_sao.py nap vao, dung chung cac ham tien ich o do.
+# Spirit beast "Dom La". Loaded by build_hat_sao.py, shares the helpers there.
 PET = obj("DomLa_Goc", None, C_PET)
 BODY = obj("DomLa_Than", None, C_PET, PET)
 M_FUR = pbr("Long", (0.92, 0.46, 0.30), .62, emit=(.9, .38, .22), power=.10)
@@ -10,7 +10,7 @@ M_CHEEK = pbr("Ma", (.95, .22, .22), .7)
 M_LEAF = pbr("DuoiLa", (.10, .55, .34), .45, emit=(.05, .5, .3), power=.25)
 M_DOT = glow("DomLung", (.55, 1.0, .72), 5)
 
-# than: mat tron xoay hinh qua le
+# body: pear-shaped surface of revolution
 v, f = [], []
 NR, NS = 26, 40
 
@@ -41,7 +41,7 @@ for s in (-1, 1):
     ball(f"Ma{s}", .065, M_CHEEK, C_PET, BODY, loc=(s * .405, -.375, .655), scale=(1, .45, .7), rot=(0, 0, s * .75), seg=16, rings=10)
     ball(f"Tay{s}", .10, M_FUR, C_PET, BODY, loc=(s * .43, -.36, .42), scale=(.75, .75, 1.35), rot=(.7, s * -.35, 0))
     ball(f"Chan{s}", .15, M_DARK, C_PET, BODY, loc=(s * .24, -.24, .07), scale=(.95, 1.35, .62))
-    # tai dai ru xuong nhu la lieu
+    # long ears drooping like willow leaves
     ear = obj(f"Tai{s}", None, C_PET, BODY, loc=(s * .27, .02, 1.02))
     v, f, mi = [], [], []
     NL, NC = 22, 14
@@ -59,7 +59,7 @@ for s in (-1, 1):
     obj(f"TaiLa{s}", mesh(f"TaiLa{s}", v, f, [M_FUR, M_DARK], mat_idx=mi), C_PET, ear)
     key(ear, "rotation_euler", {POP: s * .9, POP + 10: s * -.75, POP + 20: s * .35, POP + 28: s * -.12, 184: 0.0,
                                 198: s * -.10, 212: s * .04, 226: s * -.08, END: 0.0}, index=1)
-# duoi hinh la, gan sang
+# leaf-shaped tail, glowing veins
 tail = obj("Duoi", None, C_PET, BODY, loc=(0, .44, .22), rot=(-.55, 0, 0))
 v, f = [], []
 NL = 24
@@ -86,7 +86,7 @@ for i in range(NL):
         f.append((i * 4 + j, i * 4 + (j + 1) % 4, i * 4 + (j + 1) % 4 + 4, i * 4 + j + 4))
 obj("GanLa", mesh("GanLa", v, f, [M_DOT]), C_PET, tail)
 key(tail, "rotation_euler", {fr: .38 * (1 if i % 2 else -1) for i, fr in enumerate(range(POP + 14, END + 9, 9))}, index=1)
-# dom sang chay tu dinh dau xuong lung
+# glowing dots running from crown down the back
 for i, t in enumerate((.93, .80, .66, .52)):
     for s in ((0,) if i == 0 else (-1, 1)):
         a = math.pi / 2 + s * (.30 + .10 * i)

@@ -1,17 +1,17 @@
-/* Chương 3, Dần: "Đứng sau lưng tao". Đường núi lên cổng Trời, giờ tối nhất trước rạng đông; dưới chân núi có cái làng nhỏ sợ cọp.
-   Vai: ít đòn mà nặng, nhảy rất xa. J vồ, K gầm đẩy lui, giữ K thì rình rồi vồ, L lách ngang. Lời nguyền: ai thấy cũng bỏ chạy, tới đom đóm cũng chạy; đứng yên, cất vuốt thì chúng mới lại gần. Hết chương thì hết sợ.
-   Người làng (A.lang) có mặt trong cả ba trận: ra đòn sát bên họ là họ hoảng. Câu nào cũng viết kèm bản tiếng Anh bằng hàm _. */
+/* Chapter 3, Dần: "Stand behind me". The mountain road to Heaven's Gate, the darkest hour before dawn; at the foot is a small village afraid of tigers.
+   Role: few but heavy moves, very long jumps. J pounce, K roar to push back, hold K to stalk then pounce, L sidestep. Curse: everyone who sees it flees, even fireflies; only standing still with claws sheathed brings them close. Fear ends with the chapter.
+   Villagers (A.lang) are in all three fights: attacking right next to them scares them. Every line comes with its English version via the _ function. */
 (function (root) {
   const G = typeof module !== "undefined" ? require("../giap.js") : root.HGiap, hyp = Math.hypot, { H } = G, E = {}, _ = (vi, en) => (E[vi] = en, vi);
-  /** đang hiền: không ra đòn, không chạy, giữ như vậy ít nhất s giây */
+  /** being gentle: no attacks, no running, held for at least s seconds */
   const hien = (A, s = .3) => (A.hienT || 0) > s, buoc = (o, x, y, v, dt) => { const dx = x - o.x, dy = y - o.y, d = hyp(dx, dy) || 1; if (d < .15) return true; const l = Math.min(d, v * dt); o.x += dx / d * l; o.y += dy / d * l; o.a = G.K.turn(o.a || 0, G.K.ang(dx, dy), 12 * dt); o.di = 1; return d < v * dt * 1.5; };
-  /** người làng hoảng: chạy tránh xa cọp */
+  /** villagers panic: run away from the tiger */
   const hoang = (A, o, t = 1.7) => { if (o.st === "chay") return; o.st = "chay"; o.t = 0; o.T = t; o.yen = 0; A.dem.hoang = (A.dem.hoang || 0) + 1; A.m.no = Math.max(0, A.m.no - 6); G.K.ke(A, "hoang", { x: o.x, y: o.y, z: 1.5 }); };
   const chayDi = (A, o, dt) => { const m = A.m, dx = o.x - m.x, dy = o.y - m.y, d = hyp(dx, dy) || 1; buoc(o, o.x + dx / d * 3 - o.x * .06, o.y + dy / d * 3 - o.y * .06, 7.2, dt); G.K.giu(o, G.K.RA - 1); };
   const vungDon = A => { const m = A.m; return (m.st === "cao" || m.st === "vo" || m.st === "gam" || m.st === "bodat") && m.t < .1; };
   G.them({
     id: "dan", vai: "cop", ten: _("Dần", "Dan"), mau: "#ffb14a",
-    /* ---- vai người chơi */
+    /* ---- player role */
     V: { ten: _("Cọp", "Tiger"), con: "Dần", v: 9.6, nhay: [13.6, 10.4], ne: { v: 25, d: .27, iv: .27, cho: .32 }, gam: 0,
       cao: [{ d: .42, h: .16, dmg: 23, the: 4.6, nang: true }, { d: .44, h: .17, dmg: 25, the: 5, nang: true }, { d: .60, h: .24, dmg: 46, the: 10, nang: true }, { d: .52, h: .17, dmg: 80, the: 18, nang: true }, { d: .46, h: .15, dmg: 38, the: 8, nang: true }],
       dau(A, m) { m.ben = 1; },
@@ -22,20 +22,20 @@
         return false;
       },
       st: {
-        /** gầm: đẩy lui đối thủ, hất trả những thứ đang bay tới */
+        /** roar: pushes back the opponent and knocks incoming things back */
         gam(A, m, dt) {
           const f = Math.exp(-dt * 10); m.vx *= f; m.vy *= f; m.x += m.vx * dt; m.y += m.vy * dt; m.vz -= 31 * dt; m.z = Math.max(0, m.z + m.vz * dt); if (m.z <= 0) { m.vz = 0; m.nhay = 0; }
           if (m.t > .13 && !m.daGam) { m.daGam = true; A.emit("vaichieu", "gamra"); for (const p of A.p) if (p.k === "dan" && p.tra && !p.phan && hyp(p.x - m.x, p.y - m.y) < 5.5) { p.phan = true; p.t = 0; A.dem.phan++; A.emit("phan", p); } const T = A.near(8); if (T) { A.hurtBoss(13 * T.m, 3.2, T.x, T.y, T.z, { k: "sen", loai: "sen", sen: 3 }); const b = A.b, d = hyp(b.x - m.x, b.y - m.y) || 1; if (d < 6 && b.st === "nghi") { b.x += (b.x - m.x) / d * 1.4; b.y += (b.y - m.y) / d * 1.4; G.K.giu(b, G.K.RA - 3); } } }
           if (m.t >= m.d) H.xong(A);
         },
-        /** rình xong vồ: nhảy một cú thật dài tới tận chỗ đối thủ, càng xa càng đau */
+        /** stalk then pounce: one very long leap to the opponent, the farther the harder */
         vo(A, m, dt) {
           const f = A.focus, w = Math.min(1, m.t / m.d), d = hyp(f.x - m.x0, f.y - m.y0) || 1, L = Math.min(19, Math.max(0, d - .8)), x = m.x0 + (f.x - m.x0) / d * L, y = m.y0 + (f.y - m.y0) / d * L, ox = m.x, oy = m.y; m.x = G.K.lerp(m.x0, x, w); m.y = G.K.lerp(m.y0, y, w); m.z = Math.max(0, (1.2 + .22 * L) * 4 * w * (1 - w) + Math.max(0, f.z - 1.8) * w); m.vx = (m.x - ox) / Math.max(dt, 1e-4); m.vy = (m.y - oy) / Math.max(dt, 1e-4); m.a = G.K.ang(f.x - m.x, f.y - m.y);
           if (w > .6 && H.quanh(A, 1.5, 62 + 3.4 * Math.min(14, m.xa), 11 + .4 * Math.min(14, m.xa), { k: "vo", loai: "chuong", sen: 0, chi: m.xa > 9 })) { const [p, q] = G.K.dir(m.a); m.iv = Math.max(m.iv, .3); m.vx = -p * 6; m.vy = -q * 6; m.vz = 6; m.z = Math.max(m.z, .02); H.xong(A); return; }
           if (w >= 1) { m.vx *= .1; m.vy *= .1; m.vz = 0; H.xong(A); }
         },
       },
-      /** đom đóm quanh cọp: chạy tới thì chúng tản ra, đứng yên thì chúng đậu lại, cho thêm sen và nộ */
+      /** fireflies around the tiger: running at them scatters them, standing still lets them land and grants lotus and rage */
       sau(A, m, dt) {
         const K = G.K; A.hienT = m.st === "di" && !m.nap && m.z < .1 && m.spd < 3.4 ? (A.hienT || 0) + dt : 0; if (!A.dom) A.dom = Array.from({ length: 3 }, (q, i) => ({ x: Math.cos(i * 2.1) * 9, y: Math.sin(i * 2.1) * 9, z: 1, t: i * 1.5, cho: 1 + i }));
         for (const o of A.dom) { o.t += dt; o.z = 1 + .35 * Math.sin(o.t * 2.1); if ((o.cho -= dt) > 0) continue; const dx = m.x - o.x, dy = m.y - o.y, d = hyp(dx, dy) || 1, lai = A.giai ? d < 9 : A.hienT > .35 && d < 14; if (lai) { const v = (A.giai ? 8 : 5.5) * dt; o.x += dx / d * v; o.y += dy / d * v; } else if (d < 4.6 && !A.giai) { o.x -= dx / d * 8.5 * dt; o.y -= dy / d * 8.5 * dt; } else { o.x += Math.cos(o.t * .8) * dt; o.y += Math.sin(o.t * 1.1) * dt; } K.giu(o, K.RA - 1.5);
@@ -54,7 +54,7 @@
         "Phản đòn|chiêu": _("Gạt phăng", "Swat away"), "Vung nhát cào đầu tiên đúng lúc đòn cận chiến giáng tới. Không mất máu, boss mau choáng.": _("Tát đúng lúc đòn cận chiến giáng tới. Không mất máu, boss mau choáng.", "Claw just as a melee hit lands. No damage taken, and the boss is stunned sooner."), "Né chuẩn|chiêu": _("Lách chuẩn", "Perfect sidestep"), "Né đúng lúc đòn chạm tới. Thời gian chậm lại, được thêm sen và nộ.": _("Lách đúng lúc đòn chạm tới. Thời gian chậm lại, được thêm sen và nộ.", "Sidestep just as a hit lands. Time slows, and you gain lotus and rage."),
         "Đầy một vạch nộ là dùng được. Để dành hai, ba vạch thì mạnh hơn nhiều.": _("Đầy một vạch nộ là năm con cọp trong tranh bước ra. Để dành hai vạch thì cả đàn kéo xuống.", "One full rage bar brings five tigers out of the painting. Save two for the whole pack.") } },
     nguyen: _("Ai thấy Dần cũng bỏ chạy, tới đom đóm cũng chạy. Đứng yên, cất vuốt thì chúng mới lại gần.", "Everyone runs from Dan, even the fireflies. Stand still with claws in and they come closer."), tamCo: [_("Năm con cọp trong tranh chịu bước ra. Đầy một vạch nộ rồi bấm nút tuyệt chiêu.", "The five painted tigers will step out for you. Fill one rage bar, then press the ultimate button."), _("Đủ hai vạch nộ thì cả bức tranh mở ra, đàn cọp kéo xuống núi.", "With two full bars the whole scroll opens and the pack runs down the mountain.")],
-    /* ---- ba đối thủ */
+    /* ---- three opponents */
     quai: {
       baycop: { ten: _("Bẫy Cọp", "The Tiger Trap"), phu: _("Gỗ, tre và một cái chiêng", "Wood, bamboo and a gong"), ta: _("Cỗ máy do dân làng kéo dây. Đứng yên bên cạnh thì họ buông dây ra; vung vuốt sát bên là họ hoảng.", "The villagers work it with ropes. Stand still beside them and they let go. Swing your claws near them and they panic."), mau: "#e0b46a", chuan: [100, 2.2], don: [["sap", _("Sập bẫy", "Trap drop"), 1], ["go", _("Gỗ lăn", "Rolling logs")], ["chong", _("Chông tre", "Bamboo spikes")], ["chieng", _("Đánh chiêng", "Gong")], ["luoi", _("Quăng lưới", "Thrown nets")]] },
       matranh: { ten: _("Ma Trành", "The Lure Ghost"), phu: _("Hồn cầm đèn gọi tên", "The soul that calls your name"), ta: _("Nó mượn mặt người làng, nhưng quên mượn cái bóng. Nó dắt ai ra mép vực thì chạy tới chặn, thấy cọp là họ quay về.", "It borrows villagers' faces but forgets their shadows. When it leads people to the cliff, get in their way. They see a tiger and turn back."), mau: "#8fd8e8", chuan: [110, 2.4], don: [["vuot", _("Vuốt tay áo", "Sleeve swipe"), 1], ["den", _("Đèn ma", "Ghost lanterns")], ["an", _("Đứng sau lưng", "Right behind you"), 1], ["dan", _("Dắt người", "Leading them away")], ["muon", _("Mượn mặt", "Borrowed faces")]] },
@@ -62,20 +62,20 @@
     },
     boss(K, M) {
       const { met, ke, nghi, dir, giu, clamp, lerp, turn, ang } = K, hung = d => (p, A) => Math.round(d * (1 + .5 * (A.b.hung || 0))), xaDat = (A, o) => hyp(A.m.x - o.x, A.m.y - o.y);
-      /** ma dắt ba người ra mép vực. Chặn trước mặt thì họ thấy cọp, quay đầu chạy về */
+      /** the ghost leads three people to the cliff edge. Block their way and they see the tiger, turn and run home */
       const dan = (A, dt, c) => {
         const b = A.b, m = A.m, T = .7 * c.N; b.k = clamp(c.u / T); if (!b.moB) { b.moB = 1; const g = A.rnd() * 6.283; b.g = g; b.cuu = 0; b.roi = 0; A.lang = [0, 1, 2].map(i => { const a = g + Math.PI + (i - 1) * .75, r = 5 + 2 * (i % 2); return { i, x: Math.sin(a) * r, y: -Math.cos(a) * r, a: g, st: "theo", t: 0, lech: (i - 1) * .30 }; }); ke(A, "bao", { don: "dan", loai: "goi" }); }
         const [gx, gy] = dir(b.g); b.x += (gx * 17.5 - b.x) * 2.4 * dt; b.y += (gy * 17.5 - b.y) * 2.4 * dt; b.ha = b.a = turn(b.a, b.g + Math.PI, 6 * dt); if (c.u < T) return; if (!b.fired) { b.fired = true; ke(A, "ra", { don: "dan", loai: "goi" }); }
         for (const o of A.lang) { if (o.st === "theo") { const [x, y] = dir(b.g + o.lech); buoc(o, x * 21, y * 21, 2.7 + .25 * b.pha, dt); if (xaDat(A, o) < 2.7 && m.z < 2.5) { o.st = "ve"; o.t = 0; b.cuu++; A.dem.cuu = (A.dem.cuu || 0) + 1; ke(A, "cuunguoi", { x: o.x, y: o.y, z: 1.4 }); } else if (hyp(o.x, o.y) > 20) { o.st = "roi"; b.roi++; ke(A, "roivuc", { x: o.x, y: o.y, z: .5 }); m.no = Math.max(0, m.no - 15); if (m.iv <= 0 && A.hurtCat(11, o.x, o.y, "doi") && b.st !== "dan") return; } } else if (o.st === "ve") { o.t += dt; buoc(o, -gx * 4 + o.i * 1.5, -gy * 4 + o.i, 6.5, dt); } }
         if (b.cuu === 3) { ke(A, "datve"); A.set("loang", 3); return; } if (b.cuu + b.roi === 3 || c.u > T + 9) met(A, b.cuu > 1 ? 1.4 : .6);
       };
-      /** ma mượn mặt: năm người đứng lẫn với nhau, chỉ có ma là không có bóng */
+      /** the ghost borrows faces: five people stand mixed together, only the ghost has no shadow */
       const muon = (A, dt, c) => {
         const b = A.b, m = A.m, T = .7 * c.N, S = 7; b.k = clamp(c.u / T); if (!b.moB) { b.moB = 1; const n = 3 + b.pha, that = Math.floor(A.rnd() * (n + 1)), a0 = A.rnd() * 6.283, g = giu({ x: m.x * .3, y: m.y * .3 }, 8); b.cx = g.x; b.cy = g.y; A.lang = []; for (let i = 0; i <= n; i++) { const a = a0 + i * 6.283 / (n + 1), o = { i, th: a, x: g.x + Math.cos(a) * 6.5, y: g.y + Math.sin(a) * 6.5, a: 0, st: "dung", t: 0, ma: i === that }; A.lang.push(o); if (o.ma) { b.x = o.x; b.y = o.y; } } ke(A, "bao", { don: "muon", loai: "goi" }); }
         if (c.u >= T && !b.fired) { b.fired = true; ke(A, "ra", { don: "muon", loai: "goi" }); } for (const o of A.lang) { o.t += dt; if (o.st === "chay") { chayDi(A, o, dt); if (o.t > 2.5) o.st = "xong"; continue; } if (o.st !== "dung") continue; o.th += .34 * dt; const x = b.cx + Math.cos(o.th) * 6.2, y = b.cy + Math.sin(o.th) * 6.2; buoc(o, x, y, 2.6, dt); if (o.ma) { b.x = o.x; b.y = o.y; b.ha = b.a = o.a; } else if (vungDon(A) && m.st !== "cao" && xaDat(A, o) < (m.st === "gam" ? 7 : 2.2)) hoang(A, o); }
         if (c.u > T + S) { K.dam(A, m.x, m.y, 2.8, .8 * c.N, 14, "ma", 0, 3); nghi(A, 1.1); }
       };
-      /** Thiên Lôi chĩa búa xuống làng ba lần. Đứng yên, cất vuốt giữa ông và làng thì đỡ được */
+      /** Thiên Lôi points the axe at the village three times. Stand still with claws sheathed between him and the village to block it */
       const hoi = (A, dt, c) => {
         const b = A.b, m = A.m, T = 1.5 * c.N, T1 = 1.25 * c.N, n = 3, [lx, ly] = A.nha; b.k = clamp(c.u / T); if (!b.moB) { b.moB = 1; b.che = 0; b.duongL = null; ke(A, "bao", { don: "hoi", loai: "hoi" }); } b.x += (0 - b.x) * 2.2 * dt; b.y += (8.5 - b.y) * 2.2 * dt; b.ha = b.a = turn(b.a, ang(lx - b.x, ly - b.y), 6 * dt); if (c.u < T) return; const L = hyp(lx - b.x, ly - b.y), a = ang(lx - b.x, ly - b.y);
         if (!b.duongL) { b.fired = true; b.duongL = K.duong(A, b.x, b.y, a, L, 1.5, T1, 0, { ma: true }); } Object.assign(b.duongL, { x: b.x, y: b.y, a, r: L }); if (c.u < T + T1) return;
@@ -111,7 +111,7 @@
           don: { nghi: M.rinh({ giu: 5.4, v: 6.8, quay: 3.6 }), bua: M.dam({ T0: .5, T: .9, r: 3.5, h: 5.2, dmg: hung(17), n: p => Math.min(2, p), met: 1.2 }), quet: M.quat({ T: .9, T2: .58, r: 6.8, go: 1.15, dmg: hung(16), n: p => p, met: 1.1 }), set: M.mua({ T: .7, n: p => 5 + 2 * p, src: "set", r: 1.9, dmg: hung(13), cao: 9, Tb: 1.1 }), trong: M.song({ T: .85, n: p => 2 + p, nhip: .58, dmg: hung(12) }), cuoi: M.lao({ T: .95, v: 30, w: 1.6, dmg: hung(16), n: p => Math.min(2, p), met: 1.3 }), hoi } },
       };
     },
-    /* ---- truyện */
+    /* ---- story */
     chuong: [
       { quai: "baycop", mo: { cap: 1 }, so: { mau: 1, dmg: .8 },
         truoc: [_("Đường núi lên cổng Trời, giờ tối nhất trước rạng đông. Dưới chân núi có cái làng nhỏ, nhà nào cũng cài then từ chiều.", "The mountain road to Heaven's gate, in the darkest hour before dawn. Below it, a small village has been bolted shut since dusk."), _("Sổ Trời ghi Dần hung hăng đánh quan Trời. Nó không cãi: tại ta đánh rung trời nên nó rơi. Đầu làng có tiếng chiêng.", "Heaven's Ledger says Dan attacked Heaven's officers. It doesn't argue: I shook the sky, so it fell. A gong sounds by the village.")],

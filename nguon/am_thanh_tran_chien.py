@@ -1,4 +1,4 @@
-"""Am thanh goc cho tran chien (tong hop toan bo, khong dung mau co san)."""
+"""Original battle audio (fully synthesised, no existing samples)."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 src = open(os.path.join(HERE, "am_thanh.py"), encoding="utf-8").read()
@@ -13,7 +13,7 @@ def growl(fr, d, vol):
 def meow(fr, f0, f1, d=.38, vol=.13):
     t = T(d); f = f0 + (f1-f0)*np.sin(np.pi*t/d); ph = 2*np.pi*np.cumsum(f)/SR
     add((np.sin(ph) + .5*np.sin(2*ph) + .3*np.sin(3*ph)) * np.sin(np.pi*t/d)**.7, fr, vol)
-# trong va nen: tu soan, 120 nhip/phut
+# drums and backing: self-composed, 120 bpm
 for b in range(0, 21):
     fr = 1 + b * 12
     if 48 < fr < 240:

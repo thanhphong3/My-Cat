@@ -1,4 +1,4 @@
-"""chụp nhanh các lưới bằng Workbench: xem(danh sách (lưới, vị trí), tệp ảnh, các góc nhìn)"""
+"""quick snapshots of meshes with Workbench: xem(list of (mesh, position), image file, view angles)"""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nan import *
 def xem(L, tep, goc=((25, 15), (-50, 10), (155, 15)), cao=None, w=560, h=560):

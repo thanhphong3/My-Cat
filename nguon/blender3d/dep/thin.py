@@ -5,14 +5,14 @@ c = Chuong("thin")
 L1, L2, L3, BUNG, BOM, BOM2, SG, SG2 = (.36, .82, .90), (.13, .46, .70), (.62, .95, .92), (1, .95, .80), (.96, .99, 1), (.50, .78, .95), (1, .76, .30), (1, .95, .72)
 vay = dict(bong=.75, vien=1, lop=VAY); lg = loang_(L2, L1, 4.)
 def tren_(P, N): return tron(V3(*L1), V3(*L2), np.clip(.15 + .75 * ss(.2, 1., N[:, 2]) + .5 * (fbm(P, 5., 1) - .5), 0, 1))
-# ---- đầu rồng con
+# ---- baby dragon head
 def dau():
     def mau(P, N):
         x, y, z = P.T; ax = np.abs(x); q = tron(V3(*L1), V3(*L2), np.clip(.70 * ss(.34, .56, z) + .5 * ss(.0, .3, y) * ss(.1, .3, z) + .35 * (fbm(P, 6., 2) - .5), 0, 1)); q = tron(q, V3(*L3), np.exp(-kc(np.stack([ax, y, z], 1), (.16, -.33, .40), (.13, .10, .05)) ** 2) * .8)
         q = tron(q, V3(*BUNG), np.maximum(ss(.022, -.022, z - .040 - .14 * ax + .10 * ss(-.35, -.5, y)) * ss(.24, .05, y), 0)); return tron(q, V3(1, .58, .60), np.exp(-kc(np.stack([ax, y, z], 1), (.30, -.27, .12), .062) ** 2) * .65)
     d = dict(mau=mau, **vay); L = [bau((0, .03, .245), (.425, .385, .350), k=.02, **d), bau((0, -.30, .115), (.225, .20, .135), k=.10, **d), bau((0, -.445, .095), (.185, .130, .108), k=.06, **d), bau((0, -.35, -.055), (.150, .15, .055), k=.05, **d)] + soi([bau((.24, -.10, .10), (.18, .21, .16), k=.08, **d), bau((.085, -.505, .175), (.060, .062, .046), k=.035, **d), bau((.085, -.560, .185), (.022, .026, .018), k=.014, tru=True), bau((.165, -.285, .415), (.110, .050, .036), k=.05, **d), ongcong([(0, -.578, .022), (.07, -.560, .008), (.15, -.47, .022), (.215, -.36, .058)], .0085, tru=True, k=.014)])
     M = [dung(L, .0140, 8500, lan=2, lmin=.005), luoi(soi([bau((.085, -.545, .182), (.020, .020, .015), mau=(.06, .22, .32), k=.003), ong([(.105, -.512, .012), (.108, -.518, -.032)], [.018, .003], mau=(1, 1, .96), bong=1, lop=MEN, k=.002)]), .007, 260)]
-    # chùm bờm quanh má và gáy, vây tai
+    # mane tufts around cheeks and nape, ear fins
     B = []
     for r_, n_, l0, y0 in ((.375, 9, .34, .10), (.350, 9, .40, .20)):
         for i in range(n_):
@@ -45,15 +45,15 @@ def bom_lung():
 c.dat("thin.7", bom_lung)
 if c.can("thin.da"):
     B = Than(); m = lambda P, N: (lambda b: tron(tron(tren_(P, N), V3(*BUNG), b), V3(.90, .74, .50), b * ss(.80, .97, np.sin(P[:, 2] * 62) * .5 + .5)))(ss(.17, .14, np.abs(P[:, 0])) * ss(-.03, -.08, P[:, 1])); B.than([((0, .10, .225), (.275, .270, .240)), ((0, .05, .40), (.225, .220, .21)), ((0, -.01, .53), (.200, .190, .172))], m, **vay); B.L.append(ong([(0, -.02, .60), (0, -.05, .80)], [.165, .150], mau=m, xuong="than", k=.10, **vay)); c.da(dung(B.L, .0135, 5000, None, 2, .007, .09, 14000))
-# mây hoá thân
+# cloud transformation
 def dau_may():
     D = [((0, .06, .24), (.56, .50, .46)), ((-.33, .0, .54), (.27, .26, .25)), ((.02, .04, .68), (.33, .30, .30)), ((.36, .06, .48), (.29, .28, .27)), ((-.47, .08, .22), (.26, .27, .25)), ((.48, .10, .16), (.26, .26, .24)), ((0, -.18, .20), (.50, .44, .40)), ((-.25, .1, -.08), (.27, .27, .2)), ((.25, .1, -.08), (.27, .27, .2)), ((0, .42, .3), (.36, .3, .32))]; M = [may_khoi(D, (.60, .72, .88), (.98, .99, 1), .030, 5200, .07, .022, 3.4, -.3, 1.)]
     for s in (1, -1): p = (s * .185, -.590, .27); M += [mat9(p, .098, .135, .06, (.30, .62, .95), 0, xoay=s * .30, lat=1), luoi([bau((s * .345, -.535, .11), (.070, .028, .040), mau=(1, .70, .74), k=.004)], .011, 150)]
     M.append(luoi([ongcong([(-.05, -.622, .125), (0, -.632, .105), (.05, -.622, .125)], [.004, .010, .004], mau=(.30, .36, .55), k=.003)], .006, 160)); return khuat(gop(M), .3, .4)
 c.dat("thin.8", dau_may); c.dat("thin.9", lambda: may_khoi([((cos(i * 2.4) * .20, sin(i * 2.4) * .20 + .03, .06 + .085 * i), (.28, .28, .25)) for i in range(9)], (.60, .72, .88), (.98, .99, 1), .030, 3200, .06, .022, 3.4, -.1, .95))
-# khúc thân nối tiếp: kéo dài theo y gấp năm lần bề ngang nên chia lại toạ độ
+# chaining body segment: stretched along y five times the width, so remap coordinates
 def khuc():
-    s = A(1, 1.45, 1)      # khúc vẽ ra bị ép y .20/.29
+    s = A(1, 1.45, 1)      # the drawn segment is squashed in y by .20/.29
     def f(u, w):
         a = w * tau; g = u * 2 - 1; e = np.clip((np.abs(g) - .72) / .28, 0, 1); y = np.sign(g) * (np.minimum(np.abs(g) / .72, 1) * .86 + .62 * np.sin(e * pi / 2)); r = np.maximum(np.cos(e * pi / 2), .02); return np.stack([np.sin(a) * r, y, np.cos(a) * r * .98], 1)
     def m(P, N, u, w):
@@ -73,7 +73,7 @@ def song():
 c.dat("thin.13", song)
 da2 = lambda s: gop([hon_da((.82, .76, .62), (.26, .32, .36), (.62, .66, .62), s, 520, .75), doi(hon_da((.46, .42, .36), (.26, .32, .36), (.60, .64, .60), s + 3, 260, .75), (.52, .20, -.18))])
 c.dat("thin.14", lambda: da2(2))
-# núi đá vôi: khối dựng đứng, khe nứt dọc, chòm cây trên đỉnh và vách
+# limestone mountain: sheer block, vertical cracks, tree clumps on top and cliffs
 def nui_da(k):
     r = _r(k + 20); D = [((0, 0), .74, 4.25), ((.38, .16), .46, 3.1), ((-.36, -.14), .50, 3.5), ((.05, -.44), .40, 2.2), ((-.12, .42), .42, 2.6)]
     if k == 1: D = [((-.20, 0), .58, 4.35), ((.36, .05), .48, 3.5), ((.05, .42), .40, 2.2), ((-.1, -.42), .44, 1.9), ((.55, -.3), .28, 1.5)]
@@ -107,7 +107,7 @@ def thuyen():
     L.append(tam_(lambda u, w: (lambda a: np.stack([np.sin(a) * .70, .35 + (w - .5) * 1.8, .48 + np.cos(a) * .78], 1))((u - .5) * pi), 14, 22, lambda P, N, u, w: tron(V3(.52, .38, .22), V3(.90, .76, .50), np.where(np.sin(w * 75) * np.sin(u * 60) > 0, .9, .35)), ROM, .5, .04)); L += [luoi([ong([((-1) ** 0 * sin(a) * .72, .35 + y, .48 + cos(a) * .80) for a in np.linspace(-1.5, 1.5, 9)], .028, mau=(.55, .38, .20), lop=GO_, k=.004) for y in (-.9, 0, .9)], .04, 420), tru_(.030, .026, 1.55, (.45, .32, .2), (0, -1.9, .5), 7), hopv((0, -1.72, 2.02), (.02, .2, .02), (.45, .32, .2), .004), luoi([bau((0, -1.56, 1.80), (.15, .15, .18), mau=(1, .72, .36), sang=(.85, .44, .13), lop=GIAY, k=.004)], .045, 220)]; return gop(L)
 c.dat("thin.21", thuyen); c.dat("thin.22", thuyen)
 c.dat("thin.23", lambda: nui_(74, 21, (.46, .58, .66), (.62, .74, .80), 12, 6, 3, .55, k=240)); c.dat("thin.24", lambda: nui_(60, 12, (.32, .46, .50), (.50, .64, .62), 9, 6, 6, .7, k=240))
-# ---- Thuồng Luồng
+# ---- Thuồng Luồng (water serpent)
 G1, G2, G3, GB, VC = (.38, .70, .44), (.12, .34, .30), (.70, .90, .50), (.98, .90, .64), (.96, .50, .28)
 def than_tl(P, N, z, th=None):
     q = tron(V3(*G1), V3(*G2), np.clip(.30 + .55 * ss(-.2, .8, N[:, 1]) + .7 * (fbm(P, 2.6, 2) - .5), 0, 1)); d, i = o_vo(P * A(1, 1, .8), 6.5, 3); q = tron(q, V3(*G3), ss(.012, .035, d) * ss(.10, .05, d) * .35 * (i > .35)); return q
@@ -155,10 +155,10 @@ def duoi_tl():
     for s in (1, -1): M.append(tam_(lambda u, w, s=s: np.stack([s * .92 * u * np.sin(pi * (.16 + .74 * w)) * (1 + .08 * np.cos(w * tau * 3)), .1 + .16 * u + .05 * np.sin(w * tau * 3) * u, .92 + 1.25 * (w - .16) * (.35 + u)], 1), 9, 26, lambda P, N, u, w: tron(tron(V3(*VC), V3(1, .82, .44), u), V3(.72, .24, .18), ss(.6, .95, np.cos(w * tau * 6) * .5 + .5) * .5), THIT, .5, .02, .6, .8))
     return gop(M)
 c.dat("thuongluong.14", duoi_tl)
-# ---- Ông mưa cụt đầu
+# ---- Headless rain god
 def lop_cd(cc, g, i, m): return (KIM, .7) if cc[0] > .85 and cc[2] < .5 and cc[1] > .5 else (GO_, .1) if cc[0] < .62 and cc[2] < .3 else (VAI_, .5)
 c.nguoi("cutdau", da=(.92, .78, .68), dau=None, chan=("hai", (.30, .30, .42)), nam=.9, b=(2, 6), them_lop=lop_cd, nep=.018)
-# ---- Màn Mây
+# ---- Cloud Curtain
 xam = [((.36 + .055 * i, .45 + .055 * i, .62 + .055 * i), (.76 + .055 * i, .84 + .038 * i, .94 + .015 * i)) for i in range(5)]
 def lop_may(l, j):
     q = c.lay(f"manmay.{2 * l + j}"); T = tach(q); D, R = [], []

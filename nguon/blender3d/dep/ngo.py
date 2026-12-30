@@ -26,7 +26,7 @@ T = lambda: la_tai(.34, .105, .05, 0, H2, (.96, .72, .60), ch=(.38, .18, .10)); 
 def than():
     B = Than(); bung = lambda P, N: tron(da(P, N), V3(.95, .74, .52), ss(-.06, -.17, P[:, 1]) * ss(.14, .05, np.abs(P[:, 0])) * ss(.62, .45, P[:, 2]) * .8); B.than([((0, .10, .225), (.245, .245, .230)), ((0, .05, .40), (.195, .200, .20)), ((0, -.01, .53), (.180, .180, .165))], bung, **th); B.L.append(ong([(0, -.02, .60), (0, -.05, .80)], [.150, .140], mau=bung, xuong="than", k=.10, **th))
     vo = lambda f, z0, z1: lambda P, N: tron(da(P, N), V3(*KEM), ss(z0, z1, f(P) + .02 * np.sin(np.arctan2(P[:, 0], P[:, 1]) * 9))); B.chan([.082, .072, .060, .054, .056], [.112, .092, .068, .055, .056], vo(B.zt, .285, .300), vo(B.zc, .30, .315), **th); B.mong(.074, (.27, .17, .15)); D = []
-    for (R, p), x in ((B.BT, "ban+"), (B.BC, "chan+")):      # lông cổ chân
+    for (R, p), x in ((B.BT, "ban+"), (B.BC, "chan+")):      # fetlock fur
         for a in range(7): t = a / 7 * tau; D.append(tum(p + R @ A(sin(t) * .042, cos(t) * .042, .085), p + R @ A(sin(t) * .088, cos(t) * .088 - .005, .012), .030, mau=KEM, xuong=x, k=.012, **th))
     B.P += D
     for i in range(5): u = i / 4; B.L += bom([((0, .10 + .02 * i, .80 - .08 * i), ((.08, .18 + .03 * i, .76 - .09 * i)), ((.13 if i % 2 else -.13), .21 + .03 * i, .60 - .09 * i))], .055, BO, BO2, xuong="than")
@@ -40,7 +40,7 @@ if c.can("ngo.duoi"): c.duoi(duoi())
 def do_them(cc, g, i, m):
     if cc[0] > .8 and cc[1] > .7 and cc[2] > .6: return (0, .5)
 c.tu_dong("ngo", lop_mau((VAI_, .5)), bo=[f"ngo.{i}" for i in range(6, 15)] if not c.chi or 1 else [])
-# Ngựa Sắt: hình đã nặn lại từ trước (ngua.py) là bản nền, ở đây dựng mới
+# Iron Horse: the previously remodeled shape (ngua.py) is the base, new details built here
 def sat(M, to_=3.2, sau=.012):
     V, cc, e = M["v"], M["c"], M["e"]; d, i = o_vo(V + .05 * fbm(V, 4., 2)[:, None], to_, 7); vang = (cc[:, 0] > .55) & (cc[:, 1] > .40) & (cc[:, 2] < cc[:, 0] * .62); s = (e.sum(1) < .25) & ~vang & (M["l"][:, 0] != 8); khe = ss(sau, sau * .3, d) * s; nen = tron(V3(.17, .17, .22), V3(.40, .42, .50), np.clip(.55 * i + .35 * (M["n"][:, 2] + 1) * .5 + .1, 0, 1)); M["c"] = np.where(s[:, None], tron(nen, V3(.95, .36, .08), khe), cc).astype(F); M["e"] = np.where(s[:, None], V3(.80, .24, .03) * khe[:, None] + V3(.012, .004, 0), e).astype(F); M["g"] = np.where(s[:, None], A(.90, .8), M["g"]).astype(F); M["l"] = np.where(s[:, None], A(KIM, .35), M["l"]); M["o"] = np.where(khe > .5, 0, M["o"]).astype(F); return M
 def ngua_sat():
@@ -53,7 +53,7 @@ def ngua_sat():
 ngua_sat()
 c.nguoi("khiengkieu", da=(.92, .66, .48), dau=dict(toc=(.09, .06, .08), kieu="ngan", mo=.1, mat=(.36, .20, .10)), chan=("tran",), nam=1.)
 c.tu_dong("coxe", lop_mau((GO_, .5), them=lambda k, g, i, m: (VAI_, .5) if k[0] > .7 and k[1] < .3 else None), tam=5200, mn=120)
-# cảnh
+# scenery
 c.dat("ngo.10", lambda: bui_tre(8, 5.6, (.86, .74, .32), (.55, .66, .24), h=1)); c.dat("ngo.11", lambda: cay_da(3)); c.dat("ngo.12", lambda: bui_cay((.34, .50, .18), (.62, .76, .30))); c.dat("ngo.9", hoa_cuc); c.dat("ngo.8", lambda: bui_co((.26, .46, .14), (.64, .82, .32), rong=.10))
 c.dat("ngo.7", lambda: chat_(c.lay("ngo.7"), NCO, .5)); c.dat("ngo.13", lambda: nui_(58, 8, (.42, .60, .28), (.72, .84, .44), 20, 2.2, 1, .15)); c.dat("ngo.14", lambda: nui_(78, 27, (.38, .62, .50), (.66, .82, .88), 14, 3.4, 5, .9))
 c.xong()

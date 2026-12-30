@@ -1,25 +1,25 @@
-# Bo khop dien xuat cho Mac Lien (nap boi build_tran_chien.py).
-# pose(frame, ten_tham_so=...) chi can ghi phan thay doi, phan con lai giu tu the truoc.
+# Performance rig for Mac Lien (loaded by build_tran_chien.py).
+# pose(frame, param_name=...) only needs what changes, the rest keeps the previous pose.
 from mathutils import Euler
-SPIN = obj("MeoXoay", None, C_PET, PET, loc=(0, 0, .45))      # tam xoay o giua than de lon vong
+SPIN = obj("MeoXoay", None, C_PET, PET, loc=(0, 0, .45))      # pivot at mid-body for somersaults
 BODY.parent, BODY.location = SPIN, (0, 0, -.45)
 HEAD.rotation_euler = (0, 0, 0)
 
-# mieng, rang nanh, mi mat dữ
+# fierce mouth, fangs, eyelids
 M_MOUTH = pbr("Mieng", (.32, .03, .06), .5, emit=(.6, .05, .1), power=.15)
 M_FANG = pbr("Nanh", (.95, .93, .86), .3, emit=(1, 1, .9), power=.3)
 MOUTH = obj("MiengGoc", None, C_PET, HEAD, loc=(0, -.335, .062), scale=(1, 1, .001))
 ball("MiengTrong", .075, M_MOUTH, C_PET, MOUTH, loc=(0, 0, -.05), scale=(.95, .55, .95), seg=20, rings=12)
 for s in (-1, 1):
     lathe(f"Nanh{s}", [(.014, 0), (.010, -.025), (.001, -.052)], M_FANG, MOUTH, loc=(s * .038, -.036, -.004), seg=10)
-M_LID = pbr("LongTron", (.006, .006, .014), .6, emit=(.13, .15, .36), power=.045)      # long khong vien sang: mi mat, duoi
+M_LID = pbr("LongTron", (.006, .006, .014), .6, emit=(.13, .15, .36), power=.045)      # fur without the lit rim: eyelids, tail
 BROW = {}
 for s in (-1, 1):
     e_ = G[f"Mat{s}"]
     BROW[s] = ball(f"MiMat{s}", .125, M_LID, C_PET, HEAD, loc=e_.location + Vector((0, -.018, .098)), scale=(.001,) * 3,
                    rot=(.15, -s * .42, s * .42), seg=24, rings=14)
 
-# duoi nhieu dot: moi dot la mot khop, cu dong tre dan ve chop duoi
+# multi-segment tail: each segment is a joint, motion lags more toward the tip
 bpy.data.objects.remove(G["DuoiOng"])
 tail.rotation_euler = (0, 0, 0)
 NT, SEG_L = 11, .118
@@ -41,7 +41,7 @@ P = dict(SIT)
 
 
 def pose(f, interp="BEZIER", ease="AUTO", back=1.4, **kw):
-    """f1/f2: chan truoc (goc nhac, goc xoe); h1/h2: goc chan sau; e: duoi chan sau 0..1; ear: cup tai 0..1."""
+    """f1/f2: front legs (lift angle, splay angle); h1/h2: hind leg angles; e: hind leg extension 0..1; ear: ear fold 0..1."""
     P.update(kw)
     p = P
     k_ = dict(interp=interp, ease=ease, back=back)
@@ -89,7 +89,7 @@ def lin(f, pts):
 
 
 def secondary(fly, amp, puff, speed):
-    """Duoi, canh sen o co: chuyen dong theo sau, lay mau moi 2-3 hinh."""
+    """Tail, neck lotus petals: follow-through motion, sampled every 2-3 frames."""
     ph = 0.0
     rest = {i: G[f"CoSen{i}"].rotation_euler[2] for i in range(11)}
     f = 1
@@ -113,7 +113,7 @@ def secondary(fly, amp, puff, speed):
 
 
 def slash(pos, f, mat, size=1.6, ang=0.0, toward=(0, -1, 0), n_=3, life=10):
-    """Vet cao: ba duong cong sang song song, ve nhanh roi tan."""
+    """Claw marks: three parallel bright curves, drawn fast then fading."""
     root = obj(nm("Cao"), None, C_FX, loc=pos)
     root.rotation_mode = "QUATERNION"
     root.rotation_quaternion = Vector(toward).to_track_quat("Z", "Y") @ Quaternion((0, 0, 1), ang)

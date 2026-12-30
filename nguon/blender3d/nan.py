@@ -1,6 +1,6 @@
-"""Bộ đồ nghề nặn hình trong Blender: mỗi khối là một trường khoảng cách (SDF), các khối gần nhau thì liền da liền thịt.
-OpenVDB dựng lưới, Decimate rút gọn, rồi từng đỉnh được kéo về đúng mặt cong và lấy pháp tuyến từ trường nên ít tam giác mà vẫn mịn.
-Màu, độ phát sáng ghi theo thang của game (căn bậc hai), xem VS/FS trong web/canh3d.js. Mặt nhân vật quay về -y, z hướng lên."""
+"""Sculpting toolkit for Blender: each primitive is a signed distance field (SDF), and nearby primitives merge seamlessly.
+OpenVDB builds the mesh, Decimate simplifies it, then each vertex is pulled back onto the true surface and takes its normal from the field, so it stays smooth with few triangles.
+Color and emission use the game's scale (square root), see VS/FS in web/canh3d.js. Characters face -y, z is up."""
 import bpy, math, json, base64, struct, os, numpy as np, openvdb as vdb
 from math import sin, cos, pi, tau
 F = np.float32
@@ -10,14 +10,14 @@ def lerp(a, b, u): return a + (b - a) * u
 def ss(a, b, x):
     u = np.clip((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u)
 def rot(rx=0, ry=0, rz=0):
-    """ma trận xoay thứ tự ZYX như trong three.js"""
+    """rotation matrix in ZYX order as in three.js"""
     cx, sx, cy, sy, cz, sz = cos(rx), sin(rx), cos(ry), sin(ry), cos(rz), sin(rz)
     X = np.array([[1, 0, 0], [0, cx, -sx], [0, sx, cx]]); Y = np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]]); Z = np.array([[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]])
     return (Z @ Y @ X).astype(F)
 def bam(p, s=0):
     p = np.asarray(p, F); return np.modf(np.abs(np.sin(p @ A(127.1, 311.7, 74.7) + s * 19.19) * 43758.5453))[0]
 def nhieu(P, tan=1.0, s=0):
-    """nhiễu giá trị 3 chiều, 0..1"""
+    """3D value noise, 0..1"""
     Q = np.asarray(P, F) * tan + s * 7.31; I = np.floor(Q); f = Q - I; f = f * f * (3 - 2 * f); r = 0
     for i in (0, 1):
         for j in (0, 1):
@@ -25,7 +25,7 @@ def nhieu(P, tan=1.0, s=0):
     return r
 def fbm(P, tan=1.0, s=0, n=3): return sum(nhieu(P, tan * 2 ** i, s + i) * .5 ** i for i in range(n)) / sum(.5 ** i for i in range(n))
 def o_vo(P, tan=1.0, s=0):
-    """ô Voronoi: trả (khoảng cách tới ranh giới gần đúng, số ngẫu nhiên của ô)"""
+    """Voronoi cell: returns (approximate distance to the boundary, the cell's random number)"""
     Q = np.asarray(P, F) * tan; I = np.floor(Q); d1 = np.full(len(Q), 9, F); d2 = d1.copy(); id_ = np.zeros(len(Q), F)
     for i in (-1, 0, 1):
         for j in (-1, 0, 1):
@@ -34,18 +34,18 @@ def o_vo(P, tan=1.0, s=0):
     return (d2 - d1) / tan, id_
 
 class Khoi:
-    """một khối: f(P) -> khoảng cách; mau, sang: màu và độ phát sáng, mảng hoặc hàm(P, N); bong, vien: độ bóng, viền sáng; xuong: tên xương hoặc hàm(P) -> {xương: trọng số}"""
-    def __init__(s, f, hop, mau=(1, 1, 1), sang=(0, 0, 0), bong=.45, vien=.6, k=.05, tru=False, xuong=None, mem=None, lop=0, tso=.5): s.f, s.hop, s.mau, s.sang, s.bong, s.vien, s.k, s.tru, s.xuong, s.mem, s.lop, s.tso = f, hop, mau, sang, bong, vien, k, tru, xuong, mem, lop, tso      # lop: chất liệu (xem LOP trong nghe.py), tso: tham số của chất liệu, 0..1
+    """a primitive: f(P) -> distance; mau, sang: color and emission, array or function(P, N); bong, vien: gloss, rim light; xuong: bone name or function(P) -> {bone: weight}"""
+    def __init__(s, f, hop, mau=(1, 1, 1), sang=(0, 0, 0), bong=.45, vien=.6, k=.05, tru=False, xuong=None, mem=None, lop=0, tso=.5): s.f, s.hop, s.mau, s.sang, s.bong, s.vien, s.k, s.tru, s.xuong, s.mem, s.lop, s.tso = f, hop, mau, sang, bong, vien, k, tru, xuong, mem, lop, tso      # lop: material (see LOP in nghe.py), tso: material parameter, 0..1
 
 def _dat(P, p, R): Q = P - A(*p); return Q @ R if R is not None else Q
 def _hop(p, r): p = np.asarray(p, F); return (p - r, p + r)
 def bau(p, r, R=None, **o):
-    """khối bầu dục tâm p, bán kính r"""
+    """ellipsoid with center p, radii r"""
     r = np.asarray(r if np.ndim(r) else (r,) * 3, F); R = rot(*R) if isinstance(R, (tuple, list)) else R
     def f(P): q = _dat(P, p, R); a = np.linalg.norm(q / r, axis=1); b = np.linalg.norm(q / (r * r), axis=1); return np.where(a < 1e-4, -r.min(), a * (a - 1) / np.maximum(b, 1e-6))
     return Khoi(f, _hop(p, float(r.max())), **o)
 def ong(D, r, dep=None, **o):
-    """ống theo đường gãy D, bán kính r từng mốc; dep: (trục dẹt, hệ số) làm ống bị bẹp"""
+    """tube along polyline D, radius r at each node; dep: (flatten axis, factor) squashes the tube"""
     D = np.asarray(D, F); r = np.asarray(r if np.ndim(r) else [r] * len(D), F)
     def f(P):
         m = np.full(len(P), 1e3, F)
@@ -56,7 +56,7 @@ def ong(D, r, dep=None, **o):
         return m
     R_ = float(r.max()); return Khoi(f, (D.min(0) - R_, D.max(0) + R_), **o)
 def cong(D, n=8):
-    """đường cong mềm đi qua các mốc (Catmull-Rom)"""
+    """smooth curve through the nodes (Catmull-Rom)"""
     D = np.asarray(D, F); P = np.vstack([2 * D[0] - D[1], D, 2 * D[-1] - D[-2]]); ra = []
     for i in range(1, len(P) - 2):
         a, b, c, d = P[i - 1:i + 3]
@@ -65,7 +65,7 @@ def cong(D, n=8):
 def ongcong(D, r, n=6, **o):
     C = cong(D, n); u = np.linspace(0, 1, len(C)); r = np.array([r(x) for x in u]) if callable(r) else np.interp(u, np.linspace(0, 1, len(r)), r) if np.ndim(r) else r; return ong(C, r, **o)
 def tum(goc, mui, r, **o):
-    """túm lông: gốc to, mũi nhọn, hơi cong"""
+    """fur tuft: thick root, pointed tip, slightly curved"""
     g, m = np.asarray(goc, F), np.asarray(mui, F); return ong([g, lerp(g, m, .5), m], [r, r * .60, r * .05], **o)
 def hop(p, r, tron=.02, R=None, **o):
     r = np.asarray(r, F); R = rot(*R) if isinstance(R, (tuple, list)) else R
@@ -76,7 +76,7 @@ def vanh(p, r1, r2, R=None, **o):
     def f(P): q = _dat(P, p, R); return np.hypot(np.hypot(q[:, 0], q[:, 1]) - r1, q[:, 2]) - r2
     return Khoi(f, _hop(p, r1 + r2), **o)
 def tien(p, D, R=None, day=0, **o):
-    """khối tiện quanh trục z: D là đa giác (bán kính, cao) khép kín về trục"""
+    """lathe shape around the z axis: D is a polygon (radius, height) closed to the axis"""
     D = np.asarray(D, F); R = rot(*R) if isinstance(R, (tuple, list)) else R; V = np.vstack([[0, D[0][1]], D, [0, D[-1][1]]]).astype(F)
     def f(P):
         q = _dat(P, p, R); x = np.stack([np.hypot(q[:, 0], q[:, 1]), q[:, 2]], 1); d = np.full(len(P), 1e6, F); s = np.ones(len(P), F); n = len(V)
@@ -92,7 +92,7 @@ def _soi(k):
     return Khoi(lambda P: g(P * m), (np.array([-b[0], a[1], a[2]], F), np.array([-a[0], b[1], b[2]], F)), fn(k.mau), fn(k.sang), k.bong, k.vien, k.k, k.tru, x, k.mem, k.lop, k.tso)
 
 def truong(L, P, gon=False):
-    """giá trị trường gộp tại các điểm P"""
+    """combined field value at points P"""
     d = np.full(len(P), 50, F)
     for k in L:
         if gon:
@@ -105,7 +105,7 @@ def truong(L, P, gon=False):
     return d
 
 def luoi(L, buoc, tam=None, gai=None, nhan=2, giu=None):
-    """dựng lưới từ các khối: buoc = cỡ ô lưới, tam = số tam giác mong muốn, gai = hàm(P) thêm gồ ghề (dương là phồng ra). Trả về từ điển v, n, i, c, e, g, o (o: độ khuất sáng)"""
+    """build a mesh from primitives: buoc = grid cell size, tam = target triangle count, gai = function(P) adding bumps (positive bulges out). Returns a dict v, n, i, c, e, g, o (o: ambient occlusion)"""
     lo = np.min([k.hop[0] for k in L if not k.tru], 0) - 3 * buoc; hi = np.max([k.hop[1] for k in L if not k.tru], 0) + 3 * buoc; n = np.ceil((hi - lo) / buoc).astype(int) + 1; f = lambda P, g=False: truong(L, P, g) - (gai(P) if gai else 0)
     X = np.stack(np.meshgrid(*[np.arange(m, dtype=F) for m in n], indexing="ij"), -1).reshape(-1, 3) * buoc + lo; D = np.concatenate([f(X[i:i + 400000], 4 * buoc) for i in range(0, len(X), 400000)]).reshape(n)
     G = vdb.FloatGrid(4 * buoc); G.copyFromArray(np.clip(D, -4 * buoc, 4 * buoc).astype(F)); v, t, q = G.convertToPolygons(0.0, 0.0); v = v * buoc + lo; F_ = [tuple(x) for x in q] + [tuple(x) for x in t]
@@ -119,7 +119,7 @@ def luoi(L, buoc, tam=None, gai=None, nhan=2, giu=None):
     return to(dict(v=V.astype(F), n=N.astype(F), i=I), L, f, buoc)
 
 def to(M, L, f=None, buoc=.02, muot=9):
-    """tô màu theo khối gần nhất; tính độ khuất sáng từ trường"""
+    """color by nearest primitive; compute ambient occlusion from the field"""
     V, N = M["v"], M["n"]; K = [k for k in L if not k.tru]; D = np.stack([k.f(V) for k in K], 1); lay = lambda x: np.asarray(x(V, N) if callable(x) else np.broadcast_to(np.asarray(x, F), (len(V), 3)), F); mem = np.array([k.mem or max(.004, k.k * .25) for k in K], F)
     Z = D - D.min(1, keepdims=True); W = np.exp(-Z / mem); W /= W.sum(1, keepdims=True); M["c"] = sum(W[:, j:j + 1] * lay(k.mau) for j, k in enumerate(K)); M["e"] = sum(W[:, j:j + 1] * lay(k.sang) for j, k in enumerate(K)); M["g"] = np.stack([sum(W[:, j] * k.bong for j, k in enumerate(K)), sum(W[:, j] * k.vien for j, k in enumerate(K))], 1); M["w"] = W; J = W.argmax(1); M["l"] = np.stack([np.array([k.lop for k in K], F)[J], np.array([k.tso for k in K], F)[J]], 1)
     if f is not None:
@@ -131,13 +131,13 @@ def to(M, L, f=None, buoc=.02, muot=9):
         for j, k in enumerate(K):
             for t, w in (k.xuong(V) if callable(k.xuong) else {k.xuong: 1.0}).items(): X[t] = X.get(t, 0) + W[:, j] * w
         T = list(X); Q = np.stack([X[t] for t in T], 1); E = np.vstack([M["i"][:, [0, 1]], M["i"][:, [1, 2]], M["i"][:, [2, 0]]]); dem = np.zeros(len(V)); np.add.at(dem, E[:, 0], 1); np.add.at(dem, E[:, 1], 1)
-        for _ in range(muot):      # làm mềm trọng số dọc theo mặt da để chỗ gập không rách
+        for _ in range(muot):      # smooth weights along the skin so creases don't tear
             q = np.zeros_like(Q); np.add.at(q, E[:, 0], Q[E[:, 1]]); np.add.at(q, E[:, 1], Q[E[:, 0]]); Q = .4 * Q + .6 * q / np.maximum(dem, 1)[:, None]
         M["x"] = {t: Q[:, j].astype(F) for j, t in enumerate(T)}
     return M
 
 def mat_cong(f, nu, nw, mau, sang=(0, 0, 0), bong=.5, vien=.8, day=0.0, khep=False):
-    """tấm cong f(u, w) -> điểm (cánh, vây, giấy); day > 0 thì có hai mặt và độ dày"""
+    """curved sheet f(u, w) -> point (wing, fin, paper); day > 0 gives two faces and thickness"""
     U, W = np.meshgrid(np.linspace(0, 1, nu + 1, dtype=F), np.linspace(0, 1, nw + 1, dtype=F), indexing="ij"); u, w = U.ravel(), W.ravel(); h = 1e-3; P = f(u, w); T = np.cross(f(np.minimum(u + h, 1), w) - f(np.maximum(u - h, 0), w), f(u, np.minimum(w + h, 1)) - f(u, np.maximum(w - h, 0))); l = np.linalg.norm(T, axis=1)
     T[l < 1e-9] = A(0, 0, 1); T /= np.maximum(np.linalg.norm(T, axis=1), 1e-9)[:, None]; k = np.arange((nu + 1) * (nw + 1)).reshape(nu + 1, nw + 1); q = np.stack([k[:-1, :-1], k[1:, :-1], k[1:, 1:], k[:-1, 1:]], -1).reshape(-1, 4); I = np.vstack([q[:, [0, 1, 2]], q[:, [0, 2, 3]]]); lay = lambda x, P, N: np.asarray(x(P, N, u, w) if callable(x) else np.broadcast_to(np.asarray(x, F), (len(P), 3)), F)
     ra = []
@@ -145,7 +145,7 @@ def mat_cong(f, nu, nw, mau, sang=(0, 0, 0), bong=.5, vien=.8, day=0.0, khep=Fal
         e = day * .5 * np.minimum(1, np.minimum(np.minimum(w, 1 - w) * 6, (1 - u) * 5) + .12) if day else 0; Q = P + (T * (e * s)[:, None] if day else 0); N = T * s; J = I if s > 0 else I[:, ::-1]; ra.append(dict(v=Q.astype(F), n=N.astype(F), i=J.copy(), c=lay(mau, Q, N), e=lay(sang, Q, N), g=np.tile(A(bong, vien), (len(Q), 1)), o=np.zeros(len(Q), F)))
     return gop(ra)
 def gop(L):
-    """gộp nhiều lưới thành một"""
+    """merge several meshes into one"""
     ra = {}; b = 0; I = []
     for m in L: I.append(m["i"] + b); b += len(m["v"])
     for k in "vnceg": ra[k] = np.vstack([m[k] for m in L]).astype(F)
@@ -163,7 +163,7 @@ def doi(m, p=(0, 0, 0), R=None, s=1):
     return q
 def gan_xuong(m, t): m["x"] = {t: np.ones(len(m["v"]), F)}; return m
 
-# ---------------------------------------------------------------- ghi ra cho game: vị trí 3 số 16 bit, pháp tuyến, màu, độ sáng, bóng, viền, độ khuất: 18 byte một đỉnh
+# ---------------------------------------------------------------- export for the game: position 3 x 16-bit, normal, color, emission, gloss, rim, occlusion: 18 bytes per vertex
 class Kho:
     def __init__(s, lop=False): s.lop = lop; s.b = bytearray(); s.tam = s.dinh = 0
     def them(s, m, xuong=None):
@@ -179,17 +179,17 @@ class Kho:
     def xong(s): return base64.b64encode(bytes(s.b)).decode()
 
 def vao_blender(m, ten, p=(0, 0, 0)):
-    """đưa lưới vào cảnh Blender để xem hoặc lưu .blend"""
+    """put a mesh into the Blender scene to view or save as .blend"""
     me = bpy.data.meshes.new(ten); me.from_pydata((m["v"] + A(*p)).tolist(), [], m["i"].tolist()); me.update(); c = me.color_attributes.new("Mau", "FLOAT_COLOR", "POINT"); o = 1 - m["o"][:, None] * .8; c.data.foreach_set("color", np.hstack([m["c"] ** 2 * o + m["e"] ** 2 * 1.5, np.ones((len(m["v"]), 1))]).astype(F).ravel()); me.normals_split_custom_set_from_vertices(m["n"].tolist()); ob = bpy.data.objects.new(ten, me); bpy.context.scene.collection.objects.link(ob); ma = bpy.data.materials.get("MauDinh")
     if not ma: ma = bpy.data.materials.new("MauDinh"); ma.use_nodes = True; nt = ma.node_tree; at = nt.nodes.new("ShaderNodeVertexColor"); at.layer_name = "Mau"; nt.links.new(at.outputs[0], nt.nodes["Principled BSDF"].inputs["Base Color"]); nt.nodes["Principled BSDF"].inputs["Roughness"].default_value = .55
     me.materials.append(ma); return ob
 def goc_cu(): return json.loads(open(os.path.join(os.path.dirname(__file__), "..", "_tam", "mohinh_truoc.js"), encoding="utf8").read().split("=", 1)[1].rstrip().rstrip(";"))
 def cu(D, ten):
-    """đọc một lưới từ bộ mô hình cũ, tách sẵn thành các mảnh liền khối"""
+    """read a mesh from the old model set, pre-split into connected pieces"""
     B = base64.b64decode(D["buf"]); n = next(x for x in D["nodes"] if x["n"] == ten); vo, vn, io, inn = n["m"]; a = np.frombuffer(B, dtype=[("p", "<f4", 3), ("n", "i1", 4), ("c", "u1", 4), ("e", "u1", 4)], count=vn, offset=vo); I = np.frombuffer(B, "<u2", inn, io).reshape(-1, 3).astype(int)
     m = dict(v=a["p"].copy(), n=(a["n"][:, :3] / 127).astype(F), i=I, c=(a["c"][:, :3] / 255).astype(F), e=(a["e"][:, :3] / 255).astype(F), g=np.stack([a["c"][:, 3], a["e"][:, 3]], 1).astype(F) / 255, o=np.zeros(vn, F)); return m
 def manh(m):
-    """tách lưới thành các mảnh liền khối"""
+    """split a mesh into connected pieces"""
     k = np.unique(np.round(m["v"], 4), axis=0, return_inverse=True)[1].ravel(); cha = np.arange(k.max() + 1)
     def f(x):
         while cha[x] != x: cha[x] = cha[cha[x]]; x = cha[x]

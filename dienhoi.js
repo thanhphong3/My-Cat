@@ -1,15 +1,15 @@
-/* Dàn cảnh tự chạy cho sáu đối thủ sau: Nguyệt Ảnh và năm con ở hội hồ sen. Giáp Uyên và Đăng Long nằm trong dienanh.js.
-   Tệp này mượn đồ nghề của dienanh.js (DA.kit: đặt mèo, đặt máy, cú đánh, khí, vệt bay) và tư thế boss của anh3d.js, hoi3d.js.
-   Mỗi nhịp trong kich.js là một hàm ở CANH[id][j]. Phần dùng chung (né, cào liên hoàn, hất tung, đánh trả, giữ, chém đôi) nhận tham số; phần riêng của từng con là cách nó ra đòn.
-   Hồi kết của mỗi con nằm trong dienket.js. */
+/* Self-running staging for the next six opponents: Nguyệt Ảnh and the five from the lotus pond festival. Giáp Uyên and Đăng Long are in dienanh.js.
+   This file borrows dienanh.js's tools (DA.kit: place cat, place camera, strikes, aura, flight trails) and the boss poses from anh3d.js, hoi3d.js.
+   Each beat in kich.js is a function in CANH[id][j]. Shared parts (dodge, claw combo, launch, counter, hold, cleave) take parameters; each opponent's own part is how it attacks.
+   Each one's finale is in dienket.js. */
 (function (root) {
 root.HDienHoi = function (G) {
   const { C, K, KK, uT, quad, burst, splash, ripple, glow, hat, slash, chan, bongMa, chop, flash, vong, tieng, tiLe, lay, DEN, AN, HN, DA } = G, T = root.HTudo, { clamp, lerp, ang, dir } = T, X_ = DA.kit;
   const { TU, may, gio, xoayM, bayM, vaiM, ngaM, meoO, meoLan, chay, lienCao, vang, cu, cuNang, nuocVo, noSen, cot, vet, khi, vach, chuanBi, hatNguoc, giotLen, sao, nen, qua, mauKhi, XT } = X_;
   const { sin, cos, PI, hypot, random, abs, min, max, floor } = Math, TAU = PI * 2, PH = PI / 2, ease = u => { u = clamp(u); return u * u * (3 - 2 * u); }, out = u => 1 - (1 - clamp(u)) ** 3, vaoN = u => clamp(u) ** 2.4, doan = (t, a, b) => clamp((t - a) / (b - a)), rnd = (a = 1) => (random() - .5) * 2 * a, tron = (a, b, u) => a.map((x, i) => lerp(x, b[i], u)), PHAN = [.80, .62, 1];
 
-  /* ------------------------------------------------------------ bộ điều khiển boss */
-  // R: nửa thân; H: độ cao chỗ trúng đòn; Z: độ cao khi đứng yên; X: chỗ đứng khi giao chiến; M: tâm mặt; xa: khoảng cách máy khi quay cận; khi: cỡ khí bốc quanh; nz: độ cao điểm nhìn khi đứng sau vai mèo
+  /* ------------------------------------------------------------ boss controller */
+  // R: half body; H: height of the hit point; Z: height at rest; X: position while fighting; M: face center; xa: camera distance for close-ups; khi: size of the surrounding aura; nz: look-at height when behind the cat's shoulder
   const KT = {
     anh: { R: .45, H: .85, Z: 0, X: 1.4, M: 1.0, xa: 3.3, khi: 1.6, nz: 1.45 }, roi: { R: .85, H: 1.4, Z: 0, X: 1.7, M: 2.05, xa: 4.6, khi: 2.2, nz: 1.75 },
     ly: { R: 1.6, H: .85, Z: 0, X: 2.4, M: .85, xa: 4.9, khi: 2.3, nz: 1.55 }, buom: { R: 1.0, H: -.1, Z: 2.1, X: 2.2, M: 0, xa: 5.2, khi: 2.4, nz: 2.0 },
@@ -17,16 +17,16 @@ root.HDienHoi = function (G) {
   let A, m, b, s = {}, dt = 0, t = 0, BO = null, pid = 0; const Ka = () => KT[A.quai], anh = () => A.quai === "anh", mau = () => anh() ? C.do : HN.MAU[A.quai] || C.kim;
   function khung(o) { A = o.A; m = o.m; b = o.b; if (o.s) s = o.s; dt = o.dt; t = o.t; nap(A.quai); A.h = []; A.p = []; pid = 0; b.cong = null; if (A.kiem) A.kiem = []; if (A.ao) A.ao = []; if (A.bong) A.bong = []; }
   function ap(ngay) { const o = BO; if (!o) return; if (anh()) { if (o.p || o.ms) AN.dat(ngay ? 0 : dt, { x: b.x, y: b.y, z: b.z, a: b.a, st: o.ms || "di", combo: o.combo || 0, d: o.d || 0, t: o.mt ?? 9, spd: o.spd || 0 }, { p: o.p, spin: o.spin, k: o.kk, ngay }, b); else ngay ? AN.ngay(A) : AN.dang(dt, A); } else ngay ? HN.ngay(A) : HN.dang(dt, A); }
-  /** đặt boss: x, y, z là vị trí; st, k, fired, n… giống như trong luật của con đó; lat: ngửa ra sau; p, ms: tư thế mèo (chỉ Nguyệt Ảnh) */
+  /** place boss: x, y, z position; st, k, fired, n… as in that boss's rules; lat: lean back; p, ms: cat pose (Nguyệt Ảnh only) */
   function bo(x, o = {}) {
     const st = o.st || "nghi", moi = b.st !== st, a = o.a ?? -PH; Object.assign(b, { x, y: o.y || 0, z: o.z ?? Ka().Z, a, ha: o.ha ?? a, st, k: o.k || 0, fired: !!o.fired, n: o.n || 0, s: o.s || 1, nang: !!o.nang, mo: !!o.mo, luoi: o.luoi || 0, matGuom: !!o.matGuom, mk: o.mk || null, xoay: o.xoay || 0, phong: o.phong || 1, ngua: o.lat || 0, vat: o.vat || 0, lan: false, lao: !!o.lao, an: 0, bang: 0, spd: o.spd || 0 });
     if (A.D && A.D.giap) { b.ngoi = b.tay = b.cuiDau = b.nam = b.dut = b.dap = b.danh = undefined; b.loai = o.loai || ""; Object.assign(b, o.b); }
     b.t = o.t ?? (moi ? 0 : b.t + dt); if (o.di) b.wf = (b.wf || 0) + o.di * dt; BO = o; ap(false);
   }
   const ngay = () => ap(true), ke = (k, d = {}) => { const e = { k, x: b.x, y: b.y, z: b.z + Ka().H, a: b.a, ...d }; (anh() ? AN : HN).on(e, A); }, keu = (v = 1) => tieng("keu", v), song = (x, y, r) => A.h.push({ k: "vong", x, y, r, R: 40 });
-  /** một thanh gươm nhỏ của Kim Quy; dung: 1 chúi mũi xuống, −1 chĩa lên trời, 0 nằm ngang theo hướng a */
+  /** one small sword of Kim Quy; dung: 1 tip down, −1 pointing skyward, 0 horizontal along direction a */
   const guom = (x, y, z, a, co = 1, dung = 0, quay = 1) => A.kiem.push({ x, y, z, a, t: 9, roi: 1, T: 99, co, dung, quay });
-  /** một viên đạn của con này: lưỡi trăng, bóng nước, vảy, quạt, gươm, lưỡi gió */
+  /** one of this boss's projectiles: crescent blade, water orb, scale, fan, sword, wind blade */
   function dan(x, y, z, a, phan = false, k = 1) {
     const q = A.quai; pid++; if (anh()) { AN.dao({ id: 3 + pid, x, y, z, a, t: 1, qua: phan ? 2 : 1, phan, co: k }); return; }
     if (q === "rua") { guom(x, y, z, a, k); return; }
@@ -36,14 +36,14 @@ root.HDienHoi = function (G) {
   }
   const treo = (z, q, x) => bo(x, { st: "choang", z: z - Ka().H + .4, y: -.5, lat: anh() ? 0 : -.9 - q, vat: anh() ? 0 : .25 * sin(t * 2) }), nam = x => bo(x, { st: "choang", z: A.quai === "buom" ? .55 : 0, y: -.4, a: -PH + .3 });
   const giau = () => bo(40, { y: 40, z: -30 });
-  /** boss đứng gầm; gam: 0 đứng yên, 1 gầm hết cỡ */
+  /** boss roaring in place; gam: 0 still, 1 full roar */
   const dung = o => { const x = (o.x ?? 5) - 1.6 + Ka().R * .55; bo(x, { st: (o.gam || 0) > .3 ? "gam" : "nghi", z: Ka().Z + (A.quai === "buom" ? .5 * (o.gam || 0) + .15 * sin(t * 2) : 0) }); if (o.gam > .8) K.sh = max(K.sh, .15); };
   const mayGam = (key, u, ng) => { const k = Ka(); xoayM(key, [b.x - k.R * .3, b.y, b.z + k.M], -PH + .55 - .30 * u, k.xa * 1.08 - .55 * u, max(.45, b.z + k.M - .75), 58, { net: .1, nghieng: ng }); };
   const tam = XK => [XK - Ka().R - (A.quai === "rua" ? .4 : .55), -.1, max(1, Ka().Z + Ka().H)];
-  /** boss phóng chưởng trong hồi kết */
+  /** boss palm blast in the finale */
   const ket = (XK, o = {}) => { const q = A.quai, ban = o.jaw === 1 || o.E > 2; bo(XK, anh() ? { p: ban ? { ...TU.chuong } : { ...TU.tu(.6) } } : q === "coc" ? { st: "hut", k: 1 } : q === "ly" ? { st: "gam", z: .1 } : q === "roi" ? { st: "quatb", k: 1, fired: ban } : q === "rua" ? { st: "chem", k: 1 } : { st: "gio", t: 1 }); if (ban) b.x += rnd(.03); };
 
-  /* ------------------------------------------------------------ ra mắt trong màn mở đầu: w là số giây kể từ lúc cắt sang boss (0 tới 2,4) */
+  /* ------------------------------------------------------------ debut in the opening: w is seconds since the cut to the boss (0 to 2.4) */
   const RA_ = {
     anh(w) { const u = vaoN(w / .8), z = 9 * (1 - u); bo(4, u < 1 ? { z, p: { ...TU.bo, pitch: .3, fly: 1 } } : { st: "nghi", p: w < 1.25 ? { ...AN.TH.rinh, sq: .68, eye: .07 } : w > 1.7 ? AN.TH.gam : AN.TH.rinh, kk: 20 }); if (qua(2.9)) { ke("ha"); tieng("songda", .9, 1.1); } if (qua(3.35)) ke("ngam"); if (qua(3.8)) keu(.8); if (w < .8) vet(1, 4, 0, z + .5, .7, C.do); },
     coc(w) { const u = vaoN(w / .85), z = 13 * (1 - u); bo(4.6, u < 1 ? { st: "nhay", mk: {}, z } : w > 1.25 ? { st: "gam" } : { st: "nghi" }); if (qua(2.95)) { ke("nen", { to: true }); nuocVo(4.6, 0, .8); } if (qua(3.35)) { ke("keu"); keu(); } if (w > 1.25) K.sh = max(K.sh, .3); },
@@ -53,11 +53,11 @@ root.HDienHoi = function (G) {
     buom(w) { const u = ease(w / 1.35), g = 7.5 * (1 - u), r = 5 * (1 - u); bo(4.4 + sin(g) * r, { st: w > 1.4 ? "gam" : "nghi", y: r * cos(g) * .8, z: lerp(8, 2.3, u), a: u < .96 ? -PH - g * .7 : -PH }); if (qua(3.5)) { ke("xoe"); keu(); } if (random() < .7) hat(b.x + rnd(1.4), b.y + rnd(1.4), b.z, 0, 0, -1, PHAN, .18, 1.4, 0, .2); } };
   function raMat(w) { RA_[A.quai](w); const k = Ka(), X = { anh: 4, coc: 4.6, ly: 4.6, roi: 4, rua: 4.8, buom: 4.4 }[A.quai] ?? 4.4; if (w < 1.15) xoayM("m1", [X - .4, 0, k.Z + k.M + 1.1], -1.0 + .3 * w, k.xa * 1.75, .5, 66, { net: .05, nghieng: .07 }); else { const v = w - 1.15; xoayM("m1b", [X - k.R * .3, 0, k.Z + k.M], -PH + .5 - .16 * v, k.xa * 1.05 - .35 * v, max(.45, k.Z + k.M - .8), 54, { net: .25, nghieng: -.05 }); } }
 
-  /* ------------------------------------------------------------ nhịp dùng chung */
-  /** cận mặt boss lúc nó lấy đà */
+  /* ------------------------------------------------------------ shared beats */
+  /** close-up of the boss's face as it winds up */
   const canMat = (u, key = "a", l = 1) => { const k = Ka(); xoayM(key, [b.x - k.R * .3, b.y, max(k.H, b.z + k.M)], (-PH + (.62 - .22 * u) * l), k.xa * (1.04 - .1 * u), max(.45, b.z + k.M - .7), 56, { net: .14, nghieng: .06 * l }); };
-  /** né: kieu ngang (bước sang bên), nhay (nhảy qua), lui (lộn ngược ra sau), lach (hụp xuống), len (bật lên trời).
-      c.dan(u): boss lấy đà; c.toi(q): đòn đang tới, q = 1 là chạm; c.qua(T): đòn đã lướt qua, T giây */
+  /** dodge: kieu ngang (sidestep), nhay (jump over), lui (backflip), lach (duck), len (spring into the sky).
+      c.dan(u): boss winds up; c.toi(q): attack incoming, q = 1 is contact; c.qua(T): attack has passed, T seconds */
   const ne = (kieu, c) => () => {
     const xm = c.xm ?? -4, v = s.nh.vao, h = v > .8 ? v - .45 : 0;
     if (s.cho) {
@@ -74,7 +74,7 @@ root.HDienHoi = function (G) {
     else { const w = s.t / s.T, z = 13 * w ** .8; meoO(xm + 4 * w, -1, z, PH, { p: { ...TU.bay, pitch: .14, nod: -.6 } }); vet(0, m.x, m.y, m.z + .4, .5, mauKhi()); khi(m.x, m.y, m.z - .6, 1.6, mauKhi(), .6); may("u", [xm - 1.5 + 1.6 * w, -5.2, max(.5, z * .72 - 1.4)], [m.x + 1.0, -.4, z + 1.2], 66, { lia: .16, net: 0, nghieng: .08 * w }); vach(.35); }
     vach(.25, 1);
   };
-  /** cào liên hoàn rồi đá văng. c.cho(q, u): boss trong lúc chờ bấm; c.x: chỗ boss đứng; c.lia: lia máy tới thay vì cắt */
+  /** claw combo then kick away. c.cho(q, u): boss while waiting for input; c.x: where the boss stands; c.lia: pan the camera instead of cutting */
   const lien = (c = {}) => () => {
     const k = Ka(), xb = c.x ?? k.X + 1, xd = xb - k.R - .75, zd = max(0, k.Z + k.H - 1.0), D_ = s.nh.don, t0 = D_[0][0] - .02, tc = D_[D_.length - 1][0], x0 = xd - 3.4, dau = o => bo(xb + (o.x || 0), { st: "loang", ...o });
     if (s.cho) { const u = s.dan ? s.t / s.nh.vao : 1; (c.cho || (() => bo(xb, { st: "met" })))(s.q, u); if (c.meo) c.meo(s.q, u); else { meoO(lerp(x0 - 1.4, x0, ease(u)), -.1, 0, PH, { p: TU.thu(s.q) }); } chuanBi(); vaiM("l", (c.meo ? 3.7 : 2.9) - .3 * s.q, c.meo ? 2.3 : 1.75, (c.meo ? 1.5 : .55) - .12 * s.q, 4.8, k.nz + (c.meo ? .1 : -.1), 62 + 4 * s.q, { lia: c.lia ? .4 : 0, net: .1, nghieng: -.05 * s.q }); return; }
@@ -86,7 +86,7 @@ root.HDienHoi = function (G) {
     const d = s.t - tc, v = out(d / 1.0), L = 3.8; if (s.don === 2) { cuNang(...e, mauKhi(), 1.05); slash(e[0] + .2, -1, e[2], 2.1, PH, C.kim); tieng("trungnang", .9, .8); } bo(xb + L * v, { st: "choang", z: A.quai === "buom" ? lerp(k.Z, .7, v) : 1.7 * abs(sin(PI * 2 * v)) * (1 - v), lat: anh() ? 0 : -.55 * sin(PI * v) }); if (v < .95 && random() < .7) splash(b.x - .5, rnd(1), .9); const r = doan(d, .1, .5); meoO(xd - .8 * r, -.35, zd * (1 - r) + .9 * sin(PI * r), PH, r < 1 ? { p: TU.da, spin: -TAU * ease(doan(r, .3, 1)) } : { p: TU.dap }); if (qua(tc + .5)) splash(m.x, m.y, 1);
     if (d < .12) xoayM("d", [lerp(xd, xb, .45), -.3, e[2]], -.35, 3.7 + .6 * k.R, 1.2, 58, { net: .1, nghieng: .05 }); else may("e", [xd - 3.6 + .3 * d, -3.0, .55], [xb + 2.0, .2, 1.5], 60, { lia: .3, net: .06, nghieng: .05 * (1 - ease(d)) });
   };
-  /** hất tung boss lên trời, mèo bật theo */
+  /** launch the boss into the air, cat leaps after */
   const hat_ = (c = {}) => () => {
     const k = Ka(), xb = c.x ?? k.X + 1.2, xd = xb - k.R - .8, e = [xb - k.R * .5, -.4, max(1, k.H + k.Z * .5)], M = X_.m0; if (s.cho) { const u = s.dan ? ease(s.t / .5) : 1; (c.cho || (() => bo(xb, { st: "met", z: k.Z * .6 })))(s.q, u); if (u < 1) chay(lerp(c.lia ? M.x : xd - 3.4, xd, u), lerp(c.lia ? M.y : -.2, -.2, u), PH); else { meoO(xd, -.2, 0, PH, { p: TU.thu(s.q) }); chuanBi(); } vaiM("a", 2.9 - .3 * s.q, 1.75, .5 - .1 * s.q, 3.4, k.nz + .3 * s.q, 62 + 4 * s.q, { lia: c.lia ? .4 : 0, net: .1, nghieng: -.05 * s.q }); return; }
     if (s.hong) { bo(xb, anh() ? { st: "vo", n: 1, k: 1, fired: s.t > .25 } : { st: "gam" }); if (qua(.25)) { if (anh()) ke("vung", { n: 1 }); else splash(xd, 0, 1.8); } vang(xd - 6, -.2, [xd + .3, -.2, .3]); ngaM(xd - 6, -.2); return; }
@@ -94,7 +94,7 @@ root.HDienHoi = function (G) {
     const f = doan(s.t, .1, .6), l = doan(s.t, .72, 1.35); if (l > 0) { if (qua(.72)) { splash(xd, -.2, 2.2); quad(1, xd, -.2, .2, .5, 7, .4, mauKhi(), 1, true); bongMa(mauKhi(), .4); tieng("nhay", 1, 1.2); } meoO(xd + .5 * l, -.8, 11 * l ** 1.6, PH, { p: { ...TU.bay, pitch: .12, nod: -.6 } }); vet(0, m.x, m.y, m.z + .4, .5, mauKhi()); } else meoO(xd + .3 * f, -.2, 2.0 * sin(PI * f), PH, f < 1 ? { p: TU.da, spin: -TAU * ease(doan(f, .25, 1)) } : { p: { ...TU.thu(1), nod: -.5 } }); if (s.t < .7) vach(.5);
     if (l <= 0) may("k", [xd - 1.6 - .8 * u, -4.4 - 5.0 * u, .45 + .4 * u], [lerp(xb - .6, xb - .5, u), 0, lerp(k.H + .6, 5.5, ease(u * 1.15))], 60 + 6 * u, { lia: .16, net: 0, nghieng: .08 * u }); else { may("l", [m.x - 2.2, m.y - 4.9, max(.6, m.z - 1.8)], [xb, .3, m.z + lerp(4.0, .8, l)], 66, { lia: .2, net: 0, nghieng: .10 - .16 * l }); KK.quaD = .05; vach(.4); }
   };
-  /** đánh trả đạn: i là lượt thứ mấy; c.dau: boss lúc lấy đà ở lượt đầu; c.nem(q): boss sau khi ném */
+  /** counter projectiles: i is the round; c.dau: boss winding up on the first round; c.nem(q): boss after throwing */
   const tra = (i, c) => () => {
     const k = Ka(), x0 = -4.6, xb = k.X + 1.4, z1 = [1.15, 1.8, .85][i], zz = A.quai === "rua" ? 1 : max(1, k.Z + k.H), D0 = [xb - k.R - .4, .2, zz], D1 = [x0 + 1.15, -.1, z1], bay = q => { const p = tron(D0, D1, q); p[1] += [1.2, -1.5, .4][i] * sin(PI * q); p[2] += [.7, 1.6, -.1][i] * sin(PI * q); return p; }, nem = o => { b.x = xb; c.nem(xb, i, o); };
     const g = () => may(s.cho ? "a" : "h", [x0 - [2.9, 3.2, 2.5][i] + (s.cho ? .3 * s.q : .8), -[1.9, 1.7, 2.7][i] - (s.cho ? 0 : .4), [.85, 1.8, .5][i]], [x0 + 6.4, .3, [k.nz + .1, k.nz - .3, k.nz + .2][i]], s.cho ? 58 : 64, { lia: s.cho ? .3 : .16, net: .05, nghieng: [.05, -.06, .07][i] * (s.cho ? s.q : 1) });
@@ -103,7 +103,7 @@ root.HDienHoi = function (G) {
     if (qua(0)) { cu(...D1, mauKhi(), 1.0); quad(1, ...D1, .8, 7, .3, mauKhi(), .5); slash(D1[0] + .35, D1[1] - .2, D1[2], 1.35, [.6, -.5, 1.2][i], C.kim, i % 2 ? -1 : 1); tieng("trungnang", .7, 1.4); } const u = doan(s.t, 0, .5), H = [xb - k.R * .5, 0, zz]; if (u < 1) { const p = tron(D1, H, u); p[2] += .7 * sin(PI * u); nem(1); dan(...p, PH, true, 1.1); vet(1, ...p, .5, mauKhi()); } else bo(xb + .5 * out((s.t - .5) * 4), { st: "loang" }); if (s.don === 1) { cuNang(...H, mau(), .8); quad(1, ...H, 1, 8, .4, mauKhi(), .5, false, 1); }
     if (i === 1) meoO(x0, 0, 1.6 * sin(PI * min(1, s.u * 1.05)), PH, { p: TU.da, spin: -TAU * ease(s.u * 1.4) }); else { m.combo = i ? 1 : 0; m.d = .4; m.t = min(.39, .12 + s.t); meoO(x0 + .3, 0, 0, PH, { st: "cao" }); } khi(m.x, 0, m.z - .1, 1.45, mauKhi(), .4); g();
   };
-  /** tung chưởng: cầu sáng bay thẳng vào boss. c.cho(): boss trong lúc chờ */
+  /** palm blast: a light orb flies straight into the boss. c.cho(): boss while waiting */
   const chuong = (c = {}) => () => {
     const k = Ka(), x0 = -4.6, xb = k.X + 1.6, cho = c.cho || (() => bo(xb, { st: "loang" })); if (s.cho) { cho(xb, s.q); meoO(x0, 0, 0, PH, { p: TU.tu(s.q) }); chuanBi(); glow(x0 + .3, -1.45, 1.0, .5 + 1.1 * s.q, mauKhi(), 1); glow(x0 + .3, -1.45, 1.0, .9 + 1.6 * s.q, mauKhi(), .8, 3, t * 3); vaiM("b", 2.9 - .3 * s.q, 2.1 - .2 * s.q, .55 - .1 * s.q, 6.2, k.nz + .2, 60 - 4 * s.q, { lia: .3, net: .1, nghieng: .06 * s.q }); return; }
     if (s.hong) { cho(xb, 1); vang(-7.6, 0); ngaM(-7.6, 0); return; }
@@ -111,21 +111,21 @@ root.HDienHoi = function (G) {
     const no = s.t > .6, d = s.t - .6, v = out(d / 1.2); if (no) { bo(xb + 3.6 * v, { st: "choang", z: A.quai === "buom" ? lerp(k.Z + 1, .7, v) : 2.4 * sin(PI * clamp(d / .8)) * (1 - v * .4), lat: anh() ? 0 : -1.2 * sin(PI * v) }); if (qua(1.4)) { splash(b.x, 0, 2.4); vong(b.x, 0, .6, 7, 1.6, .7, C.nuoc); } } else cho(xb, 1); if (s.don === 2) { noSen(...H, .62); if (c.no) c.no(H); }
     meoO(x0 + .4 * out(s.t * 4), 0, 0, PH, { p: TU.dam }); khi(m.x, 0, -.1, 1.6, mauKhi(), .6 * (1 - s.u)); if (s.t < .6) { const p = tron([x0 + 1, 0, 1.1], H, u); may("b", [p[0] - 3.4, p[1] - 1.9 + .5 * u, max(.6, p[2] + .1 - .4 * u)], [lerp(x0 + 6, H[0] + 2, u), .3, lerp(k.nz + .1, H[2], u)], 58 + 16 * u, { net: 0, nghieng: .06 }); KK.quaD = .07 * u; } else may("c", [x0 - 2.8 + .25 * d, -2.8 - .2 * d, .7], [xb + .8 + 1.0 * v, .5, 2.0 - .4 * ease(d)], 60, { net: .04, nghieng: .05 * (1 - ease(d)) }); if (s.t > .12 && s.t < .7) vach(.5);
   };
-  /** xoáy xuyên qua boss */
+  /** drill straight through the boss */
   const xoay = () => {
     const k = Ka(), xb = k.X + 1.6, zh = max(1, k.Z + k.H); if (s.cho) { bo(xb, { st: "met", z: k.Z * .7 }); meoO(-2.6, 0, 0, PH, { p: TU.thu(s.q) }); chuanBi(); vaiM("x", 2.9 - .3 * s.q, 1.9 - .1 * s.q, .6 - .15 * s.q, 5, k.nz + .1, 60 - 4 * s.q, { net: .08, nghieng: .06 * s.q }); return; }
     if (s.hong) { bo(xb, { st: "gam" }); vang(-7.6, -1); ngaM(-7.6, -1); return; }
     const u = doan(s.t, .05, 1.0), d = s.t - 1.15; if (d < 0) { const x = lerp(-2.6, xb - k.R - .35, ease(doan(s.t, 0, .2)) * .8 + .2 * u), z = zh - .55 + .25 * u; bo(xb + .7 * u + rnd(.05), { st: "loang", y: .2 + rnd(.05), z: k.Z * .7 }); meoO(x + .5 * u, -.35, z, PH, { p: TU.khoan }); meoLan(s.t * 26); vet(0, m.x - .4, m.y, m.z + .4, .6, mauKhi()); if (s.don === 0) { cu(m.x + 1.1, -.8, z + .5, C.kem, .5); if ((CANH.xk = (CANH.xk || 0) + 1) % 2) slash(m.x + 1.0, -.9, z + .5, .95, s.t * 26, C.kim, 1, .55); } if (random() < .7) hat(m.x, -.5, z, -5, rnd(3), rnd(3), mauKhi(), .3, .4, 0); vach(.5, 1); const v = ease(doan(s.t, .12, 1.1)); xoayM("d", [m.x + .9, 0, m.z + .5], -1.35 + .95 * v, 4.0 + .4 * k.R, max(.5, m.z - .5 + .8 * v), 64 - 4 * v, { lia: .12, net: .03, nghieng: .10 * sin(s.t * 5) }); return; }
     const w = out(d / .8), l = doan(d, .3, .8); bo(xb + .7 + 4.4 * w, { st: "choang", z: A.quai === "buom" ? lerp(k.Z * .7, .6, w) : 2 * sin(PI * w) * (1 - w * .5), lat: anh() ? 0 : -1.0 * sin(PI * w), a: -PH + (anh() ? 0 : 5 * w) }); if (s.don === 2) { cuNang(xb, -.6, zh, mauKhi(), 1.45, true); quad(3, xb, -.4, zh, 1, 12, .8, mauKhi(), 1, false, 1); tieng("songda", .9, 1); } if (qua(1.95)) { splash(b.x, 0, 2.6); splash(m.x, m.y, 1.4); } meoO(lerp(xb - .4, -1.4, l), -.4 - 2 * l, zh * (1 - l * l) + 1.2 * sin(PI * l), PH, l < 1 ? { p: TU.bay, spin: -TAU * ease(l) } : { p: TU.dap }); if (d < .16) xoayM("d", [xb, 0, zh], -.4 - .16 * d, 4.4 + .5 * k.R, max(.6, zh - .3), 60, { net: 0, nghieng: -.06 }); else may("e", [-5.0 + .2 * d, -5.6, .6], [xb + 1.4, .4, 1.7], 62, { lia: .3, net: .04 });
   };
-  /** đỡ và gạt đòn cận chiến; nhịp 1 là hụp né. nem(xb, i, k, fired): tư thế ra đòn */
+  /** block and parry melee hits; beat 1 is a ducking dodge. nem(xb, i, k, fired): attack pose */
   const gat = (i, c) => () => {
     const k = Ka(), xm = -1.0, xb = xm + k.R + 1.45, near = i === 1, g = () => { const e = s.cho ? "a" : "h"; xoayM(e, [(xm + xb) / 2 + .1, -.2, 1.15], [-.95, -.55, -1.2][i] + (s.cho ? .07 * s.q : .26), s.cho ? 4.9 - .4 * s.q : 4.3, [.7, .6, 1.5][i], s.cho ? 58 : 54, { lia: s.cho ? (i ? .3 : .2) : .14, net: .06, nghieng: [.05, -.07, .06][i] }); };
     if (s.cho) { const h = s.nh.vao > .8 ? s.nh.vao - .45 : 0; if (s.dan && s.t < h) { const u = s.t / h; c.toi(lerp(xb + 6, xb + 1.6, ease(u)), u); meoO(xm, 0, 0, PH, { p: TU.khoe }); canMat(u, "a0"); return; } const u = s.dan ? h ? ease((s.t - h) / .4) : 1 : 1; c.dom(h ? lerp(xb + 1.6, xb, u) : xb, i, s.dan ? 0 : s.a ** 1.6, false); meoO(xm, -.05, 0, PH, { p: TU.thu(near ? 1 * s.q : .5 * s.q) }); khi(xm, 0, -.1, 1.45, mauKhi(), .35 + .3 * s.q); g(); return; }
     if (qua(0)) c.no(i); c.dom(xb + .35 * out(s.t * 4) * (near ? 0 : 1), i, 1, true); if (s.hong) { vang(-6.6, -1, [xm, 0, .2]); ngaM(-6.6, -1); return; }
     const u = s.u; if (near) { if (qua(0)) { bongMa(mauKhi(), .4); tieng("ne", 1); } meoO(xm - .3 * out(u * 2), 0, 0, PH, { p: { ...TU.thu(1), pitch: .95, sq: .56, nod: -.4 } }); } else { const e = [(xm + xb) / 2 - .1, -.3, i ? 1.5 : 1.15]; if (s.don === 1) { cu(...e, C.kem, 1.4); quad(1, ...e, .6, 5, .32, mauKhi(), .8, false, 1); burst(...e, 26, C.kim, { v: 11, s: .16, l: .5 }); chan(...e, .04, .4, .6); slash(...e, 1.7, i ? PH : .5, C.kim); tieng("trungnang", .8, 1.35); } m.combo = i ? 1 : 0; m.d = .3; m.t = min(.29, s.t); meoO(xm + .15, -.05, i ? .7 * sin(PI * u) : 0, PH, { st: "cao" }); } khi(m.x, m.y, m.z - .1, 1.45, mauKhi(), .4); g();
   };
-  /** đấm thẳng: boss trượt dài trên mặt nước, nảy mấy lần */
+  /** straight punch: the boss skids far across the water, bouncing a few times */
   const dam = () => {
     const k = Ka(), xb = k.X, xd = xb - k.R - .9, zh = max(1, k.Z + k.H); if (s.cho) { bo(xb, { st: "loang" }); meoO(xd - .5, -.1, 0, PH, { p: TU.tu(s.q) }); chuanBi(); glow(xd, -.95, .9, .4 + s.q, mauKhi(), 1); glow(xd, -.95, .9, .7 + 1.5 * s.q, C.kem, .7, 2, t * 6); vaiM("b", 2.7 - .3 * s.q, 2.0 - .2 * s.q, .6 - .15 * s.q, 3.2, k.nz - .1, 60 - 6 * s.q, { lia: .3, net: .14, nghieng: .06 * s.q }); return; }
     if (s.hong) { bo(xb, { st: "gam" }); vang(-7.4, 0, [xd, 0, .2]); ngaM(-7.4, 0); return; }
@@ -133,25 +133,25 @@ root.HDienHoi = function (G) {
     const e = [xb - k.R * .5, -.4, zh]; if (s.don === 2) { cuNang(...e, mauKhi(), 1.45, true); quad(3, ...e, 1, 10, .7, mauKhi(), 1, false, 1); tieng("songda", .9, 1.1); } const w = s.t - .16, u = out(w / 1.5), z = 2.2 * abs(sin(PI * 2.5 * u)) * (1 - u); bo(xb + 8 * u, { st: "choang", z: z + (anh() ? .4 * (1 - u) : 0) + (A.quai === "buom" ? .8 : 0), lat: anh() ? 0 : -.7 * (1 - u) }); if (u < .96) { splash(b.x - .6, rnd(.8), 1.1); if (qua(.5) || qua(.85) || qua(1.3)) { cot(b.x, 0, 1.4, 3.4, .9); K.sh = .5; } }
     meoO(xd + .1 + .2 * u, -.1, .35 * (1 - doan(s.t, .5, .8) ** 2), PH, { p: { ...TU.dam, amp: .3 } }); khi(m.x, m.y, m.z - .1, 1.6, mauKhi(), .6 * (1 - u)); if (w < .5) { vach(.9); KK.quaD = .06; } may("p", [xd - 2.6 - .9 * u, -2.0 - .3 * u, .5 + .4 * u], [xb + 4.0 * u, 0, zh - .1 * u], 54 + 16 * out(w * 2.4) - 12 * ease((w - .7) / 1.2), { net: .05, nghieng: .06 * (1 - u) });
   };
-  /** giữ K để chống lại: c.boss(u): boss lúc vây tới, u từ 0 tới 1; c.ep(q): đang ép; c.vo(u): lúc bung ra */
+  /** hold K to resist: c.boss(u): boss closing in, u from 0 to 1; c.ep(q): pressing; c.vo(u): breaking free */
   const giu = c => () => {
     if (s.cho) { const u = s.dan ? ease(s.t / (s.nh.vao - .1)) : 1; s.dan ? c.boss(u) : c.ep(s.q); meoO(c.mx || 0, 0, 0, PH, { p: s.dan ? u > .5 ? TU.che : TU.thu(.5) : { ...c.p || TU.quy, puff: 1 + s.q, sq: .84 + .02 * sin(t * 50) * s.q } }); if (!s.dan) { khi(m.x, 0, -.1, 1.4 + .9 * s.q, mauKhi(), .4 + .6 * s.q); glow(m.x + .3, 0, .8, 1 + 2.4 * s.q, mauKhi(), .45 * s.q); if (s.k.held) { hatNguoc(m.x, 0, .9, mauKhi(), 3, 2); if (random() < .3) ripple(m.x, 0, 1); K.sh = max(K.sh, .16); } } const g = min(6.4, s.tg); c.g = -1.3 + .16 * g; if (s.dan && u < .6) (c.may || canMat)(u / .6); else xoayM("q", [c.tx ?? 1, 0, 1.2 + .2 * s.q], c.g, (c.Rm || 7) - 1.6 * s.q, 2.2 - 1.2 * s.q, 56 + 5 * s.q, { lia: .5, net: 0, nghieng: .06 * sin(s.tg * .9) }); return; }
     if (s.hong) { c.ep(1); if (qua(.15)) { quad(0, m.x, 0, 1, 3, 11, .5, mau(), 1); burst(m.x, 0, 1, 40, mau(), { v: 11 }); } vang(-7.5, -2); ngaM(-7.5, -2); return; }
     const u = out(doan(s.t, .1, .9)); c.vo(u); if (s.don === 2) noSen((c.mx || 0) + 1.2, .6, 1, .42); meoO(c.mx || 0, 0, .8 * out(s.u * 2) * (1 - doan(s.t, .8, 1.2)), PH, { p: { ...TU.vung, p1: 1.1, p2: 1.1, f1: -2.2, f2: -2.2, pitch: 0 } }); khi(m.x, 0, m.z - .2, 2.2, mauKhi(), 1 - .5 * s.u); xoayM("n", [(c.tx ?? 1) + .3 * u, 0, 1.4 + .3 * u], (c.g ?? -.7) + .5 * u, 5.8 + 2.4 * u, 1.2, 60 + 6 * u, { lia: .1, net: 0, nghieng: .10 * (1 - u) }); if (s.t < .5) { vach(.7); KK.quaD = .06; }
   };
-  /** chém đôi thứ đang lao tới ở trên trời. ve(x, y, z, k, u): vật còn nguyên (u < 0) hoặc hai nửa đang rời nhau */
+  /** cleave the thing flying in mid-air. ve(x, y, z, k, u): the whole object (u < 0) or two separating halves */
   const chem = c => () => {
     const p = [.6, -1.2, 11], q0 = s.dan ? 0 : s.a, E = [lerp(9.8, 4.6, q0 ** 1.4) + (s.dan ? 4 * (1 - ease(s.t / .4)) : 0), .6, lerp(15, 12.2, q0 ** 1.4) + (s.dan ? 3 * (1 - ease(s.t / .4)) : 0)]; c.boss();
     if (s.cho) { c.ve(...E, -1); meoO(p[0], p[1], p[2] + .2 * s.q, PH, { p: { ...TU.vung, nod: -.2 } }); chuanBi(); may("b", [p[0] - 3.3 + .3 * s.q, -3.9 + .3 * s.q, p[2] - .5], [4.0, .4, p[2] + 1.3], 62, { lia: .35, net: .03, nghieng: -.09 * s.q }); return; }
     if (s.hong) { c.ve(lerp(E[0], -6, s.u), .4, lerp(12.2, 2, s.u), -1); const w = doan(s.t, .2, 1.1); meoO(lerp(p[0], -5, w), p[1], 11 * (1 - w * w), PH, w < 1 ? { st: "dau", spin: -TAU * 2 * w } : { p: TU.quy }); if (qua(.15)) cuNang(1.2, 0, 11.4, C.sanho, .8); if (qua(1.1)) splash(-5, p[1], 2.6); if (s.t < .3) may("b", [p[0] - 3, -3.6, p[2] - .5], [4, .4, p[2] + 1.3], 62, { net: 0 }); else ngaM(-5, p[1]); return; }
     const u = out(s.t / .12), d = max(0, s.t - .12); meoO(lerp(p[0], 6.6, min(1, u * .82 + d * .16)), lerp(p[1], -3.1, u), p[2] + .4 + .45 * u - .1 * d, PH, { p: { ...TU.dam, q1: -.6 - .3 * min(1, d), yaw: -.62 } }); vet(0, m.x, m.y, m.z + .5, .7, mauKhi()); if (s.don === 2) { cuNang(4.4, -.8, 12.2, mauKhi(), 1.4, true); slash(4.4, -1.6, 12.2, 3.6, PH - .35, C.kem); burst(4.4, 0, 12.2, 70, mau(), { v: 11, s: .3, l: 1.2, g: -3 }); tieng("songda", 1, 1.2); tieng("cao2", 1, .7); } c.ve(4.4, .6, 12.2, d); if (d > 0 && s.t < .7) glow(4.4, -.6, 12.2, 5 * (1 - d), C.kem, .7 * (1 - d)); { const g = gio("c"); xoayM("c", [5.2, -.6, 12.1], -.80 + .66 * ease(g / 1.6), 6.6, 11.3 - .5 * min(1, g), 60, { lia: .16, net: 0, nghieng: -.09 + .12 * min(1, g) }); } if (s.t < .4) vach(.6);
   };
-  /** lao xuống: như nện, thêm một đoá sen nở */
+  /** dive down: like a slam, plus a blooming lotus */
   const laoX = (c = {}) => () => { nen(true); if (s.don === 2) { noSen(XT, -.3, 1, .75); if (c.no) c.no(); } };
 
-  /* ------------------------------------------------------------ cách ra đòn của từng con */
+  /* ------------------------------------------------------------ each boss's attacks */
   const CANH = {}, xe = (x0, x1, q, p = 1.3) => lerp(x0, x1, q ** p), nuocXe = (x, k = 1) => { if (random() < .7) splash(x + .6, rnd(.8), .7 * k); hat(x + 1, rnd(.8), .4 + random(), 5, rnd(1), 1.5, C.nuoc, .2, .5, -6); };
-  /** trăng ở hướng nào: đặt máy sao cho nhân vật in giữa vầng trăng */
+  /** where the moon is: place the camera so the character is silhouetted against it */
   const truocTrang = (key, x, y, z, R, o) => { const a = tiLe() < 1 ? 1.25 : 1; may(key, [x - .386 * R * a * .94, y - .922 * R * a * .94, max(.6, z - .36 * R * a)], [x, y, z], 44, { net: .12, ...o }); };
 
   /* ---- Nguyệt Ảnh */
@@ -232,15 +232,15 @@ root.HDienHoi = function (G) {
   CANH.b_xoan = [ne("nhay", { dan: u => { bo(3.4, { st: "xoan", z: 2.4, a: -PH + 3 * u }); domB(t * 3, 1 + 1.6 * u); if (qua(.15)) { ke("xoan0"); keu(.7); } }, toi: q => { bo(3.4, { st: "xoan", z: 2.4, a: t * 3 }); domB(t * 2.2, lerp(1.6, 5.2, q)); song(3.4, 0, lerp(1, 7.2, q)); }, qua: T_ => { bo(3.4, { st: "xoan", z: 2.4, a: t * 3 }); domB(t * 2.2, 5.2 + 7 * T_); song(3.4, 0, 7.2 + 9 * T_); if (qua(0)) { ke("xoan"); tieng("tuongtia", .7, 1.3); } } }),
     ne("len", { nz: 3, toi: q => { bo(3.4, { st: "xoan", z: 2.4 + 4 * q, a: t * 5 }); for (let i = 0; i < 10; i++) { const a = t * 3 + i * TAU / 10, r = lerp(6, 1.4, q); HN.dan({ id: i, kieu: "dom", x: -4 + cos(a) * r, y: sin(a) * r, z: .7 + .5 * sin(i * 2 + t * 3), a, t: 1, r: .4 }, A); } }, qua: T_ => { bo(3.4 + .5 * T_, { st: "nghi", z: 6.4 + 5 * T_, a: -PH }); if (qua(.1)) { quad(0, -4, 0, 1, 3, 10, .5, PHAN, 1); burst(-4, 0, 1, 50, C.kim, { v: 12, s: .24, l: .8 }); tieng("denno", .8, 1.2); } } }), laoX()];
 
-  // hồi kết của bảy đối thủ (trừ Giáp Uyên) nằm trong dienket.js
+  // the finales of the seven opponents (except Giáp Uyên) are in dienket.js
   const KET = root.HDienKet(G, { bo, guom, mon, truocTrang, giau, ke, keu, mau: () => A && A.D || anh() ? mau() : C.lua, mayGam, AN });
 
-  /* ---- boss các chương: đồ nghề đưa cho kịch bản, dựng lần đầu khi gặp đối thủ */
+  /* ---- chapter bosses: toolkit handed to the script, built on first encounter */
   const KB_ = q => root.HKich.KB[q];
   const S_ = { ...X_, C, K, KK, quad, burst, splash, ripple, glow, hat, beam: G.beam, slash, chan, bongMa, chop, flash, vong, tieng, lay, DEN, LOC: G.LOC, sin, cos, PI, TAU, PH, hypot, random, abs, min, max, floor, clamp, lerp, ang, dir, ease, out, vaoN, doan, rnd, tron,
     bo, ke, keu, song, dan, mau, canMat, truocTrang, giau, mayGam, Ka, ne, lien, hat_, tra, chuong, xoay, gat, dam, giu, chem, laoX, xe, nuocXe, ...KET.tro };
   Object.defineProperties(S_, { A: { get: () => A }, m: { get: () => m }, b: { get: () => b }, s: { get: () => s }, t: { get: () => t }, dt: { get: () => dt }, m0: { get: () => X_.m0 } });
-  /** boss chưa viết cảnh ra mắt riêng: đáp xuống rồi gầm */
+  /** boss without its own debut scene yet: lands and roars */
   const raChung = w => { const u = vaoN(w / .9); bo(4.4, u < 1 ? { z: Ka().Z + 9 * (1 - u) } : { st: w > 1.3 ? "gam" : "nghi" }); if (qua(2.95)) nuocVo(4.4, 0, .6); if (qua(3.5)) keu(); };
   function nap(q) { const kb = KB_(q); if (!kb || KT[q]) return; KT[q] = kb.kt; const c = kb.canh(S_); Object.assign(CANH, c.hoi); KET.KET[q] = c.ket; RA_[q] = c.ra || raChung; }
 

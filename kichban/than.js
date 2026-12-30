@@ -1,11 +1,11 @@
-/* Kịch bản điện ảnh chương Thân (vai Khỉ): đối thủ ra đòn gì, khỉ nhại đúng đòn đó. Cách viết: kichban/README.md */
+/* Cinematic script for the Monkey (Thân) chapter (playing the Monkey): whatever the foe does, the monkey mimics that very move. How to write: kichban/README.md */
 (function (root) {
   const R = typeof module !== "undefined" ? require("../kich.js") : root.HKich;
   const { J, K, L, NE, NHAY, LIEN, TRA, GIU, CHUONG, NEN, CK, TICH } = R;
   const ne_ = (label, vao, T = 1.3) => L(label, vao, 1.0, T, { hut: .08 });
 
-  /* ============================================================ Gánh Hát Mặt Nạ
-     múa giáo → quạt xoè → trống chiến → thoắt biến → hát đối. Hạ: gom ba giọng, cướp mặt nạ, đổi vai, gõ hồi trống cho hạ màn. */
+  /* ============================================================ The Masked Troupe
+     spear dance → fan flare → war drums → vanish → call-and-response. Finisher: gather the three voices, steal the masks, swap roles, beat the drum to bring down the curtain. */
   R.them("ganhhat", {
     kt: { R: .9, H: 1.4, Z: 0, X: 1.9, M: 2.05, xa: 4.8, khi: 2.3, nz: 1.75, dan: "quatgiay" },
     hoi: [
@@ -22,11 +22,11 @@
       const { bo, ke, keu, song, dan, ne, tra, chuong, lien, truot, canMat, may, xoayM, meoO, chay, cu, cuNang, noSen, vet, khi, qua, mauKhi, vach, chuanBi, hatNguoc, chot, hoaMua,
         C, K: CAM, KK, quad, burst, glow, hat, beam, slash, vong, tieng, sin, cos, PI, PH, TAU, random, rnd, max, min, clamp, lerp, ease, out, vaoN, doan } = S;
       const MAU_ = { J: [.16, .84, .70], K: [1, .76, .28], L: [1, .36, .34] }, PHIM = ["J", "K", "L"];
-      /** đặt gánh hát: na là mặt đang đeo ("J" tướng, "K" đào, "L" hề, "" mặt mộc), bayNa: ba mặt nạ bay quanh */
+      /** place the troupe: na is the mask worn ("J" general, "K" maiden, "L" clown, "" bare face), bayNa: three masks orbiting */
       const gh = (x, o = {}) => bo(x, { ...o, b: { na: o.na, bayNa: o.bayNa || 0, cau: o.cau || null, bo: o.khan || 0, an: o.an || 0, tay: o.tay, cuiDau: o.cuiDau, ngoi: o.ngoi } });
-      /** một chiếc mặt nạ rơi hay bay: vầng màu và viền */
+      /** a falling or flying mask: color halo and rim */
       const matNa = (x, y, z, k, co = 1) => { glow(x, y, z, 1.6 * co, MAU_[k], .9); quad(2, x, y, z, .5 * co, .7 * co, .08, MAU_[k], .9); hat(x + rnd(.3), y + rnd(.3), z, 0, 0, -.4, MAU_[k], .14 * co, .5, 0); };
-      /** phông màn đỏ sau sân khấu; h: 0 đã hạ hết, 1 còn kéo cao */
+      /** red backdrop behind the stage; h: 0 fully lowered, 1 still raised */
       const man = h => { for (let i = -5; i <= 5; i++) beam(6.5 + .15 * sin(S.t + i), i * .9, 5.6, 6.5, i * .9, 5.6 - 5.4 * h, .2, C.do); beam(6.5, -4.8, 5.7, 6.5, 4.8, 5.7, .14, C.kim); };
 
       const giao = { dan: u => { gh(4, { st: "mua", loai: "quat", k: u, na: "J" }); if (qua(.2)) ke("bao", { loai: "quat" }); }, toi: q => { const x = lerp(4, -2.6, q ** 1.4); gh(x, { st: "mua", loai: "quat", k: 1, fired: q > .05, na: "J", a: -PH + TAU * q }); if (q > .05) slash(x - .8, -.4, 1.5, 2.6, q * 9, MAU_.J, 1, 1); }, qua: T => { gh(-2.6 - 9 * T, { st: "mua", loai: "quat", k: 1, fired: true, na: "J", a: -PH + TAU * (1 + 2 * T), y: .6 * T }); if (T < .4) slash(-3.4 - 9 * T, -.4, 1.5, 3, T * 14, MAU_.J, 1, 1); if (qua(0)) tieng("vuotlon", .9, .8); } };
@@ -34,7 +34,7 @@
       const trong = (x, f, k = 1) => gh(x, { st: "trong", loai: "song", k, fired: f, na: "L" });
       const trongNe = lan => ne("nhay", { dan: u => { trong(3.6, false, u); if (qua(.2)) { ke("bao", { loai: "song" }); tieng("trong", .9, .9); } }, toi: q => { trong(3.6, false); song(3.6, 0, lerp(1, 7.6, q)); if (lan) song(3.6, 0, max(.5, lerp(-2, 5.8, q))); }, qua: T => { trong(3.6, true); song(3.6, 0, 7.6 + 9 * T); if (qua(0)) { ke("ra", { loai: "song" }); tieng("trong", 1, lan ? 1.15 : .8); } } });
 
-      /** một câu hát đối: mặt nạ sáng đúng màu nút đang chờ, khỉ đáp thì tiếng bay ngược lại */
+      /** one line of call-and-response: the mask lights in the awaited button's color; when the monkey answers, the sound flies back */
       const cauHat = i => () => {
         const s = S.s, k = (s.cho && !s.dan && s.k.k) || PHIM[i], x = [3.6, 3.2, 3.9][i], y = [0, 1.1, -1.1][i];
         if (s.cho) { const u = s.dan ? ease(s.t / s.nh.vao) : 1; CAU[i] = k; gh(x, { st: "hatdoi", loai: "goi", k: u, na: k, cau: s.dan ? null : k, bayNa: 1, y, tay: [2.4 * u, .4] });
@@ -89,20 +89,20 @@
         },
 
         ket: [
-          // 1. ba mặt nạ quay quanh, khỉ giữ K học cho hết ba giọng
+          // 1. three masks orbit, the monkey holds K to learn all three voices
           () => { const s = S.s, q = s.hong ? 1 : s.dan ? 0 : s.q, boss = () => gh(3, { st: "hatdoi", na: "K", bayNa: 1, tay: [2.4, 1.2], k: 1 }); if (s.hong) { truot(boss, -7); return; } boss(); man(1);
             meoO(-2.8, 0, 0, PH, { st: "ngoi", p: { eye: .15, nod: -.1 - .2 * q, puff: 1 + q * .6 } }); PHIM.forEach((k, i) => { const co = clamp(q * 3 - i), a = S.t * 1.6 + i * TAU / 3, p = [lerp(1.4, -2.8 + cos(a) * 1.5, co), lerp((i - 1) * 2.2, sin(a) * 1.5, co), lerp(3, 1.3 + .3 * sin(a * 2), co)]; matNa(...p, k, .7); if (co > 0 && co < 1) beam(3, 0, 2.4, -2.8, 0, 1.2, .04, MAU_[k]); });
             khi(-2.8, 0, -.1, 1.2 + q, mauKhi(), .25 + .6 * q); xoayM("k1", [-2.8 + 1.4 * (1 - q), 0, 1.6], 1.3 - 1.9 * q, 7.6 - 2.4 * q, 1.5 - .5 * q, 56, { lia: .6, net: .1, nghieng: .05 * q }); },
-          // 2. nhại múa giáo lao vào giật mặt nạ tướng
+          // 2. mimic the spear dance, charge in and snatch the general mask
           () => { const s = S.s; man(1); if (s.cho) { gh(3, { st: "mua", loai: "quat", k: 1, na: "J" }); meoO(-2.8, 0, 0, PH, { p: S.TU.thu(1.4 * s.q) }); chuanBi(); may("k2", [-5.4, -2.0, .6], [2, 0, 2.1], 50 - 5 * s.q, { lia: .4, net: .14, nghieng: -.07 * s.q }); return; }
             if (s.hong) { truot(() => gh(3, { st: "mua", loai: "quat", k: 1, fired: true, na: "J" }), -7); return; }
             const u = doan(s.t, 0, .3), d = max(0, s.t - .3), x = lerp(-2.8, 2.4, ease(u)) + 2.6 * out(d), z = 2.4 * sin(PI * clamp(s.t / 1.1)); meoO(x, -.6 * sin(PI * clamp(s.t)), z, PH, u < 1 ? { p: S.TU.bay } : { p: S.TU.da, spin: -TAU * ease(doan(d, .1, .8)) }); vet(0, x - .4, 0, z + .6, .5, mauKhi());
             gh(3, { st: "loang", na: s.t > .3 ? "" : "J", cuiDau: .3, tay: [1.6, 1.6] }); if (s.don === 2) { cuNang(2.6, -.8, 2.3, MAU_.J, 1.1); tieng("cao2", 1, 1.4); } if (d > 0) matNa(x + .4, -.8, z + 1, "J"); may("k3", [1.6, -6.0, 1.0 + .4 * s.u], [2.6, 0, 2.0], 56, { lia: .1, net: .05, nghieng: .05 }); },
-          // 3. khỉ đeo mặt đào, rồi mặt hề: gánh hát mất vai, lúng túng
+          // 3. the monkey wears the maiden mask, then the clown: the troupe lose their roles and fumble
           () => { const s = S.s; man(1); const boss = () => gh(3, { st: "loang", na: "", cuiDau: .2, tay: [2.6, .2 + 2 * sin(S.t * 6)] }); if (s.cho) { boss(); meoO(.2, -1.2, 0, PH + .5, { p: S.TU.khoe }); matNa(.2, -1.6, 1.3 + .1 * sin(S.t * 5), "J", .7); may("k4", [-2.4 + s.q, -5.2, 1.3], [1.4, -.6, 1.6], 48, { lia: .5, net: .18 }); return; }
             if (s.hong) { truot(boss, -7); return; }
             const i = min(2, s.t / .4 | 0), a = TAU * ease(s.t / 1.2); boss(); meoO(.2 + 1.2 * sin(a), -1.2, 1.2 * sin(PI * s.u), PH + a * 2, { p: S.TU.vung }); matNa(.2 + 1.2 * sin(a), -1.6, 2.3, PHIM[i], 1); if (qua(.02) || qua(.42) || qua(.82)) { burst(.2, -1.2, 1.4, 20, MAU_[PHIM[i]], { v: 5, s: .22, l: .5 }); tieng("hoanhao", .5, 1 + .25 * i); } if (s.don === 1) cu(2.4, -.8, 1.8, MAU_.L, .9); xoayM("k5", [1.4, -.4, 1.7], -.7 + 1.2 * ease(s.u), 6, 1.5, 54, { net: .1, nghieng: -.05 }); },
-          // 4. một hồi trống hạ màn; gánh hát gỡ mặt nạ lau mồ hôi, xin nghe giọng thật
+          // 4. a drum roll brings down the curtain; the troupe take off masks, wipe sweat, ask to hear their real voices
           () => { const s = S.s, boss = () => gh(3, { st: "trong", na: "", loai: "song", k: 1 }); if (s.cho) { boss(); man(1); const q = s.q; meoO(-1.6, 0, 3.6 * q, PH, { p: { ...S.TU.vung, nod: -.2 } }); chuanBi(); may("k6", [-6.4, -3.6, .6], [.8, 0, 2 + 1.6 * q], 62, { lia: .4, net: .1, nghieng: -.08 * q }); return; }
             if (s.hong) { truot(boss, -7); return; }
             const u = s.t; man(1 - ease(doan(u, .45, 1.9)) + ease(doan(u, 2.2, 3.4)));
@@ -118,8 +118,8 @@
     },
   });
 
-  /* ============================================================ Mộc Tinh
-     quật cành → rễ đâm lên → lá sắc → nhổ gốc dậm → khoe giọng. Hạ: áp tai vào vỏ, leo lên tán, gõ mõ cho cây há miệng, giọng nào về nhà nấy; còn một tiếng meo không biết đi đâu. */
+  /* ============================================================ The Old Tree
+     branch whip → roots stab up → sharp leaves → uproot and stomp → show off voices. Finisher: put an ear to the bark, climb the crown, tap the wooden bell so the tree opens its mouth, each voice goes home; one meow doesn't know where to go. */
   R.them("moctinh", {
     kt: { R: 1.8, H: 1.8, Z: 0, X: 2.8, M: 2.2, xa: 7.0, khi: 3.3, nz: 2.2, dan: "la" },
     hoi: [
@@ -136,15 +136,15 @@
       const { bo, ke, keu, dan, ne, chuong, giu, truot, may, xoayM, meoO, chay, cu, cuNang, noSen, vet, khi, qua, mauKhi, vach, chuanBi, hatNguoc, chot,
         C, K: CAM, KK, quad, burst, glow, hat, beam, slash, vong, tieng, sin, cos, PI, PH, TAU, random, rnd, max, min, clamp, lerp, ease, out, vaoN, doan } = S;
       const LA = [.56, .72, .30], GO = [.56, .40, .22], NANG = [1, .80, .44], VG = [.42, 1, .88];
-      /** đặt cây; tg: ba giọng lơ lửng [{x, y, bay}], ngu: ngủ */
+      /** place the tree; tg: three floating voices [{x, y, bay}], ngu: asleep */
       const mc = (x, o = {}) => bo(x, { ...o, b: { tg: o.tg || null, ngu: o.ngu || 0, an: o.an || 0, tay: o.tay, cuiDau: o.cuiDau } });
-      /** rễ đâm lên tại (x, y): w < 1 còn đang báo (chỉ nhú ngọn) */
+      /** root stabbing up at (x, y): w < 1 still warning (only the tip shows) */
       const re = (x, y, w, r = 1.4) => S.A.h.push({ id: (x * 7 + y * 3) | 0, k: "tron", src: "re", x, y, r, t: w, T: 1, no: false });
       const troi = (x, y, q = 1) => { ke("roik", { x, y, z: 1 }); burst(x, y, .3, 16, GO, { v: 6, up: 1.8, s: .22, l: .6, g: -11 }); tieng("damda", .6 * q, 1.3); CAM.sh = max(CAM.sh, .3 * q); };
       const giong = (x, y, z, c = NANG, k = 1) => { glow(x, y, z, 1.4 * k, c, .8); if (random() < .5) hat(x + rnd(.2), y + rnd(.2), z, 0, 0, .5, c, .14 * k, .6, 0); quad(1, x, y, z, .2 * k, .5 * k, .05, c, .5); };
       const TG = (bay = []) => [[-1.6, 3.2], [-.6, -3.0], [-3.8, .4]].map(([x, y], i) => ({ x, y, i, bay: bay[i] || 0 }));
 
-      /** hai nhịp nhảy rễ: rễ chạy thành hàng từ gốc ra, khỉ nhảy lò cò qua */
+      /** two root-jumping beats: roots run in a line from the trunk, the monkey hops over */
       const nhayRe = lan => () => {
         const s = S.s, x0 = lan ? -5.2 : -3.4, x1 = lan ? -3.4 : -5.2, hang = w => { for (let i = 0; i < 4; i++) re(2 - 1.9 * i, (i % 2 ? .4 : -.4) * (lan ? -1 : 1), clamp(w * 1.6 - i * .2)); };
         const boss = () => mc(5, { st: "re", loai: "mua", k: 1, tay: [2.4, 2.4], cuiDau: .2 });
@@ -154,7 +154,7 @@
         const u = doan(s.t, 0, .7); meoO(lerp(x1, x0, u), 0, 2.8 * sin(PI * u), PH, u < 1 ? { p: S.TU.bay, spin: (lan ? -1 : 1) * TAU * ease(u) } : { p: S.TU.dap }); vet(0, S.m.x, 0, S.m.z + .5, .35, mauKhi());
         may("r" + lan, lan ? [-8.6, 3.8, 3.4] : [-8.0, -4.6, 2.8], [-1.6, 0, 1.2], 62, { net: .05 });
       };
-      /** bắt một giọng: khỉ phóng tới chỗ giọng đang bay, giọng đó thoát về trời */
+      /** catch a voice: the monkey leaps to where it flies, the voice escapes to the sky */
       const bat = i => () => {
         const s = S.s, g = TG(), p = g[i], tu = i ? [g[i - 1].x, g[i - 1].y] : [-5, 0], da = [0, 1, 2].map(j => j < i ? 3 : 0), boss = () => mc(3.8, { st: "tieng", loai: "goi", k: 1, tg: TG(da), tay: [2.0, 2.0] });
         const may_ = () => may("v" + i, [p.x - [5.0, 4.6, 3.6][i], p.y + [-3.2, -2.6, 4.2][i], [1.0, 2.6, 1.6][i]], [p.x + .8, p.y * .6, 1.5], 58, { lia: .35, net: .12, nghieng: [.06, -.07, .04][i] });
@@ -201,21 +201,21 @@
         },
 
         ket: [
-          // 1. áp tai vào vỏ cây, giữ cho nghe ra từng giọng bên trong
+          // 1. ear to the bark, hold to make out each voice inside
           () => { const s = S.s, q = s.hong ? 1 : s.dan ? 0 : s.q, boss = () => mc(3.4, { st: "met", tay: [-.3, -.3], cuiDau: .1 }); if (s.hong) { truot(boss, -8); return; } boss(); const u = s.dan ? ease(s.t / 1.8) : 1;
             meoO(lerp(-3.4, 1.55, u), -.3, 0, u < 1 ? PH : PH + .7 * ease(doan(s.t, 1.8, 2.6)), u < 1 ? { st: "di", spd: 3 } : { st: "ngoi", p: { eye: .1, tilt: .4, nod: -.1 } });
             if (!s.dan) for (let i = 0; i < 6; i++) if (q > i / 6) { const a = S.t * (1 + i * .12) + i * 1.05; giong(3.0 + cos(a) * 1.1, -.9 + .3 * sin(a), 1.7 + sin(a * 1.3 + i) * .9, i === 5 ? C.kem : i % 2 ? NANG : VG, .5); }
             if (s.k.held && random() < .15) tieng("keu", .15, 1.6 + rnd(.4)); may("k1", [-2.4 + 2.2 * q, -5.4 + 1.6 * q, 1.6], [2.2, -.6, 1.6], 50 - 8 * q, { lia: .6, net: .2 + .3 * q }); },
-          // 2. leo lên tán qua hai cành
+          // 2. climb to the crown by two branches
           () => { const s = S.s, boss = () => mc(3.4, { st: "canh", loai: "quat", k: .6, tay: [1.2, 1.8] }); if (s.cho) { boss(); meoO(.2, -1.4, 0, PH, { p: S.TU.thu(1.4 * s.q) }); chuanBi(); may("k2", [-1.8, -5.0, .5], [2.8, 0, 3.4], 62, { lia: .4, net: .08, nghieng: -.07 }); return; }
             if (s.hong) { truot(boss, -8); return; }
             boss(); const P = [[.2, -1.4, 0], [3.4, -2.4, 2.8], [2.0, -.8, 3.8], [3.4, -.4, 5.6]], w = min(2.999, s.t / .42), i = w | 0, f = w - i, p = P[i].map((v, j) => lerp(v, P[i + 1][j], f)); p[2] += 1.1 * sin(PI * f) * (s.t < 1.26); meoO(...p, PH + 1.2 * sin(s.t * 4), s.t < 1.26 ? { p: S.TU.bay } : { p: S.TU.quy }); vet(0, p[0], p[1], p[2] + .5, .4, mauKhi()); if (qua(.42) || qua(.84)) { tieng("nhay", .9, 1.2); burst(S.m.x, S.m.y, S.m.z, 18, LA, { v: 5, s: .24, l: .7, g: -6 }); } if (s.don === 1) cu(3.2, -1.2, 5, C.kem, .8);
             may("k3", [-2.8, -7.0, 1.0 + p[2] * .4], [2.8, -.4, 2.0 + p[2] * .5], 58, { lia: .2, net: .05, nghieng: .05 }); },
-          // 3. gõ cái mõ nhỏ trên đỉnh đầu cây
+          // 3. tap the little wooden bell at the treetop
           () => { const s = S.s, boss = () => mc(3.4, { st: "met", tay: [.6 + .2 * sin(S.t * 7), .6], cuiDau: .15 }); if (s.cho) { boss(); meoO(3.0, -.9, 5.2, PH, { p: { ...S.TU.thu(.8 * s.q), f1: -2.8 * s.q } }); quad(2, 3.6, -1.0, 5.0, .4, .7, .08, C.kim, .6 + .4 * s.q); may("k4", [.2, -4.8, 6.2], [3.2, -.6, 4.6], 50, { lia: .4, net: .25, nghieng: .08 }); return; }
             if (s.hong) { truot(boss, -8); return; }
             mc(3.4, { st: "choang", tay: [2.6, 2.6], vat: .08 * sin(s.t * 30) * (1 - s.u) }); meoO(3.0, -.9, 5.2 + 1.2 * sin(PI * doan(s.t, .15, .9)), PH, s.t < .15 ? { p: S.TU.dap } : { p: S.TU.da, spin: -TAU * ease(doan(s.t, .15, .9)) }); if (s.don === 2) { cuNang(3.6, -1.0, 5.0, C.kim, 1); tieng("trong", 1, 1.8); for (let i = 1; i < 4; i++) quad(1, 3.6, -1, 4.6, .3, 2.4 * i, .4 + .15 * i, C.kim, .8); } may("k5", [-.8, -6.6, 4.0], [3.2, -.4, 3.8], 56, { lia: .15, net: .1 }); },
-          // 4. cây há miệng, giọng nào về nhà nấy; một tiếng meo còn lượn quanh gốc; cây ngủ
+          // 4. the tree opens its mouth, each voice goes home; one meow still circles the trunk; the tree sleeps
           () => { const s = S.s, boss = () => mc(3.4, { st: "gam", tay: [1.6, 1.6], cuiDau: -.2 }); if (s.cho) { boss(); meoO(-1.8, 0, 0, PH, { p: S.TU.tu(s.q) }); chuanBi(); may("k6", [-5.8, -2.6, .8], [2.4, 0, 1.8], 56 - 8 * s.q, { lia: .5, net: .14 }); return; }
             if (s.hong) { truot(boss, -8); return; }
             const u = s.t; if (u < 1.2) { const w = doan(u, 0, .5); mc(3.4, { st: u > .5 ? "gam" : "met", tay: [2.6, 2.6], cuiDau: -.35 * ease(doan(u, .5, 1)) }); meoO(lerp(-1.8, 1.2, ease(w)), -.2, 1.0 * sin(PI * doan(u, 0, .9)), PH, { p: u < .9 ? S.TU.dam : S.TU.dap }); if (s.don === 2) chot(1.8, -.8, 1.6, 1.4, NANG); may("k7", [-3.6, -4.6, .8], [3.0, -.4, 1.7], 58, { net: .08, nghieng: .06 }); return; }
@@ -230,8 +230,8 @@
     },
   });
 
-  /* ============================================================ Tiếng Vọng
-     lao vút → đòn vọng lại → hét dội → vụt tắt → nhại theo (đổi nút J, K liên tục). Hạ: đánh cho nó nhại, ném cho nó nhại, rồi nói một câu nó không thuộc. */
+  /* ============================================================ The Echo
+     dash → echoed attack → echoing shout → vanish → mimicry (J, K swap constantly). Finisher: hit so it copies, throw so it copies, then say a line it doesn't know. */
   R.them("tiengvong", {
     kt: { R: .65, H: 1.1, Z: 0, X: 1.6, M: 1.7, xa: 4.1, khi: 2.0, nz: 1.55, dan: "tieng" },
     hoi: [
@@ -248,15 +248,15 @@
       const { bo, ke, keu, song, dan, ne, lien, tra, chuong, truot, may, xoayM, meoO, cu, cuNang, noSen, vet, khi, qua, mauKhi, vach, chuanBi, hatNguoc, chot,
         C, K: CAM, KK, quad, burst, glow, hat, beam, slash, vong, tieng, sin, cos, PI, PH, TAU, random, rnd, max, min, clamp, lerp, ease, out, vaoN, doan } = S;
       const VG = [.42, 1, .88], VG2 = [.20, .60, .66];
-      /** đặt tiếng vọng; an: 1 là tan mất, thuoc: nút nó đang nhại */
+      /** place the echo; an: 1 is fully vanished, thuoc: the button it's mimicking */
       const tv = (x, o = {}) => bo(x, { ...o, b: { vg: 1, an: o.an || 0, mo_: o.mo_ || 0, thuoc: o.thuoc || "", tay: o.tay, cuiDau: o.cuiDau } });
-      /** vòng tiếng vọng dội tại chỗ; w: 0 mới hiện → 1 sắp nổ */
+      /** echo ring bursting in place; w: 0 just appeared → 1 about to explode */
       const vg = (x, y, w, r = 1.9) => S.A.h.push({ id: (x * 5) | 0, k: "tron", src: "vong", x, y, r, t: w, T: 1, no: false });
       const bung = (x, y) => { for (let i = 1; i < 4; i++) quad(1, x, y, .2 + .25 * i, .3, 4 * i * .8, .25 + .1 * i, VG, .9, true); slash(x, y, .9, 2.6, 1, VG, 1, .8); tieng("vuotlon", .9, .7); };
-      /** bóng của một cú đánh cũ, lặp lại nhạt hơn */
+      /** the shadow of an old strike, repeated fainter */
       const du = (x, y, z, i) => { quad(2, x, y, z, .3, 1.6, .12, VG, .7 - .18 * i); slash(x, y, z, 1.4, i, VG, 1, .6); };
 
-      /** bốn nhịp nhại theo: hai con đứng đối xứng như soi gương, khỉ đổi nút thì nó trật một nhịp */
+      /** four mimic beats: the two stand mirrored; when the monkey swaps buttons it falls a beat off */
       const guong = i => () => {
         const s = S.s, key = i % 2 ? "K" : "J", lech = [0, .5, 1.0, 1.5][i], x0 = -2.6, x1 = 2.6, side = i % 2 ? 1 : -1;
         const cam = () => may("m" + i, [-.2 + side * .5 * i, -7.6 + i * .5, [1.3, 1.8, .9, 2.2][i]], [0, 0, 1.25], 54, { lia: .25, net: .08, nghieng: side * .03 * i });
@@ -274,7 +274,7 @@
 
         hoi: {
           tiengvong_lao: [ne("ngang", { dan: u => { tv(4.4, { st: "lao", loai: "lao", k: u }); if (qua(.2)) ke("bao", { loai: "lao" }); }, toi: q => { const x = lerp(4.4, -2.8, q ** 1.3); tv(x, { st: "lao", loai: "lao", k: 1, fired: q > .03 }); vet(1, x, 0, 1.2, .7, VG); }, qua: T => { tv(-2.8 - 15 * T, { st: "lao", loai: "lao", k: 1, fired: true }); vet(1, -2.8 - 15 * T, 0, 1.2, .7, VG); if (qua(0)) { ke("ra", { loai: "lao" }); tieng("laotoi", .9, 1.2); } } }),
-            () => { const s = S.s; // vệt lao vọng lại lần nữa, lần này không có ai, chỉ có tiếng
+            () => { const s = S.s; // the dash trail echoes once more, this time with nobody, only sound
               const hinh = q => { for (let i = 0; i < 4; i++) { const x = lerp(5, -4, clamp(q - i * .1)) ; quad(1, x, 0, 1.1, .4, 1.3 - .2 * i, .08, VG, .9 - .2 * i); } vet(1, lerp(5, -4, q), 0, 1.1, .9, VG); };
               if (s.cho) { tv(4.6, { st: "nghi", tay: [2.6, .4] }); const q = s.dan ? 0 : s.q; if (!s.dan) hinh(q); meoO(-4, 0, 0, PH, { p: { ...S.TU.thu(q), turn: s.dan ? .8 : 0 } }); may("v", [-7.6, 2.8, 1.8], [-.6, 0, 1.1], 60, { lia: .4, net: .06, nghieng: -.07 * q }); return; }
               if (s.hong) { truot(() => { tv(4.6, { st: "nghi" }); hinh(1); }, -8); return; }
@@ -304,18 +304,18 @@
         },
 
         ket: [
-          // 1. đánh một cái, nó đánh lại y hệt
+          // 1. strike once, it strikes exactly the same
           () => { const s = S.s, x0 = -1.8, x1 = 1.8; if (s.cho) { const u = s.dan ? ease(s.t / 1.4) : 1; tv(lerp(5, x1, u), { st: "theo", tay: [.3, .3] }); meoO(lerp(-5, x0, u), 0, 0, PH, u < 1 ? { st: "di", spd: 4 } : { p: S.TU.thu(s.q) }); may("k1", [0, -6.8 + .8 * s.q, 1.4], [0, 0, 1.2], 50, { lia: .6, net: .15 }); return; }
             if (s.hong) { truot(() => tv(x1, { st: "gam" }), -7); return; }
             const u = sin(PI * doan(s.t, 0, .5)), v = sin(PI * doan(s.t, .4, .9)); meoO(x0 + 1.4 * u, 0, .6 * u, PH, { p: u > .1 ? S.TU.vung : S.TU.thu(.3) }); tv(x1 - 1.4 * v, { st: "cao", loai: "quat", k: 1, fired: true, z: .6 * v, tay: [3 * v, .3] }); if (s.don === 1) cu(x1 - .6, -.4, 1.4, mauKhi(), 1); if (qua(.65)) { cu(x0 + .6, -.4, 1.4, VG, 1); tieng("cao1", .5, .7); } du(x0 + .6, -.4, 1.4, doan(s.t, .65, 1.0) * 3); may("k1", [0, -6, 1.4], [0, 0, 1.2], 50, { net: .12 }); },
-          // 2. ném một cái, nó ném lại y hệt, hai luồng gặp nhau giữa sân
+          // 2. throw once, it throws exactly the same, the two meet mid-court
           () => { const s = S.s, x0 = -3.2, x1 = 3.2; if (s.cho) { tv(x1, { st: "theo", tay: [1.6 * s.q, 1.6 * s.q], thuoc: "J" }); meoO(x0, 0, 0, PH, { p: S.TU.tu(s.q) }); chuanBi(); may("k2", [-6.4, -2.6, 1.0], [.6, 0, 1.3], 54, { lia: .4, net: .12 }); return; }
             if (s.hong) { truot(() => tv(x1, { st: "gam" }), -7); return; }
             const u = doan(s.t, .05, .35); meoO(x0, 0, 0, PH, { p: S.TU.chuong }); tv(x1, { st: "het", loai: "dan", k: 1, fired: true, tay: [1.7, 1.7] }); if (u < 1) { glow(lerp(x0 + 1, 0, u), 0, 1.3, 2, mauKhi(), 1); glow(lerp(x1 - 1, 0, u), 0, 1.3, 2, VG, 1); } if (qua(.35)) { cuNang(0, 0, 1.3, C.kem, 1.1); vong(0, 0, 1, 9, 2, .7, VG); tieng("trungnang", 1, 1.2); } may("k3", [0, -8.0 - s.t, 2.0], [0, 0, 1.3], 54, { lia: .15, net: .06 }); },
-          // 3. giữ K tìm giọng của chính mình: khu rừng tối dần, chỉ còn cổ họng sáng
+          // 3. hold K to find your own voice: the forest darkens, only the throat glows
           () => { const s = S.s, q = s.hong ? 1 : s.dan ? 0 : s.q, boss = () => tv(2.2, { st: "theo", thuoc: q > .5 ? "K" : "J", tay: [.3 + sin(S.t * 9) * q, .3 - sin(S.t * 9) * q] }); if (s.hong) { truot(boss, -7); return; } boss(); KK.toiD = max(KK.toiD, .25 * q);
             meoO(-2.0, 0, 0, PH, { st: "ngoi", p: { eye: 1 - q * .9, nod: .25 - .45 * q, mouth: .15 * q, puff: 1 + .5 * q, tilt: .05 * sin(S.t * 40) * q } }); glow(-1.4, -.3, 1.0, .4 + 1.8 * q, C.kim, .9); if (s.k.held) { hatNguoc(-1.5, 0, 1.0, C.kim, 2, 2.0); if (random() < .1) tieng("keu", .12 + .2 * q, 1.2); } may("k4", [1.4 - .6 * q, -3.6 + 1.2 * q, 1.1], [-1.8, 0, 1.1], 46 - 10 * q, { lia: .6, net: .3 + .3 * q }); },
-          // 4. một câu chưa nói bao giờ: tiếng vọng không nhái được, cười rồi chui vào cổ họng khỉ
+          // 4. a line never said before: the echo can't copy it, laughs and slips into the monkey's throat
           () => { const s = S.s; if (s.cho) { tv(2.2, { st: "theo", tay: [.3, .3], thuoc: "K" }); KK.toiD = max(KK.toiD, .25); meoO(-2.0, 0, 0, PH, { st: "ngoi", p: { nod: -.1, puff: 1.5, mouth: .2 * s.q } }); glow(-1.4, -.3, 1.0, 2.2 + .6 * s.q, C.kim, .9); may("k5", [.2, -2.6 - .6 * s.q, 1.1], [-1.9, 0, 1.15], 38, { lia: .5, net: .5 }); return; }
             if (s.hong) { truot(() => tv(2.2, { st: "gam" }), -7); return; }
             const u = s.t; if (u < 3.6) { const noi = (u > .5 && u < 1.6) || (u > 2.1 && u < 2.8); meoO(-2.0, 0, 0, PH, { st: "ngoi", p: { nod: -.15, mouth: noi ? .7 + .3 * sin(u * 22) : 0, eye: .8, ear: -.2 } });

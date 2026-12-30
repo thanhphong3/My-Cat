@@ -1,4 +1,4 @@
-"""Giao dien va nut bam nguyen ban (chu de sen muc). Xuat PNG trong suot 1280x720.
+"""Original interface and buttons (indigo lotus theme). Outputs transparent 1280x720 PNGs.
 blender -b --factory-startup --python game_hud.py -- frames A B DIR | stills 1,2,3 DIR"""
 import bpy, json, math, os, random, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -78,7 +78,7 @@ def paw(x, y, s, col, al=1.0, rot=0.0):
 
 clamp = lambda x, a=0, b=1: max(a, min(b, x))
 smooth = lambda u: (lambda q: q * q * (3 - 2 * q))(clamp(u))
-def pop(u): u = clamp(u); return 1 + 2.2 * (u - 1) ** 3 + 1.2 * (u - 1) ** 2       # bat vao, lo mot chut
+def pop(u): u = clamp(u); return 1 + 2.2 * (u - 1) ** 3 + 1.2 * (u - 1) ** 2       # pop in, overshoot slightly
 def lerpk(g, pts):
     if g <= pts[0][0]: return pts[0][1]
     for (a, x), (b, y) in zip(pts, pts[1:]):
@@ -88,7 +88,7 @@ def lerpk(g, pts):
 
 KEYC = {"J": NGOC, "K": KIM, "L": SANHO}
 def button(k, x, y, s, press=0.0, al=1.0, rot=0.0):
-    """Nut hoa sen 8 canh: canh ngoai toi, canh trong mau, nhan muc, chu cai."""
+    """8-petal lotus button: dark outer petals, colored inner petals, icon label, letter."""
     c = KEYC[k]; s = s * (1 - .14 * press)
     disc(x, y - 5 * s * (1 - press), 50 * s, MUC, al * .55)
     lotus(x, y, 74 * s, MUC, al, rot=rot + .39, w=.32); lotus(x, y, 68 * s, tuple(v * .62 for v in c), al, rot=rot + .39, w=.27)
@@ -99,7 +99,7 @@ def button(k, x, y, s, press=0.0, al=1.0, rot=0.0):
 
 
 def edge_focus(al, col, g):
-    """Vet tap trung o ria khung hinh khi quay cham."""
+    """Focus lines at the frame edges during slow motion."""
     rn = random.Random(int(g // 2))
     for i in range(46):
         a = 2 * math.pi * (i + rn.random()) / 46; r1 = rn.uniform(430, 640); w = rn.uniform(.006, .020)
@@ -142,7 +142,7 @@ def panel(g):
         bar(x + 88, y - 8, 312, 20, MUC, .85); h, lag = lerpk(g, PHP), lerpk(g - 9, PHP)
         bar(x + 92, y - 5, 302 * lag, 14, TRANG, .75); bar(x + 92, y - 5, 302 * h, 14, SANHO if h < .6 and int(g) % 6 < 3 else NGOC); bar(x + 92 + 3.4, y + 3, 302 * h - 3, 5, TRANG, .30)
         sen = lerpk(g, SEN)
-        for i in range(5):                                          # sen luc: nam canh sen
+        for i in range(5):                                          # green lotus: five lotus petals
             fl = clamp(sen * 5 - i); cx, cy = x + 104 + i * 30, y - 33
             poly(petal(30, 9.5), MUC, .9, x=cx, y=cy); poly(petal(25, 6.8), hx("4a4030"), 1, x=cx, y=cy + 2.5)
             if fl > .02: poly(petal(25 * (.3 + .7 * fl), 6.8 * (.3 + .7 * fl)), KIM, 1, x=cx, y=cy + 2.5)
@@ -160,9 +160,9 @@ def panel(g):
 
 
 def draw(g):
-    """g = chi so frame trong phim day du (tu 0)"""
+    """g = frame index in the full film (from 0)"""
     LAYER[0] = 0; ALPHA[0] = 1; b = g - (INTRO - XF); t = T[int(b)] if 0 <= b < OUTN else (0 if b < 0 else 336)
-    # vach toi tren duoi khi canh dien anh
+    # dark bars top and bottom during cinematic scenes
     cine = max(1 - smooth((g - 20) / 14) * 0 if g < 226 else 1 - smooth((g - 226) / 14), smooth((g - gl(258)) / 12))
     hgt = 40 * cine
     if hgt > 1:
@@ -174,13 +174,13 @@ def draw(g):
         kc = NGOC if g < QTE[9][3] else KIM if g < QTE[10][3] else SANHO
         edge_focus(foc, kc, g)
     panel(g)
-    # bang ten quai
+    # monster name banner
     u = (g - gl(38)) / (gl(54.9) - gl(38))
     if 0 <= u <= 1:
         q = smooth(u * 5) * smooth((1 - u) * 6)
         poly([(-420 * q, -262), (440 * q, -262), (420 * q, -178), (-440 * q, -178)], MUC, .72 * q); poly([(-420 * q, -264), (440 * q, -264), (439 * q, -260), (-421 * q, -260)], TIM, q); poly([(-440 * q, -180), (420 * q, -180), (419 * q, -176), (-441 * q, -176)], TIM, q)
         text("GIÁP UYÊN", 0, -206 , 54 * (1.25 - .25 * q), KEM, q); text("HỘ THẦN ĐÁY HỒ", 0, -247, 23, hx("e6b8f0"), q, f="vua", out=1.5)
-    # combo + sat thuong
+    # combo + damage
     cur = [c for c in COMBO if g >= c[0]]
     if cur and g < gl(154) + 34:
         f0, n = cur[-1]; q = 1 - smooth((g - gl(154) - 24) / 10); z = 1 + .55 * (1 - smooth((g - f0) / 6))
@@ -193,7 +193,7 @@ def draw(g):
             x, y = clamp(p[0], -430, 430), clamp(p[1], -150, 190); q = 1 - smooth((k - 14) / 8)
             text(DMG[f], x + 30, y + 40 + 3.2 * k, (92 if big else 58) * (1.9 - .9 * smooth(k / 4)), SANHO if big else KIM, q, rot=.10, out=4)
             if big or f == 154: text("CHÍ MẠNG!", x + 30, y + 96 + 3.2 * k + (24 if big else 0), 26, TRANG, q, rot=.10)
-    # nut bam
+    # buttons
     for i, (ty, k, lb, a, p) in enumerate(QTE):
         if g < a - 1 or g > p + 24: continue
         x, y = QPOS.get(i, (0, -192)); c = KEYC[k]
@@ -202,7 +202,7 @@ def draw(g):
                 u = clamp((g - a) / (p - a)); s = pop((g - a + 1) / 5) * (1.0 if i < 3 else 1.12)
                 near = clamp((u - .72) / .28)
                 button(k, x, y, s * (1 + .05 * math.sin(g * 1.3) * near), rot=.10 * math.sin(g * .2))
-                R = (128 - 60 * u) * s; arc(x, y, R - 3.5, R + 3.5, 1, TRANG if near else c, .95); arc(x, y, 72 * s, 74 * s, 1, KEM, .35)       # vong khep lai
+                R = (128 - 60 * u) * s; arc(x, y, R - 3.5, R + 3.5, 1, TRANG if near else c, .95); arc(x, y, 72 * s, 74 * s, 1, KEM, .35)       # closing ring
                 text(lb, x, y + 158 * s, 36 if i < 3 else 46, KEM, out=3)
                 paw(x + 74 - 34 * near, y - 62 + 24 * near, 1.35, KEM, 1, .5)
             else:
@@ -216,28 +216,28 @@ def draw(g):
                 arc(x, y, 80, 94, 1, MUC, .8); arc(x, y, 82, 92, u, KIM); button(k, x, y, s, 1.0 if g > a + 4 else 0, rot=u * 1.2)
                 text(lb, x, y + 124, 34, KEM); text(f"{int(u * 100)}%", x + 142, y, 36, KIM); paw(x + 36, y - 34, 1.35, KEM, 1, .5)
             else: result(x, 96, (g - p) / 22, "ĐẦY SEN LỰC!", KIM, False)
-        else:                                                        # nhan lien tuc
+        else:                                                        # rapid tapping
             if g < p:
                 n = sum(m <= g for m in MASH); last = max([m for m in MASH if m <= g], default=-99); dn = clamp(1 - (g - last) / 2.2)
                 s = pop((g - a + 1) / 5) * (1.25 + .10 * clamp(n / 20)); rn = random.Random(int(g) * 7); w = 2 + 5 * n / len(MASH); x, y = rn.uniform(-w, w) * dn, -178
-                for m in MASH:                                       # song tron moi lan nhan
+                for m in MASH:                                       # ripple on each press
                     q = (g - m) / 9
                     if 0 <= q < 1: arc(x, y, (70 + 90 * q) * 1.2, (70 + 90 * q) * 1.2 + 7 * (1 - q), 1, NGOC if n % 2 else KIM, (1 - q) * .8)
                 button(k, x, y, s, dn, rot=n * .13)
                 paw(x + 74 - 40 * dn, y - 66 + 32 * dn, 1.75, KEM, 1, .5); paw(x - 80 + 0, y - 60 - 6 * dn, 1.1, SANHO, .0, -.4)
                 text("NHẤN LIÊN TỤC!", 0, y + 124, 46 * (1 + .07 * dn), KIM if int(g) % 6 < 3 else TRANG, out=3.4, rot=.0)
                 text(f"x{n}", x + 168, y + 6, 58 * (1 + .30 * dn), NGOC, rot=.10, out=3.4)
-                ts = T[int(clamp(b, 0, OUTN - 1))]; pos = lerpk(ts, CLASH); X0, W_ = -330, 660; yy = -318      # thanh giang co theo dung vi tri diem cham
+                ts = T[int(clamp(b, 0, OUTN - 1))]; pos = lerpk(ts, CLASH); X0, W_ = -330, 660; yy = -318      # tug-of-war bar positioned at the contact point
                 bar(X0 - 6, yy - 4, W_ + 12, 28, MUC, .9); bar(X0, yy, W_ * pos, 20, NGOC); bar(X0 + W_ * pos, yy, W_ * (1 - pos), 20, TIM); bar(X0 + 4, yy + 11, W_ - 4, 7, TRANG, .22)
                 cx = X0 + W_ * pos + 4; lotus(cx, yy + 10, 30 + 5 * dn, MUC, 1, rot=g * .12, w=.34, r0=.1); lotus(cx, yy + 10, 26 + 5 * dn, KEM, 1, rot=g * .12, w=.28, r0=.1); disc(cx, yy + 10, 8, KIM)
                 if pos < .25 and int(g) % 8 < 5: text("NGUY HIỂM!", 0, 176, 40, SANHO, out=3)
                 if pos > .55: text("ĐẨY LÙI!", 0, 176, 40, NGOC, out=3)
             else: result(0, 110, (g - p) / 22, "BỨT PHÁ!", KIM, False)
-    # chop khung khi bam trung
+    # flash the frame on a successful press
     for i, (ty, k, lb, a, p) in enumerate(QTE):
         q = (g - p) / 4
         if i > 2 and 0 <= q < 1: poly([(-645, -365), (645, -365), (645, 365), (-645, 365)], TRANG, .30 * (1 - q) ** 2)
-    # chien thang
+    # victory
     v = g - gl(284)
     if v >= 0:
         q = smooth(v / 9); z = 1.5 - .5 * q

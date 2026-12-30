@@ -1,15 +1,15 @@
-/* Chương 7, Ngọ: "Một quãng thôi". Ngựa kéo xe mặt trời lùi theo lời bạn nhờ, lùi quá tay, từ đó chạy hoài không dừng được.
-   Vai: nhanh nhất trong mười hai con, chỉ lái chứ không đứng yên được. Ba trận là ba cuộc rượt đuổi. Lời nguyền: buông tay ra ngựa vẫn chạy. Hết chương thì đứng lại được. */
+/* Chapter 7, the Horse: "Just a little way". The horse pulled the sun cart backward at a friend's request, backed it too far, and has been unable to stop running since.
+   Role: fastest of the twelve, can only steer, not stand still. All three fights are chases. Curse: let go and the horse keeps running. At chapter's end it can stop. */
 (function (root) {
   const G = typeof module !== "undefined" ? require("../giap.js") : root.HGiap, hyp = Math.hypot, { H } = G;
-  /** ngựa có đang quay mặt về phía đối thủ không */
+  /** is the horse facing the opponent */
   const nhin = (A, m) => Math.abs(G.K.wrap(G.K.ang(A.b.x - m.x, A.b.y - m.y) - m.a)) < .85;
   G.them({
-    id: "ngo", vai: "ngua", ten: "Ngọ", mau: "#f2c14e", dungYen: true,      // buông tay thì ngựa vẫn chạy và tránh được khối đòn, nên bài "đứng yên phải thua" không hợp với nó
+    id: "ngo", vai: "ngua", ten: "Ngọ", mau: "#f2c14e", dungYen: true,      // letting go, the horse keeps running and can dodge the attack block, so the "standing still must lose" test doesn't suit it
     V: { ten: "Ngựa", con: "Ngọ", v: 12, nhay: [11.6, 9.6], ne: { v: 25, d: .27, iv: .28, cho: .4 }, gam: 0,
       cao: [{ d: .30, h: .11, dmg: 13, the: 2.4 }, { d: .30, h: .11, dmg: 13, the: 2.4 }, { d: .48, h: .19, dmg: 31, the: 7, nang: true }, { d: .46, h: .15, dmg: 66, the: 15, nang: true }, { d: .40, h: .12, dmg: 32, the: 7, nang: true }],
       dau(A, m) { m.lai = m.a; m.dung = 0; },
-      truoc(A, m, inp, dt) {      // lời nguyền: chân chạy hoài, cần chỉ để bẻ lái. m.dung: đang ghìm chân trước mặt cỗ xe (chỉ dùng ở trận cuối)
+      truoc(A, m, inp, dt) {      // curse: legs run forever, the stick only steers. m.dung: braking in front of the cart (only used in the last fight)
         const il = hyp(inp.x, inp.y), ghim = A.quai === "coxe" && A.b.st === "duoi" && A.b.fired && il < .15 && m.st === "di" && nhin(A, m); m.dung = ghim ? Math.min(1, (m.dung || 0) + dt * 1.9) : Math.max(0, (m.dung || 0) - dt * 3);
         if (A.giai) return inp; const { dir, ang, turn, RA } = G.K; if (m.st !== "di" && m.st !== "ban") { m.lai = m.a; return inp; }
         if (il > .15) m.lai = turn(m.lai, ang(inp.x, inp.y), 7.5 * dt); let [x, y] = dir(m.lai); const r = hyp(m.x, m.y); if (r > RA - 3 && x * m.x + y * m.y > 0) { const s = x * -m.y + y * m.x > 0 ? 1 : -1; m.lai = turn(m.lai, ang(-m.y * s - m.x * .4, m.x * s - m.y * .4), 9 * dt); [x, y] = dir(m.lai); }
@@ -17,7 +17,7 @@
       },
       phim(A, m, k, free, inp) {
         const { dir, ang, wrap } = G.K;
-        if (k === "L") {      // tạt ngang: mặt vẫn hướng tới trước, cả người dạt sang bên
+        if (k === "L") {      // sidestep: face stays forward, the whole body shifts sideways
           if (m.cdNe > 0 || !(free || m.st === "cao")) return false; const [x, y] = dir(m.a), il = hyp(inp.x, inp.y), f = A.focus, s = il > .2 && Math.abs(wrap(ang(inp.x, inp.y) - m.a)) > .25 ? (wrap(ang(inp.x, inp.y) - m.a) > 0 ? 1 : -1) : (f.x - m.x) * -y + (f.y - m.y) * x > 0 ? -1 : 1; H.ne(A, "tat", this.ne.d, this.ne.iv, this.ne.cho, { tatS: s }); m.vx = -y * s * this.ne.v + x * 5; m.vy = x * s * this.ne.v + y * 5; m.vz = 0; return true;
         }
         if (k === "K2" && free && m.cdBan <= 0) { const f = A.focus; m.sen -= A.giaSen; m.a = ang(f.x - m.x, f.y - m.y); H.vao(A, "phong", 1.35, { phT: -1, iv: Math.max(m.iv, .3), cdBan: 1.4, vz: 0, phN: 0 }); A.emit("ban", true); return true; }
@@ -25,7 +25,7 @@
       },
       st: {
         tat(A, m, dt) { const s = 1 - .5 * m.t / m.d; m.x += m.vx * dt * s; m.y += m.vy * dt * s; if (m.t >= m.d) { m.vx *= .4; m.vy *= .4; H.xong(A); } },
-        /** phóng nước đại: bẻ lái được, chạy xuyên qua đối thủ rồi vòng lại húc tiếp, chạy càng lâu càng nhanh */
+        /** gallop: steerable, runs through the opponent then loops back to butt again; the longer it runs the faster */
         phong(A, m, dt, inp) {
           const { dir, ang, turn, RA } = G.K, il = hyp(inp.x, inp.y), f = A.focus, v = 14 + 13 * Math.min(1, m.t * 1.3); m.a = turn(m.a, il > .2 ? ang(inp.x, inp.y) : ang(f.x - m.x, f.y - m.y), (il > .2 ? 5 : 3.6) * dt); const [x, y] = dir(m.a); m.vx = x * v; m.vy = y * v; m.x += m.vx * dt; m.y += m.vy * dt; m.z = 0;
           if (m.t - m.phT > .34 && H.quanh(A, 1.5, 34 + 9 * Math.min(3, m.phN), 7 + m.phN, { k: "phong", loai: "chuong", sen: 0, chi: m.phN > 0 })) { m.phT = m.t; m.phN++; m.iv = Math.max(m.iv, .3); } const r = hyp(m.x, m.y); if (r > RA - 1.2) { m.x *= (RA - 1.2) / r; m.y *= (RA - 1.2) / r; m.a = turn(m.a, ang(f.x - m.x, f.y - m.y), 12 * dt); } if (m.t >= m.d) { m.vx *= .5; m.vy *= .5; H.xong(A); }
@@ -51,7 +51,7 @@
     boss(K, M) {
       const { met, ke, nghi, dir, ang, giu, clamp, turn } = K;
       return {
-        /* nong: 0 nguội tới 1 đỏ rực. Chạy song song sát bên lúc nó đang phi thì nó nguội dần; nguội hẳn thì đứng khựng */
+        /* nong: 0 cold to 1 red hot. Running alongside while it gallops slowly cools it; fully cold, it stops dead */
         nguasat: { hp: 4100, than: 1.7, r: 1.8, day: 2.3, R: 8, co: 2, than0: { x: 0, y: 7, z: 8 }, khoi(A) { A.b.nong = 1; A.b.nguoiT = 0; },
           moi(A, dt) {
             const b = A.b, m = A.m; if (A.mode !== "danh" || dt <= 0) { b.px = b.x; b.py = b.y; return; } const bx = (b.x - (b.px ?? b.x)) / dt, by = (b.y - (b.py ?? b.y)) / dt, bv = hyp(bx, by), mv = hyp(m.vx, m.vy); b.px = b.x; b.py = b.y;
@@ -62,12 +62,12 @@
           chon: (A, D, p) => [["phun", D < 9 ? 3 : 1], ["lao", D > 7 ? 2.6 : 1.4], ["giam", 1.8], ["than", p > 1 ? 1.8 : .8], ["dua", A.t < A.b.nguoiT ? .3 : 3.4]],
           don: { nghi: M.rinh({ giu: 5.6, v: 7.6, quay: 3.4 }), lao: M.lao({ T: .95, v: 25, w: 1.8, dmg: 17, met: 1.2 }), giam: M.dam({ T0: .4, T: .85, r: 3.4, h: 4.6, dmg: 16, n: p => p }), than: M.mua({ T: .55, n: p => 4 + 3 * p, src: "than", r: 1.8, dmg: 11 }),
             phun(A, dt, c) { const b = A.b, t = .85 * c.N, s = 1.1 + .25 * b.pha; b.k = clamp(c.u / t); if (!b.mk && !b.fired) { b.mk = K.quat(A, t, 10, .42, 14, { src: "lua", cao: 2.6 }); ke(A, "bao", { don: "phun", loai: "gio" }); } b.ha = b.a = turn(b.a, c.to, (c.u < t * .8 ? 4.2 : .7) * dt); if (b.mk) Object.assign(b.mk, { x: b.x, y: b.y, a: b.a }); if (c.u >= t && !b.fired) { b.fired = true; b.mk.on = true; b.mk.L = b.mk.t + s; ke(A, "ra", { don: "phun", loai: "gio" }); } if (c.u > t + s) { b.mk = null; met(A, 1); } },
-            /** phi vòng quanh đồng, rải lửa phía sau: rủ người ta chạy đua */
+            /** gallop around the field, scattering fire behind: daring you to race */
             dua(A, dt, c) { const b = A.b, R = 12.5, T = .75 * c.N, S = 6.2; if (!b.mo) { b.mo = true; b.vong = -(b.x * A.m.vy - b.y * A.m.vx) > 0 ? -1 : 1; b.th = Math.atan2(b.y, b.x); b.rai = .3; ke(A, "bao", { don: "dua", loai: "vong" }); } b.k = clamp(c.u / T); if (c.u >= T && !b.fired) { b.fired = true; ke(A, "ra", { don: "dua", loai: "vong" }); } const r = hyp(b.x, b.y), v = c.u < T ? 4.5 : 10.2 + .5 * b.pha, nr = K.lerp(r, R, 1 - Math.exp(-dt * 2.4)), px = b.x, py = b.y; b.th += b.vong * v / Math.max(6, nr) * dt; b.x = Math.cos(b.th) * nr; b.y = Math.sin(b.th) * nr; b.ha = b.a = turn(b.a, ang(b.x - px, b.y - py), 12 * dt); b.toc = 2; if (b.fired && (b.rai -= dt) <= 0) { b.rai = .42; A.h.push({ id: ++A.id, k: "tron", x: px, y: py, r: 1.5, t: 0, T: .7, dmg: 9, src: "lua", cao: 1.3, by: true }); } if (c.u > T + S) met(A, .9); } } },
         khiengkieu: { hp: 4200, dau: { de: .9, thuong: .57 }, than: 1.5, r: 1.9, day: 2.2, R: 8, co: 1, than0: { x: 0, y: 7, z: 8 }, xoa(A) { A.b.rao = null; },
           chon: (A, D, p) => [["lao", D > 7 ? 2.6 : 1.4], ["xoay", D < 7 ? 3 : .8], ["trai", 1.8], ["nang", p > 1 ? 2 : .9], ["chan", 3.2]],
           don: { nghi: M.rinh({ giu: 6, v: 8.4, ngang: 3.4 }), lao: M.lao({ T: .85, v: 25, w: 2.2, dmg: 18, met: 1.2 }), xoay: M.quat({ T: .8, T2: .5, r: 6.6, go: 1.7, dmg: 17, n: p => p, met: 1 }), trai: M.dan({ kieu: "trai", dot: p => 1 + p, q: p => 3 + p, goc: .28, v: 13, dmg: 11 }), nang: M.net({ T: .7, kieu: "toa", n: p => p, src: "nang", w: .8, dmg: 13, nhip: .7, Tb: 1.1 }),
-            /** hàng rào người và đòn khiêng quét ngang đồng, chừa đúng một khe */
+            /** human fence and carrying pole sweep across the field, leaving exactly one gap */
             chan(A, dt, c) {
               const b = A.b, m = A.m, T = .95 * c.N, v = 8.6 + .8 * b.pha; if (!b.rao) { const a = ang(m.x - b.x, m.y - b.y), [x, y] = dir(a), q = giu({ x: b.x - x * 4, y: b.y - y * 4 }, 17), lat = -(m.x - q.x) * y + (m.y - q.y) * x, s = A.rnd() < .5 ? 1 : -1; b.rao = { a, x: q.x, y: q.y, khe: lat + s * (2.4 + 2 * A.rnd()), di: 0, s: 9, w: 0, rong: 2 }; ke(A, "bao", { don: "chan", loai: "chan" }); }
               const R = b.rao, [x, y] = dir(R.a); b.k = R.w = clamp(c.u / T); b.ha = b.a = R.a; if (c.u >= T) { if (!b.fired) { b.fired = true; ke(A, "ra", { don: "chan", loai: "chan" }); } R.x += x * v * dt; R.y += y * v * dt; R.di += v * dt; b.toc = 1; } const o = R.khe > 0 ? R.khe - 5 : R.khe + 5, k = 1 - Math.exp(-dt * 8); b.x += (R.x - y * o - b.x) * k; b.y += (R.y + x * o - b.y) * k;
@@ -77,7 +77,7 @@
           trung(A, dmg) { return A.b.st === "duoi" ? dmg * .45 : dmg; },
           chon: (A, D, p) => [["duoi", 3.6], ["lao", D > 7 ? 2.4 : 1.4], ["banh", 2], ["nang", p > 1 ? 2.2 : 1], ["lui", 1.6]],
           don: { nghi: M.rinh({ giu: 6.5, v: 7, quay: 2.6 }), lao: M.lao({ T: 1, v: 27, w: 2, dmg: 18, n: p => p > 2 ? 2 : 1, met: 1.1, tuong: 2.2 }), banh: M.dan({ kieu: "banh", T: .7, dot: p => p, q: p => 2 + p, goc: .42, v: 12, dmg: 12, r: .65, nhip: .7, z: .8 }), nang: M.net({ T: .6, kieu: "hang", n: p => 5 + p, src: "nang", w: .8, dmg: 12, nhip: .26, Tb: 1.1 }), lui: M.song({ T: .8, n: p => 1 + p, nhip: .7, dmg: 13, met: 1.1 }),
-            /** đuổi theo: người chơi chạy nhanh bao nhiêu nó nhanh bấy nhiêu. Quay mặt lại, buông cần, đứng yên thì nó thắng gấp */
+            /** pursuit: however fast the player runs, it runs just as fast. Turn around, let go of the stick, stand still and it brakes hard */
             duoi(A, dt, c) { const b = A.b, m = A.m, T = .7 * c.N, S = 6.4 + .6 * b.pha; b.k = clamp(c.u / T); if (!b.mo) { b.mo = true; b.vt = 3; ke(A, "bao", { don: "duoi", loai: "vong" }); } b.ha = b.a = turn(b.a, c.to, (c.u < T ? 5 : 2.1 + .3 * b.pha) * dt); if (c.u < T) return; if (!b.fired) { b.fired = true; ke(A, "ra", { don: "duoi", loai: "vong" }); } const v = clamp(2.6 + (.86 + .06 * b.pha) * hyp(m.vx, m.vy), 3, 15); b.vt += (v - b.vt) * (1 - Math.exp(-dt * 3)); K.di(b, b.a, b.vt * dt); b.toc = 2;
               if ((m.dung || 0) > .82 && c.D < 7.5) { A.dem.dungxe = (A.dem.dungxe || 0) + 1; m.dung = 0; m.iv = Math.max(m.iv, .8); const [x, y] = dir(ang(b.x - m.x, b.y - m.y)); if (c.D > 3.6) { b.x = m.x + x * 3.6; b.y = m.y + y * 3.6; } ke(A, "dungxe"); A.hurtBoss(70, 24, b.x, b.y, 1.6, { nang: true, k: "phandon", chi: true, sen: 18 }); if (b.st === "duoi") A.set("loang", 3.8); return; }
               if (c.D < 2.7 && m.z < 2.2 && A.hurtCat(17, b.x, b.y, "lao")) { if (b.st === "duoi") nghi(A, .8); return; } if (c.u > T + S) met(A, 1); } } },

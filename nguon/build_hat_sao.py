@@ -1,17 +1,17 @@
-"""Hat Sao - man mo thuong nguyen ban (Blender 5.3).
+"""Hat Sao - original opening scene (Blender 5.3).
 
-Chay:
+Run:
   blender --background --factory-startup --python build_hat_sao.py
-Tao hat_sao.blend canh script. Render va xuat file: xem render_export.py.
+Creates hat_sao.blend next to the script. To render and export files: see render_export.py.
 """
 import bpy, math, os, random
 from mathutils import Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FPS, END = 24, 240
-# Moc thoi gian (frame)
+# Timeline marks (frames)
 HIT, OPEN1, OPEN2, OPEN3, POP = 36, 76, 106, 138, 146
-LINH_THU = "mac_lien"          # "mac_lien" (meo den) hoac "dom_la"
+LINH_THU = "mac_lien"          # "mac_lien" (black cat) or "dom_la"
 random.seed(7)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -20,7 +20,7 @@ scene.frame_start, scene.frame_end = 1, END
 scene.render.fps = FPS
 
 
-# ---------------------------------------------------------------- tien ich
+# ---------------------------------------------------------------- utilities
 def collection(name):
     c = bpy.data.collections.new(name)
     scene.collection.children.link(c)
@@ -65,7 +65,7 @@ def pbr(name, color, rough=0.5, emit=None, power=0.0, coat=0.0, sss=0.0):
 
 
 def glow(name, color, power, fade=False):
-    """Vat lieu phat sang; fade=True thi do trong suot lay tu alpha cua mau object."""
+    """Emissive material; fade=True takes transparency from the object color's alpha."""
     m = bpy.data.materials.new(name)
     nt = m.node_tree
     nt.nodes.clear()
@@ -87,7 +87,7 @@ def glow(name, color, power, fade=False):
 
 
 def key(o, path, frames, index=-1, interp="BEZIER", ease="AUTO", back=1.4):
-    """frames = {frame: gia tri}; dat kieu noi suy cho cac key vua them."""
+    """frames = {frame: value}; sets the interpolation for the keys just added."""
     for f, v in frames.items():
         if index >= 0:
             getattr(o, path)[index] = v
@@ -107,7 +107,7 @@ def key(o, path, frames, index=-1, interp="BEZIER", ease="AUTO", back=1.4):
 
 
 def soften(m, power):
-    """Lam mo dan vien cua vat lieu glow(fade=True) theo goc nhin."""
+    """Fades the edges of a glow(fade=True) material by view angle."""
     nt = m.node_tree
     lw, inv, pw, mu = (nt.nodes.new(n) for n in ("ShaderNodeLayerWeight", "ShaderNodeMath", "ShaderNodeMath", "ShaderNodeMath"))
     inv.operation, pw.operation, mu.operation = "SUBTRACT", "POWER", "MULTIPLY"
@@ -143,7 +143,7 @@ def ball(name, r, mat, col, parent=None, loc=(0, 0, 0), scale=(1, 1, 1), rot=(0,
     return obj(name, mesh(name, v, f, [mat]), col, parent, loc, rot, scale)
 
 
-# ---------------------------------------------------------------- boi canh: ho dem
+# ---------------------------------------------------------------- setting: night lake
 world = bpy.data.worlds.new("TroiDem")
 scene.world = world
 wn = world.node_tree
@@ -178,7 +178,7 @@ for f, v in ((1, (0, 0, 0)), (END, (1.2, 0.5, 1.6))):
 S = 90
 obj("MatHo", mesh("MatHo", [(-S, -S, 0), (S, -S, 0), (S, S, 0), (-S, S, 0)], [(0, 1, 2, 3)], [M_WATER]), C_ENV)
 
-# doi nui xa, nhieu lop
+# distant hills, several layers
 for n, (y, h, colr) in enumerate([(62, 9, (0.035, 0.11, 0.17)), (48, 6, (0.02, 0.07, 0.12)), (36, 3.4, (0.01, 0.04, 0.075))]):
     v, f = [], []
     N = 160
@@ -190,7 +190,7 @@ for n, (y, h, colr) in enumerate([(62, 9, (0.035, 0.11, 0.17)), (48, 6, (0.02, 0
             f.append((2 * i - 2, 2 * i, 2 * i + 1, 2 * i - 1))
     obj(f"Doi{n}", mesh(f"Doi{n}", v, f, [glow(f"MauDoi{n}", colr, 1.0)], smooth=False), C_ENV)
 
-# sao tren troi (mot mesh duy nhat)
+# stars in the sky (a single mesh)
 v, f = [], []
 for _ in range(420):
     a, b = random.uniform(0.15, math.pi - 0.15), random.uniform(0.08, 1.25)
@@ -201,7 +201,7 @@ for _ in range(420):
 obj("BauTroiSao", mesh("BauTroiSao", v, f, [glow("AnhSao", (0.75, 0.92, 1), 2.2)], smooth=False), C_ENV)
 ball("Trang", 4.2, glow("AnhTrang", (1.0, 0.93, 0.74), 1.15), C_ENV, loc=(-19, 72, 23))
 
-# la noi tren mat ho
+# lotus leaves on the lake
 M_PAD = pbr("LaNoi", (0.02, 0.17, 0.13), 0.45)
 
 
@@ -220,7 +220,7 @@ for i, (x, y, r) in enumerate([(-3.6, 1.6, .8), (-4.7, .4, .5), (3.9, 2.7, .95),
     key(p, "location", {1: 0.0, HIT + 8 + int(math.hypot(x, y) * 2): 0.0, HIT + 14 + int(math.hypot(x, y) * 2): 0.09,
                         HIT + 24 + int(math.hypot(x, y) * 2): 0.0}, index=2)
 
-# cum co lau hai ben
+# reed clumps on both sides
 M_REED = pbr("CoLau", (0.015, 0.09, 0.08), 0.7)
 v, f = [], []
 for cx, cy, n in ((-7.5, 3.5, 26), (8.2, 4.5, 28), (-10.5, 8, 30), (11, 10, 26), (-5.2, 9.5, 14)):
@@ -234,7 +234,7 @@ for cx, cy, n in ((-7.5, 3.5, 26), (8.2, 4.5, 28), (-10.5, 8, 30), (11, 10, 26),
         f += [(k + 2 * s, k + 2 * s + 1, k + 2 * s + 3, k + 2 * s + 2) for s in range(5)]
 obj("CoLau", mesh("CoLau", v, f, [M_REED]), C_ENV)
 
-# dom dom bay cham
+# slow fireflies
 M_FLY = glow("DomDom", (0.75, 1.0, 0.45), 7)
 for i in range(26):
     x, y, z = random.uniform(-7, 7), random.uniform(0.5, 9), random.uniform(.4, 3.4)
@@ -242,19 +242,19 @@ for i in range(26):
     key(p, "location", {fr: (x + random.uniform(-.5, .5), y + random.uniform(-.4, .4), z + random.uniform(-.35, .35))
                         for fr in (1, 60, 120, 180, END)})
 
-# ---------------------------------------------------------------- Hat Sao: ba lop canh
+# ---------------------------------------------------------------- Hat Sao: three petal layers
 ROOT = obj("HatSao_Goc", None, C_SEED)
 ROOT.rotation_mode = "XYZ"
 H = 2.0
 
 
 def profile(t):
-    """Ban kinh vo hat theo chieu cao: bau o duoi, thuon nhon o tren."""
+    """Seed shell radius by height: bulging below, tapering to a point above."""
     return 0.80 * math.sin(math.pi * t ** 0.72) ** 0.85 if 0 < t < 1 else 0.0
 
 
 def petal_mesh(name, n, k, mats, jag):
-    """Mot manh vo. Hai mep rang cua khop voi manh ben canh, vien mep phat sang."""
+    """One shell piece. Its two jagged edges fit the neighboring pieces, the rim glows."""
     NV, NU, half = 28, 12, math.pi / n
     us = [-1, -.93] + [-.93 + 1.86 * i / (NU - 2) for i in range(1, NU - 2)] + [.93, 1]
     v, f, mi = [], [], []
@@ -264,7 +264,7 @@ def petal_mesh(name, n, k, mats, jag):
         off = jag * (abs((i * 0.5) % 2 - 1) - .5) * math.sin(math.pi * t)
         for u in us:
             a = u * half + off
-            rr = r * (1 + 0.035 * math.cos(u * math.pi / 2))          # song canh hoi phong
+            rr = r * (1 + 0.035 * math.cos(u * math.pi / 2))          # slightly raised petal midrib
             v.append((rr * math.cos(a), rr * math.sin(a), z))
     w = len(us)
     for i in range(NV):
@@ -274,7 +274,7 @@ def petal_mesh(name, n, k, mats, jag):
     return mesh(name, v, f, mats, mat_idx=mi)
 
 
-LAYERS = [  # ten, so canh, ti le, mau canh, mau anh sang, goc mo, frame mo
+LAYERS = [  # name, petal count, scale, petal color, light color, opening angle, opening frame
     ("Ngoc", 7, 1.00, (0.02, 0.36, 0.33), (0.15, 1.0, 0.80), 84, OPEN1),
     ("SanHo", 6, 0.86, (0.85, 0.16, 0.15), (1.0, 0.30, 0.22), 72, OPEN2),
     ("Kim", 5, 0.72, (0.95, 0.70, 0.36), (1.0, 0.72, 0.25), 61, OPEN3),
@@ -294,7 +294,7 @@ for li, (nm, n, k, colr, lit, ang, fr) in enumerate(LAYERS):
 M_CORE = glow("LoiSang", (1.0, 0.86, 0.5), 9)
 core = ball("LoiHat", 0.24, M_CORE, C_SEED, ROOT, loc=(0, 0, 0.62))
 key(core, "scale", {1: (1, 1, 1), OPEN3: (1, 1, 1), POP: (2.0,) * 3, POP + 7: (.001,) * 3})
-# nhi hoa
+# stamens
 M_STAM = pbr("NhiHoa", (1.0, .72, .3), .4, emit=(1, .6, .2), power=1.6)
 for i in range(14):
     a, r = i * 2.39996, 0.10 + 0.013 * i
@@ -303,22 +303,22 @@ for i in range(14):
     ball(f"NhiCuong{i}", .012, M_STAM, C_SEED, s, loc=(0, 0, .13), scale=(1, 1, 10), seg=8, rings=6)
     key(s, "scale", {OPEN3: (.001,) * 3, OPEN3 + 14: (1, 1, 1)}, interp="BACK", ease="EASE_OUT")
 
-# chuyen dong cua ca bong hoa
+# motion of the whole flower
 key(ROOT, "location", {1: 15.0, HIT: -0.1}, index=2, interp="QUAD", ease="EASE_IN")
 key(ROOT, "location", {HIT + 5: -0.75, HIT + 14: 0.22, HIT + 24: -0.08, HIT + 33: 0.05, OPEN1 - 5: 0.0, OPEN1 + 4: 0.86, OPEN1 + 16: 0.60,
                        OPEN2: 0.52, OPEN2 + 12: 0.64, OPEN3 - 2: 0.54, OPEN3 + 10: 0.66, POP + 40: 0.56, END: 0.62}, index=2)
 key(ROOT, "rotation_euler", {1: -7.5, HIT: 0.0, END: 1.1}, index=2, interp="LINEAR")
 key(ROOT, "rotation_euler", {1: .35, HIT: .22, HIT + 14: -.14, HIT + 26: .07, OPEN1 - 4: 0.0}, index=0)
-# rung nhe truoc moi lan no
+# slight tremble before each opening
 for fr in (OPEN1, OPEN2, OPEN3):
     key(ROOT, "scale", {fr - 14: (1, 1, 1), fr - 4: (1.07, 1.07, .90), fr + 3: (.96, .96, 1.08), fr + 12: (1, 1, 1)})
 
-# ---------------------------------------------------------------- linh thu (chon o bien LINH_THU dau file)
+# ---------------------------------------------------------------- spirit animal (chosen by the LINH_THU variable at the top)
 LAND_AT = POP + 24
 exec(compile(open(os.path.join(HERE, f"linh_thu_{LINH_THU}.py"), encoding="utf-8").read(), LINH_THU, "exec"))
 scene["linh_thu"] = LINH_THU
 
-# bat len khoi hoa, lon mot vong roi dap xuong
+# pops out of the flower, does one flip, then lands
 LAND = POP + 24
 key(PET, "location", {1: .75, POP: .75}, index=2, interp="CONSTANT")
 key(PET, "location", {POP: .75, POP + 12: 3.05}, index=2, interp="QUAD", ease="EASE_OUT")
@@ -335,7 +335,7 @@ for o in C_PET.objects:
     if o.type == "MESH":
         key(o, "hide_render", {1: True, POP: False}, interp="CONSTANT")
 
-# ---------------------------------------------------------------- hieu ung
+# ---------------------------------------------------------------- effects
 def ring(name, mat, fr, r1, life, z=.03, width=.05):
     N, v, f = 96, [], []
     for i in range(N):
@@ -350,7 +350,7 @@ def ring(name, mat, fr, r1, life, z=.03, width=.05):
 
 
 def burst(name, mat, fr, n, z0, speed, g, life, size):
-    """Hat vang theo quy dao parabol, moi hat la mot object co key san."""
+    """Golden seeds on parabolic paths, each seed an object with preset keys."""
     for i in range(n):
         a, up = random.uniform(0, 2 * math.pi), random.uniform(.25, 1)
         sp = speed * random.uniform(.5, 1)
@@ -383,7 +383,7 @@ key(flash, "color", {OPEN3 + 3: (1, 1, 1, .85), POP + 1: (1, 1, 1, .8), POP + 8:
 show_between(flash, OPEN3 + 3, POP + 8)
 
 
-# ---------------------------------------------------------------- den
+# ---------------------------------------------------------------- lights
 def light(name, kind, loc, color, power, size=1.0, target=None, spec=1.0):
     d = bpy.data.lights.new(name, kind)
     d.color, d.energy = color, power
@@ -408,7 +408,7 @@ key(inner.data, "energy", {1: 60, HIT: 90, OPEN1 - 6: 60, OPEN1 + 4: 520, OPEN2 
 teal, coral, gold = (.2, 1, .82), (1, .36, .26), (1, .76, .38)
 key(inner.data, "color", {1: teal, OPEN2 - 8: teal, OPEN2 + 2: coral, OPEN3 - 8: coral, OPEN3 + 2: gold, END: gold})
 
-# ---------------------------------------------------------------- may quay
+# ---------------------------------------------------------------- camera
 aim = obj("DiemNhin", None, C_ENV)
 cd = bpy.data.cameras.new("MayQuay")
 cam = obj("MayQuay", cd, C_ENV)

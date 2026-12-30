@@ -1,4 +1,4 @@
-// node web_dong_goi.mjs : gói hình + âm thanh thành các file .js để mở được cả khi bấm đúp index.html
+// node web_dong_goi.mjs : packs images + audio into .js files so it opens even by double-clicking index.html
 import fs from "fs"; import path from "path"; import { fileURLToPath } from "url";
 const H = path.dirname(fileURLToPath(import.meta.url)), W = H + "/_tam", O = H + "/web/data", N = 74;
 const D = JSON.parse(fs.readFileSync(O + "/timeline.json", "utf8")), A = JSON.parse(fs.readFileSync(W + "/am/tieng.json", "utf8"));

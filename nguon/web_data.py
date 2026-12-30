@@ -1,4 +1,4 @@
-"""Xuat du lieu dong thoi gian cho ban web: python web_data.py RA.json"""
+"""Export timeline data for the web version: python web_data.py RA.json"""
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 exec(open(os.path.join(HERE, "game_timeline.py"), encoding="utf-8").read().split("if __name__")[0])

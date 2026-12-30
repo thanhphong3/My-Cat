@@ -1,11 +1,11 @@
-/* Kịch bản điện ảnh chương Dậu (vai Gà): đánh theo nhịp phố, xoè cánh đỡ, mổ, phóng lông, và tiếng gáy đang nín. Cách viết: kichban/README.md */
+/* Cinematic script for the Rooster (Dậu) chapter (as the Rooster: fights to the street's beat, spreads wings to block, pecks, shoots feathers, and a held-in crow). How to write: kichban/README.md */
 (function (root) {
   const R = typeof module !== "undefined" ? require("../kich.js") : root.HKich;
   const { J, K, L, NE, NHAY, LIEN, TRA, CHUONG, NEN, CK, TICH, DON } = R;
   const ne_ = (label, vao, T = 1.3) => L(label, vao, 1.0, T, { hut: .08 });
 
-  /* ============================================================ Đèn Kéo Quân
-     lăn đèn → bóng chạy → quất tua → tắt đèn → bốn nhát đúng nhịp kẹt trục. Hạ: mổ theo đèn đang quay tít, kẹt trục, xuyên giấy, rồi đèn quay chậm cho bóng nào cũng tới lượt. */
+  /* ============================================================ Revolving Lantern
+     rolling lantern → running shadows → tassel whip → lantern goes dark → four on-beat pecks jam the axle. Takedown: peck along the spinning lantern, jam the axle, pierce the paper, then the lantern turns slowly so every shadow gets its turn. */
   R.them("denkeo", {
     kt: { R: 1.3, H: 1.45, Z: 0, X: 2.2, M: 1.5, xa: 5.6, khi: 2.6, nz: 1.8, dan: "tanlua" },
     hoi: [
@@ -22,23 +22,23 @@
       const { bo, ke, keu, dan, ne, lien, tra, chuong, truot, may, xoayM, meoO, meoLan, cu, cuNang, noSen, vet, khi, qua, mauKhi, vach, chuanBi, hatNguoc, chot,
         C, K: CAM, KK, quad, burst, glow, hat, beam, slash, vong, tieng, sin, cos, PI, PH, TAU, random, rnd, abs, max, min, clamp, lerp, ease, out, vaoN, doan } = S;
       const LUA = [1, .60, .22], MUC = [.45, .14, .12];
-      /** đặt đèn; v: tốc độ quay của bóng trên giấy */
+      /** place the lantern; v: spin speed of the shadows on the paper */
       const den = (x, o = {}) => bo(x, { ...o, b: { quayV: o.v ?? 2.5, quayPhim: o.v ?? 2.5, an: 0, cuiDau: 0 } });
-      /** vòng nhịp dưới chân gà, khép theo q */
+      /** the beat ring under the rooster's feet, closing by q */
       const nhip = (x, y, q) => { quad(1, x, y, .1, 2.6 - 1.6 * q, 2.6 - 1.6 * q, .05, C.kim, .8, true); quad(1, x, y, .1, 1, 1, .05, C.kem, .6, true); };
-      /** bóng đen chạy trên đất theo một tia từ chân đèn */
+      /** a black shadow running on the ground along a ray from the lantern's foot */
       const bong = (x, a, r0, r1, k = 1) => { beam(x + cos(a) * r0, sin(a) * r0, .08, x + cos(a) * r1, sin(a) * r1, .08, .22 * k, MUC); glow(x + cos(a) * r1, sin(a) * r1, .4, 1.2 * k, LUA, .6); };
       const sang = (x, y, r = 1.8) => { S.A.h.push({ k: "kin", x, y, r, t: 1, T: 1, that: true }); glow(x, y, 2.6, 3.2, C.ngoc, .35); beam(x, y, 6, x, y, 0, .06, C.ngoc); };
       const long = (x, y, z, n = 3) => { for (let i = 0; i < n; i++) hat(x + rnd(.4), y + rnd(.4), z + rnd(.4), rnd(2.5), rnd(2.5), 1.4, i % 2 ? [1, .66, .26] : [.80, .36, .16], .2, .9, -3); };
 
       const lan = { dan: u => { den(4.8, { st: "lan", loai: "lao", k: u, v: 2 + 12 * u }); if (qua(.2)) ke("bao", { loai: "lao" }); if (u > .5) CAM.sh = max(CAM.sh, .1); }, toi: q => { const x = lerp(4.8, -2.4, q ** 1.3); den(x, { st: "lan", loai: "lao", k: 1, fired: q > .03, v: 14 }); for (let i = 0; i < 3; i++) hat(x + 1.2, rnd(.9), .2, 4 + rnd(2), rnd(2), 2, LUA, .18, .5, -8); }, qua: T => { den(-2.4 - 15 * T, { st: "lan", loai: "lao", k: 1, fired: true, v: 14, y: .7 * T }); vet(1, -2.4 - 15 * T, 0, 1, .8, LUA); if (qua(0)) { ke("ra", { loai: "lao" }); tieng("laotoi", 1, .7); long(-4, 0, 1, 10); } } };
 
-      /** nhảy qua bóng: lần đầu bóng toả sáu tia, lần sau tia xoay chéo */
+      /** jump over the shadows: first time they fan out in six rays, next time the rays turn diagonally */
       const nhayBong = k => ne("nhay", { dan: u => { den(3.6, { st: "bong", loai: "net", k: u, v: 3 + 7 * u }); if (qua(.2)) ke("bao", { loai: "net" }); for (let i = 0; i < 6; i++) bong(3.6, i * TAU / 6 + k * .5, 1.4, 1.4 + 1.8 * u, .5); },
         toi: q => { den(3.6, { st: "bong", loai: "net", k: 1, v: 10 }); for (let i = 0; i < 6; i++) bong(3.6, i * TAU / 6 + k * (.5 + .8 * (1 - q)), 1.4, lerp(3, 9, q)); },
         qua: T => { den(3.6, { st: "bong", loai: "net", k: 1, fired: true, v: 10 }); for (let i = 0; i < 6; i++) bong(3.6, i * TAU / 6 + k * .5 + k * T * 2, 1.4 + 12 * T, 9 + 12 * T); if (qua(0)) { ke("ra", { loai: "net" }); tieng("quet", .9, 1.2 + .3 * k); } } });
 
-      /** quất tua: dải tua quét vòng, i = 0 từ phải, i = 1 từ trái; gà xoè cánh đứng chịu */
+      /** tassel whip: the tassels sweep round, i = 0 from the right, i = 1 from the left; the rooster spreads wings and takes it */
       const tua = i => () => {
         const s = S.s, x = 1.8, xm = -1.2, side = i ? -1 : 1;
         const day = a => { for (let j = 0; j < 3; j++) { const g = a - side * j * .16, ex = x + cos(g) * 3.4, ey = sin(g) * 3.4; beam(x, 0, 2.3, ex, ey, 1.0, .07 - .015 * j, C.do); glow(ex, ey, 1.0, .9, C.kim, .8); } };
@@ -50,7 +50,7 @@
         if (qua(0)) { cu(xm + .6, 0, 1, C.kim, 1.1); long(xm, 0, 1.2, 8); tieng("ne", 1, 1.2); vong(xm, 0, 1, 4, 1, .5, C.kim); } cam();
       };
 
-      /** bốn nhịp tích tắc: gà mổ quanh đèn, nhát thứ tư kẹt trục */
+      /** four tick-tock beats: the rooster pecks around the lantern, the fourth peck jams the axle */
       const tich = i => () => {
         const s = S.s, x = 3.0, g = [-.5, .6, -1.1, 1.2][i], truoc = [-1.0, -.5, .6, -1.1][i], P = a => [x - cos(a) * 2.1, sin(a) * 2.1];
         const boss = () => den(x, { st: "nghi", v: 9 - 2 * i, a: -PH + .1 * i });
@@ -96,26 +96,26 @@
         },
 
         ket: [
-          // 1. đèn quay tít, nhịp phố dồn: mổ liên tục cho theo kịp
+          // 1. the lantern spins fast, the street beat quickens: peck nonstop to keep up
           () => { const s = S.s, x = 2.4, p = s.hong ? 0 : s.dan ? .2 : clamp(s.k.pos), boss = () => den(x, { st: "tua", loai: "quat", k: 1, v: 6 + 12 * (1 - p), y: .15 * sin(S.t * 18) }); if (s.hong) { truot(boss, -7); return; } boss();
             const u = s.dan ? ease(s.t / 1.5) : 1, nh = abs(sin(S.t * 10)); meoO(lerp(-5, x - 2.2, u), 0, s.dan ? 0 : .5 * nh, PH, u < 1 ? { st: "di", spd: 7 } : { p: { ...S.TU.dap, pitch: .5 + .7 * nh, nod: .5 * nh } }); if (!s.dan) { if (random() < .3) { cu(x - 1.2, -.6 + rnd(.5), 1.3 + rnd(.6), C.kim, .5); tieng("dap", .5, 1.4 + p); } long(x - 1.6, -.2, 1.2, 1); }
             for (let i = 0; i < 6; i++) bong(x, i * TAU / 6 + S.t * (3 - 2 * p), 1.5, 3 + 4 * (1 - p), .6); xoayM("k1", [x - .8, 0, 1.5], -1.2 + .7 * p, 7.6 - 2 * p, 1.4, 58, { lia: .5, net: .06, nghieng: .09 * sin(S.t * 3) * (1 - p) }); },
-          // 2. một nhát đúng nhịp: trục kẹt, cả phố khựng
+          // 2. one on-beat peck: the axle jams, the whole street freezes
           () => { const s = S.s, x = 2.4; if (s.cho) { den(x, { st: "tua", loai: "quat", k: 1, v: 16 }); const u = s.dan ? 0 : s.q; meoO(x - 2.6, 0, .4 * u, PH, { p: S.TU.thu(1.2 * u) }); nhip(x - 2.6, 0, u); KK.toiD = max(KK.toiD, .15 * u); may("k2", [x - 5.0, -2.2 + .6 * u, 1.2], [x, 0, 1.5], 50 - 8 * u, { lia: .4, net: .2 }); return; }
             if (s.hong) { truot(() => den(x, { st: "tua", loai: "quat", k: 1, fired: true, v: 16 }), -7); return; }
             const u = doan(s.t, 0, .15); meoO(lerp(x - 2.6, x - 1.4, ease(u)), -.1, .4 + .9 * u, PH, { p: { ...S.TU.vung, pitch: .9, nod: .6 } }); den(x, { st: "choang", v: s.t < .15 ? 16 : 0, vat: .15 * sin(s.t * 45) * max(0, 1 - s.t) }); if (s.don === 2) { chot(x - 1.1, -.6, 1.9, 1.3, C.kim); tieng("choang", 1, .7); for (let i = 1; i < 4; i++) quad(1, x, 0, 1.5, .5, 4 * i, .3 + .2 * i, C.kim, .8); }
             may("k3", [x - 4.2 - s.t, -3.8, 2.2], [x - .2, 0, 1.6], 52, { net: .15, nghieng: -.06 }); },
-          // 3. cuộn mình xuyên qua lớp giấy
+          // 3. curl up and pierce through the paper
           () => { const s = S.s, x = 2.4; if (s.cho) { den(x, { st: "loang", v: 0 }); meoO(x - 4.4, 0, 0, PH, { p: S.TU.thu(1.4 * s.q) }); chuanBi(); may("k4", [x - 7.4, -1.6 - s.q, .7], [x, 0, 1.6], 52, { lia: .4, net: .14 }); return; }
             if (s.hong) { truot(() => den(x, { st: "loang", v: 2 }), -7); return; }
             const u = doan(s.t, 0, .8), px = lerp(x - 4.4, x + 3.6, u), z = .9 + 1.0 * sin(PI * u); den(x + .4 * sin(PI * clamp((s.t - .4) * 2)), { st: "choang", v: 1.5 * doan(s.t, .4, 1), vat: .3 * sin(PI * clamp((s.t - .4) / .6)) });
             meoO(px, 0, u < 1 ? z : 0, PH, u < 1 ? { p: S.TU.khoan } : { p: S.TU.quy }); if (u < 1) { meoLan(s.t * 30); vet(0, px - .4, 0, z + .5, .7, C.kim); } if (s.don === 2) { cuNang(x, -.5, 1.5, LUA, 1.4, true); tieng("trungnang", 1, .9); } if (qua(.4)) for (let i = 0; i < 40; i++) hat(x + rnd(1), rnd(1), 1.5 + rnd(1), rnd(5), rnd(5), 3 * random(), i % 3 ? [1, .84, .56] : MUC, .28, 1.4, -5);
             may("k5", [x - .4, -6.2, 1.2], [x + .4, 0, 1.6], 58, { lia: .1, net: .06, nghieng: .06 * sin(PI * u) }); },
-          // 4. đèn quay chậm, bóng nào cũng tới lượt; xin gà gáy một tiếng, gà vươn cổ rồi xin lỗi
+          // 4. the lantern turns slowly, every shadow gets a turn; asked to crow once, the rooster stretches its neck then apologises
           () => { const s = S.s, x = 2.4, boss = o => den(x, { st: "loang", v: .2, ...o }); if (s.cho) { boss(); meoO(-1.2, 0, 0, PH, { p: S.TU.khoe }); nhip(-1.2, 0, s.q); for (let i = 0; i < 5; i++) glow(x + cos(i * 1.26 + S.t * .4) * 1.5, sin(i * 1.26 + S.t * .4) * 1.5, 1.5, .9, MUC, .8); may("k6", [-4.6 + .6 * s.q, -4.0, 1.6], [1.0, 0, 1.5], 52, { lia: .5, net: .2 }); return; }
             if (s.hong) { truot(boss, -7); return; }
             const u = s.t, v = max(.6, 6 - 4 * u); den(x, { st: "yen", v: u < .5 ? 5 : v }); if (qua(.5)) { tieng("quet", .5, .6); vong(x, 0, 1, 7, 1.4, .8, C.kim); }
-            // mấy cái bóng bước khỏi giấy, đi một vòng thong thả quanh đèn
+            // the shadows step out of the paper and stroll once around the lantern
             const ra = ease(doan(u, .8, 2.2)); for (let i = 0; i < 6; i++) { const a = i * TAU / 6 + u * .55, r = 1.1 + 2.4 * ra; glow(x + cos(a) * r, sin(a) * r, .7 + .12 * abs(sin(u * 4 + i)), .8, LUA, .7 * ra); if (ra > .1) quad(1, x + cos(a) * r, sin(a) * r, .1, .5, .5, .05, MUC, .7, true); }
             const hit = ease(doan(u, 5.2, 6.2)), ngam = ease(doan(u, 6.6, 6.9)), cui = ease(doan(u, 7.4, 8.2));
             meoO(-1.2, -1.4, 0, PH + .3, { p: { pitch: .28 - .34 * hit * (1 - ngam), sq: 1 + .18 * hit * (1 - ngam), nod: -.6 * hit * (1 - ngam) + .35 * cui, mouth: .9 * hit * (1 - ngam), eye: 1 - .4 * hit - .3 * cui, p1: .15 + .5 * hit * (1 - ngam), p2: .15 + .5 * hit * (1 - ngam), f1: .06, f2: .06, ear: -.3 * cui } });
@@ -126,8 +126,8 @@
     },
   });
 
-  /* ============================================================ Ngư Tinh
-     phóng tới → vảy bạc → gáy giả → quẫy đuôi, nhảy đập → lẩn vào tối. Hạ: mổ đứt dây mào, giật mỏ, giũ sạch bộ lông trắng, thắp lại từng dãy đèn. */
+  /* ============================================================ Fish Spirit
+     lunge → silver scales → fake crow → tail thrash, body slam → slips into the dark. Takedown: peck off the crest string, knock off the beak, shake out all the white feathers, relight the lanterns row by row. */
   R.them("ngutinh", {
     kt: { R: 1.0, H: 1.35, Z: 0, X: 2.0, M: 2.15, xa: 5.2, khi: 2.4, nz: 1.75, dan: "vaybac" },
     hoi: [
@@ -144,10 +144,10 @@
       const { bo, ke, keu, song, dan, ne, lien, tra, chuong, truot, may, xoayM, meoO, cu, cuNang, noSen, vet, khi, qua, mauKhi, vach, chuanBi, hatNguoc, chot,
         C, K: CAM, KK, quad, burst, splash, glow, hat, beam, slash, vong, tieng, sin, cos, PI, PH, TAU, random, rnd, abs, max, min, clamp, lerp, ease, out, vaoN, doan } = S;
       const BAC = [.74, .90, 1], TRG = [.96, .95, .92], DO = [.90, .12, .10], MO = [.98, .70, .22];
-      /** đặt cá; tat: số dãy đèn đang tắt, trut: đã tuột bộ lông gà */
+      /** place the fish; tat: how many lantern rows are out, trut: whether the rooster feathers have been shed */
       const ca = (x, o = {}) => { S.A.tatDen = o.tat || 0; bo(x, { ...o, b: { trut: !!o.trut, an: o.an || 0 } }); };
       const long = (x, y, z, n, c = TRG, v = 3) => { for (let i = 0; i < n; i++) hat(x + rnd(.6), y + rnd(.6), z + rnd(.5), rnd(v), rnd(v), 2 * random(), c, .26, 1.8, -2.4, 1.2); };
-      /** tiếng gáy giả: những vòng bạc toả từ mỏ lên trời */
+      /** the fake crow: silver rings rising from the beak to the sky */
       const tieng_ = (x, q) => { for (let i = 0; i < 3; i++) { const w = q - i * .18; if (w > 0 && w < 1) quad(1, x - .8, 0, 2.4 + 1.6 * w, 4 * w, 4.4 * w + .3, .1, BAC, 1 - w); } };
 
       return {
@@ -169,7 +169,7 @@
             ne("len", { nz: 3.2, toi: q => { ca(lerp(3.4, -4, q), { st: "dap", loai: "dam", k: 1, z: 6.8 * sin(PI * q * .88) }); quad(1, -4, 0, .12, 3.2, 3.2, .06, C.sanho, .4 + .5 * q, true); }, qua: T => { ca(-3.8, { st: "met", z: max(0, 2.4 * (1 - T * 9)) }); if (qua(.1)) { ke("ra", { loai: "dam" }); vong(-4, 0, 1, 12, 3, .9, BAC); splash(-4, 0, 3); long(-4, 0, 1, 26, TRG, 6); tieng("songda", 1, .9); CAM.sh = 1.1; } } }),
             () => S.nen()],
           ngutinh_an: [
-            () => { const s = S.s; // cả phố tối, chỉ còn đôi mắt bạc trượt trong bóng
+            () => { const s = S.s; // the whole street is dark, only the two silver eyes glide in the gloom
               const mat = (x, y) => { for (const e of [-.3, .3]) glow(x, y + e, 2.1, .7, BAC, 1); };
               if (s.cho) { const u = s.dan ? clamp(s.t / s.nh.vao) : 1, q = s.dan ? 0 : s.q; KK.toiD = max(KK.toiD, .6 * ease(u * 1.6)); ca(4, { st: "an", loai: "kin", k: u, an: ease(doan(u, .1, .5)), tat: u > .65 ? 3 : u > .4 ? 2 : u > .15 ? 1 : 0 }); if (qua(.3)) { ke("bao", { loai: "kin" }); tieng("truot", .8, .6); } const a = s.dan ? u * 6 : 6 + q * 1.2, r = lerp(5.5, 2.2, q); mat(-3 + cos(a) * r, sin(a) * r); meoO(-3, 0, 0, PH + .7 * sin(S.t * 3) * (1 - q), { p: S.TU.thu(q) }); may("n", [-6.6, -4.2 + 1.4 * q, 2.6 - q], [-2, 0, 1.2], 56, { lia: .5, net: .1, nghieng: .08 * q }); return; }
               if (s.hong) { truot(() => ca(1, { st: "phong", loai: "lao", k: 1, fired: true, tat: 3 }), -8); return; }
@@ -186,21 +186,21 @@
         },
 
         ket: [
-          // 1. mổ đứt sợi dây buộc mào: cái mào giả bung ra
+          // 1. peck the string tying the crest: the fake crest springs off
           () => { const s = S.s, x = 2.4, boss = o => ca(x, { st: "gay", loai: "gay", k: .8, tat: 3, ...o }); if (s.cho) { const u = s.dan ? ease(s.t / 1.6) : 1; boss({ k: .8 * u }); meoO(lerp(-5.5, -1.2, u), -.2, 0, PH, u < 1 ? { st: "di", spd: 8 } : { p: S.TU.thu(1.3 * s.q) }); beam(x - .5, -.5, 2.8, x - .5, .5, 2.8, .02 + .02 * s.q, MO); may("k1", [-3.8 + u, -3.0, .7], [x - .4, 0, 2.6], 56 - 8 * s.q, { lia: .5, net: .16, nghieng: -.07 }); return; }
             if (s.hong) { truot(() => boss({ k: 1, fired: true }), -7); return; }
             const u = doan(s.t, 0, .3), d = s.t - .3; meoO(lerp(-1.2, x - .9, ease(u)) + 1.6 * out(d), -.2 - .8 * out(d), 2.9 * ease(u) * (1 - doan(d, .2, .8)), PH, d < .2 ? { p: { ...S.TU.vung, pitch: .9, nod: .5 } } : { p: S.TU.dap }); boss({ st: d > 0 ? "met" : "gay", tat: d > .4 ? 2 : 3 }); if (s.don === 2) { cuNang(x - .6, -.5, 3.0, C.kim, 1); tieng("cao2", 1, 1.9); } if (d > 0 && d < 1) { glow(x + 1.4 * d, -.4 - d, 3.0 + 2 * d - 4 * d * d, 1.1, DO, .9); long(x, -.4, 3, 2, DO, 2); }
             may("k2", [-2.6, -4.6, 1.6], [x, -.4, 2.4], 56, { lia: .12, net: .08 }); },
-          // 2. gạt cái mỏ đeo lệch bay đi
+          // 2. swat away the crooked strap-on beak
           () => { const s = S.s, x = 2.4, boss = o => ca(x, { st: "duoi", loai: "quat", k: 1, tat: 2, ...o }); if (s.cho) { boss({ a: -PH + .8 * s.q }); meoO(x - 2.4, -.1, 0, PH, { p: S.TU.thu(s.q) }); glow(x - .9, -.1, 1.9, 1.0, MO, .9); may("k3", [x - 4.0, 2.8, 1.2], [x - .4, 0, 1.6], 52, { lia: .4, net: .18, nghieng: .08 * s.q }); return; }
             if (s.hong) { truot(() => boss({ fired: true }), -7); return; }
             const u = doan(s.t, 0, .25), d = max(0, s.t - .25); boss({ fired: true, st: "loang", tat: s.t > .6 ? 1 : 2, a: -PH + .8 + 3.4 * ease(doan(s.t, 0, .5)) }); meoO(lerp(x - 2.4, x - 1.3, u), -.1, 1.5 * sin(PI * doan(s.t, 0, .7)), PH + TAU * ease(doan(s.t, 0, .6)), { p: s.t < .7 ? S.TU.da : S.TU.dap }); if (s.don === 1) { cu(x - 1, -.4, 1.9, C.kim, 1.2); tieng("trungnang", .8, 1.5); } if (d > 0) { const w = min(1, d); quad(2, x - 1 - 3 * w, -.4 - 2 * w, max(.15, 1.9 + 3 * w - 5 * w * w), .2, .5, .14, MO, 1); glow(x - 1 - 3 * w, -.4 - 2 * w, max(.15, 1.9 + 3 * w - 5 * w * w), .8, MO, .8); }
             may("k4", [x - 3.6, 4.2 - 1.2 * s.u, 1.0], [x - .6, 0, 1.6], 56, { net: .1 }); },
-          // 3. bám lưng, giũ cho bộ lông trắng rụng hết
+          // 3. cling to its back and shake until all the white feathers fall
           () => { const s = S.s, x = 2.4, p = s.hong ? 0 : s.dan ? .2 : clamp(s.k.pos), rung = sin(S.t * 24) * (.1 + .25 * p), boss = () => ca(x, { st: "loang", tat: 1, vat: rung * .6, y: rung, trut: p > .97 }); if (s.hong) { truot(boss, -7); return; } boss();
             const u = s.dan ? ease(s.t / .5) : 1; meoO(lerp(x - 2.4, x - .5, u), rung - .2, lerp(0, 2.3, u) + .3 * abs(sin(S.t * 12)), PH + rung, { p: { ...S.TU.dap, pitch: .7 + .5 * abs(sin(S.t * 12)), nod: .5 * abs(sin(S.t * 12)) } }); if (!s.dan) { long(x, 0, 1.4, random() < .4 + p ? 2 : 0, TRG, 4); if (random() < .12) tieng("truot", .25, 1.8); }
             xoayM("k5", [x, 0, 1.7], -1.3 + 2.2 * p, 6.4 - p, 2.0 - .6 * p, 54, { lia: .4, net: .1, nghieng: .06 * sin(S.t * 8) * p }); },
-          // 4. hất con cá xuống phố; đèn sáng lại, cá thở phì phò hỏi sao có giọng thật mà để không
+          // 4. flip the fish onto the street; lights return, the fish pants and asks why someone with a real voice leaves it unused
           () => { const s = S.s, x = 2.4; if (s.cho) { ca(x, { st: "loang", tat: 1 }); meoO(-1.6, 0, 0, PH, { p: S.TU.thu(1.5 * s.q) }); chuanBi(); may("k6", [-4.8, -2.4, .5], [x - .4, 0, 1.8], 58 - 8 * s.q, { lia: .4, net: .12, nghieng: -.08 * s.q }); return; }
             if (s.hong) { truot(() => ca(x, { st: "gam", tat: 1 }), -7); return; }
             const u = s.t; if (u < 2.4) { const w = doan(u, 0, .4), d = u - .4; meoO(lerp(-1.6, x - 1.2, ease(w)), -.1, 1.2 * sin(PI * doan(u, 0, .9)), PH, u < .9 ? { p: S.TU.vung } : { p: S.TU.dap }); const roi = doan(u, .4, 1.2), z = 6 * sin(PI * roi); ca(x + 1.4 * roi, { st: "choang", trut: true, z, lat: -TAU * ease(roi), tat: 1 }); if (s.don === 2) { if (qua(.4)) { chot(x - .6, -.5, 1.6, 1.4, C.kim); long(x, 0, 1.6, 70, TRG, 7); } } if (qua(1.2)) { cuNang(x + 1.4, -.3, .5, BAC, 1.2); vong(x + 1.4, 0, 1, 11, 2.4, .9, BAC); tieng("damda", 1, .8); CAM.sh = 1; }
@@ -215,8 +215,8 @@
     },
   });
 
-  /* ============================================================ Đồng Hồ Câm
-     chém kim → bánh răng → quả lắc → mưa đồng hồ, nện → điểm giờ. Không tiếng tích tắc: đếm trong đầu một, hai, ba rồi kim tới giờ Mão. Hạ: đếm ba, hít hơi, gáy một tiếng nhỏ. */
+  /* ============================================================ The Silent Clock
+     slashing hand → gears → pendulum → clock rain, smash → striking the hour. No ticking: count one, two, three in your head and the hand reaches the Mão hour. Takedown: count three, breathe in, give one small crow. */
   R.them("dongho", {
     kt: { R: 1.3, H: 2.2, Z: 0, X: 2.4, M: 3.6, xa: 7.2, khi: 3.4, nz: 2.6, dan: "rang" },
     hoi: [
@@ -233,16 +233,16 @@
       const { bo, ke, keu, dan, ne, lien, tra, chuong, truot, may, xoayM, meoO, cu, cuNang, noSen, vet, khi, qua, mauKhi, vach, chuanBi, hatNguoc, chot,
         C, K: CAM, KK, quad, burst, glow, hat, beam, slash, vong, tieng, sin, cos, PI, PH, TAU, random, rnd, abs, max, min, clamp, lerp, ease, out, vaoN, doan } = S;
       const THEP = [.62, .62, .78], DONG = [1, .80, .42], SON = [.90, .18, .12];
-      /** đặt tủ đồng hồ; gio: kim giờ chỉ canh thứ mấy (3 là Mão) */
+      /** place the clock cabinet; gio: which watch the hour hand points to (3 is Mão) */
       const dh = (x, o = {}) => bo(x, { ...o, b: { gioPhim: o.gio, tay: o.tay, cuiDau: o.cuiDau, ngoi: o.ngoi, nam: o.nam, cua: false, an: 0 } });
-      /** mặt đồng hồ trên đất, tâm (x, 0): n canh đã sáng, kim chỉ g. Số 3 (Mão) nằm về phía gà */
+      /** clock face on the ground, centre (x, 0): n watches lit, hand points to g. The 3 (Mão) faces the rooster */
       const matDat = (x, g, n = 0, r = 4.6) => { for (let i = 0; i < 12; i++) { const a = (i - 3) / 12 * TAU - PH, px = x + sin(a) * r, py = -cos(a) * r, mao = i === 3, on = i < n || mao; glow(px, py, .2, mao ? 2.2 : on ? 1.1 : .6, mao ? C.ngoc : on ? C.kim : DONG, on ? 1 : .6); quad(1, px, py, .08, .3, mao ? 1 : .5, .06, mao ? C.ngoc : DONG, .8, true); } const a = (g - 3) / 12 * TAU - PH; beam(x, 0, .15, x + sin(a) * r * .9, -cos(a) * r * .9, .15, .12, SON); };
-      /** quả lắc: dây treo trên cao, quả ở vị trí đung đưa u (−1..1) tại x */
+      /** pendulum: cord hung high, bob at swing position u (−1..1) at x */
       const lac = (x, u, z = 1.1) => { const y = 5 * u, pz = z + 2.2 * u * u; beam(x, 0, 9.5, x, y, pz, .05, DONG); quad(2, x, y, pz, .2, 1.0, .3, DONG, 1); glow(x, y, pz, 2.4, DONG, .7); };
       const roi = (x, y, w, i) => S.A.h.push({ id: 11 + i, k: "tron", src: "dongho", x, y, r: 1.8, t: w, T: 1, no: false });
       const vo = (x, y) => { burst(x, y, .4, 22, DONG, { v: 8, up: 1.6, s: .22, l: .7, g: -10 }); vong(x, y, .5, 4, 1, .5, DONG); CAM.sh = max(CAM.sh, .5); tieng("dap", .6, 1.6); };
 
-      /** quả lắc quét ngang đường gà đứng: hai lần, hai hướng */
+      /** the pendulum sweeps across the rooster's path: twice, two directions */
       const neLac = i => () => {
         const s = S.s, x = -2.2, side = i ? -1 : 1, boss = () => dh(4.8, { st: "lac", loai: "net", k: 1, gio: 6 + 2 * side * sin(S.t * 3), tay: [2.4, .3] });
         const cam = () => may("p" + i, i ? [x + 5.4, -2.2, 1.0] : [x - 5.0, -2.8, 2.2], [x, 0, 1.6 + i], 60, { lia: .3, net: .08, nghieng: side * .06 });
@@ -251,7 +251,7 @@
         boss(); lac(x, side * sin(PH * clamp(s.t / .6))); if (qua(0)) { tieng("quet", .9, .6 + .2 * i); }
         const u = doan(s.t, 0, .7); meoO(x + side * 1.6 * out(u), 0, i ? 0 : 1.8 * sin(PI * u), PH, i ? { p: { ...S.TU.thu(1), pitch: .95, sq: .6, nod: -.4 } } : u < 1 ? { p: S.TU.bay } : { p: S.TU.dap }); cam();
       };
-      /** đếm trong đầu: phố im, mỗi nhịp một nhát và thêm một canh sáng trên mặt đồng hồ */
+      /** counting in your head: the street falls silent, each beat one cut and one more watch lit on the clock face */
       const dem = i => () => {
         const s = S.s, x = 3.4, p = [[-1.6, -1.6], [-1.6, 1.6], [-2.6, 0]][i], boss = () => dh(x, { st: "diem", loai: "diem", k: 1, gio: i, tay: [1.0 + .5 * i, 1.0 + .5 * i] });
         const cam = () => may("d" + i, [p[0] - [3.6, 3.2, 2.6][i], p[1] - [3.4, -3.4, 2.0][i], [3.4, 2.2, 1.0][i]], [1.4, 0, 1.2 + .5 * i], 56 - 4 * i, { lia: .3, net: .15 });
@@ -297,17 +297,17 @@
         },
 
         ket: [
-          // 1. "Một." Cả phố không một tiếng tích tắc, gà tự đếm
+          // 1. "One." Not a tick on the whole street, the rooster counts for itself
           () => demKet(0),
-          // 2. "Hai."
+          // 2. "Two."
           () => demKet(1),
-          // 3. "Ba." Kim nhích tới giờ Mão
+          // 3. "Three." The hand creeps to the Mão hour
           () => demKet(2),
-          // 4. kim chỉ giờ Mão: hít một hơi thật sâu, cổ họng đã nín từ đêm ấy
+          // 4. the hand points to Mão: draw a deep breath, the throat held shut since that night
           () => { const s = S.s, x = 3.2, q = s.hong ? 0 : s.dan ? 0 : s.q, boss = () => dh(x, { st: "diem", loai: "diem", k: 1, gio: 3 + .03 * sin(S.t * 40) * q, tay: [2.6, 2.6], cuiDau: .15 }); if (s.hong) { truot(boss, -8); return; } boss(); matDat(x, 3, 3); KK.toiD = max(KK.toiD, .22 + .2 * q);
             meoO(-1.4, 0, 0, PH, { p: { pitch: .28 - .3 * q, sq: 1 + .2 * q, nod: -.5 * q, eye: 1 - .7 * q, p1: .15 + .45 * q, p2: .15 + .45 * q, f1: .06 - .5 * q, f2: .06 - .5 * q, tilt: .03 * sin(S.t * 40) * q, mouth: .1 * q } });
             if (s.k.held) { hatNguoc(-1.0, 0, 1.5, C.kim, 3, 3); for (let i = 0; i < 2; i++) { const w = 1 - (S.t * 1.3 + i / 2) % 1; quad(1, -1.0, 0, 1.4, 3 * w, 3 * w + .15, .05, C.kim, .6 * q); } } glow(-.9, -.2, 1.4, .4 + 2 * q, C.kim, .8); may("k4", [-4.2 + 3.0 * q, -4.4 + 2.0 * q, .8 + .3 * q], [-1.2 + .8 * (1 - q), 0, 1.5], 50 - 10 * q, { lia: .5, net: .25 + .3 * q }); },
-          // 5. gáy một tiếng nhỏ; đồng hồ rã ra; gà khóc; ngọn đèn chùa bên kia hồ lay một cái
+          // 5. give one small crow; the clock falls apart; the rooster cries; the temple lamp across the pond flickers
           () => { const s = S.s, x = 3.2; if (s.cho) { dh(x, { st: "diem", loai: "diem", k: 1, gio: 3, tay: [2.6, 2.6] }); matDat(x, 3, 3); KK.toiD = max(KK.toiD, .4); meoO(-1.4, 0, 0, PH, { p: { pitch: -.02, sq: 1.2, nod: -.5, eye: .3 + .1 * s.q, p1: .6, p2: .6, mouth: .15 } }); glow(-.9, -.2, 1.6, 2.4, C.kim, .8); may("k5", [1.0, -3.0 + .6 * s.q, 1.4], [-1.4, 0, 1.5], 38, { lia: .5, net: .55 }); return; }
             if (s.hong) { truot(() => dh(x, { st: "gam", gio: 8 }), -8); return; }
             const u = s.t;
@@ -323,7 +323,7 @@
             if (u < 7.6) { const k = doan(u, 4.8, 5.8); meoO(-1.4, 0, 0, PH - .25, { p: { pitch: .28, sq: .92, nod: .1 + .3 * k, eye: .2, mouth: u > 5.6 ? .5 + .2 * sin(u * 16) : 0, p1: .08, p2: .08, f1: .06, f2: .06, tilt: .05 * sin(u * 9), ear: -.4 } });
               if (u > 5.4 && random() < .35) { const e = random() < .5 ? 1 : -1; hat(-1.1, e * .24, 1.3, .3, e * .3, .2, [.7, .9, 1], .12, .9, -4); } if (qua(5.8)) tieng("keu", .35, 1.3);
               may("k8", [1.6 - .15 * (u - 4.8), -2.8, 1.25], [-1.3, 0, 1.25], 40, { lia: .6, net: .55 }); return; }
-            // bên kia hồ, ngọn đèn trên chùa lay một cái
+            // across the pond, the lamp on the temple flickers
             const den = [12, 0, 3.2], lay = ease(doan(u, 8.2, 8.6)) * Math.exp(-max(0, u - 8.6) * .8), dy = .9 * lay * sin(u * 5);
             beam(12, 0, 4.6, den[0], dy, den[2], .03, DONG); glow(den[0], dy, den[2], 2.6 + 2 * lay, [1, .72, .34], 1); quad(1, den[0], dy, den[2], .3, .9, .1, C.kem, .9); for (let i = -2; i <= 2; i++) glow(12.8, i * 1.5, 1.4 + (2 - abs(i)) * .9, 1.0, SON, .45); if (qua(8.2)) tieng("hoanhao", .4, .4);
             const quay = ease(doan(u, 8.4, 9.0)); meoO(-1.4, 0, 0, PH - .25 + .25 * quay, { p: { pitch: .28, sq: 1, nod: .3 - .5 * quay, eye: .2 + .8 * quay, mouth: u > 9.6 && u < 10.2 ? .35 : 0, p1: .15, p2: .15, f1: .06, f2: .06 } });
@@ -331,7 +331,7 @@
             may("kl", [-6.2 - .2 * (u - 7.6), -1.8, 1.7 + .12 * (u - 7.6)], [3, 0, 2.2], 48, { lia: 1.0, net: .2 }); },
         ],
       };
-      /** ba nhịp đếm của hồi kết: máy tiến dần, mỗi tiếng một canh sáng */
+      /** the finale's three counting beats: the camera closes in, one watch lights per count */
       function demKet(i) {
         const s = S.s, x = 3.2, boss = () => dh(x, { st: "diem", loai: "diem", k: 1, gio: i, tay: [2.6, 2.6] });
         const cam = () => { const u = i + (s.cho ? 0 : ease(s.t / .6)); may("e", [-5.4 + .7 * u, -4.8 + .7 * u, 3.0 - .45 * u], [.4 - .4 * u, 0, 1.6], 54 - 3 * u, { lia: .6, net: .12 + .08 * u }); };

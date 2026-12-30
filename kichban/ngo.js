@@ -1,11 +1,11 @@
-/* Kịch bản điện ảnh chương Ngọ (vai Ngựa). Cách viết: kichban/README.md. Ba trận là ba cuộc rượt đuổi, nên nhịp nào ngựa cũng đang chạy hoặc đang tìm cách đứng lại. */
+/* Cinematic script for the Horse chapter (playing the Horse). How to write: kichban/README.md. All three fights are chases, so in every beat the horse is running or trying to stop. */
 (function (root) {
   const R = typeof module !== "undefined" ? require("../kich.js") : root.HKich;
   const { J, K, L, NE, NHAY, BAT, LIEN, HAT, TRA, GIU, CHUONG, LAO, NEN, CK, TICH, DON, mua } = R;
 
-  /* ============================================================ Ngựa Sắt
-     giậm vó → phi thẳng → mưa than → phun lửa → chạy đua. Mẹo: chạy song song cho gió thổi nguội rồi mới đá.
-     Hạ: phi kèm, ép sát cho sắt nguội hẳn, đá hậu, kéo vệt nắng ngang đồng; nó quỳ xuống đọng sương, Ngọ chạy thêm một vòng cho nó đỡ buồn. */
+  /* ============================================================ The Iron Horse
+     hoof stomp → straight charge → coal rain → fire breath → race. Trick: run alongside so the wind cools it, then kick.
+     Finisher: run abreast, press close until the iron is cold, kick back, drag a streak of sun across the field; it kneels and beads with dew, and the Horse runs one more lap so it feels less sad. */
   R.them("nguasat", {
     kt: { R: 1.6, H: 1.5, Z: 0, X: 2.5, M: 2.6, xa: 5.6, khi: 2.5, nz: 1.9, dan: "than" },
     hoi: [
@@ -22,18 +22,18 @@
       const { bo, ke, keu, dan, ne, lien, tra, chuong, giu, laoX, meoO, chay, may, xoayM, vang, ngaM, cu, cuNang, nuocVo, noSen, cot, vet, khi, qua, mauKhi, hatNguoc, vach, chuanBi, truot, chot,
         C, K: CAM, KK, quad, burst, splash, glow, hat, beam, slash, chan, flash, tieng, sin, cos, PI, PH, TAU, random, rnd, abs, min, max, clamp, lerp, ang, ease, out, vaoN, doan } = S;
       const LUA = [1, .50, .16], NANG = [1, .84, .42], HOI_NUOC = [.92, .95, 1], KHOI = [.45, .42, .44];
-      /** đặt ngựa sắt; nong: 1 đỏ rực, 0 nguội */
+      /** place the iron horse; nong: 1 red hot, 0 cold */
       const ngua = (x, o = {}) => bo(x, { ...o, b: { nong: o.nong ?? 1, ...o.b } });
       const da = { pitch: 1.55, sq: 1.05, h1: 1.5, h2: 1.35, f1: -.5, p1: .7, f2: -.45, p2: .7, e: .8, brow: 1, ear: 1, nod: .3, fly: .5 };
-      /** bụi cuộn ngược ra sau: cả hai đang phi mà khung hình đi theo */
+      /** dust billowing backward: both are galloping and the frame follows */
       const buiChay = (k, y = 0) => { for (let i = 0; i < 4; i++) hat(rnd(9) + 2, y + rnd(5), .1 + random() * .5, -14 * k, rnd(1), 1.5, i % 2 ? [.92, .80, .54] : NANG, .2, .5, -4); };
       const suong = (x, y, z, n = 2) => { for (let i = 0; i < n; i++) hat(x + rnd(1.6), y + rnd(1.6), z + rnd(.8), rnd(.5), rnd(.5), 1.2, HOI_NUOC, .45, 1.3, 0); };
       const lua = (x0, x1, y = 0) => { for (let i = 0; i < 9; i++) { const w = random(); hat(lerp(x0, x1, w), y + rnd(.3 + 1.6 * w), 2.4 - 1.4 * w + rnd(.4), -7 * random(), rnd(2), rnd(1), i % 3 ? LUA : [1, .82, .36], .4 + .5 * w, .4, 0); } };
-      /** một hòn than rơi; w: 0 trên trời, 1 chạm đất */
+      /** a falling coal; w: 0 in the sky, 1 hits the ground */
       const than = (i, x, y, w) => S.A.h.push({ id: 60 + i, k: "tron", src: "than", x, y, r: 1.6, t: w, T: 1, no: false });
       const noThan = (x, y) => { burst(x, y, .3, 18, LUA, { v: 8, up: 1.8, s: .3, l: .6, g: -6 }); quad(1, x, y, .2, .4, 4, .3, LUA, .7, true); tieng("dap", .7, .8); CAM.sh = max(CAM.sh, .35); };
 
-      /* giậm vó: chồm cao rồi nện, vòng lửa toả sát đất */
+      /* hoof stomp: rear high and slam down, a ring of fire spreads along the ground */
       const giam = lan => ne("nhay", {
         may: u => may("g" + lan, [-1.6 - 1.2 * u + lan, -6.6, .45], [3.2, 0, 2.2 + 1.2 * u], 62, { net: .05, nghieng: lan ? -.08 : .08 }),
         dan: u => { ngua(3.4, { st: "giam", loai: "dam", k: u, z: 1.4 * sin(PI * .5 * u), b: { cuiDau: -.3 * u } }); if (qua(.1)) { ke("bao", { loai: "dam" }); keu(.8); } },
@@ -56,7 +56,7 @@
               toi: q => { const x = lerp(6, -2.6, q ** 1.4); ngua(x, { st: "lao", loai: "lao", k: 1, fired: true }); vet(1, x, 0, 1.6, 1.1, LUA); for (let i = 0; i < 2; i++) hat(x + 1.4, rnd(.7), .1, 0, 0, 1 + random(), LUA, .34, .7, 0); },
               qua: T => { ngua(-2.6 - 18 * T, { st: "lao", loai: "lao", k: 1, fired: true }); vet(1, -2.6 - 18 * T, 0, 1.6, 1.1, LUA); if (qua(0)) { ke("ra", { loai: "lao" }); tieng("laotoi", 1, .8); } },
             }),
-            /* chạy kèm: hai con phi song song ngang sân, gió thổi sắt nguội dần rồi đá vào sườn */
+            /* side run: the two gallop parallel across the field, the wind gradually cools the iron, then a kick to the flank */
             () => {
               const q = S.s.cho ? S.s.q : 1, u = S.s.dan ? ease(S.s.t / .5) : 1, lac = .15 * sin(S.t * 9), y = lerp(4.6, 2.6, u);
               if (S.s.cho) { ngua(1.2, { y: 1.2, a: PH, st: "dua", nong: 1 - .35 * q, z: lac }); chay(lerp(-4, .2, u), 1.2 - y - .4 * q, PH, 1.5); buiChay(1); if (q > .2) suong(1.2, 1.2, 2.2, 1); if (!S.s.dan) chuanBi(); may("p", [-1.8 + 1.6 * q, -7.6 + q, 1.5], [1.4, .4, 1.7], 56 - 5 * q, { lia: .3, net: .06, nghieng: .05 }); vach(.35, 1); return; }
@@ -68,7 +68,7 @@
           ],
 
           nguasat_than: [
-            /* mưa than: luồn chữ chi giữa những hòn than đang rơi */
+            /* coal rain: zigzag between the falling coals */
             () => {
               const D = [[-2.6, 1.5], [-.6, -1.7], [1.4, 1.4], [-4.4, -1.6]], boss = () => ngua(5, { st: "than", loai: "mua", k: 1, fired: true, b: { cuiDau: -.35 } });
               if (S.s.cho) { const u = S.s.dan ? ease(S.s.t / S.s.nh.vao) : 1; boss(); for (let i = 0; i < 4; i++) than(i, ...D[i], clamp(.1 + .7 * u - .08 * i + .18 * S.s.q)); if (S.s.dan && qua(.15)) { ke("bao", { loai: "mua" }); tieng("phunlua", .8, .7); } chay(-6.4, 0, PH, 1.2); may("m", [-12.2 + 1.2 * u, -2.0, 5.4 - 1.2 * S.s.q], [1, 0, 1.4], 58, { net: .06, nghieng: .06 * sin(S.t * 2) }); return; }
@@ -86,7 +86,7 @@
             giu({ mx: -2.4, tx: .4, Rm: 8.8, boss: u => { const k = min(1, u * 2); ngua(4.6, { st: "phun", loai: "gio", k, fired: u > .5, mk: { on: u > .5 }, b: { cuiDau: .2 * k } }); if (qua(.2)) { ke("bao", { loai: "gio" }); keu(); } if (u > .55) lua(2.4, lerp(2.4, -1.8, (u - .55) / .45)); },
               ep: q => { ngua(4.6, { st: "phun", loai: "gio", k: 1, fired: true, mk: { on: true } }); lua(2.4, -1.6); for (let i = 0; i < 5; i++) hat(-1.7, rnd(.3), .9 + rnd(.5), -4 * random(), rnd(9), 6 * random(), i % 2 ? LUA : NANG, .3, .35, -6); glow(-1.6, 0, 1, 2 + q * 2 + sin(S.t * 30), NANG, .6); CAM.sh = max(CAM.sh, .1 + .2 * q); },
               vo: u => { ngua(4.6 + 1.4 * u, { st: "choang", nong: .7 - .4 * u }); if (qua(.12)) { burst(-1.5, 0, 1.2, 80, LUA, { v: 14, s: .34, l: 1, g: -2 }); tieng("phunlua", 1, 1.4); } suong(4.6, 0, 2, 1); } }),
-            /* phóng nước đại xuyên qua lưỡi lửa rồi quay vó thắng gấp phía sau lưng nó */
+            /* full gallop through the tongue of flame, then spin and brake hard behind it */
             () => {
               if (S.s.cho) { ngua(4.6, { st: "phun", loai: "gio", k: 1, fired: true, mk: { on: true } }); lua(2.4, -2.4); meoO(-6.2 - .5 * S.s.q, 0, 0, PH, { p: S.TU.thu(1.2 * S.s.q) }); chuanBi(); glow(-5.4, 0, 1, 1 + 2.4 * S.s.q, NANG, .6); may("n", [-9.6 + .6 * S.s.q, -1.6, 1.2], [3, 0, 1.9], 58 - 10 * S.s.q, { lia: .4, net: .08 }); return; }
               if (S.s.hong) { ngua(4.6, { st: "gam" }); if (S.s.t < .4) lua(2.4, -7); vang(-9, 0); ngaM(-9, 0); return; }
@@ -97,7 +97,7 @@
           ],
 
           nguasat_dua: [
-            /* chạy đua vòng quanh đồng: nó rải lửa phía sau, ngựa bám vào sườn ngoài */
+            /* race around the field: it scatters fire behind, the horse hugs the outside */
             () => {
               const th = S.t * 1.25, r = 6.6, cx = 0, cy = 2, P = (a, rr) => [cx + sin(a) * rr, cy - cos(a) * rr], h = a => ang(cos(a), sin(a));
               const q = S.s.cho ? S.s.q : 1, t = S.s.cho ? 0 : S.s.t;
@@ -117,7 +117,7 @@
         },
 
         ket: [
-          // 1. phi song song vòng quanh đồng: bấm liên tục để theo kịp, sắt nguội dần
+          // 1. gallop side by side around the field: keep tapping to keep up, the iron slowly cools
           () => {
             const th = .9 * S.t, r = 6, P = (a, rr) => [sin(a) * rr, 2 - cos(a) * rr], h = a => ang(cos(a), sin(a));
             const p = S.s.dan ? .15 : S.s.cho ? S.s.k.pos : S.s.hong ? 0 : 1;
@@ -126,7 +126,7 @@
             boss(); meoO(m[0], m[1], 0, h(th - .75 * (1 - p)), { st: "di", spd: 10 + 6 * p }); vet(0, m[0], m[1], .9, .4 + .5 * p, mauKhi()); if (random() < p) suong(o[0], o[1], 2.4, 1); if (random() < p) beam(m[0], m[1], 1.2, o[0], o[1], 1.8, .04 * p, HOI_NUOC);
             const n = P(th + 1.0, r + 7 - 2.6 * p); may("k1", [n[0], n[1], 3.4 - 1.6 * p], [(o[0] + m[0]) / 2, (o[1] + m[1]) / 2, 1.4], 60 - 6 * p, { lia: .3, net: 0, nghieng: -.07 * p }); vach(.3 + .3 * p, 1);
           },
-          // 2. giữ K ép sát: gió luồn giữa hai thân, sắt tắt lửa
+          // 2. hold K and press close: wind streams between the two bodies, the fire in the iron dies
           () => {
             const q = S.s.dan ? 0 : S.s.cho ? S.s.q : 1, u = S.s.dan ? ease(S.s.t / 1.2) : 1;
             const boss = () => ngua(1.4, { y: 1.4, a: PH, st: "dua", nong: .45 * (1 - q), z: .12 * abs(sin(S.t * 9)) });
@@ -135,7 +135,7 @@
             const t = S.s.t, w = out(t / 1.1); if (qua(.05)) { suong(1.4, 1.4, 1.8, 50); tieng("phunlua", .8, .45); flash.a = max(flash.a, .12); }
             ngua(lerp(1.4, 2.8, w), { y: lerp(1.4, 0, w), a: lerp(PH, -PH + TAU, ease(w)), st: "loang", nong: 0 }); meoO(lerp(1.2, -2.6, w), lerp(-.2, -.4, w), 0, PH, { p: S.TU.quy }); suong(2.6, .4, 2, 1); may("k2b", [-4.8, -6.2, 2.0], [1.4, .2, 1.6], 56, { lia: .4, net: .1 });
           },
-          // 3. quay lưng, đá hậu hai vó vào mình sắt đã nguội
+          // 3. turn around and kick both hind hooves into the cooled iron body
           () => {
             const boss = o => ngua(2.8, { nong: 0, ...o });
             if (S.s.cho) { boss({ st: "loang" }); const u = S.s.dan ? ease(S.s.t / .5) : 1; meoO(lerp(-2.6, -.1, u), -.2, 0, lerp(PH, -PH, ease(u)), { p: { ...S.TU.thu(1.3 * S.s.q), nod: .3 } }); chuanBi(); may("k3", [-2.4 - .4 * S.s.q, -5.0 + .8 * S.s.q, .5], [1.0, 0, 1.5], 56 - 6 * S.s.q, { lia: .4, net: .1, nghieng: .05 }); return; }
@@ -145,7 +145,7 @@
             boss({ st: "choang", b: { cuiDau: -.3 * (1 - w) } }); S.b.x = 2.8 + 3.2 * w; if (w > 0 && w < .95) splash(S.b.x - .8, rnd(.8), 1); if (w < .6) vach(.6);
             may("k3b", [2.2 + w, -5.6, .7], [2.6 + 1.6 * w, 0, 1.5], 60, { lia: .25, net: .04, nghieng: -.08 * (1 - w) });
           },
-          // 4. kéo vệt nắng cắt ngang đồng; nó nguội hẳn, quỳ xuống đọng sương; Ngọ chạy thêm một vòng cho nó đỡ buồn
+          // 4. drag a streak of sun across the field; it cools completely, kneels and beads with dew; the Horse runs one more lap so it feels less sad
           () => {
             const bx = 4;
             if (S.s.cho) { ngua(bx, { st: "loang", nong: 0 }); meoO(-7, -.2, 0, PH, { p: S.TU.thu(1.4 * S.s.q) }); chuanBi(); glow(-6.2, -.2, 1, 1 + 3 * S.s.q, NANG, .6); hatNguoc(-7, -.2, 1, NANG, 2); may("k4", [-10.6 + .8 * S.s.q, -3.4, 1.4], [bx, 0, 1.6], 56 - 8 * S.s.q, { lia: .45, net: .12, nghieng: -.05 * S.s.q }); return; }
@@ -169,9 +169,9 @@
     },
   });
 
-  /* ============================================================ Tốp Khiêng Kiệu Trẻ
-     tạt kiệu → ném trái cây → xoay kiệu → nắng rọi → dàn hàng ngang. Mẹo: lách qua khe, bốn anh mất đà té chồng lên nhau.
-     Hạ: chui khe đang khép, chạy vòng cho bốn anh quay theo, đá đòn khiêng, kiệu đáp êm; cô Mặt Trời vén rèm. */
+  /* ============================================================ The Young Bearers
+     palanquin swipe → fruit throwing → spinning palanquin → sunbeam → line abreast. Trick: slip through the gap, the four lose momentum and pile up.
+     Finisher: slip through the closing gap, run circles so the four spin after you, kick the carrying pole, the palanquin lands softly; Miss Sun lifts the curtain. */
   R.them("khiengkieu", {
     kt: { R: 1.5, H: 1.4, Z: 0, X: 2.6, M: 2.2, xa: 6.0, khi: 2.8, nz: 2.0, dan: "trai" },
     hoi: [
@@ -188,12 +188,12 @@
       const { bo, ke, keu, dan, ne, lien, tra, chuong, laoX, meoO, chay, may, xoayM, vang, ngaM, cu, cuNang, cot, vet, khi, qua, mauKhi, hatNguoc, vach, chuanBi, truot, chot, hoaMua,
         C, K: CAM, KK, quad, burst, splash, glow, hat, beam, slash, flash, tieng, sin, cos, PI, PH, TAU, random, rnd, abs, min, max, clamp, lerp, ang, ease, out, vaoN, doan } = S;
       const NANG = [1, .84, .42], BUI = [.92, .80, .54], TRAI = [1, .72, .22];
-      /** đặt cả tốp; te: ngã chồng (0..1), rao: hàng rào người, lac: kiệu lắc, ven: vén rèm */
+      /** place the whole team; te: fallen in a heap (0..1), rao: human fence, lac: palanquin sway, ven: curtain lifted */
       const tot = (x, o = {}) => bo(x, { ...o, b: { rao: o.rao || null, te: o.te ?? (/^(loang|choang)$/.test(o.st) ? 1 : 0), lac: o.lac || 0, ven: o.ven || 0 } });
-      /** hàng rào quay về phía ngựa, đường rào ở x, khe ở y = khe; trả cả chỗ đứng của kiệu */
+      /** the human fence faces the horse, fence line at x, gap at y = khe; also returns where the palanquin stands */
       const rao = (x, khe, w, o = {}) => { const k = -khe, O = k > 0 ? k - 5 : k + 5; tot(x, { y: -O, st: "chan", loai: "kin", k: w, rao: { a: -PH, x, y: 0, khe: k, w, rong: o.rong ?? 2 }, ...o }); };
       const bui = (x, y, n = 3) => { for (let i = 0; i < n; i++) hat(x + rnd(1.5), y + rnd(1.5), .1, rnd(2), rnd(2), 2.4 * random(), BUI, .4, .6, -5); };
-      /** nắng rọi từ trong kiệu xuống một điểm */
+      /** sunbeam from inside the palanquin onto one spot */
       const tia = (bx, by, x, y, k) => { beam(bx, by, 2.8, x, y, .05, .05 + .22 * k, NANG); glow(x, y, .15, 1 + 2 * k, NANG, .6); if (k > .7 && random() < .5) hat(x, y, .1, rnd(1), rnd(1), 3, NANG, .18, .5, 0); };
 
       const kieuTrai = { dau: (x, u) => { tot(x, { st: "trai", loai: "dan", k: u, lac: .2 * sin(u * 14) }); for (let i = 0; i < 2; i++) hat(x + rnd(1), rnd(1.5), 2 + rnd(.5), rnd(2), rnd(2), 4, TRAI, .22, .6, -9); }, nem: x => tot(x, { st: "trai", loai: "dan", k: 1, fired: true }), no: () => { ke("ra", { loai: "dan" }); tieng("ne", .8, 1.6); } };
@@ -213,7 +213,7 @@
 
           khiengkieu_trai: [
             tra(0, kieuTrai), tra(1, kieuTrai),
-            /* trái cuối ném bổng: ngựa chồm lên đỡ bằng đầu rồi đá cả chùm trở lại */
+            /* last fruit lobbed high: the horse rears to take it on the head, then kicks the whole bunch back */
             () => {
               const boss = o => tot(4.6, o);
               if (S.s.cho) { const q = S.s.q, x = lerp(3.4, -2.6, q * q), z = lerp(3, 3.6, q) + 4 * sin(PI * q) ; boss({ st: "trai", loai: "dan", k: 1, fired: true }); meoO(-4, 0, 0, PH, { p: S.TU.thu(1.2 * q) }); dan(x, 0, z, -PH, false, 2.2); chuanBi(); may("q", [-7.4, -4.4, .5], [lerp(.5, -2.4, q), 0, lerp(2.8, 4, q)], 62, { lia: .3, net: .05, nghieng: -.06 * q }); return; }
@@ -233,7 +233,7 @@
               dan: u => { tot(3.6, { st: "xoay", loai: "quat", k: u, a: -PH + 5 * u * u }); if (qua(.15)) { ke("bao", { loai: "quat" }); tieng("quet", .6, .7); } },
               toi: q => { const x = lerp(3.6, -2.2, q); tot(x, { st: "xoay", loai: "quat", k: 1, fired: true, a: S.t * 13 }); slash(x, -.2, 1.4, 3.4, S.t * 13, C.kem, 1, .6); bui(x, 0, 2); },
               qua: T => { tot(-2.2 - 9 * T, { st: "xoay", loai: "quat", k: 1, fired: true, a: S.t * 13 }); if (qua(0)) { ke("ra", { loai: "quat", s: 1, r: 5 }); tieng("quet", 1, .9); } } }),
-            /* chạy vòng ngược chiều kiệu đang xoay: bốn anh quay theo mà chóng mặt */
+            /* circle against the palanquin's spin: the four turn after you and get dizzy */
             () => {
               const cx = 2, om = 4.2, P = (a, r) => [cx + sin(a) * r, -cos(a) * r], h = a => ang(cos(a), sin(a));
               if (S.s.cho) { const q = S.s.q; tot(cx, { st: "xoay", loai: "quat", k: 1, fired: true, a: S.t * 9 }); slash(cx, -.2, 1.4, 3.4, S.t * 9, C.kem, 1, .5); const p = P(-1.3 - .4 * q, 6.2); meoO(p[0], p[1], 0, h(-1.3 - .4 * q), { p: S.TU.thu(1.2 * q) }); chuanBi(); may("x1", [cx - 2, -12.4 + 1.4 * q, 6.4 - 1.2 * q], [cx, 0, 1.2], 54, { lia: .4, net: .08 }); return; }
@@ -256,7 +256,7 @@
           ],
 
           khiengkieu_chan: [
-            /* hàng rào người quét ngang đồng, chừa một khe: canh đúng lúc mà lọt qua */
+            /* the human fence sweeps across the field, leaving one gap: time it to slip through */
             () => {
               const khe = -1.4;
               if (S.s.cho) { const u = S.s.dan ? ease(S.s.t / (S.s.nh.vao - .2)) : 1, x = lerp(lerp(6.5, 3.4, u), -1.6, S.s.q); rao(x, khe, min(1, u * 1.8)); chay(-4.4, lerp(1.6, khe, S.s.q), PH, .6 + .8 * S.s.q); if (S.s.dan && qua(.2)) { ke("bao", { loai: "kin" }); keu(); tieng("canhbao", .6, .8); } if (u > .9) bui(x, rnd(6), 2); may("r", [-9.4 + .8 * S.s.q, khe - .4, 2.0 - .6 * S.s.q], [x, khe * .5, 1.4], 62 - 6 * S.s.q, { lia: .5, net: .05 }); return; }
@@ -271,21 +271,21 @@
         },
 
         ket: [
-          // 1. hàng rào khép dần, khe chỉ còn vừa một thân ngựa
+          // 1. the fence closes in, the gap just fits one horse
           () => {
             const khe = .4;
             if (S.s.cho) { const u = S.s.dan ? ease(S.s.t / S.s.nh.vao) : 1, x = lerp(lerp(7, 3.6, u), -1, S.s.q); rao(x, khe, min(1, u * 1.6), { rong: lerp(3.6, 1.1, u) - .2 * S.s.q }); chay(-5.6 + 1.2 * u, khe + 1.6 * sin(S.t * 2) * (1 - S.s.q), PH, 1.4); if (S.s.dan && qua(.3)) { keu(); tieng("canhbao", .7, .7); } may("a", [-11 + 2 * u, -6.4 + 4 * u, 3.6 - 2.2 * u], [1, khe, 1.3], 60, { lia: .4, net: .06, nghieng: .05 * S.s.q }); return; }
             if (S.s.hong) { truot(() => rao(-1, khe + 3.4, 1, { rong: 1.1 }), -8, 0); return; }
             const t = S.s.t, w = doan(t, 0, .9), x = lerp(-4.4, 5, ease(w)); rao(lerp(-1, -3.4, doan(t, 0, .9)), khe, 1, { rong: 1.1 + .6 * w }); meoO(x, khe, .5 * sin(PI * w), PH, w < 1 ? { p: { ...S.TU.bay, sq: .82, roll: PI * ease(doan(w, .2, .75)) * 2 } } : { p: S.TU.quy }); if (S.s.don === 1) { burst(-1.6, khe, 1.2, 30, NANG, { v: 12, s: .18, l: .5 }); tieng("truot", 1, 1.4); flash.a = max(flash.a, .15); } if (w < 1) { vet(0, x, khe, .9, .9, mauKhi()); vach(.9, 1); } may("a2", [x - 2.6, khe - 2.6, .6 + .8 * w], [x + 1, khe, 1.0], 70 - 8 * w, { lia: .1, net: 0, nghieng: .12 * sin(PI * w) });
           },
-          // 2. chạy vòng quanh bốn anh, họ xoay theo đến hoa mắt
+          // 2. run circles around the four; they spin after you till dizzy
           () => {
             const p = S.s.dan ? .1 : S.s.cho ? S.s.k.pos : S.s.hong ? 0 : 1, cx = 1.4, a = 2.6 * S.t, P = r => [cx + sin(a) * r, -cos(a) * r], o = P(5.6 - p), boss = () => tot(cx, { st: "nghi", a: -a * (.3 + .9 * p), lac: .5 * p * sin(S.t * 9) });
             if (S.s.hong) { truot(boss, -7, -3); return; }
             if (S.s.cho) { boss(); meoO(o[0], o[1], 0, ang(cos(a), sin(a)), { st: "di", spd: 9 + 7 * p }); vet(0, o[0], o[1], .9, .3 + .9 * p, mauKhi()); bui(o[0], o[1], 2); if (random() < p) hat(cx + rnd(1), rnd(1), 3.2 + rnd(.3), rnd(1), rnd(1), .4, C.kim, .25, .8, 0); may("b", [cx, -12 + 3 * p, 8.4 - 3.4 * p], [cx, 0, 1.0], 52, { lia: .5, net: 0, nghieng: .09 * p * sin(S.t * 3) }); return; }
             const t = S.s.t, w = out(t / .9); tot(cx, { st: "loang", te: 0, a: -PH + 6 * (1 - w), lac: .5 * sin(t * 12) * (1 - w) }); meoO(lerp(o[0], -2.8, w), lerp(o[1], -.4, w), 0, PH, { p: S.TU.quy }); if (qua(.1)) tieng("choang", .9, 1.1); for (let i = 0; i < 3; i++) { const g = S.t * 5 + i * TAU / 3; glow(cx + sin(g) * 1.6, cos(g) * 1.6, 3.6, .7, C.kim, .8); } may("b2", [-4.4, -7, 3.2], [cx, 0, 1.6], 54, { lia: .35, net: .06 });
           },
-          // 3. đá vào cây đòn khiêng, kiệu bật tung khỏi vai
+          // 3. kick the carrying pole, the palanquin flies off their shoulders
           () => {
             const bx = 2.4;
             if (S.s.cho) { tot(bx, { st: "loang", te: 0, lac: .4 * sin(S.t * 6) }); meoO(-1.4, -.2, 0, PH, { p: S.TU.thu(1.4 * S.s.q) }); chuanBi(); may("c", [-3.6 + .5 * S.s.q, -3.4, .4], [bx - .6, 0, 1.8], 62 - 8 * S.s.q, { lia: .4, net: .1, nghieng: .07 }); return; }
@@ -294,7 +294,7 @@
             if (S.s.don === 2) { chot(1, -.4, 1.5, 1.2, NANG); tieng("trong", 1, .7); burst(1.4, 0, 1.6, 40, TRAI, { v: 11, s: .22, l: 1, g: -12 }); }
             tot(bx + 1.8 * w, { st: "choang", te: ease(doan(t, .2, .9)), z: 2.6 * sin(PI * doan(t, .14, 1.2)), lac: -.6 * sin(PI * w) }); if (qua(1.2)) { bui(bx + 2, 0, 30); tieng("damda", .9, 1); CAM.sh = max(CAM.sh, .7); } may("c2", [-3.2, -6.2, .7], [bx + w, 0, 1.4 + 2 * sin(PI * w)], 62, { lia: .2, net: .04, nghieng: -.07 * (1 - w) });
           },
-          // 4. đỡ kiệu cho đáp êm; bốn anh cười lăn, cô Mặt Trời vén rèm; sau lưng có tiếng bánh lăn
+          // 4. catch the palanquin for a soft landing; the four roll laughing, Miss Sun lifts the curtain; the sound of wheels behind
           () => {
             const bx = 3;
             if (S.s.cho) { tot(bx, { st: "nghi", z: 4.2 + .2 * sin(S.t * 3), lac: .3 * sin(S.t * 2.4) }); meoO(lerp(-3.6, -2.6, S.s.q), -.2, 0, PH, { p: S.TU.thu(1.2 * S.s.q) }); chuanBi(); may("d", [-6.8 + S.s.q, -4.4, .5], [bx - .5, 0, 3.6], 62, { lia: .4, net: .1, nghieng: -.05 * S.s.q }); return; }
@@ -312,9 +312,9 @@
     },
   });
 
-  /* ============================================================ Cỗ Xe Không Người Cầm
-     lao dốc → bánh xe lửa → nan nắng → lùi xe → đuổi theo. Mẹo: quay mặt lại rồi buông cần, đứng yên thì nó thắng gấp.
-     Hạ: phi cho nó đuổi kịp, quay đầu, ghìm bốn chân, chạm mũi vào càng xe; lần đầu tiên từ đêm đó Ngọ đứng yên, ghé nhìn vạch sáng sau lưng xe. */
+  /* ============================================================ The Driverless Cart
+     downhill rush → flaming wheels → sun spokes → reversing → pursuit. Trick: turn to face it and let go of the stick; stand still and it brakes hard.
+     Finisher: run until it catches up, turn, brace all four legs, touch your nose to the shaft; for the first time since that night the Horse stands still and looks at the bright line behind the cart. */
   R.them("coxe", {
     kt: { R: 1.9, H: 1.8, Z: 0, X: 2.9, M: 2.6, xa: 6.8, khi: 3.0, nz: 2.2, dan: "banh" },
     hoi: [
@@ -332,11 +332,11 @@
         C, K: CAM, KK, quad, burst, splash, glow, hat, beam, slash, flash, tieng, sin, cos, PI, PH, TAU, random, rnd, abs, min, max, clamp, lerp, ang, ease, out, vaoN, doan } = S;
       const NANG = [1, .84, .42], LUA = [1, .50, .16], BUI = [.92, .80, .54];
       const xe = (x, o = {}) => bo(x, o);
-      /** bánh xe quét lửa và bụi khi đang lăn */
+      /** wheels sweep fire and dust while rolling */
       const lan = (x, y = 0, k = 1) => { for (let i = 0; i < 3; i++) hat(x + rnd(1), y + (i % 2 ? 1.3 : -1.3), .15, rnd(2), rnd(1), 2.2 * random() * k, i ? BUI : NANG, .34, .5, -5); };
-      /** nền trôi: ngựa và xe đứng giữa khung còn đồng cỏ chạy lui */
+      /** scrolling ground: horse and cart stay in frame while the meadow runs back */
       const troi = k => { for (let i = 0; i < 4; i++) hat(rnd(10) + 3, rnd(7), .1 + random(), -18 * k, 0, .3, i % 2 ? BUI : [.86, .84, .42], .16, .5, -2); };
-      /** nan nắng: một vạch sáng từ mặt trời trong xe quét xuống đất, ngang sân tại x */
+      /** sun spoke: a bright line from the sun in the cart sweeps down to the ground, across the field at x */
       const nan = (bx, x, k) => { beam(x, -6.5, .08, x, 6.5, .08, .04 + .16 * k, NANG); beam(bx, 0, 2.5, x, 0, .1, .02 + .06 * k, NANG); if (random() < k) hat(x, rnd(6), .1, 0, 0, 3 + 2 * random(), NANG, .2, .4, 0); };
 
       const banh = { dau: (x, u) => { xe(x, { st: "banh", loai: "dan", k: u }); glow(x - 1, 0, 2.4, 1 + 3 * u, LUA, .6); }, nem: x => xe(x, { st: "banh", loai: "dan", k: 1, fired: true }), no: () => { ke("ra", { loai: "dan" }); tieng("phunlua", .5, 1.6); } };
@@ -351,7 +351,7 @@
               dan: u => { S.m.dung = 0; xe(lerp(8, 7, u), { st: "lao", loai: "lao", k: u }); if (u > .4) lan(7.6, 0, .6); if (qua(.1)) { ke("bao", { loai: "lao" }); tieng("damda", .8, .5); } },
               toi: q => { const x = lerp(7, -2, q ** 1.5); xe(x, { st: "lao", loai: "lao", k: 1, fired: true }); lan(x); vet(1, x, 0, 2.4, 1.4, NANG); CAM.sh = max(CAM.sh, .3 * q); },
               qua: T => { xe(-2 - 17 * T, { st: "lao", loai: "lao", k: 1, fired: true }); lan(-2 - 17 * T); if (qua(0)) { ke("ra", { loai: "lao" }); tieng("laotoi", 1, .6); } } }),
-            /* đáp xuống hai càng xe trống: đá từng càng rồi đá vào khung mặt trời */
+            /* land on the two empty shafts: kick each shaft, then kick the sun frame */
             () => {
               const bx = 3.6, boss = o => xe(bx, { st: "met", ...o });
               if (S.s.cho) { const u = S.s.dan ? ease(S.s.t / .5) : 1; boss(); meoO(lerp(-4, -.4, u), -.6, 2.2 * sin(PI * u), PH, u < 1 ? { p: S.TU.bay } : { p: S.TU.thu(S.s.q) }); chuanBi(); may("l1", [-3.6 + .4 * S.s.q, -4.6, 2.6], [bx - 1, 0, 1.4], 58, { lia: .35, net: .08, nghieng: -.05 }); return; }
@@ -383,13 +383,13 @@
           ],
 
           coxe_duoi: [
-            /* phi trước, xe lăn sát sau lưng: quay đầu đúng lúc */
+            /* run ahead, the cart rolling close behind: turn at the right moment */
             () => {
               if (S.s.cho) { const u = S.s.dan ? ease(S.s.t / S.s.nh.vao) : 1, x = lerp(-10, -4.2, u) + .8 * S.s.q; S.m.dung = 0; xe(x, { st: "duoi", loai: "vong", k: 1, fired: true, a: PH }); lan(x); chay(lerp(-1, 2.6, u), 0, PH, 1.5); troi(1); if (S.s.dan && qua(.2)) { ke("bao", { loai: "vong" }); keu(); tieng("damda", .9, .6); } may("d0", [8.6 - 1.6 * S.s.q, -3.4, 1.5], [-1, 0, 2.0], 56, { lia: .25, net: .03, nghieng: .06 * sin(S.t * 4) }); vach(.4, 1); return; }
               if (S.s.hong) { xe(-3.4 + 8 * min(1, S.s.t), { st: "duoi", loai: "vong", k: 1, fired: true, a: PH }); vang(8, -3, [2.6, 0, 0]); ngaM(8, -3); return; }
               const w = out(S.s.t / .5); xe(lerp(-3.4, -2.6, w), { st: "duoi", loai: "vong", k: 1, fired: true, a: PH }); lan(-2.8); if (qua(0)) { tieng("truot", 1, .9); } meoO(2.6 + .8 * w, -.2, 0, lerp(PH, 3 * PH, ease(w)), { p: { ...S.TU.thu(1), roll: .5 * sin(PI * w), pitch: .2 } }); burst(2.8, 0, .2, 4, BUI, { v: 5, s: .4, l: .6 }); xoayM("d1", [1.4, 0, 1.4], -.2 + .6 * w, 7.4, 1.0, 58, { lia: .15, net: .08, nghieng: -.1 * sin(PI * w) });
             },
-            /* giữ K: buông cần, đứng yên trước mũi xe đang lăn tới */
+            /* hold K: let go of the stick and stand still in front of the oncoming cart */
             () => {
               const q = S.s.dan ? 0 : S.s.cho ? S.s.q : 1, x = -2.6 + 2.6 * (S.s.dan ? ease(S.s.t / .6) : 1) * .5 + 1.2 * q;
               if (S.s.cho) { S.m.dung = q; xe(x, { st: "duoi", loai: "vong", k: 1, fired: true, a: PH }); lan(x, 0, 1 - q); meoO(3.4, -.2, 0, -PH, { p: { ...S.TU.quy, puff: 1 + q, nod: -.1 * q } }); khi(3.4, -.2, -.1, 1.3 + q, mauKhi(), .3 + .6 * q); if (S.s.k.held) { hatNguoc(3.4, -.2, 1, NANG, 2); CAM.sh = max(CAM.sh, .2 * q); } xoayM("d2", [1.8, 0, 1.6], .4 - .9 * q, 7.6 - 2.6 * q, 1.0 + .5 * q, 58 - 8 * q, { lia: .5, net: 0, nghieng: .04 * sin(S.t * 20) * (1 - q) }); return; }
@@ -397,7 +397,7 @@
               if (S.s.hong) { xe(-1.4 + 9 * min(1, S.s.t), { st: "duoi", loai: "vong", k: 1, fired: true, a: PH }); vang(8.4, -2, [3.4, 0, 0]); ngaM(8.4, -2); return; }
               const w = out(S.s.t / .4); xe(x + (.6 - x) * w, { st: "met", a: PH }); meoO(3.4, -.2, 0, -PH, { p: { ...S.TU.quy, eye: 1 } }); if (S.s.don === 2) { quad(1, 2.6, 0, .15, .5, 12, .8, NANG, .9, true); cuNang(2.8, -.4, 1.6, NANG, .8); tieng("songda", 1, .8); } if (S.s.t < .8) burst(rnd(1.5), rnd(1.5), .2, 4, BUI, { v: 6, s: .5, l: .7 }); xoayM("d2", [1.8, 0, 1.6], -.5, 5.0, 1.5, 50, { lia: .2, net: .1 });
             },
-            /* xe đã khựng: đá một cú trả vào càng, rồi giáng cú thứ hai */
+            /* the cart has stalled: one kick back into the shaft, then a second blow */
             () => {
               if (S.s.cho) { const u = S.s.dan ? ease(S.s.t / .4) : 1; xe(.6, { st: "met", a: PH }); meoO(lerp(3.4, 5, u), -.2, 0, -PH, { p: S.TU.thu(1.3 * S.s.q) }); chuanBi(); may("d3", [8.4 - .6 * S.s.q, -4.6, .7], [1.6, 0, 1.6], 60 - 6 * S.s.q, { lia: .4, net: .1 }); return; }
               if (S.s.hong) { xe(.6, { st: "gam", a: PH }); vang(9, -2); ngaM(9, -2); return; }
@@ -408,7 +408,7 @@
         },
 
         ket: [
-          // 1. phi hết sức, xe đuổi đúng bằng tốc độ ấy
+          // 1. gallop flat out, the cart pursues at exactly that speed
           () => {
             const p = S.s.dan ? .2 : S.s.cho ? S.s.k.pos : S.s.hong ? 0 : 1, a = .32 * sin(S.t * .7), hx = 3, cx = hx - lerp(8, 5.4, p) - .5 * sin(S.t * 3);
             S.m.dung = 0; const boss = () => xe(cx, { st: "duoi", loai: "vong", k: 1, fired: true, a: PH });
@@ -417,14 +417,14 @@
             if (S.s.dan) { if (qua(.3)) { keu(); tieng("damda", 1, .5); } may("a", [11 - 1.5 * S.s.t, -2.4, .8], [-2, 0, 2.2], 54, { net: .05 }); return; }
             xoayM("a2", [hx - 2.6, 0, 1.7], 1.25 - 1.5 * p, 10.5 - 2 * p, 2.6 - 1.4 * p, 56 + 8 * p, { lia: .5, net: 0, nghieng: .07 * p }); if (random() < p * .5) tieng("damda", .15, 1.6);
           },
-          // 2. quay đầu: trượt một vòng cung, bốn vó cày đất
+          // 2. turn around: skid in an arc, hooves plowing the ground
           () => {
             const boss = (x) => xe(x, { st: "duoi", loai: "vong", k: 1, fired: true, a: PH });
             if (S.s.cho) { S.m.dung = 0; const u = S.s.dan ? S.s.t / S.s.nh.vao : 1; boss(-1.4 - 1.2 * (1 - u) + .8 * S.s.q); lan(-1.4); troi(1); meoO(4.2, 0, 0, PH, { st: "di", spd: 14 }); may("b", [4.2 + 3.4 - .8 * S.s.q, -3.2, .8 + .4 * S.s.q], [1.6, 0, 1.8], 54 - 6 * S.s.q, { lia: .4, net: .1, nghieng: .08 * S.s.q }); return; }
             if (S.s.hong) { truot(() => boss(1.5), 9, -2); return; }
             const t = S.s.t, w = out(t / .9), a = lerp(PH, 3 * PH, ease(w)); boss(lerp(-.6, -3.6, w)); if (w < .9) lan(-2); meoO(4.2 + 2.6 * sin(PI * .5 * w), -1.4 * sin(PI * w), 0, a, { p: { ...S.TU.thu(1), roll: .7 * sin(PI * w), pitch: .1 } }); if (qua(0)) { tieng("truot", 1, .7); } if (w < .95) { burst(S.m.x, S.m.y, .15, 6, BUI, { v: 6, up: 1.4, s: .45, l: .8, g: -6 }); beam(4.2, 0, .1, S.m.x, S.m.y, .1, .12, NANG); } xoayM("b2", [2.4, 0, 1.3], -1.0 + 1.5 * ease(w), 8.0, .7 + .6 * w, 58, { lia: .2, net: .04, nghieng: -.12 * sin(PI * w) });
           },
-          // 3. buông cần, ghìm bốn chân: xe cày đất thắng gấp
+          // 3. let go of the stick, brace all four legs: the cart plows the ground to a hard stop
           () => {
             const q = S.s.dan ? 0 : S.s.cho ? S.s.q : 1, u = S.s.dan ? ease(S.s.t / S.s.nh.vao) : 1, x = lerp(-6.5, -4.4, u) + 3.6 * q;
             if (S.s.cho) { S.m.dung = q; const boss = () => xe(x, { st: "duoi", loai: "vong", k: 1, fired: true, a: PH }); boss(); lan(x, 0, 1 - q * .7); meoO(3.6, 0, 0, -PH, { p: { ...S.TU.quy, puff: 1 + .6 * q, nod: -.25 * q, sq: .9 } }); khi(3.6, 0, -.1, 1.2 + 1.6 * q, NANG, .2 + .7 * q); if (S.s.k.held) { hatNguoc(3.6, 0, 1, NANG, 3); CAM.sh = max(CAM.sh, .25 * q); } may("c", [8.6 - 2.6 * q, -1.8 - .6 * q, 1.5 - .4 * q], [-1.5 + 2 * q, 0, 2.0], 52 - 12 * q, { lia: .6, net: 0, nghieng: .05 * sin(S.t * 25) * q }); return; }
@@ -436,7 +436,7 @@
             if (S.s.don === 2) burst(2.6, 0, 1.4, 40, NANG, { v: 6, s: .2, l: 1, g: -2 });
             may("c2", [4.4, -5.6, 1.4], [1.6, 0, 1.4], 48, { lia: .5, net: .15 });
           },
-          // 4. chạm mũi vào càng xe; cỗ xe hạ càng, hai bên đứng yên; Ngọ ghé nhìn vạch sáng phía sau xe rất lâu mới quay lại
+          // 4. touch nose to shaft; the cart lowers its shafts, both stand still; the Horse gazes at the bright line behind the cart a long while before turning back
           () => {
             S.m.dung = 0;
             if (S.s.cho) { const u = S.s.dan ? ease(S.s.t / S.s.nh.vao) : 1; xe(0, { st: "yen", a: PH }); meoO(3.6 - .25 * S.s.q * u, 0, 0, -PH, { p: { ...S.TU.quy, eye: 1, nod: .25 * S.s.q } }); glow(3.0, 0, 1.2, .4 + S.s.q, NANG, .5); may("d", [3.2 - .3 * S.s.q, -3.6 + .8 * S.s.q, 1.3], [2.8, 0, 1.2], 44 - 8 * S.s.q, { lia: .7, net: .4 }); return; }
@@ -455,7 +455,7 @@
           },
         ],
       };
-      /** loé ở chỗ mũi chạm càng xe */
+      /** flash where the nose touches the shaft */
       function sao() { quad(2, 3.0, -.3, 1.25, .2, 2.6, .35, C.trang, 1, false, 1.2); }
     },
   });

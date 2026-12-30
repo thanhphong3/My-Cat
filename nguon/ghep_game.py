@@ -1,4 +1,4 @@
-"""blender -b --factory-startup --python ghep_game.py -- PHIM_DIR HUD_DIR AM_THANH.wav RA.mp4 : chong giao dien len phim, xuat MP4."""
+"""blender -b --factory-startup --python ghep_game.py -- PHIM_DIR HUD_DIR AM_THANH.wav RA.mp4 : overlay the UI on the film, export MP4."""
 import bpy, os, sys
 film, hud, wav, out = sys.argv[sys.argv.index("--") + 1:]
 L = lambda d: sorted(f for f in os.listdir(d) if f.startswith("f_") and f.endswith(".png"))

@@ -1,5 +1,5 @@
-/* Phim dài: cùng một ngày một đêm, mỗi phim nhìn qua mắt một con giáp. Mốc cảnh, lời và giây của tiếng chuông; hình nằm ở phimke3d.js.
-   moc: giây bắt đầu từng cảnh, số cuối là hết phim. loi: [từ, tới, câu, 1 nếu là lời nói]. Mỗi phim đúng một tiếng chuông, trừ phim của mèo và phim rắn không cho xem hết. */
+/* Long films: the same single day and night, each film seen through the eyes of one zodiac animal. Scene marks, lines and bell times; visuals are in phimke3d.js.
+   moc: start second of each scene, the last number is the film's end. loi: [from, to, line, 1 if spoken]. Each film has exactly one bell, except the cat's film and the snake film, which doesn't let you see it all. */
 (function (root) {
 const en = {}, _ = (a, b, vi, e, n) => { en[vi] = e; return n ? [a, b, vi, 1] : [a, b, vi]; };
 const KE = {

@@ -1,5 +1,5 @@
-/* Bùa: đổi cách đánh chứ không chỉ cộng thêm sức. Lá nào cũng có cái được và cái mất, mỗi trận đeo tối đa hai lá, chỉ có tác dụng khi tự điều khiển mèo.
-   Phần tác dụng nằm trong tudo.js (this.bua). Không đụng tới màn hình nên chạy thử được bằng node. */
+/* Charms: change how you fight rather than just adding power. Each has an upside and a downside, up to two per fight, and they only apply when you control the cat yourself.
+   The effects live in tudo.js (this.bua). Doesn't touch the screen, so it can be tested in node. */
 (function (root) {
   const DS = [
     { id: "gio", ten: "Chuông Gió", gia: 180, duoc: "Lướt cào dùng liên tục được và đau thêm 35%", mat: "Cào thường yếu đi 15%" },
@@ -11,9 +11,9 @@
     { id: "chi", ten: "Chỉ Đỏ", gia: 240, duoc: "Cào trọn chuỗi ba nhát thì hồi máu", mat: "Bớt 20 máu tối đa, sen hồi máu không nở" },
     { id: "nen", ten: "Nến Đỏ", gia: 260, duoc: "Đánh đau gấp rưỡi", mat: "Bị đánh cũng đau gấp rưỡi" }];
   const TOI = 2, theo = id => DS.find(x => x.id === id), loc = r => Array.isArray(r) ? DS.filter(x => r.includes(x.id)).map(x => x.id) : [];
-  /** các lá đang đeo: phải là lá đã có, tối đa hai, giữ thứ tự đeo */
+  /** equipped charms: must be owned, at most two, kept in equip order */
   const deo = (co, r) => (Array.isArray(r) ? r : []).filter((x, i, a) => loc(co).includes(x) && a.indexOf(x) === i).slice(-TOI);
-  /** bấm vào một lá đã có: đang đeo thì tháo, chưa đeo thì đeo, quá hai lá thì tháo lá đeo lâu nhất */
+  /** clicking an owned charm: unequip if equipped, else equip; beyond two, drop the longest-equipped one */
   const doi = (co, r, id) => { const d = deo(co, r); return d.includes(id) ? d.filter(x => x !== id) : deo(co, [...d, id]); };
   const api = { DS, TOI, theo, loc, deo, doi }; if (typeof module !== "undefined") module.exports = api; else root.HBua = api;
 })(typeof self !== "undefined" ? self : this);

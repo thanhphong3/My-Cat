@@ -1,28 +1,28 @@
-/* Kịch bản điện ảnh chương Thìn (vai Rồng: cụm sương, bay là là). Cách viết: kichban/README.md. */
+/* Cinematic script for the Dragon (Thìn) chapter (playing the Dragon: a wisp of mist, floating low). How to write: kichban/README.md. */
 (function (root) {
   const R = typeof module !== "undefined" ? require("../kich.js") : root.HKich;
   const { J, K, L, GAT, TRA, HAT, GIU, mua, CK, TICH, DON } = R;
-  /** né riêng của rồng: nhãn tự đặt, thế giới chậm lại lúc đòn tới */
+  /** the dragon's own dodge: custom label, the world slows as the attack arrives */
   const NE_ = (label, vao, lead = 1.0, T = 1.3) => L(label, vao, lead, T, { cham: [[.05, .55, .4]], hut: .06 });
 
-  /** đồ nghề chung của chương, dựng từ S */
+  /** the chapter's shared kit, built from S */
   const nghe = S => {
     const { meoO, clamp, truot } = S;
-    /** quất: c 0 quật phải, 1 quật trái, 2 vung cao; u 0..1 là tiến độ cú quất */
+    /** lash: c 0 lash right, 1 lash left, 2 raise high; u 0..1 is lash progress */
     const quat = (x, y, z, a, u, c = 0) => { const m = S.m; m.combo = c; m.d = .4; m.t = .39 * clamp(u); meoO(x, y, z, a, { st: "cao" }); };
-    /** rồng bay: st di ban may bo ne dau */
+    /** flying dragon: st di ban may bo ne dau */
     const bay = (x, y, z, a, st = "di", spd = 0) => meoO(x, y, z, a, { st, spd });
-    /** khung một nhịp: cho(u dẫn vào 0..1, q vòng tròn khép), ra(t giây sau khi trúng), hong: boss khi trượt */
+    /** frame for one beat: cho(u lead-in 0..1, q closing circle), ra(t seconds after the hit), hong: boss on a miss */
     const nh = o => () => { const s = S.s; if (s.cho) o.cho(s.dan ? clamp(s.t / s.nh.vao) : 1, s.q); else if (s.hong) truot(() => o.hong(s.t), o.x ?? -6); else o.ra(s.t); };
-    /** đạn của rồng: da (đá), mua (giọt mưa), song (sóng) */
+    /** dragon projectiles: da (rock), mua (raindrop), song (wave) */
     const phun = (kieu, x, y, z, vx = 1, vy = 0, i = 0) => S.A.p.push({ id: 900 + i, k: "sen", kieu, x, y, z, vx, vy, vz: 0, t: S.t % 3 + 1 });
-    /** kéo mây che vịnh, k 0..1 */
+    /** pull clouds over the bay, k 0..1 */
     const keoMay = k => { S.A.che = k <= 0 ? 0 : 2.9 - .34 * clamp(k); };
     return { quat, bay, nh, phun, keoMay };
   };
 
   /* ============================================================ Thuồng Luồng
-     đớp → phun nước → lặn rồi chồm lên → ăn đồ cúng (ném đá) → đuôi tạt nước. Hạ: cuốn đá bằng sương, ném cho sừng giả lung lay, quất văng xuống nước, rồi rồng đội râu sừng thật và hắt hơi. */
+     snap → water spout → dive then lunge → eat the offerings (throw rocks) → tail splash. Finisher: wrap a rock in mist, throw it to loosen the fake horns, lash them into the water, then the dragon puts on the real whiskers and horns and sneezes. */
   R.them("thuongluong", {
     kt: { R: 1.8, H: 2.3, Z: 0, X: 3.0, M: 3.1, xa: 7.0, khi: 3.4, nz: 2.3, dan: "nuoc" },
     hoi: [
@@ -40,9 +40,9 @@
         C, K: CAM, KK, quad, burst, splash, ripple, glow, hat, beam, slash, tieng, sin, cos, PI, PH, TAU, random, rnd, abs, min, max, clamp, lerp, ang, ease, out, vaoN, doan } = S;
       const { quat, bay, nh, phun, keoMay } = nghe(S);
       const DA0 = [[-6.5, 3.8], [6.8, -4.6]];
-      /** đặt Thuồng Luồng; da: những hòn đá đang nổi trên mặt nước */
+      /** place Thuồng Luồng; da: the rocks floating on the water */
       const tl = (x, o = {}, da = DA0) => { bo(x, { ...o, b: { sung: o.sung ?? 3, lech: o.lech || 0 } }); const A = S.A; A.than = 8; A.khuc = []; keoMay(0); A.da = da.map(([X, Y, n], i) => ({ i, x: X, y: Y, cho: 0, t: n ?? 9 })); };
-      /** bệ đồ cúng: oản, chuối nổi quanh bè trước miệng nó */
+      /** offering stands: sticky rice cakes and bananas floating around the raft before its mouth */
       const cung = (x, y, roi = 0) => { for (let i = 0; i < 5; i++) { const px = x - 2.4 + .4 * i + rnd(.02) - 2 * roi * sin(i * 2), py = y - .8 + .3 * sin(i * 2) + 2 * roi * cos(i * 3), z = .25 + 2.6 * sin(PI * clamp(roi)); glow(px, py, z, .55, i % 2 ? C.kim : C.sanho, .9); } };
       const phunTL = { dau: (x, u) => { tl(x, { st: "phun", loai: "dan", k: u }); for (let i = 0; i < 3; i++) hat(x - 2 + rnd(.6), rnd(.6), 2.6 + rnd(.6), 3 * u, 0, -1, C.nuoc, .2, .3, 0, 0); if (qua(.15)) ke("bao", { loai: "dan" }); }, nem: x => tl(x, { st: "phun", loai: "dan", k: 1, fired: true }), no: () => ke("ra", { loai: "dan" }) };
 
@@ -51,12 +51,12 @@
 
         hoi: {
           thuongluong_dop: [
-            // đầu lươn thụt về rồi phóng tới đớp, rồng lượn ngang, tan thành sương đúng lúc hàm khép
+            // the eel head draws back then strikes, the dragon glides aside and turns to mist as the jaws close
             nh({ x: -7,
               cho: (u, q) => { const x = lerp(5.8 + 1.2 * u, -2.0, q ** 1.6); tl(x, { st: "dop", loai: "quat", k: max(u * .9, q), fired: q > .7 }); bay(-4, 0, .2, PH); if (qua(.3)) ke("bao", { loai: "quat" }); if (q > .1) { nuocXe(x + 1.6); beam(x + 3, 0, .3, x - 1, 0, 1.8, .04 + .06 * q, C.nuoc); } chuanBi(); may("a", [-7.4 + 1.2 * q, -5.8 + .6 * q, .8], [lerp(2.5, -1.6, q), .2, 2.3], 60, { lia: .3, net: .08, nghieng: -.07 * q }); },
               ra: t => { const v = out(t / .5), x = -2.0 - 1.4 * out(t * 3); tl(x, { st: "dop", loai: "quat", k: 1, fired: true }); bay(-4 + 1.6 * v, -2.8 * v, .2 + 1.1 * sin(PI * clamp(t / 1.1)), PH + .5 * v, t < .4 ? "ne" : "di", 6); if (qua(0)) { ke("ra", { loai: "quat" }); tieng("ne", 1, .9); tieng("trungnang", .5, .6); splash(-4, 0, 2.6); cu(-4, 0, 1.2, C.nuoc, 1.2); bongMa(mauKhi(), .5); } xoayM("b", [-2.4, -.8, 1.7], -.55 + .5 * ease(t / 1.2), 7.2, 1.4, 58, { net: .1, nghieng: .07 * (1 - clamp(t)) }); },
               hong: () => tl(-3, { st: "dop", loai: "quat", k: 1, fired: true }) }),
-            // rồng quấn một vòng quanh cái cổ dài, quất từng nhịp từ hai bên
+            // the dragon coils once around the long neck, lashing beat by beat from both sides
             nh({ x: -7,
               cho: (u, q) => { tl(2.6, { st: "met" }); bay(lerp(-4.4, -.9, ease(u)), -1.1, .5 + .4 * q, PH); khi(S.m.x, S.m.y, .4, 1.4, mauKhi(), .3 + .4 * q); chuanBi(); xoayM("c", [1.2, 0, 2.2], -.9 + .25 * q, 7.6 - .8 * q, 1.3, 58, { lia: .35, nghieng: -.04 * q }); },
               ra: t => { if (t < 1.22) { const g = -PH + t * 5.6, x = 2.6 + 2.4 * sin(g), y = -2.4 * cos(g), z = .6 + 1.7 * t, i = S.floor(t / .2); tl(2.6 + rnd(.05), { st: "loang", cuiDau: .15 * sin(t * 16) }); quat(x, y, z, ang(2.6 - x, -y), (t % .2) / .2, i % 2); if (S.s.don === 0) { cu(2.6 - .6 * sin(g), .6 * cos(g), 2.0 + .25 * i, C.kem, .8); slash(2.6, -.8, 2.2 + .2 * i, 1.5, i % 2 ? -.7 : .7, i % 2 ? C.ngoc : C.kim, i % 2 ? -1 : 1); } vet(0, x, y, z + .4, .6, mauKhi()); vach(.3); xoayM("d", [2.6, 0, 2.6], -.7 + .7 * t, 8.4, 1.2 + 1.2 * t, 60, { lia: .2, nghieng: .06 * sin(t * 5) }); return; }
@@ -64,19 +64,19 @@
               hong: () => tl(2.6, { st: "quay", loai: "song", k: 1, fired: true }) })],
 
           thuongluong_phun: [tra(0, phunTL), tra(1, phunTL),
-            // nhả mưa: giọt kết thành vành trước mõm rồi dội tới như trút
+            // spits rain: drops form a ring before the snout then pour down
             nh({ x: -7,
               cho: (u, q) => { tl(4.4, { st: "met" }); bay(-4, 0, .8 + .5 * q, PH, q > .05 ? "may" : "di"); for (let i = 0; i < 12; i++) { const a = i * TAU / 12 + S.t * 3, r = 1.7 - .9 * q; if (i / 12 < .2 + q) phun("mua", -2.4, sin(a) * r, 1.4 + cos(a) * r, 1, 0, i); } glow(-2.4, 0, 1.4, .8 + 2.4 * q, C.nuoc, .8); chuanBi(); may("a", [-7.6, -3.2 + .6 * q, 2.0], [1.4, 0, 1.9], 58 - 6 * q, { lia: .4, net: .1, nghieng: .06 * q }); },
               ra: t => { const v = out((t - .6) / 1.2); bay(-4 - .7 * sin(PI * clamp(t / .5)), 0, 1.2, PH, t < .9 ? "ban" : "di"); if (t < .9) for (let i = 0; i < 24; i++) { const w = (t * 2.2 - i * .055); if (w > 0 && w < 1) phun("mua", lerp(-2.4, 2.8, w), sin(i * 2.4) * (1 - w) * 1.8 + rnd(.1), 1.4 + cos(i * 2.4) * (1 - w) * 1.4 + w, 1, 0, i); } if (qua(.3)) tieng("ban", 1, .7); if (t < .6) { tl(4.4, { st: "met" }); may("b", [-5.2, -4.6, 1.5], [1.2, 0, 2.0], 66, { lia: .15 }); return; } if (S.s.don === 2) { cuNang(2.8, -.4, 2.4, C.nuoc, 1.2); splash(3, 0, 2.6); } tl(4.4 + 2.2 * v, { st: "choang", z: -.9 * v, cuiDau: -.6 * sin(PI * v) }); for (let i = 0; i < 4; i++) hat(b_().x - 2 + rnd(2), rnd(2), 3.5 + rnd(1), rnd(2), rnd(2), -6, C.nuoc, .18, .5, -9); may("c", [-3.0, -6.4, .9], [3.4 + v, 0, 2.0], 56, { lia: .3, nghieng: -.05 * (1 - v) }); },
               hong: () => tl(4.4, { st: "phun", loai: "dan", k: 1, fired: true }) })],
 
           thuongluong_lan: [
-            // nó lặn, bóng đen bám theo dưới bụng rồng rồi trồi thẳng lên
+            // it dives, a dark shadow tracks under the dragon then bursts straight up
             nh({ x: -7,
               cho: (u, q) => { const sx = lerp(5, -2.6, u < .35 ? 0 : (u - .35) / .65 * .55 + .45 * q), sy = 2.6 * sin(u * 5.5) * (1 - u) * (1 - q); tl(sx, { y: sy, st: "lan", loai: "lan", k: u, z: u < .35 ? -3.4 * ease(u / .35) : -3.4 }); if (qua(.05)) { ke("bao", { loai: "lan" }); tieng("dap", 1, .6); } if (u > .35) { S.A.h.push({ k: "tron", src: "troi", x: sx, y: sy, r: 2.6 + .8 * q, t: .35 + .65 * q, T: 1, no: false }); quad(1, sx, sy, .1, 4.6 - 1.4 * q, 4.6 - 1.4 * q, .05, C.sanho, .3 + .6 * q, true); } bay(-2.6, 0, .3 + .25 * q, PH); may("a", [-7.0, -6.6 + q, 4.8 - 1.6 * q], [-1.2, 0, .3], 56 + 6 * q, { lia: .35, net: .05, nghieng: .05 }); },
               ra: t => { const v = out(t / .45), r = out(t / .9); tl(-2.6, { st: "lan", loai: "lan", k: 1, fired: true, z: -3.4 + 4.6 * v - 1.2 * ease(doan(t, .6, 1.2)) }); bay(-2.6 - 1.2 * r, 0, .5 + 6.4 * r, PH, "bo"); if (qua(0)) { ke("ra", { loai: "lan" }); nuocVo(-2.6, 0, .75); tieng("songda", 1, .7); } vet(0, S.m.x, 0, S.m.z + .5, .7, mauKhi()); vach(.4); may("b", [-8.4, -5.8, 1.0], [-2.6, 0, 1.8 + 3.2 * r], 66, { lia: .15, nghieng: -.08 * (1 - r) }); },
               hong: () => tl(-3, { st: "lan", loai: "lan", k: 1, fired: true, z: .6 }) }),
-            // từ trên cao, gập mình chúi xuống quất vào đỉnh đầu
+            // from above, curls and plunges to lash the top of its head
             nh({ x: -7,
               cho: (u, q) => { tl(-.6, { st: "met" }); bay(lerp(-3.8, -3.2, u), 0, 6.9 + .5 * q, PH, q > .02 ? "may" : "di"); khi(S.m.x, 0, S.m.z - .2, 1.6, mauKhi(), .4 + .5 * q); chuanBi(); may("c", [-7.2 + .5 * q, -3.4, 8.4 - .4 * q], [-.6, 0, 2.6], 56, { lia: .4, net: .1, nghieng: .08 * q }); },
               ra: t => { if (t < .45) { const w = vaoN(t / .45); tl(-.6, { st: "met", cuiDau: -.2 }); bay(lerp(-3.2, -1.6, w), 0, lerp(7.4, 3.0, w), PH, "bo"); vet(0, S.m.x - .4, 0, S.m.z + .6, 1.0, mauKhi()); vach(1, 1); may("d", [-5.0, -6.2, 3.0], [-.8, 0, 3.6], 68, { net: 0, nghieng: .09 }); return; }
@@ -84,7 +84,7 @@
               hong: () => tl(-.6, { st: "gam" }) })],
 
           thuongluong_cung: [
-            // nó leo lên nhai oản; rồng giữ K, sương luồn xuống nhấc hòn đá
+            // it climbs up to chew the cakes; the dragon holds K, mist slips under and lifts the rock
             nh({ x: -8,
               cho: (u, q) => { const da = q > .02 ? [DA0[1]] : [[-2.6, -1.6], DA0[1]]; tl(5.6, { st: "cung", loai: "an", k: u, fired: u > .5 }, da); cung(5.6, 0); if (S.s.dan && (qua(.9) || qua(1.3) || qua(1.7))) ke("nhaicung", { x: 4.4, y: -.6, z: 2.4 }); bay(-4.6, -.6, .4, PH); if (q > 0 || S.s.k && S.s.k.held) { const m = S.m; m.hon = { x: -2.6, y: -1.6, i: 0 }; m.daNem = false; meoO_("muon", .2 * q); khi(-2.6, -1.6, .2 + 1.5 * q, 1.4, mauKhi(), .4 + .6 * q); if (S.s.k.held) { ripple(-2.6, -1.6, .8 + q); CAM.sh = max(CAM.sh, .15 * q); } } S.s.dan && u < .6 ? canMat(u / .6) : xoayM("a", [-.4, -.4, 2.0], -.85 + .3 * q, 9.6 - 2.2 * q, 1.5, 58, { lia: .5, net: .06, nghieng: -.05 * q }); },
               ra: t => { const w = out(t / .6); tl(5.6, { st: "cung", loai: "an", k: 1, fired: true }, [DA0[1]]); cung(5.6, 0); const m = S.m; m.hon = { x: -2.6, y: -1.6, i: 0 }; m.daNem = false; meoO_("muon", .2); phun("da", lerp(-2.6, -3.4, w), lerp(-1.6, -1.0, w), 1.7 + 1.6 * w, 1, 0); if (qua(0)) tieng("truot", .8, .8); may("b", [-8.0, -4.4, 1.0], [.4, -.6, 2.6 + w], 62, { lia: .2 }); },
@@ -96,17 +96,17 @@
               hong: () => tl(5.6, { st: "cung", loai: "an", k: 1, fired: true }) })],
 
           thuongluong_quay: [
-            // đuôi quật nước, ba vòng sóng lan: vọt qua trên đỉnh
+            // tail slaps the water, three rings spread: leap over the top
             nh({ x: -7,
               cho: (u, q) => { tl(3.6, { st: "quay", loai: "song", k: max(u, q), cuiDau: .2 }); if (qua(.2)) ke("bao", { loai: "song" }); if (q > .02) song(3.6, 0, lerp(1, 7, q)); splash(6.5 + rnd(1), rnd(2), .6 + u); bay(-4, 0, .2, PH); may("a", [-10 + u, -5.6, 5.0 - u], [-.4, 0, .8], 58, { lia: .3, net: .05, nghieng: .07 }); },
               ra: t => { tl(3.6, { st: "quay", loai: "song", k: 1, fired: true }); song(3.6, 0, 7 + 9 * t); if (qua(0)) { ke("ra", { loai: "song" }); tieng("songda", .8, 1.2); tieng("nhay", 1, .9); } const w = clamp(t / 1.2); bay(-4 + .8 * w, 0, .2 + 4.2 * sin(PI * w), PH, "bo"); vet(0, S.m.x, 0, S.m.z + .5, .5, mauKhi()); xoayM("b", [-3, 0, 2.0], -.9 + .7 * ease(w), 8.2, .9, 62, { lia: .15, nghieng: -.06 }); },
               hong: () => tl(3.6, { st: "quay", loai: "song", k: 1, fired: true }) }),
-            // đợt sóng thứ hai cao quá đầu: tan thành sương cho nó đi xuyên qua
+            // the second wave is higher than the head: turn to mist and let it pass through
             nh({ x: -7,
               cho: (u, q) => { tl(3.6, { st: "quay", loai: "song", k: 1 }); if (qua(.1)) ke("bao", { loai: "song" }); for (let i = 0; i < 3; i++) phun("song", lerp(2, -2.8, q), (i - 1) * 1.7, 1.0 + .4 * u + .8 * q, -1, 0, i); bay(-4, 0, .4, PH); canMatRong(q); },
               ra: t => { tl(3.6, { st: "quay", loai: "song", k: 1, fired: true }); for (let i = 0; i < 3; i++) phun("song", -2.8 - 12 * t, (i - 1) * 1.7, 1.8, -1, 0, i); bay(-4 + .6 * out(t), 0, .5, PH, t < .55 ? "ne" : "di"); if (qua(0)) { tieng("ne", 1, .7); splash(-4, 0, 2.8); bongMa(C.ngoc, .7); } if (qua(.55)) { quad(3, -3.4, 0, 1.2, .4, 3.6, .4, mauKhi(), 1); tieng("hien", .9, 1.3); } may("c", [-6.8 + t, -4.2, 1.5], [-3.6, 0, 1.3], 52, { lia: .15, net: .2 }); },
               hong: () => tl(3.6, { st: "quay", loai: "song", k: 1, fired: true }) }),
-            // cuộn mình quanh cổ, nhấc bổng nó lên khỏi mặt vịnh rồi dằn xuống
+            // coil around the neck, hoist it off the bay and slam it down
             nh({ x: -7,
               cho: (u, q) => { tl(3.6, { st: "met" }); bay(lerp(-4, .4, ease(u)), -.8, .8, PH); khi(S.m.x, -.8, .6, 1.6, mauKhi(), .4 + .5 * q); chuanBi(); may("d", [-4.4 + q, -6.8, .9], [2.6, 0, 2.6], 60 - 4 * q, { lia: .35, net: .08, nghieng: -.06 * q }); },
               ra: t => { if (t < 1.25) { const g = t * 9, nang = ease(doan(t, .3, 1.25)) * 3.2, x = 3.6 + 1.9 * sin(g - PH), y = -1.9 * cos(g - PH), z = .5 + 2.2 * (t % .7) / .7 + nang; tl(3.6, { st: "loang", z: nang, cuiDau: .2 * sin(t * 20) }); bay(x, y, z, g, "di", 12); if (S.s.don === 0) { cu(3.6 + rnd(1), -.9, 1.6 + nang + rnd(1), mauKhi(), .65); vong(3.6, 0, nang * .5, 3, .8, .3, C.nuoc); } vet(0, x, y, z + .4, .8, mauKhi()); hat(3.6 + rnd(1), rnd(1), nang, rnd(1), rnd(1), -3, C.nuoc, .2, .5, -9); may("e", [-2.6, -9.2, 1.4], [3.4, 0, 2.4 + nang * .8], 58, { lia: .2, net: .04, nghieng: .05 * sin(t * 4) }); return; }
@@ -115,25 +115,25 @@
         },
 
         ket: [
-          // 1. nó trườn lên bệ nhai oản; sương cuốn hòn đá to nhấc dần khỏi mặt nước
+          // 1. it slithers onto the stand to chew the cakes; mist wraps the big rock and slowly lifts it out of the water
           nh({ x: -8,
             cho: (u, q) => { tl(5.8, { st: "cung", loai: "an", k: u, fired: u > .4 }, []); cung(5.8, 0); if (S.s.dan && qua(1.2)) ke("nhaicung", { x: 4.4, y: -.6, z: 2.4 }); const m = S.m; m.hon = { x: -2.4, y: -1.2, i: 2 }; m.daNem = false; if (q > 0 || S.s.k && S.s.k.held) { bay(-5, -.4, .4, PH); meoO_("muon", .2 * q); khi(-2.4, -1.2, .3 + 1.7 * q, 1.8, mauKhi(), .3 + .7 * q); ripple(-2.4, -1.2, .6 + 1.4 * q); if (S.s.k.held) CAM.sh = max(CAM.sh, .25 * q); } else { bay(-5, -.4, .4, PH); DA_(-2.4, -1.2); } if (S.s.dan && u < .55) canMat(u / .55); else xoayM("k1", [-1.8, -.6, 1.6], -1.4 + .9 * q, 7.8 - 1.4 * q, .8 + .5 * q, 60, { lia: .5, net: .05, nghieng: .07 * q }); },
             ra: t => { const w = out(t / .7); tl(5.8, { st: "cung", loai: "an", k: 1, fired: true }, []); cung(5.8, 0); bay(-5, -.4, .4 + .8 * w, PH, "may"); phun("da", -2.6, -1.0, 1.7 + 2.6 * w, 1, 0); khi(-2.6, -1, 1.7 + 2.6 * w, 1.4, mauKhi(), .7); if (qua(0)) { nuocVo(-2.4, -1.2, .45); tieng("hien", .8, .8); } for (let i = 0; i < 3; i++) hat(-2.6 + rnd(.5), -1 + rnd(.5), 1.4 + 2.6 * w, 0, 0, -3, C.nuoc, .16, .5, -9); may("k1b", [-7.8, -3.6, .6], [-1.6, -.8, 2.6 + 1.2 * w], 58, { lia: .25 }); },
             hong: () => tl(5.8, { st: "cung", loai: "an", k: 1, fired: true }) }),
-          // 2. hất đá trúng ngay chỗ dây buộc: cặp sừng xộc xệch
+          // 2. fling the rock right at the tie: the horns slip askew
           nh({ x: -8,
             cho: (u, q) => { tl(5.8, { st: "cung", loai: "an", k: 1, fired: true }, []); cung(5.8, 0); bay(-5, -.4, 1.2, PH, "may"); phun("da", -2.6 - 1.2 * q, -1.0, 4.3 + .3 * q, 1, 0); glow(-2.6 - 1.2 * q, -1, 4.3, 1 + 3 * q, mauKhi(), .7); chuanBi(); may("k2", [-9.4 + 1.6 * q, -2.6, 4.6 - .6 * q], [3.8, -.2, 2.8], 54 - 8 * q, { lia: .45, net: .12, nghieng: -.06 * q }); },
             ra: t => { bay(-5 + 2 * out(t * 3), -.4, 1.2 - .6 * out(t), PH, t < .5 ? "ban" : "di"); if (t < .45) { const w = t / .45, x = lerp(-3.8, 3.9, w), z = lerp(4.6, 3.6, w) + 1.2 * sin(PI * w); tl(5.8, { st: "gam" }, []); phun("da", x, lerp(-1, -.3, w), z, 1, 0); vet(1, x, -.5, z, 1.1, mauKhi()); vach(.7); may("k2b", [x - 3.2, -3.4, z + .3], [x + 2, -.2, z - .3], 60, { net: 0 }); return; }
               const v = out((t - .45) / 1.1); if (S.s.don === 2) { chot(3.9, -.5, 3.8, 1.2, C.kim); burst(3.9, -.5, 3.8, 30, C.kim, { v: 9, s: .2, l: .9, g: -10 }); ke("lungsung"); tieng("choang", 1, 1.2); } tl(5.8 + 1.4 * v, { st: "loang", sung: 1, cuiDau: -.6 * sin(PI * clamp(v * 1.3)) + .15 * sin(t * 14) }, []); cung(5.8, 0, doan(t, .45, 1.5)); phun("da", 3.9 - 1.6 * v, -.3 - 2 * v, max(.1, 3.8 - 4.2 * v * v + 1.4 * sin(PI * v)), -1, -1); if (qua(1.5)) splash(2.3, -2.3, 2); may("k2c", [.4, -6.2, 3.0], [5.0, 0, 3.2 - .7 * v], 50, { lia: .2, net: .18, nghieng: .06 }); },
             hong: () => tl(5.8, { st: "cung", loai: "an", k: 1, fired: true }) }),
-          // 3. lượn một vòng sát mặt nước rồi quật cả thân vào cặp sừng đang lủng lẳng
+          // 3. circle just above the water then slam the whole body into the dangling horns
           nh({ x: -8,
             cho: (u, q) => { tl(4.4, { st: "choang", sung: 1 }, []); const g = -PH - 1.6 * (1 - u) ; bay(lerp(-4.4, -1.4, u), -2.6 * sin(PI * u), .5 + 1.6 * q, PH, "di", 8); khi(S.m.x, S.m.y, S.m.z, 1.7, mauKhi(), .4 + .6 * q); chuanBi(); may("k3", [-5.2 + .5 * q, -5.8, .55], [2.8, 0, 3.0], 62 - 6 * q, { lia: .35, net: .08, nghieng: -.08 * q }); },
             ra: t => { if (t < .3) { const w = vaoN(t / .3); tl(4.4, { st: "choang", sung: 1 }, []); quat(lerp(-1.4, 1.6, w), -1.0, lerp(2.1, 3.3, w), PH, .25 + .75 * w, 2); vet(0, S.m.x, S.m.y, S.m.z + .4, 1.2, mauKhi()); vach(1, 1); KK.quaD = .08; may("k3b", [-3.4, -5.6, 2.4], [3.0, 0, 3.2], 70, { net: 0, nghieng: .08 }); return; }
               const v = out((t - .3) / 1.3); if (S.s.don === 2) { chot(2.6, -.8, 3.5, 1.5); slash(2.6, -1.4, 3.6, 3.4, -.5, C.kem); ke("roisung", { x: 2.8, y: 0 }); tieng("songda", .9, 1.2); } tl(4.4 + 2.0 * v, { st: "choang", sung: 0, z: -1.6 * ease(doan(t, .5, 1.4)), cuiDau: -.7 * sin(PI * v) }, []); quat(1.6 - 3.4 * v, -1.0, 3.3 * (1 - v) + .5 + 1.4 * sin(PI * v), PH, clamp((t - .3) * 4 + .9), 2);
               const hx = 2.6 + 4.2 * v, hz = max(.1, 3.6 + 5 * sin(PI * v * .9) - 3.6 * v); glow(hx, -1.2 - 2 * v, hz, 1.3, C.kim, .8); hat(hx, -1.2 - 2 * v, hz, rnd(1), rnd(1), 0, C.kim, .28, .5, -5); if (qua(1.4)) { nuocVo(6.8, -3.2, .5); tieng("nhay", .9, .7); } may("k3c", [-3.8, -8.2, 1.4], [3.8, -.8, 3.0 - .8 * v], 60, { lia: .2, net: .05, nghieng: -.05 * (1 - v) }); },
             hong: () => tl(4.4, { st: "gam", sung: 1 }, []) }),
-          // 4. sừng rơi tõm, nó ngượng; rồng tan ra ngó xuống bệ đá, đội râu sừng thật rồi hắt hơi
+          // 4. the horns plop into the water, it's embarrassed; the dragon disperses to peek at the stone stand, puts on the real whiskers and horns and sneezes
           nh({ x: -8,
             cho: (u, q) => { tl(4.0, { st: "choang", sung: 0, z: -1.2 }, []); bay(-3.2, -.6, .8 + .3 * q, PH); glow(-1.2, 1.2, .2, 1 + 2 * q, C.kim, .5 + .4 * q); ripple(-1.2, 1.2, .5 + q); may("k4", [-6.6 + q, -5.0, 2.2], [.4, .4, 1.1], 52, { lia: .5, net: .14 }); },
             ra: t => {
@@ -147,9 +147,9 @@
             hong: () => tl(4.0, { st: "choang", sung: 0, z: -1.2 }, []) }),
         ],
       };
-      /* ---- phụ của riêng Thuồng Luồng */
+      /* ---- Thuồng Luồng's own extras */
       function nuocXe(x) { if (random() < .7) splash(x + .8, rnd(.8), .9); hat(x + 1.2, rnd(.8), .4 + random(), 5, rnd(1), 1.5, C.nuoc, .2, .5, -6); }
-      /** meoO đặt lại m.t nên phải gán độ nhấc đá sau */
+      /** meoO resets m.t, so set the rock lift afterwards */
       function meoO_(st, k) { const m = S.m; S.meoO(m.x, m.y, m.z, PH, { st }); m.t = k; }
       function b_() { return S.b; }
       function canMatRong(q) { xoayM("m", [-4, 0, 1.2], -PH + .75 - .2 * q, 4.8 - .6 * q, 1.0, 58, { lia: .25, net: .15, nghieng: .06 }); }
@@ -157,8 +157,8 @@
     },
   });
 
-  /* ============================================================ Thần Cụt Đầu
-     quạt phẩy → gió thổi bay thân → bổ quạt → lốc → diều đứt dây. Hạ: gom đủ mình, luồn qua cơn gió cuối, quấn lấy cái quạt, rồi kể cho ông nghe con ông đang cười ngoài ruộng. */
+  /* ============================================================ The Headless God
+     fan flick → wind blows the body apart → fan chop → whirlwind → kite snaps its string. Finisher: gather yourself, weave through the last gust, wrap the fan, then tell him his child is laughing out in the fields. */
   R.them("cutdau", {
     kt: { R: 1.2, H: 2.1, Z: 0, X: 2.6, M: 2.9, xa: 6.0, khi: 2.8, nz: 2.0, dan: "dieu" },
     hoi: [
@@ -175,10 +175,10 @@
       const { bo, ke, keu, dan, tra, gat, hat_, truot, may, xoayM, canMat, khi, mauKhi, vet, vach, cu, cuNang, nuocVo, vong, cot, qua, chuanBi, bongMa, chot,
         C, K: CAM, KK, quad, burst, splash, ripple, glow, hat, beam, slash, tieng, sin, cos, PI, PH, TAU, random, rnd, abs, min, max, floor, clamp, lerp, ang, ease, out, vaoN, doan } = S;
       const { quat, bay, nh, phun, keoMay } = nghe(S);
-      /** khúc thân rời đang trôi: ds = [[x, y, z, a]] */
+      /** loose body segments drifting: ds = [[x, y, z, a]] */
       const khuc = ds => { S.A.khuc = ds.map(([x, y, z, a = 0], i) => ({ id: 60 + i, x, y, z, a: a + i, t: 0, L: 9 })); S.A.than = max(1, 8 - ds.length); };
       const than = (x, o = {}) => { bo(x, { ...o, b: { lang: o.lang || 0 } }); const A = S.A; A.than = 8; A.khuc = []; A.da = []; keoMay(0); };
-      /** luồng gió từ quạt thổi về phía rồng */
+      /** wind stream from the fan toward the dragon */
       const gio = (k, x = 3) => { for (let i = 0; i < 6; i++) hat(x - rnd(1.5), rnd(2.8), .3 + 3 * random(), -20 * k, rnd(1.5), rnd(.4), i % 2 ? C.kem : C.nuoc, .2, .5, 0, .1); if (random() < .4 * k) splash(rnd(5), rnd(3), .7); };
       const loc = (x, y, r = 1.5, i = 0) => S.A.h.push({ k: "loc", kieu: "loc", id: 70 + i, x, y, r, t: 2, T: 1, L: 9 });
       const quatQ = { toi: x => than(x, { st: "phay", loai: "quat", k: 1 }), dom: (x, i, k, f) => than(x, { st: "phay", loai: "quat", k, fired: f, s: i % 2 ? -1 : 1 }), no: () => { ke("ra", { loai: "quat" }); tieng("quet", .9, .8); } };
@@ -189,12 +189,12 @@
 
         hoi: {
           cutdau_phay: [gat(0, quatQ),
-            // quạt quét ngang tầm đầu: tan thành mảng sương trôi dưới nan quạt
+            // fan sweeps at head height: turn into patches of mist drifting under the ribs
             nh({
               cho: (u, q) => { than(1.9, { st: "phay", loai: "quat", k: max(u, q), s: -1 }); bay(-1.6, 0, .3, PH); beam(.6, 3 - 2 * q, 2.0, -2.4, -3 * q, 1.4, .03 + .08 * q, C.sanho); may("a", [-2.2 - q, -5.0 + q, .5], [0, 0, 1.6], 60, { lia: .25, net: .1, nghieng: .08 * q }); },
               ra: t => { than(1.9, { st: "phay", loai: "quat", k: 1, fired: true, s: -1 }); bay(-1.6 + 1.2 * out(t * 2), 0, .15, PH, t < .5 ? "ne" : "di"); if (qua(0)) { ke("ra", { loai: "quat" }); tieng("quet", 1, .7); tieng("ne", .9, 1); slash(-.8, -.8, 1.8, 3, .15, C.kem); } gio(max(0, 1 - t)); may("b", [-4.4, -3.4, .7], [.4, 0, 1.5], 62, { lia: .2, nghieng: -.06 }); },
               hong: () => than(1.9, { st: "phay", loai: "quat", k: 1, fired: true }) }),
-            // vọt lên ngang cổ, quất liền tay vào nhúm gió thay đầu
+            // shoot up to the neck and lash repeatedly into the tuft of wind where the head should be
             nh({
               cho: (u, q) => { than(2.6, { st: "met" }); bay(lerp(-1, .2, u), 0, .3 + 2.2 * ease(u), PH); khi(S.m.x, 0, S.m.z, 1.4, mauKhi(), .3 + .4 * q); chuanBi(); may("c", [-3.8 + .4 * q, -4.6, 2.4], [2.0, 0, 2.8], 56, { lia: .35, net: .1, nghieng: -.05 * q }); },
               ra: t => { if (t < 1.2) { const i = floor(t / .2), y = i % 2 ? .9 : -.9; than(2.6 + .2 * t + rnd(.05), { st: "loang", cuiDau: .2 }); quat(.9 + .15 * t, y * .7, 2.5 + .25 * sin(i * 2), PH - y * .5, (t % .2) / .2, i % 2); if (S.s.don === 0) { cu(2.4, -.4 * y, 3.0, C.kem, .8); burst(2.6, 0, 3.3, 10, C.nuoc, { v: 6, s: .25, l: .5, g: 0 }); } xoayM("d", [2.0, 0, 2.9], -1.0 + .8 * t, 5.6, 2.4, 56, { lia: .15, net: .15, nghieng: .06 * sin(t * 6) }); return; }
@@ -202,12 +202,12 @@
               hong: () => than(2.6, { st: "phay", loai: "quat", k: 1, fired: true }) })],
 
           cutdau_thoi: [
-            // ghì mình chống gió; từng khúc bị giật phăng, trôi về phía sau
+            // brace against the wind; segments get torn off and drift back
             nh({ x: -8,
               cho: (u, q) => { than(4.6, { st: "thoi", loai: "gio", k: u, fired: u > .5 }); if (qua(.15)) { ke("bao", { loai: "gio" }); tieng("ne", 1, .45); } if (u > .4) gio(.6 + .6 * q); const n = q > 0 ? 3 : u > .75 ? 2 : u > .55 ? 1 : 0, ds = []; for (let i = 0; i < n; i++) ds.push([-4.6 - 1.3 * i - q, (i % 2 ? 1.6 : -1.4) + .2 * sin(S.t * 4 + i), .9 + .5 * i + .2 * sin(S.t * 5 + i), S.t * 3]); khuc(ds); bay(-2.4 - .6 * u + .4 * q + (S.s.k && S.s.k.held ? rnd(.04) : 0), 0, .5, PH); if (!S.s.dan) khi(S.m.x, 0, .5, 1.3 + q, mauKhi(), .4 + .6 * q); if (S.s.dan && u < .5) canMat(u * 2); else xoayM("a", [-1.6, 0, 1.6], -1.25 + .35 * q, 8.4 - 1.8 * q, 1.5 - .5 * q, 60 + 5 * q, { lia: .5, net: .03, nghieng: .09 * q }); },
               ra: t => { than(4.6, { st: "thoi", loai: "gio", k: 1, fired: true }); gio(max(0, 1 - 1.4 * t)); khuc([0, 1, 2].map(i => [-5.6 - 1.3 * i, (i % 2 ? 1.6 : -1.4), .9 + .5 * i, S.t * 2])); bay(-2 + 1.4 * out(t), 0, .5, PH, "di", 9); if (qua(0)) tieng("cao2", .8, .8); may("b", [-8.8, -5.6, 1.8], [-2.4, 0, 1.3], 58, { lia: .3 }); },
               hong: () => than(4.6, { st: "thoi", loai: "gio", k: 1, fired: true }) }),
-            // ngoặt lại lượm từng khúc, đủ mình rồi phóng thẳng vào
+            // swing back to pick up each segment, then charge straight in once whole
             nh({ x: -8,
               cho: (u, q) => { than(4.6, { st: "met" }); khuc([0, 1, 2].map(i => [-5.0 - .9 * i, (i % 2 ? 1.8 : -1.8), 1.0 + .3 * i + .2 * sin(S.t * 3 + i), S.t])); bay(-1.6 - .8 * q, 0, .8, PH - 3.0 * q); chuanBi(); may("c", [1.0, -5.6, 2.4], [-4.2, 0, 1.1], 58, { lia: .45, net: .12 }); },
               ra: t => { if (t < .7) { const i = min(2, floor(t / .23)), w = clamp((t - i * .23) / .23), P = [[-1.6, 0, .8], [-5.0, -1.8, 1.0], [-5.9, 1.8, 1.3], [-6.8, -1.8, 1.6]], x = lerp(P[i][0], P[i + 1][0], w), y = lerp(P[i][1], P[i + 1][1], w), z = lerp(P[i][2], P[i + 1][2], w); than(4.6, { st: "met" }); khuc([0, 1, 2].filter(j => j > i - (w > .9 ? 0 : 1)).map(j => [...P[j + 1], S.t])); bay(x, y, z, ang(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]), "di", 14); if (qua(.22) || qua(.45) || qua(.68)) { ke("nhatthan", { x, y }); tieng("hien", .6, 1.4); } vet(0, x, y, z + .5, .5, mauKhi()); may("d", [-2.0, -7.2, 3.6], [-4.8, 0, .8], 62, { lia: .1 }); return; }
@@ -217,7 +217,7 @@
               hong: () => than(4.6, { st: "thoi", loai: "gio", k: 1, fired: true }) })],
 
           cutdau_bo: [
-            // nhảy tót lên trời, giơ quạt bổ xuống cái bóng
+            // it leaps into the sky and chops its fan down on the shadow
             nh({ x: -8,
               cho: (u, q) => { const x = lerp(5, -2.6, q), z = 5.4 * ease(u) * (1 - q ** 3); than(x, { st: "bo", loai: "dam", k: max(u * .8, q), z, fired: q > .6 }); if (qua(.2)) ke("bao", { loai: "dam" }); bay(-3, 0, .3, PH); quad(1, -2.8, 0, .1, 4.2 - 1.4 * q, 4.2 - 1.4 * q, .05, C.sanho, .3 + .6 * q, true); may("a", [-7.6 + .6 * q, -4.6, .5], [-.8, 0, 3.4 - 1.6 * q], 66, { lia: .3, net: .05, nghieng: -.08 }); },
               ra: t => { than(-2.6, { st: "bo", loai: "dam", k: 1, fired: true, cuiDau: .3 }); const w = clamp(t / .9); bay(-3 - .6 * w, -3.0 * out(t * 2.4), .3 + 1.8 * sin(PI * w), PH + .6 * w); if (qua(0)) { ke("ra", { loai: "dam" }); nuocVo(-2.8, 0, .7); tieng("damda", 1, .8); CAM.sh = 1; } may("b", [-6.8, -6.6, 2.2], [-2.8, -.8, 1.0], 58, { lia: .12, nghieng: .07 * (1 - w) }); },
@@ -230,7 +230,7 @@
               hong: () => than(-.8, { st: "gam" }) })],
 
           cutdau_loc: [
-            // hai cột lốc khép từ hai bên: luồn lần lượt trái rồi phải
+            // two whirlwinds close from both sides: weave left then right
             nh({ x: -7,
               cho: (u, q) => { than(5.4, { st: "loc", loai: "loc", k: max(u, q) }); if (qua(.2)) ke("bao", { loai: "loc" }); loc(lerp(3.5, -2.4, q), lerp(1.8, .5, q), 1.3 + .4 * u, 0); loc(5, -2.8, 1.2, 1); bay(-4, 0, .5, PH); may("a", [-9.0, -3.2 + .5 * q, 2.6], [0, 0, 1.6], 58, { lia: .35, net: .06, nghieng: .05 }); },
               ra: t => { than(5.4, { st: "loc", loai: "loc", k: 1, fired: true }); loc(-2.4 - 7 * t, .5, 1.7, 0); loc(5 - 2 * t, -2.8, 1.2, 1); const w = out(t / .7); bay(-4 + 2 * w, 2.4 * sin(PI * .5 * w), .5 + .7 * sin(PI * w), PH - .6 * sin(PI * w), "di", 10); if (qua(0)) { ke("ra", { loai: "loc" }); tieng("ne", 1, 1.1); } vet(0, S.m.x, S.m.y, 1, .4, mauKhi()); may("b", [-7.2, -4.4, 1.4], [-1.6, .8, 1.3], 62, { lia: .2, nghieng: -.08 }); },
@@ -239,7 +239,7 @@
               cho: (u, q) => { than(5.4, { st: "loc", loai: "loc", k: 1, fired: true }); const x = lerp(3.4, -1.0, q); loc(x, lerp(-.5, 2.2, q), 1.8, 2); bay(-2, 2.4, .5, PH); may("c", [-5.8, 5.8 - q, 1.8], [.6, 1.2, 1.6], 60, { lia: .2, net: .1, nghieng: -.07 }); },
               ra: t => { than(5.4, { st: "nghi" }); loc(-1.0 - 7 * t, 2.2, 1.8, 2); const w = out(t / .7); bay(-2 + 2.2 * w, 2.4 - 3.8 * w, .5 + .9 * sin(PI * w), PH + .9 * sin(PI * w), "di", 10); if (qua(0)) { tieng("ne", 1, 1.3); bongMa(mauKhi(), .4); } vet(0, S.m.x, S.m.y, 1, .4, mauKhi()); may("d", [-4.8, -5.6, 1.2], [.8, 0, 1.6], 62, { lia: .2, nghieng: .08 }); },
               hong: () => than(5.4, { st: "loc", loai: "loc", k: 1, fired: true }) }),
-            // chui vào lốc, xoay ngược chiều cho nó bung ra rồi theo đà lao tới
+            // dive into the whirlwind, spin the opposite way to burst it, then ride the momentum in
             nh({ x: -7,
               cho: (u, q) => { than(4.4, { st: "loc", loai: "loc", k: q }); loc(1.2, 0, 1.8 + .4 * q, 3); bay(lerp(.2, -.8, u), -1.4 + .4 * q, .5, PH); khi(S.m.x, S.m.y, .5, 1.5, mauKhi(), .4 + .5 * q); chuanBi(); may("e", [-4.8 + q, -5.6, 1.1], [1.6, 0, 2.2], 60, { lia: .3, net: .08, nghieng: .06 * q }); },
               ra: t => { if (t < 1.2) { const g = -t * 11, r = 1.9 - .5 * t, x = 1.2 + cos(g) * r, y = sin(g) * r, z = .5 + 3.0 * t / 1.2; than(4.4, { st: "met" }); loc(1.2, 0, 2.2 * (1 - t / 1.4), 3); bay(x, y, z, ang(sin(g), -cos(g)), "di", 14); if (S.s.don === 0) { cu(1.2 + rnd(1.2), rnd(.8), .8 + 3 * random(), C.kem, .6); } vet(0, x, y, z + .4, .7, mauKhi()); may("f", [-3.6, -7.2, 2.6], [1.2, 0, 1.8 + t], 58, { lia: .2, nghieng: .08 * sin(t * 5) }); return; }
@@ -248,7 +248,7 @@
               hong: () => than(4.4, { st: "loc", loai: "loc", k: 1, fired: true }) })],
 
           cutdau_dieu: [tra(0, dieuQ), tra(1, dieuQ),
-            // bám theo con diều đứt dây lên tít trên, rồi bổ nhào từ trước mặt trăng
+            // follow the loose kite high up, then dive from in front of the moon
             nh({ x: -8,
               cho: (u, q) => { than(3.4, { st: "dieu", loai: "dan", k: u }); const z = lerp(1, 9.6, ease(u)); bay(-3.6 + .6 * u, 0, z + .5 * q, PH, q > .02 ? "may" : "bo"); for (let i = 0; i < 4; i++) { const a = S.t * 2 + i * TAU / 4; dan(S.m.x + cos(a) * 2.2, sin(a) * 1.6, z + sin(a * 1.3) * .8, a + PH, false, 1); } khi(S.m.x, 0, z, 1.6, mauKhi(), .5 + .5 * q); chuanBi(); S.truocTrang("a", -3, 0, z + .4, 11 - 1.6 * q, { nghieng: .06 * q, lia: 0 }); },
               ra: t => { if (t < .55) { const w = vaoN(t / .55); than(3.4, { st: "gam" }); bay(lerp(-3, 2.2, w), -.3 * w, lerp(10.1, 3.2, w), PH, "bo"); vet(0, S.m.x - .3, S.m.y, S.m.z + .5, 1.2, mauKhi()); vach(1, 1); KK.quaD = .1; if (qua(.02)) tieng("cao2", 1, .6); may("b", [-7.2, -6.4, 4.8], [.6, 0, lerp(8, 3, w)], 66, { net: 0, nghieng: .1 }); return; }
@@ -257,20 +257,20 @@
         },
 
         ket: [
-          // 1. thân tan tác khắp vịnh: bấm liên tục cho từng khúc bay về
+          // 1. body scattered across the bay: tap repeatedly to fly each segment back
           () => { const s = S.s, p = s.dan ? .15 : s.cho ? s.k.pos : s.hong ? 0 : 1; const boss = () => than(5.0, { st: "thoi", loai: "gio", k: 1, fired: true }); if (s.hong) { truot(boss, -8); return; } boss(); gio(s.cho ? .8 - .5 * p : .2); const n = s.cho ? max(0, 7 - floor(8 * p)) : 0, ds = []; for (let i = 0; i < 7; i++) if (i >= 7 - n) { const a = i * 2.4 + S.t * .5, r = 2.2 + 5 * (1 - p) + .5 * sin(i); ds.push([-3 + cos(a) * r, sin(a) * r * .8, 1 + .5 * sin(S.t * 3 + i) + .2 * i, a]); beam(-3, 0, 1.2, ...ds[ds.length - 1].slice(0, 3), .015 + .03 * p, mauKhi()); } khuc(ds); bay(-3, 0, .5 + .8 * p, PH, p > .7 ? "may" : "di"); khi(-3, 0, .8, 1.2 + 1.4 * p, mauKhi(), .4 + .6 * p); if (s.trung && qua(.05)) { ke("duthan", { x: -3, y: 0 }); tieng("nosen", 1, 1.1); quad(3, -3, 0, 1.4, 1, 8, .7, C.kim, 1); } xoayM("k1", [-2.4, 0, 1.5], -.55 - .6 * p, 10.4 - 2.8 * p, 4.2 - 2.4 * p, 58, { lia: .4, net: .06 }); },
-          // 2. cơn gió cuối cùng: luồn ngoằn ngoèo giữa hai cột lốc mà áp sát
+          // 2. the last gust: zigzag between two whirlwinds to close in
           nh({ x: -8,
             cho: (u, q) => { than(5.0, { st: "thoi", loai: "gio", k: max(u, q), fired: u > .5 }); if (qua(.2)) { ke("bao", { loai: "gio" }); keu(); } gio(.7 + .6 * q); loc(.4, 1.9 - .5 * q, 1.5, 0); loc(1.8, -2.0 + .5 * q, 1.5, 1); bay(-4, 0, .6, PH); chuanBi(); may("k2", [-7.6 + .8 * q, -.6, 1.9], [3.4, 0, 2.2], 62 - 6 * q, { lia: .35, net: .05, nghieng: .06 * q }); },
             ra: t => { const w = ease(t / 1.4), x = lerp(-4, 2.0, w), y = 1.6 * sin(w * TAU), z = .6 + 1.8 * w; than(5.0, { st: "thoi", loai: "gio", k: 1, fired: true }); gio(1); loc(.4, 1.4, 1.5, 0); loc(1.8, -1.5, 1.5, 1); bay(x, y, z, ang(6, 1.6 * TAU * cos(w * TAU)), "di", 14); if (qua(0)) tieng("ne", 1, 1); if (qua(.7)) tieng("ne", 1, 1.25); vet(0, x, y, z + .4, .8, mauKhi()); vach(.5); may("k2b", [x - 4.0, -1.0 + y * .3, z + 1.0], [x + 3, y * .5, z], 72, { lia: .1, net: 0, nghieng: -.1 * cos(w * TAU) }); },
             hong: () => than(5.0, { st: "thoi", loai: "gio", k: 1, fired: true }) }),
-          // 3. quấn quanh cánh tay cầm quạt, siết cho cái quạt dừng giữa chừng
+          // 3. coil around the fan arm, squeeze until the fan stops midway
           nh({ x: -8,
             cho: (u, q) => { than(4.0, { st: "phay", loai: "quat", k: max(u, q) }); bay(lerp(2.0, 1.2, u), -1.2, 2.4 - .4 * q, PH); khi(S.m.x, -1.2, S.m.z, 1.5, mauKhi(), .4 + .6 * q); chuanBi(); may("k3", [-.8 - q, -5.6 + q, 1.0], [3.4, 0, 2.6], 56 - 4 * q, { lia: .35, net: .12, nghieng: -.07 * q }); },
             ra: t => { if (t < .55) { const g = t * 13, x = 3.4 + cos(g + PI) * 1.4, y = -.6 + sin(g + PI) * 1.4, z = 2.0 + t; than(4.0, { st: "phay", loai: "quat", k: 1 }); bay(x, y, z, ang(-sin(g + PI), cos(g + PI)), "di", 14); vet(0, x, y, z + .4, .9, mauKhi()); may("k3b", [-.4, -5.4, 2.6], [3.6, 0, 2.6], 58, { net: .1 }); return; }
               const v = out((t - .55) / 1.3); if (S.s.don === 2) { chot(3.2, -.8, 2.8, 1.4, C.ngoc); ke("ra", { loai: "quat" }); vong(3.4, 0, 2.4, 10, 1.8, .7, C.kem); tieng("choang", 1, .7); } than(4.0 + 1.2 * v, { st: "loang", tay: [lerp(2.4, .5, v), .3], lat: -.45 * sin(PI * v), cuiDau: .2 }); const g = 7 + 3 * v, x = 4.0 + 1.2 * v + cos(g) * 1.6, y = sin(g) * 1.6; bay(x, y, 2.4 - 1.2 * v, ang(-sin(g), cos(g)), "di", 8 * (1 - v)); gio((1 - v) * .5); may("k3c", [-1.6 - v, -6.2, 1.4], [4.6, 0, 2.4], 54, { lia: .25, net: .12 }); },
             hong: () => than(4.0, { st: "phay", loai: "quat", k: 1, fired: true }) }),
-          // 4. kể chuyện đứa con cưỡi trâu: cái quạt chậm lại, ông ngồi xuống, con diều đáp vào lòng; rồi ông kể về đám mây nặng đêm ấy
+          // 4. tell of the child riding a buffalo: the fan slows, he sits, the kite lands in his lap; then he tells of the heavy cloud that night
           nh({ x: -8,
             cho: (u, q) => { than(4.4, { st: "loang", tay: [1.6 + .4 * sin(S.t * 8), .3] }); gio(.25 * (1 - q)); bay(lerp(1.0, 1.6, q), -1.2, 2.4 + .3 * sin(S.t * 2), PH - .3); may("k4", [-.6 + .8 * q, -6.0 + q, 2.2], [3.4, -.4, 2.6], 48 - 4 * q, { lia: .6, net: .3 }); },
             ra: t => {
@@ -284,8 +284,8 @@
     },
   });
 
-  /* ============================================================ Tấm Màn Mây
-     vạt mây quét → mưa cả đám → sét rạch → mây con → khép kín trời. Đánh thì nó dày lên; bay tới trước mặt mà hỏi vì sao thì nó mở. Hạ: hỏi cho tới lớp cuối, mưa trút xuống và không tạnh. */
+  /* ============================================================ The Cloud Curtain
+     cloud flap sweep → downpour → lightning slash → cloudlets → sky closes. Attacking makes it thicken; fly up to its face and ask why and it opens. Finisher: ask down to the last layer, rain pours and doesn't stop. */
   R.them("manmay", {
     kt: { R: 2.6, H: 2.6, Z: .6, X: 3.8, M: 3.1, xa: 9.0, khi: 4.0, nz: 2.6, dan: "may" },
     hoi: [
@@ -302,11 +302,11 @@
       const { bo, ke, keu, dan, tra, truot, may, xoayM, canMat, khi, mauKhi, vet, vach, cu, cuNang, nuocVo, vong, qua, chuanBi, bongMa, chot, noSen,
         C, K: CAM, KK, quad, burst, splash, ripple, glow, hat, beam, slash, flash, chop, tieng, sin, cos, PI, PH, TAU, random, rnd, abs, min, max, floor, clamp, lerp, ang, dir, ease, out, vaoN, doan } = S;
       const { quat, bay, nh, phun, keoMay } = nghe(S);
-      /** đặt tấm màn: day độ dày, lop số lớp đã mở, tinh mở mắt, hoi vòng "vì sao" quanh rồng */
+      /** place the curtain: day thickness, lop layers opened, tinh eyes open, hoi the ring of "why" around the dragon */
       const man = (x, o = {}) => { bo(x, { ...o, b: { lopM: o.day ?? .3, lop: o.lop || 0, mo_: o.lop >= 5 ? 5 : undefined, tinh: !!o.tinh, dangHoi: !!o.hoi, trongLop: false, hoi: o.hoi || 0, an: o.an || 0 } }); const A = S.A; A.than = 8; A.khuc = []; A.da = []; keoMay(o.che || 0); };
-      /** một lớp mây rẽ ra */
+      /** one cloud layer parts */
       const moLop = (x, z = 3.4) => { ke("molop", { x, y: 0, lop: 1 }); quad(3, x - 1.6, -1, z, 1, 8, .7, C.nuoc, 1); tieng("choang", .8, 1.2); tieng("nosen", .8, .9); };
-      /** rồng bay lên ngang mặt, không đánh, chỉ hỏi: dùng cho các nhịp "vì sao" */
+      /** the dragon flies up face to face, not attacking, just asking: used for the "why" beats */
       const hoi = (x, lop, key, side) => nh({ x: -7,
         cho: (u, q) => { man(x, { st: "nghi", lop, day: .3 }); bay(lerp(-4.4, -1.6, ease(u)), side * .9 * (1 - q), lerp(.6, 2.8, ease(u)) + .12 * sin(S.t * 3), PH); khi(S.m.x, S.m.y, S.m.z, 1.2, mauKhi(), .25 + .3 * q); if (random() < .3) hat(S.m.x + .8, -.2, S.m.z + 1.2, rnd(.2), 0, .8, C.kem, .22, 1, 0, 0); may(key, [-5.6 + q, -5.0 + 2 * side * .6, 3.2 - .3 * q], [1.4, 0, 3.2], 50 - 6 * q, { lia: .5, net: .15, nghieng: .04 * side * q }); },
         ra: t => { const w = clamp(t / (S.s.nh.don[0][0])), mo = t >= S.s.nh.don[0][0]; man(x + (mo ? .6 * out(t - .5) : 0), { st: mo ? "loang" : "nghi", lop: lop + (mo ? 1 : 0), day: mo ? 0 : .3, tinh: true, hoi: mo ? 0 : .85 * w }); bay(-1.6, 0, 2.8, PH, t < .4 ? "ban" : "di"); if (qua(.02)) { ke("hoi"); tieng("hien", .7, 1.1); } if (S.s.don >= 0) moLop(x); may(key + "r", [-4.4, -6.2 - t * .5, 2.6], [1.8, 0, 3.0], 52 + 8 * out(t - .5), { lia: .3, net: .12 }); },
@@ -314,7 +314,7 @@
       const conQ = { dau: (x, u) => { man(x, { st: "cuon", loai: "dan", k: u, lop: 1 }); for (let i = 0; i < 3; i++) if (u > .25 * i) dan(x - 2.6, -2 + 2 * i, 1.6 + 2 * sin(PI * u * .6), -PH, false, u); if (qua(.15)) ke("bao", { loai: "dan" }); }, nem: x => man(x, { st: "cuon", loai: "dan", k: 1, fired: true, lop: 1 }), no: () => { ke("ra", { loai: "dan" }); tieng("ne", .8, 1.2); } };
       const set = (x, y, a = -PH, r = 3) => { ke("xet", { h: { src: "setm", x, y, a, r } }); flash.a = max(flash.a, .1); tieng("sam", .7); };
       const giot = (x, y, w, i = 0) => S.A.h.push({ k: "tron", src: "mua", id: 80 + i, x, y, r: 1.6, t: w, T: 1, no: false });
-      /** mưa trút xuống cả vịnh */
+      /** rain pours over the whole bay */
       const mua_ = (x, y, k) => { for (let i = 0; i < 5; i++) if (random() < k) hat(x + rnd(7), y + rnd(5), 5 + rnd(2), 0, 0, -13, C.nuoc, .12, .5, 0, 0); if (random() < .5 * k) ripple(x + rnd(6), y + rnd(4), .6); };
 
       return {
@@ -322,12 +322,12 @@
 
         hoi: {
           manmay_vung: [
-            // vạt mây quét sát mặt nước từ phải sang
+            // a cloud flap sweeps just above the water from the right
             nh({ x: -7,
               cho: (u, q) => { man(3.8, { st: "vung", loai: "quat", k: max(u, q), s: 1 }); if (qua(.2)) ke("bao", { loai: "quat" }); for (let i = 0; i < 6; i++) hat(lerp(3, -3.6, q) + rnd(1), lerp(5, 0, q) + rnd(1), .5 + rnd(.3), -1, -2, 0, C.kem, 1.2, .4, 0, 0); bay(-3.6, 0, .6, PH); may("a", [-9.0, -4.6 + q, 2.4 - q], [0, .6, 1.8], 60, { lia: .3, net: .06, nghieng: .06 }); },
               ra: t => { man(3.8, { st: "vung", loai: "quat", k: 1, fired: true, s: 1 }); const w = clamp(t / 1.1); for (let i = 0; i < 6; i++) hat(-3.6 + rnd(1.5), -6 * t + rnd(1), .9 + rnd(.4), 0, -8, 0, C.kem, 1.3, .4, 0, 0); bay(-3.6 + 2.2 * ease(w), 0, max(.05, .6 - 1.6 * sin(PI * w)), PH, "di", 11); if (qua(0)) { ke("ra", { loai: "quat" }); tieng("quet", 1, .55); tieng("ne", 1, .9); } ripple(S.m.x, 0, .9); may("b", [-6.2 + 1.4 * w, -4.4, .55], [-1.4, 0, 1.4], 68, { lia: .2, nghieng: -.07 }); },
               hong: () => man(3.8, { st: "vung", loai: "quat", k: 1, fired: true }) }),
-            // nhả mưa thẳng vào: trúng, nhưng tấm mây nuốt hết rồi dày lên gấp đôi
+            // spit rain straight in: it hits, but the cloud swallows it all and doubles in thickness
             nh({ x: -7,
               cho: (u, q) => { man(3.8, { st: "met" }); bay(-3.4, 0, 1.4, PH, q > .02 ? "may" : "di"); glow(-2.2, 0, 2.2, .6 + 2 * q, C.nuoc, .8); for (let i = 0; i < 8; i++) { const a = i * TAU / 8 + S.t * 4; phun("mua", -2.2 + cos(a) * .3, sin(a) * (1.3 - .9 * q), 2.2 + cos(a) * (1.3 - .9 * q), 1, 0, i); } chuanBi(); may("c", [-6.8, -3.6, 2.0], [2.4, 0, 2.8], 56 - 4 * q, { lia: .35, net: .1 }); },
               ra: t => { bay(-3.4 - .6 * sin(PI * clamp(t / .5)), 0, 1.5, PH, t < .8 ? "ban" : "di"); if (t < .7) for (let i = 0; i < 16; i++) { const w = t * 2.4 - i * .06; if (w > 0 && w < 1) phun("mua", lerp(-2.2, 2.6, w), sin(i * 2.4) * w * 1.4, 2.0 + cos(i * 2.4) * w * 1.4, 1, 0, i); } const day = ease(doan(t, .7, 1.5)); man(3.8, { st: t < .55 ? "met" : "nghi", day: .3 + .7 * day, tinh: false }); if (qua(.3)) tieng("ban", 1, .7); if (S.s.don === 2) { cu(2.4, -.8, 2.8, C.nuoc, 1.4); splash(2.6, 0, 2); } if (qua(.75)) { ke("daythem"); tieng("songda", .8, .45); } may("d", [-6.0 - 2 * day, -5.6 - 2 * day, 2.0], [3.4, 0, 3.0], 56 + 6 * day, { lia: .2 }); },
@@ -354,7 +354,7 @@
               cho: (u, q) => { man(4.8, { st: "set", loai: "net", k: 1, lop: 1 }); quad(1, -4, -2.3, .1, 1.1, 7, .04, C.sanho, .3 + .6 * q, true); quad(1, -4, -2.3, .12, 6, 1.1, .04, C.sanho, .3 + .6 * q, true); bay(-4, -2.3, .7, PH); may("c", [-7.8, -6.0 + .6 * q, 4.4], [-2.8, -1.4, .8], 56, { lia: .2, net: .08, nghieng: .06 }); },
               ra: t => { man(4.8, { st: "nghi", lop: 1 }); const w = out(t / .6); bay(-4 + 2.6 * w, -2.3 + 2.3 * w, .7 + 2.2 * sin(PI * w * .8), PH - .5 * sin(PI * w), "bo"); if (qua(0)) { for (let i = 0; i < 4; i++) set(-4, -2.3, i * PH, 3.4); tieng("ne", 1, 1.4); CAM.sh = 1; chop(.3); } vet(0, S.m.x, S.m.y, S.m.z + .4, .5, mauKhi()); may("d", [-6.4, -6.2, 1.0], [-2, -.8, 2.0], 66, { lia: .2, nghieng: -.08 }); },
               hong: () => man(4.8, { st: "set", loai: "net", k: 1, fired: true, lop: 1 }) }),
-            // lơ lửng ngay trước mặt nó, mặc sét giăng quanh, không đánh mà hỏi (giữ K)
+            // hover right before its face despite the lightning all around, not attacking but asking (hold K)
             nh({ x: -7,
               cho: (u, q) => { man(3.6, { st: "nghi", lop: 1, tinh: q > .5, hoi: .85 * q }); bay(lerp(-1.4, -1.6, u), 0, lerp(2.0, 2.9, ease(u)) + .08 * sin(S.t * 3), PH); if (random() < .04) set(rnd(4), rnd(3), rnd(PI), 2.6); if (S.s.k && S.s.k.held) { khi(S.m.x, 0, S.m.z, 1.4, mauKhi(), .4 + .4 * q); } xoayM("e", [1.2, 0, 3.0], -1.15 + .7 * q, 8.0 - 2.4 * q, 3.0, 52, { lia: .5, net: .15, nghieng: .04 * sin(S.t) }); },
               ra: t => { const v = out(t / 1); man(3.6 + .8 * v, { st: "loang", lop: 2, tinh: true, day: 0 }); bay(-1.6, 0, 2.9, PH); if (S.s.don === 2) { moLop(3.6); chot(1.8, -1, 3.2, 1.0, C.ngoc); } may("f", [-4.6, -7.4, 2.2], [2.4, 0, 3.0], 56, { lia: .25 }); },
@@ -363,12 +363,12 @@
           manmay_cuon: [tra(0, conQ), tra(1, conQ), tra(2, conQ), hoi(3.8, 2, "e", 1)],
 
           manmay_trum: [
-            // cả trời khép xuống, chỉ còn một khe sáng ở giữa
+            // the whole sky closes down, leaving only a slit of light in the middle
             nh({ x: -8,
               cho: (u, q) => { man(5, { st: "trum", loai: "kin", k: max(u, q), lop: 2, che: .9 * u, day: .8 * u }); if (qua(.2)) { ke("bao", { loai: "kin" }); keu(); tieng("songda", .7, .4); } S.A.h.push({ k: "kin", x: .6, y: 0, r: 3.6 - 2.2 * q, t: q, T: 1, that: true }); bay(-5, 0, .5, PH); may("a", [-10.4, -3.8, 1.4 + q], [-.6, 0, 3.0 - 1.4 * q], 62, { lia: .4, net: .04, nghieng: .07 * q }); },
               ra: t => { man(5, { st: "trum", loai: "kin", k: 1, fired: true, lop: 2, che: .9, day: .8 }); S.A.h.push({ k: "kin", x: .6, y: 0, r: 1.4, t: 1, T: 1, that: true }); const w = ease(t / .9); bay(lerp(-5, .6, w), 0, .5 + 1.2 * sin(PI * w), PH, "di", 16); if (qua(0)) { ke("ra", { loai: "kin" }); tieng("ne", 1, .8); } if (qua(.5)) { CAM.sh = .9; chop(.4); tieng("sam", .8); } vet(0, S.m.x, 0, S.m.z + .4, .8, mauKhi()); vach(.6); may("b", [S.m.x - 4.2, -2.4, 1.8], [S.m.x + 3, 0, 1.8], 72, { lia: .1, net: 0, nghieng: -.08 }); },
               hong: () => man(5, { st: "trum", loai: "kin", k: 1, fired: true, lop: 2, che: 1 }) }),
-            // kéo đám mây của chính mình chọi lại, mưa xé màn ra
+            // drag up your own cloud to counter it, the rain tearing the curtain apart
             nh({ x: -8,
               cho: (u, q) => { man(4.6, { st: "met", lop: 2, day: .8, che: .5 * (1 - u) }); bay(.6 - 2.6 * ease(u), 0, .6 + .8 * q, PH, q > .02 || u > .7 ? "may" : "di"); glow(S.m.x, 0, 3.4, 1 + 3 * q, C.nuoc, .5); khi(S.m.x, 0, S.m.z, 1.8, mauKhi(), .4 + .6 * q); for (let i = 0; i < 4; i++) hat(S.m.x + rnd(3), rnd(3), 4 + rnd(1), -rnd(1), 0, .4, C.kem, 1.4, .5, 0, 0); chuanBi(); may("c", [-7.2 + q, -5.4, 1.0], [.8, 0, 3.4], 62 - 4 * q, { lia: .4, net: .08, nghieng: -.07 * q }); },
               ra: t => { bay(-2, 0, 1.4 + .3 * sin(PI * clamp(t / 1.4)), PH, t < 1.5 ? "may" : "di"); const che = ease(t / .5), v = out((t - 1.4) / 1); man(4.6 + 1.4 * v, { st: t < 1.4 ? "nghi" : "loang", lop: t < 1.4 ? 2 : 3, day: .8 * (1 - doan(t, .5, 1.4)), che: che * (1 - .7 * doan(t, 2.0, 2.8)), tinh: t > 1.4 }); if (qua(0)) { ke("ra", { loai: "gio" }); tieng("songda", .9, .6); } if (S.s.don === 1) { set(3, 0, -PH, 3); cu(2.6, -1, 3.2, C.nuoc, 1.3); chop(.35); } if (S.s.don === 2) { moLop(4.2); chot(2.4, -1.2, 3.4, 1.5, C.ngoc); nuocVo(3, 0, .8); } mua_(2, 0, che); may("d", [-5.4 - 2 * out(t), -7.8, 1.6], [2.4, 0, 3.4 - .5 * v], 62, { lia: .3, net: .04 }); },
@@ -376,22 +376,22 @@
         },
 
         ket: [
-          // 1. vọt lên trước mặt nó, không đánh: giữ cho câu hỏi tròn vòng
+          // 1. rise before its face, don't attack: hold until the question's circle closes
           nh({ x: -7,
             cho: (u, q) => { man(4.0, { st: "nghi", lop: 2, tinh: q > .6, hoi: .85 * q }); bay(lerp(-4.6, -1.4, ease(u)), 0, lerp(.4, 3.0, ease(u)) + .1 * sin(S.t * 2.6), PH); if (random() < .2 + q) hat(S.m.x + .8 + rnd(1), rnd(1), S.m.z + 1 + rnd(1), rnd(.3), 0, .5, C.kem, .2, 1.2, 0, 0); if (S.s.dan && u < .5) canMat(u * 2); else xoayM("k1", [1.0, 0, 3.0], -1.35 + .5 * q, 8.6 - 3 * q, 3.2 - .3 * q, 54 - 6 * q, { lia: .7, net: .2 }); },
             ra: t => { const mo = t >= .3, v = out((t - .3) / 1.1); man(4.0 + .5 * v, { st: "nghi", lop: mo ? 3 : 2, tinh: true, day: 0 }); bay(-1.4, 0, 3.0, PH); if (S.s.don === 2) moLop(4.0); may("k1b", [-3.2 - 1.4 * v, -5.8 - v, 3.0], [3.2, 0, 3.0], 52, { lia: .3, net: .12 }); },
             hong: () => man(4.0, { st: "vung", loai: "quat", k: 1, fired: true, lop: 2 }) }),
-          // 2. nó quét cả vạt mây: chỉ tan ra cho đi qua, không quất trả
+          // 2. it sweeps a whole flap: just disperse to let it pass, don't lash back
           nh({ x: -7,
             cho: (u, q) => { man(4.2, { st: "vung", loai: "quat", k: max(u, q), lop: 3, s: -1 }); if (qua(.3)) ke("bao", { loai: "quat" }); bay(-1.4, 0, 3.0, PH); for (let i = 0; i < 8; i++) hat(lerp(3, -.6, q) + rnd(.8), lerp(-6, -1.4, q) + rnd(.8), 2.8 + rnd(1.2), -1, 3, 0, C.kem, 1.3, .35, 0, 0); may("k2", [-5.0, -3.4 + .8 * q, 3.6 - .4 * q], [.4, -.4, 3.0], 58, { lia: .45, net: .18, nghieng: .09 * q }); },
             ra: t => { man(4.2, { st: "vung", loai: "quat", k: 1, fired: true, lop: 3, s: -1, tinh: t > .7 }); bay(-1.4, 0, 3.0 + .2 * sin(PI * clamp(t)), PH, t < .8 ? "ne" : "di"); if (qua(0)) { ke("ra", { loai: "quat" }); tieng("quet", .9, .6); tieng("ne", 1, .7); } if (t < .7) for (let i = 0; i < 10; i++) hat(-1.4 + rnd(1.4), -1.4 + 8 * t + rnd(1), 3 + rnd(1.4), 0, 9, 0, C.kem, 1.4, .3, 0, 0); if (qua(.8)) { quad(3, -.8, 0, 3.6, .4, 3.4, .4, mauKhi(), .9); tieng("hien", .7, 1.3); } may("k2b", [-3.8 + .4 * t, -4.8, 3.0], [.6, 0, 3.2], 50, { lia: .2, net: .3 }); },
             hong: () => man(4.2, { st: "vung", loai: "quat", k: 1, fired: true, lop: 3 }) }),
-          // 3. hỏi thêm lần nữa: lớp thứ tư rẽ ra, lộ mảnh trời
+          // 3. ask once more: the fourth layer parts, showing a patch of sky
           nh({ x: -7,
             cho: (u, q) => { man(4.2, { st: "nghi", lop: 3, tinh: true, hoi: .6 * q }); bay(lerp(-1.4, -.8, u), 0, 3.0, PH); may("k3", [-2.6 + 1.2 * q, -4.4 + q, 3.3], [3.0, -.4, 3.2], 46 - 6 * q, { lia: .5, net: .35 }); },
             ra: t => { const mo = t >= .45, v = out((t - .45) / 1.2); man(4.2 + .4 * v, { st: mo ? "loang" : "nghi", lop: mo ? 4 : 3, tinh: true, hoi: mo ? 0 : .85 * clamp(t / .45), day: 0 }); bay(-.8, 0, 3.0, PH, t < .35 ? "ban" : "di"); if (qua(.02)) { ke("hoi"); tieng("hien", .8, 1); } if (S.s.don === 2) { moLop(4.2); noSen(2.4, -.6, 3.2, .5); } may("k3b", [-4.0 - 2 * v, -7.0 - v, 2.0], [3.2, 0, 3.2], 54, { lia: .35, net: .1 }); },
             hong: () => man(4.2, { st: "nghi", lop: 3 }) }),
-          // 4. câu hỏi cuối: màn mở hết, mưa đổ xuống không tạnh, rồng nằm giữa mưa đủ râu đủ vảy đủ đuôi
+          // 4. the last question: the curtain opens fully, rain pours without stopping, the dragon lies in it with all whiskers, scales and tail
           nh({ x: -7,
             cho: (u, q) => { man(4.6, { st: "loang", lop: 4, tinh: true, hoi: .85 * q, day: 0 }); bay(lerp(-.8, -.2, q), 0, 2.9 - .1 * q, PH); if (random() < .3) hat(3 + rnd(1.5), -1.2, 3 + rnd(1), 0, 0, -4, C.nuoc, .2, .6, -4); may("k4", [-3.4 + 1.6 * q, -3.6 + .6 * q, 3.0], [2.4, -.2, 3.1], 46 - 8 * q, { lia: .7, net: .45 }); },
             ra: t => {

@@ -1,5 +1,5 @@
-/* Hình mười hai con giáp cho vòng chọn chương: đầu nhìn thẳng, vẽ bằng SVG trong khung -50..50, màu bám theo thân hình 3D trong game.
-   Chỉ là chữ, không đụng tới màn hình. "ket" là bông sen mười hai cánh ở giữa vòng. */
+/* Art of the twelve zodiac animals for the chapter wheel: heads facing forward, drawn as SVG in a -50..50 box, colors following the in-game 3D bodies.
+   Just strings, nothing touches the screen. "ket" is the twelve-petal lotus in the middle of the wheel. */
 (function (root) {
   const M = "#0b0e1c";
   const net = (d, fill, them = "") => `<path d="${d}" fill="${fill}"${them}/>`;
@@ -7,7 +7,7 @@
   const bau = (x, y, rx, ry, fill, them = "") => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}"${them}/>`;
   const ve = (d, mau = M, day = 2.6) => `<path d="${d}" fill="none" stroke="${mau}" stroke-width="${day}"/>`;
   const KHONG = ' stroke="none"';
-  /** nửa hình bên trái, lật sang phải: tai, sừng, râu... chỉ phải vẽ một lần */
+  /** left half, mirrored to the right: ears, horns, whiskers... only need drawing once */
   const doi = s => `${s}<g transform="scale(-1 1)">${s}</g>`;
   const mat = (x, y, r = 4.6) => bau(x, y, r, r * 1.22, M, KHONG) + tron(x + r * .34, y - r * .46, r * .38, "#fff", KHONG) + tron(x - r * .3, y + r * .5, r * .18, "#fff", KHONG);
   const hai = (x, y, r) => mat(-x, y, r) + mat(x, y, r);
@@ -109,7 +109,7 @@
       + tron(0, 0, 22, "#fff1d6") + net("M0-17L4.800-4.800L17 0L4.800 4.800L0 17L-4.800 4.800L-17 0L-4.800-4.800Z", "#ffc24d", ' stroke-width="2"'),
   };
 
-  /** mặt trống đồng làm nền vòng: các vành tròn, vành răng cưa, vành chấm và ngôi sao mười hai cánh chỉ đúng mười hai ghế */
+  /** bronze drum face as the wheel background: concentric rings, sawtooth ring, dotted ring and a twelve-point star pointing exactly at the twelve seats */
   const trong = () => {
     const vong = (r, day, mo) => `<circle r="${r}" fill="none" stroke="#e2b866" stroke-width="${day}" opacity="${mo}"/>`;
     const quanh = (n, f) => Array.from({ length: n }, (_, i) => f(i * 360 / n)).join("");
@@ -123,9 +123,9 @@
       + vong(27, 1, .55) + "</svg>";
   };
 
-  /** một hình hoàn chỉnh; dùng được cả làm innerHTML lẫn làm ảnh nền (đổi qua data URL) */
+  /** a complete image; usable as innerHTML or as a background image (via a data URL) */
   const svg = id => HINH[id] ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-52 -52 104 104" aria-hidden="true"><g stroke="${M}" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round">${HINH[id]}</g></svg>` : "";
-  /** ảnh nền CSS từ một đoạn SVG */
+  /** CSS background image from an SVG snippet */
   const anh = s => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
   const api = { svg, trong, anh, co: Object.keys(HINH) };
   if (typeof module !== "undefined") module.exports = api; else root.HConGiap = api;

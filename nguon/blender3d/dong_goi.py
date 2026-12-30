@@ -1,7 +1,7 @@
-"""gói mọi mô hình trong _tam/3d2 thành web/data/mohinh.js: python dong_goi.py"""
+"""pack every model in _tam/3d2 into web/data/mohinh.js: python dong_goi.py"""
 import json, os, base64, glob
 H = os.path.dirname(os.path.abspath(__file__)); T = os.path.join(H, "..", "_tam"); goc = json.loads(open(os.path.join(T, "mohinh_truoc.js"), encoding="utf8").read().split("=", 1)[1].rstrip().rstrip(";")); ra = {}
-L, B = {}, bytearray()      # gộp các nhân vật nặn lại vào một bộ "phu", dời chỗ dữ liệu
+L, B = {}, bytearray()      # merge the newly modeled characters into the "phu" bundle, offsetting data positions
 for p in sorted(glob.glob(os.path.join(T, "3d2", "phu_*.json"))):
     q = json.load(open(p)); b = base64.b64decode(q["buf"]); B += b"\0" * (len(B) % 2); d = len(B); B += b
     for k, (n, r) in q["L"].items(): L[k] = [n, [r[0] + d, r[1], r[2] + d, r[3], r[4], r[5]]]

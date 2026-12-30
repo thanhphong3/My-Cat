@@ -1,8 +1,8 @@
-/* Kiểm tra nhạc riêng của từng đối thủ mà không cần nghe: node thu_nhac.js
-   Độ dài ô nhịp, giai điệu thuận với bè trầm ở phách mạnh, nhạc cụ đúng cao độ, ba lớp dài bằng nhau, độ to đều, chỗ lặp không vấp. */
+/* Checks each opponent's music without listening: node thu_nhac.js
+   Bar length, melody consonant with the bass on strong beats, instruments on pitch, three layers of equal length, even loudness, no hitch at the loop point. */
 const H = require("./nhac.js"), { SR, BAI, KEU, CU, GO, BAC } = H; let hong = 0;
 const ok = (c, s) => { if (!c) { hong++; console.log("  HONG: " + s); } }, dB = x => 20 * Math.log10(x);
-/** cao độ đo bằng tự tương quan quanh chu kỳ mong đợi, trả về độ lệch tính theo phần trăm nửa cung */
+/** pitch measured by autocorrelation around the expected period, returns the deviation in percent of a semitone */
 function lech(y, f, tu) { const T = SR / f, i0 = tu * SR | 0, n = Math.min(4096, y.length - i0 - 2 * T - 2 | 0), g = k => { let s = 0; for (let i = 0; i < n; i++) s += y[i0 + i] * y[i0 + i + k]; return s; }; let b = 0, m = -1e9; for (let k = Math.floor(T * .94); k <= Math.ceil(T * 1.06); k++) { const v = g(k); if (v > m) { m = v; b = k; } } const a = g(b - 1), c = g(b + 1), d = (a - c) / (2 * (a - 2 * m + c)); return 1200 * Math.log2(T / (b + d)); }
 for (const cu of ["tranh", "ty", "tram", "bau", "sao", "nhi", "ken", "chuong"]) for (const m of cu === "tram" ? [33, 45] : cu === "ty" ? [50, 62] : [62, 74]) { const f = H.cao(m), c = lech(CU[cu](f, .5, f), f, cu === "chuong" ? 1.1 : .06); ok(Math.abs(c) < 8, `${cu} lac giong o not ${m}: ${c.toFixed(1)} cent`); }
 for (const id in BAI) {

@@ -1,4 +1,4 @@
-"""Dang Long: rong den long nguyen ban (dau mat na, than la chuoi den long giay phat sang). Tao dang_long.blend, .glb, .fbx va anh xem thu."""
+"""Dang Long: an original lantern dragon (mask head, body a chain of glowing paper lanterns). Builds dang_long.blend, .glb, .fbx and preview images."""
 import ast, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = open(os.path.join(HERE, "build_hat_sao.py"), encoding="utf-8").read()
@@ -9,7 +9,7 @@ for src, names in ((SRC, ("ball",)), (open(os.path.join(HERE, "build_tran_chien.
 C = collection("DangLong"); V = Vector
 _tube = tube
 def tube(name, pts, radii, *k, **kw):
-    """bo cong duong ong (Catmull-Rom) cho sung, rau, long may"""
+    """bent tube curve (Catmull-Rom) for horns, whiskers, eyebrows"""
     if len(pts) > 6 or not name.startswith(("Sung", "NhanhSung", "RauOng", "LongMay")): return _tube(name, pts, radii, *k, **kw)
     P = [V(p) for p in pts]; P = [P[0] * 2 - P[1]] + P + [P[-1] * 2 - P[-2]]; q, r = [], []
     for i in range(1, len(P) - 2):
@@ -26,7 +26,7 @@ MAT_ = glow("MatRong", (1, .78, .22), 4.5); NGOC_ = glow("NgocTran", (.25, 1, .8
 
 
 def blade(name, L, w, bend, mat, parent, loc=(0, 0, 0), rot=(0, 0, 0), n=7, cup=.18):
-    """Canh lua / vay: moc theo +Z, cong ve +Y."""
+    """Flame / scale blade: grows along +Z, curves toward +Y."""
     v, f = [], []
     for i in range(n + 1):
         t = i / n; r = w * math.sin(math.pi * min(.985, .12 + .88 * t)) ** .8 * (1 - .25 * t); y = bend * L * t * t
@@ -39,7 +39,7 @@ def cone(name, p, d, r, mat, parent, seg=8):
     p, d = V(p), V(d); return tube(name, [p, p + d * .5, p + d], [r, r * .7, .004], mat, C, parent, seg)
 
 
-# ------------------------------------------------------------------ dau
+# ------------------------------------------------------------------ head
 R = obj("Dau", None, C)
 ball("SoRong", 1, DO, C, R, (0, .10, .12), (.98, 1.05, .86), seg=28, rings=16)
 ball("MomTren", 1, DO, C, R, (0, -.98, -.02), (.66, .74, .40), seg=26, rings=14)
@@ -56,7 +56,7 @@ for s in (-1, 1):
     for i in range(4): cone(f"RangTren{s}{i}", (s * (.52 - .05 * i), -.78 - .22 * i, -.26), (0, -.02, -.24 + .02 * i), .065, KEMM, R)
     rau = obj(f"Rau{s}", None, C, R, (s * .46, -1.42, .02))
     tube(f"RauOng{s}", [(0, 0, 0), (s * .55, -.22, .12), (s * 1.15, .15, -.12), (s * 1.6, .85, .10), (s * 1.75, 1.6, -.06)], [.065, .06, .05, .035, .006], VANG, C, rau, 7)
-    for i in range(6):                                              # bom lua hai ben
+    for i in range(6):                                              # flame manes on both sides
         a = -.55 + i * .42; blade(f"Bom{s}{i}", 1.25 - .07 * i, .24, .45, (CAM_, HONG, VANG)[i % 3], R, (s * (.80 - .03 * i), .35 + .05 * i, .78 - .30 * i), (-1.05, s * (a * .55 + .55), s * -.25))
 for i in range(5): blade(f"BomGiua{i}", 1.25 - .10 * i, .25, .5, (HONG, CAM_, VANG)[i % 3], R, (0, .05 + .26 * i, .92 - .04 * i), (-.75 - .10 * i, 0, 0))
 ball("NgocTran", .20, NGOC_, C, R, (0, -.80, .92), seg=18, rings=12); tube("VienNgoc", [(.25 * math.cos(t), -.80 + .02, .92 + .25 * math.sin(t)) for t in (k * math.pi / 8 for k in range(17))], [.05] * 17, VANG, C, R, 6)
@@ -67,7 +67,7 @@ for s in (-1, 1):
     for i in range(4): cone(f"RangDuoi{s}{i}", (s * (.46 - .06 * i), -.72 - .22 * i, .02), (0, -.02, .20 - .02 * i), .055, KEMM, J)
 for i in range(5): blade(f"RauCam{i}", .75 - .10 * abs(i - 2), .15, -.2, (VANG, CAM_)[i % 2], J, ((i - 2) * .20, -1.05 + .10 * abs(i - 2), -.24), (2.75, (i - 2) * .16, 0))
 
-# ------------------------------------------------------------------ mot dot than: den long giay
+# ------------------------------------------------------------------ one body segment: paper lantern
 D = obj("Dot", None, C, None, (4, 0, 0)); NR, SG, L = 14, 56, 1.02
 v, f, mi = [], [], []
 prof = [(.34, -.5), (.56, -.40), (.70, -.22), (.755, 0), (.70, .22), (.56, .40), (.34, .5)]
@@ -80,14 +80,14 @@ for y in (-.5, .5): tube(f"NepVang{y}", [(0, y * L - .07, 0), (0, y * L - .05, 0
 for i, y in enumerate((-.30, 0, .30)): blade(f"Vay{i}", .62 - .08 * abs(i - 1), .20, .55, (VANG, HONG, VANG)[i], D, (0, y, .66), (-.35, 0, 0))
 ball("NutTua", .085, VANG, C, D, (0, 0, -.80), seg=12, rings=8)
 for i in range(5): a = 2 * math.pi * i / 5; tube(f"Tua{i}", [(0, 0, -.84), (.05 * math.cos(a), .05 * math.sin(a), -1.05), (.08 * math.cos(a), .08 * math.sin(a), -1.36)], [.022, .026, .012], HONG, C, D, 5)
-# ------------------------------------------------------------------ duoi
+# ------------------------------------------------------------------ tail
 E = obj("Duoi", None, C, None, (7, 0, 0))
 ball("CuoiThan", .36, DO, C, E, (0, 0, 0), (1, 1.3, 1), seg=18, rings=10); tube("NepDuoi", [(0, .30, 0), (0, .34, 0), (0, .42, 0), (0, .46, 0)], [.22, .30, .30, .22], VANG, C, E, 16, False)
 for i in range(9): a = 2 * math.pi * i / 9; blade(f"LuaDuoi{i}", 1.9 - .5 * (i % 2), .30, .25, (HONG, CAM_, VANG)[i % 3], E, (.12 * math.cos(a), .42, .12 * math.sin(a)), (-1.57 + .42 * math.sin(a), 0, .42 * -math.cos(a)))
 ball("NgocDuoi", .16, NGOC_, C, E, (0, .95, 0), seg=14, rings=9)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, "dang_long.blend"))
 
-# ------------------------------------------------------------------ rap ca con de xem thu va xuat GLB/FBX
+# ------------------------------------------------------------------ assemble the whole dragon for preview and GLB/FBX export
 def pt(t): return V((3.6 * math.sin(t * .62), t * 1.0, 3.2 + 1.35 * math.sin(t * .75 + .4)))
 def put(src, t, sc, nm):
     p, d = pt(t), (pt(t + .05) - pt(t - .05)).normalized(); q = d.to_track_quat("Y", "Z")

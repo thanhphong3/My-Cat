@@ -1,7 +1,7 @@
-// node thu_dem.js [số đêm] : mèo giả lập chơi Đêm Vô Tận tới khi gục, với tay nghề khác nhau; rồi thử riêng từng phúc sen, lời nguyền, đòn mới và thang phong độ
+// node thu_dem.js [number of nights] : a simulated cat plays Endless Night until defeat, at different skill levels; then tests each lotus boon, curse, new move and the form meter
 const T = require("./tudo.js"), P = require("./phuc.js"), { LEVELS } = require("./sim.js"); let seed = 7; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647, N = () => Math.sqrt(-2 * Math.log(R() + 1e-9)) * Math.cos(6.283 * R());
 const dt = 1 / 60, NN = +process.argv[2] || 12; let fail = 0; const ok = (c, m) => { if (!c) { fail++; console.log("  HONG:", m); } }, avg = a => a.reduce((x, y) => x + y, 0) / (a.length || 1);
-/** tay nghề: skill = khả năng né đúng lúc; da = chịu khó đổi đòn */
+/** skill level: skill = chance of dodging in time; da = willingness to vary attacks */
 const nguoi = (skill, react, tps, da) => ({ skill, act(A, st) {
   const m = A.m; if (A.mode !== "danh") return { x: 0, y: 0 }; st.c = (st.c || 0) - dt; st.cap = st.cap || 1 + Math.floor(R() * 3); if (A.capNo >= st.cap && R() < dt * 2 * skill) { A.press("U"); st.cap = 0; }
   for (const h of A.h) { if (h.thap && h.on && m.z <= 0) { if (Math.abs(T.wrap(T.ang(m.x - h.x, m.y - h.y) - h.a)) < .22 && R() < skill * .5) A.press("N"); continue; } if (h.k === "loc") { const dx = m.x - h.x, dy = m.y - h.y, d = Math.hypot(dx, dy) || 1; if (d < 3.4 && R() < skill) { st.go = .15; st.gx = dx / d; st.gy = dy / d; } continue; }
@@ -25,8 +25,8 @@ function dem(muc, bot, mo) {
 for (const muc of ["de", "thuong", "kho"]) for (const [ten, bot, mo] of [["gioi", nguoi(.96, .18, 7, 1), 99], ["vua", nguoi(.75, .28, 5, .5), 6], ["moi choi", nguoi(.4, .4, 3.5, .1), 0]]) {
   const r = Array.from({ length: NN }, () => dem(muc, bot, mo)), g = r.map(x => x.tang).sort((a, b) => a - b); console.log(muc.padEnd(7), ten.padEnd(9), "tang toi", g[0] + ".." + g[g.length >> 1] + ".." + g[g.length - 1], "phut ca dem", (avg(r.map(x => x.t)) / 60).toFixed(1), "giay moi tang", avg(r.map(x => x.giay)).toFixed(0), "phong do", avg(r.map(x => x.pd)).toFixed(1));
 }
-ok(!sai.length, "trang thai sai: " + sai.slice(0, 5)); for (const k of ["luot", "bo", "bodat", "phongdo", "giapvo", "giapmoc", "bang", "khat", "phu_lua", "phu_set", "phu_bong", "phu_sen", "kiet", "win", "ket", "over"]) ok(all[k] > 0, "chua thay " + k);      // phu_bang cần bốc trúng đúng một phúc đôi nên quá hiếm để chờ ngẫu nhiên; nó có bài kiểm cố định "bang vo" ở dưới
-/* ---- thử riêng */
+ok(!sai.length, "trang thai sai: " + sai.slice(0, 5)); for (const k of ["luot", "bo", "bodat", "phongdo", "giapvo", "giapmoc", "bang", "khat", "phu_lua", "phu_set", "phu_bong", "phu_sen", "kiet", "win", "ket", "over"]) ok(all[k] > 0, "chua thay " + k);      // phu_bang needs exactly one duo boon to be rolled, too rare to wait for at random; it has a fixed "bang vo" test below
+/* ---- individual tests */
 const vao = (quai, o = {}) => { const ev = {}, d = o.dem && { tang: 2, trum: false, so: { mau: 1, dmg: 1, nhip: 1, nghi: 1 }, nguyen: [], phuc: {}, so_: (id, n) => P.theo(id).so[n - 1], ...o.dem }, A = new T.Arena(quai, "thuong", LEVELS.thuong, (n, x) => { ev[n] = (ev[n] || 0) + 1; ev["_" + n] = x; }, o.rnd || (() => .5), false, {}, d || null); while (A.mode === "vao") A.step(dt); A.ev = ev; return A; }, chay = (A, s, inp) => { for (let i = 0; i < Math.round(s / dt); i++) A.step(dt, inp); };
 const dat = (A, x = 0, y = -1.2) => { A.b.x = 0; A.b.y = 5; A.m.x = x; A.m.y = y; A.b.a = 0; A.set("nghi", 9); };
 { const A = vao("cua"); dat(A); const hp = A.b.hp; A.press("L"); chay(A, .1, { x: 1, y: 0 }); A.press("J"); chay(A, .6); ok(A.ev.luot === 1 && A.b.hp < hp - 20 && A.dem.luot === 1, "luot cao"); A.press("L"); chay(A, .1, { x: -1, y: 0 }); A.press("J"); chay(A, .3); ok(A.ev.luot === 1, "luot cao hoi qua nhanh"); }

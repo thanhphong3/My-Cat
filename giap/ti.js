@@ -1,14 +1,14 @@
-/* Chương 6, Tỵ: "Vậy là giữ, không phải là thương". Chợ bến đá, nắng chín giờ, dì Sáu bán bùa. Dưới tấm khăn là một con rắn.
-   Vai: trườn sát đất, không nhảy; nút nhảy là ép sát đất, đòn quét và đạn bay qua đầu. Lời nguyền: phải sống trong lớp da người khác.
-   Thanh máu chia bốn lớp (A.lop 0..3): hết một lớp thì lột một lớp da, mỗi lớp ném một món mượn của người khác; lớp 3 là rắn thật, yếu nhất và nhanh nhất. Giữ K bỏ lại lớp da làm mồi (A.moi), đòn cận chiến kế tiếp của đối thủ đớp nhầm vào đó.
-   Chặng 1: A.lo là mức hở đuôi, đầy thì chợ nháo. Chặng 2: Chằn Tinh thuộc hết chiêu, chỉ mất dấu (b.lac) khi rắn lột da. Chặng 3: mặc da thì đánh nó là đánh mình, bỏ hết da rồi ra đứng giữa chợ. Câu nào cũng viết kèm bản tiếng Anh bằng hàm _. */
+/* Chapter 6, Tỵ (Snake): "So it's holding on, not loving". Stone wharf market, nine o'clock sun, Auntie Sáu selling charms. Under the scarf is a snake.
+   Role: slithers flat, no jumping; the jump button presses flat to the ground, so sweeps and projectiles pass overhead. Curse: must live in someone else's skin.
+   Health bar in four layers (A.lop 0..3): emptying a layer sheds a skin, each skin throws one item borrowed from someone; layer 3 is the real snake, weakest and fastest. Hold K to leave a skin as bait (A.moi); the opponent's next melee hit bites it by mistake.
+   Stage 1: A.lo is how much tail shows; when full the market panics. Stage 2: Chằn Tinh knows every move and only loses track (b.lac) when the snake sheds. Stage 3: while wearing a skin, hitting it is hitting yourself; shed them all and stand in the middle of the market. Every line also has an English version via the _ function. */
 (function (root) {
   const G = typeof module !== "undefined" ? require("../giap.js") : root.HGiap, hyp = Math.hypot, { H } = G, E = {}, _ = (vi, en) => (E[vi] = en, vi), QUA = /^(quet|vuot|lao|bua2|matna|giay)$/;
   const kt = A => { if (A.lop !== undefined) return; A.lop = A.giai ? 3 : 0; A.q = 4; A.lo = 0; A.moi = null; A.nhao = 0; A.daBo = 0; A.tamT = 0; A.tamK = 0; A.lac = 0; };
   const moi = (A, L = 6) => { const m = A.m; A.moi = { x: m.x, y: m.y, a: m.a, t: 0, L, lop: A.lop }; };
   G.them({
     id: "ti", vai: "ran", ten: _("Tỵ", "Ty the Snake"), mau: "#b9cf5e",
-    /* ---- vai người chơi */
+    /* ---- player role */
     V: { ten: _("Rắn", "Snake"), con: "Tỵ", v: 10.2, nhay: [0, 0], ne: { v: 25, d: .28, iv: .29, cho: .36 }, gam: 0,
       cao: [{ d: .28, h: .09, dmg: 16, the: 3.2 }, { d: .28, h: .09, dmg: 17, the: 3.2 }, { d: .44, h: .15, dmg: 33, the: 8, nang: true }, { d: .44, h: .12, dmg: 68, the: 15, nang: true }, { d: .36, h: .10, dmg: 31, the: 6, nang: true }],
       dau(A) { kt(A); },
@@ -25,27 +25,27 @@
         return false;
       },
       st: {
-        /** ép sát đất: đòn quét ngang và mọi thứ bay đều đi qua đầu */
+        /** press flat: horizontal sweeps and everything airborne pass overhead */
         ep(A, m, dt) { const f = Math.exp(-dt * 3.2); m.vx *= f; m.vy *= f; m.x += m.vx * dt; m.y += m.vy * dt; m.z = Math.max(0, m.z - 14 * dt); m.vz = 0; if (m.t >= m.d) { m.epT = .7; H.xong(A); } },
-        /** bỏ lại lớp da, thân thật lùi ra sau */
+        /** leave a skin behind, the real body pulls back */
         lotmoi(A, m, dt) { const f = Math.exp(-dt * 6); m.vx *= f; m.vy *= f; m.x += m.vx * dt; m.y += m.vy * dt; m.z = Math.max(0, m.z - 14 * dt); if (m.t >= m.d) H.xong(A); },
       },
       sau(A, m, dt) {
         kt(A); const K = G.K, b = A.b, that = A.lop === 3; if (m.epT > 0) m.epT -= dt; if (A.lac > 0) A.lac -= dt; if (A.tamK > 0) A.tamK -= dt;
         if (m.st === "di" && that) { m.x += m.vx * dt * .16; m.y += m.vy * dt * .16; }
-        // hết một phần tư thanh máu là hết một lớp da
+        // each quarter of health lost is one skin layer
         if (!A.giai) { const q = Math.max(1, Math.ceil(4 * m.hp / m.max - 1e-6)); if (q < A.q) { A.q = q; if (A.lop < 3) { moi(A, 4); A.lop++; m.iv = Math.max(m.iv, 1.5); m.sen = Math.min(100, m.sen + 15); A.lo = 0; A.lac = 4; A.dem.lot = (A.dem.lot || 0) + 1; K.ke(A, "lotlop", { x: m.x, y: m.y, z: .8, lop: A.lop }); } } else if (q > A.q) { A.q = q; if (A.quai !== "lopda") A.lop = Math.min(A.lop, 4 - q); } }
-        // né thật kịp là để lại lớp da ngay chỗ đòn giáng tới
+        // a well-timed dodge leaves a skin right where the attack lands
         if (m.chuan && !m.daChuan) A.lac = Math.max(A.lac, 4); m.daChuan = m.chuan;
-        // lớp da làm mồi: đòn cận chiến sắp ra thì đớp nhầm
+        // bait skin: an incoming melee attack bites it instead
         const o = A.moi; if (o && (o.t += dt) > o.L) A.moi = null; else if (o && A.mode === "danh" && A.D.can && A.D.can.includes(b.st) && !b.fired && b.k > .4 && hyp(b.x - o.x, b.y - o.y) < 12) { A.moi = null; A.h = A.h.filter(h => h.no || h.on); A.lac = 5; A.dem.moi = (A.dem.moi || 0) + 1; A.score += 600; A.themNo(8); K.ke(A, "canmoi", { x: o.x, y: o.y, z: .8 }); A.set("loang", 2.3); }
-        // chặng 1: quẫy nhiều thì hở đuôi, đầy thì chợ nháo
+        // stage 1: too much thrashing exposes the tail; when full the market panics
         if (A.quai === "rantre" && !A.giai) {
           if (A.sapHo) { A.sapHo = false; if (m.st === "cao" && m.t < .05) A.lo += .105; } if (m.st === "ne" && m.t < dt * 1.5) A.lo += .07; A.lo = Math.max(0, A.lo - (m.spd < 1.2 && m.st === "di" ? .42 : .085) * dt); if (A.lo > .68 && !A.baoLo) { A.baoLo = 1; K.ke(A, "saplo"); } if (A.lo < .4) A.baoLo = 0;
           if (A.lo >= 1 && A.nhao <= 0) { A.lo = .25; A.nhao = 2.7; A.nhaoT = 0; A.dem.lo = (A.dem.lo || 0) + 1; K.ke(A, "loduoi", { x: m.x, y: m.y, z: .6 }); }
           if (A.nhao > 0) { A.nhao -= dt; if ((A.nhaoT -= dt) <= 0) { A.nhaoT = .62; const a = A.rnd() * 6.283, [x, y] = K.dir(a); K.duong(A, m.x + m.vx * .3 - x * 18, m.y + m.vy * .3 - y * 18, a, 38, 1.0, 1.05, 9, { src: "cho" }); } }
         }
-        // chặng 3: bỏ hết da rồi thì ra đứng giữa chợ bằng mặt thật
+        // stage 3: once all skins are shed, stand in the market with your true face
         if (A.quai === "lopda" && A.mode === "danh") {
           if (A.daBo > 0 && (A.daBo -= dt) <= 0 && !A.giai) { A.lop = 1; K.ke(A, "dabo", { x: m.x, y: m.y, z: .8 }); }
           A.tam = that && A.tamK <= 0; if (A.tam && hyp(m.x, m.y) < 2.6 && !/^(gam|vao)$/.test(b.st)) { if ((A.tamT += dt) > .7) { A.tamT = 0; A.tamK = A.giai ? 13 : 9; A.daBo = 6; A.dem.matthat = (A.dem.matthat || 0) + 1; A.score += 1500; m.iv = Math.max(m.iv, 1.2); K.ke(A, "matthat", { x: m.x, y: m.y, z: 1 }); const f = A.focus; A.hurtBoss(A.giai ? 210 : 330, 12, f.x, f.y, f.z, { nang: true, k: "phandon", sen: 12 }); if (A.mode === "danh" && b.st !== "choang" && b.st !== "gam") { A.h = A.h.filter(h => h.no || h.on); A.set("loang", 4.2); } } } else A.tamT = Math.max(0, A.tamT - dt);
@@ -66,7 +66,7 @@
         "Phản đòn|chiêu": _("Táp chặn", "Strike first"), "Vung nhát cào đầu tiên đúng lúc đòn cận chiến giáng tới. Không mất máu, boss mau choáng.": _("Táp đúng lúc đòn cận chiến giáng tới. Không mất máu, đối thủ mau choáng.", "Strike just as a melee hit lands. No damage taken, and the opponent is stunned sooner."), "Né chuẩn|chiêu": _("Lột kịp", "Shed in time"), "Né đúng lúc đòn chạm tới. Thời gian chậm lại, được thêm sen và nộ.": _("Lột da đúng lúc đòn chạm tới. Thời gian chậm lại, được thêm sen và nộ.", "Shed just as a hit lands. Time slows, and you gain lotus and rage."),
         "Đầy một vạch nộ là dùng được. Để dành hai, ba vạch thì mạnh hơn nhiều.": _("Đầy một vạch nộ là quấn được một vòng. Để dành hai vạch thì quấn chặt bảy vòng.", "One full rage bar gives you one coil. Save two for seven.") } },
     nguyen: _("Dì Sáu phải sống trong lớp da người khác. Hết một phần tư máu thì lột một lớp, dưới lớp cuối cùng là rắn thật.", "Auntie Six has to live in other people's skins. Every quarter of health lost sheds one. Under the last is a real snake."), tamCo: [_("Rắn nhớ ra cách quấn. Đầy một vạch nộ rồi bấm nút tuyệt chiêu.", "The snake remembers how to coil. Fill one rage bar, then press the ultimate button."), _("Đủ hai vạch nộ thì quấn chặt bảy vòng.", "With two full bars, she coils seven times.")],
-    /* ---- ba đối thủ */
+    /* ---- three opponents */
     quai: {
       rantre: { ten: _("Rắn Tre", "The Bamboo Snake"), phu: _("Rắn múa hội, cả chợ đuổi theo", "A festival snake the whole market chases"), ta: _("Táp nhiều quá là hở đuôi, cả chợ nháo lên chạy cắt ngang sân. Thấy đuôi ló ra thì đứng yên một chút, hoặc ném bùa. Nhử nó đâm vào mép chợ thì nó rối nan.", "Strike too much and your tail shows, and the crowd stampedes across. When it peeks out, stand still or toss charms. Bait it into the edge of the market and its ribs tangle."), mau: "#e0843c", chuan: [80, 2.3], don: [["ngoam", _("Ngoạm vải", "Cloth chomp"), 1], ["luon", _("Chạy xuyên chợ", "Market dash"), 1], ["vay", _("Múa vây vòng", "Ring dance")], ["phao", _("Pháo tép", "String firecrackers")], ["giay", _("Tung giấy màu", "Paper shower")]] },
       chantinh: { ten: _("Chằn Tinh", "The Great Python"), phu: _("Ai cũng sợ thì cho sợ luôn", "If they fear me, let them"), ta: _("Nó thuộc hết ngón nghề của rắn nên đòn nào cũng chỉ sượt qua. Chỉ khi rắn lột da thật kịp, hoặc nó đớp nhầm lớp da bỏ lại, nó mới mất dấu. Lúc đó táp cho mạnh.", "It knows every trick a snake has, so your blows only graze it. Shed just in time, or let it bite a skin you left behind, and it loses track of you. Strike hard then."), mau: "#6f9a52", chuan: [95, 2.4], don: [["mo", _("Táp y hệt", "The same strike"), 1], ["nembua", _("Ném bùa trả", "Charms thrown back")], ["quatd", _("Quật đuôi trăn", "Python tail"), 1], ["siet", _("Kéo vào siết", "Drag and squeeze")], ["ngoi", _("Ngói miếu rơi", "Falling shrine tiles")], ["lotthu", _("Thử lột da", "Trying to shed")]] },
@@ -74,13 +74,13 @@
     },
     boss(K, M) {
       const { met, ke, nghi, dir, giu, clamp, lerp, turn, ang } = K;
-      /** chạy một vòng quanh người chơi, thả pháo thành hình tròn rồi nổ ở giữa: phải chui ra trước khi vòng khép */
+      /** run a lap around the player, dropping firecrackers in a circle that explode inward: get out before the ring closes */
       const vay = (A, dt, c) => {
         const b = A.b, m = A.m, T = .6 * c.N, so = 10, nh = .15 * c.N; if (!b.moB) { b.moB = 1; const q = giu({ x: m.x, y: m.y }, 13); b.vx0 = q.x; b.vy0 = q.y; b.th = Math.atan2(b.y - q.y, b.x - q.x); ke(A, "bao", { don: "vay", loai: "vay" }); } b.k = clamp(c.u / T); const w = Math.max(0, c.u - T), th = b.th + w / (so * nh) * 6.283, k = 1 - Math.exp(-dt * 12), X = b.vx0 + Math.cos(th) * 5.3, Y = b.vy0 + Math.sin(th) * 5.3, q = giu({ x: X, y: Y }, K.RA - 1.5);
         b.x += (q.x - b.x) * k; b.y += (q.y - b.y) * k; b.toc = 2; b.ha = b.a = turn(b.a, Math.atan2(-Math.sin(th), -Math.cos(th)), 10 * dt); if (c.u > T + b.n * nh && b.n < so) { b.fired = true; K.dam(A, b.x, b.y, 1.55, .95 * c.N, 11, "phao", 0, 2.4); b.n++; if (b.n === so) { K.dam(A, b.vx0, b.vy0, 3.5, 1.0 * c.N, 15, "phao", 0, 2.4); ke(A, "ra", { don: "vay", loai: "vay" }); } } if (c.u > T + so * nh + .7) met(A, 1.4);
       };
       const siet_ = M.gio({ T: .85, S: p => 1.7 + .3 * p, F: 5.4, r: 12.5, go: .62, dmg: 16, theo: .7, met: 1.2 }), siet = (A, dt, c) => { siet_(A, dt, c); giu(A.m, K.RA); };
-      /** nó cũng muốn lột da như rắn, mà chưa bao giờ học, nên lần nào cũng kẹt đầu */
+      /** it wants to shed skin like a snake too, but never learned, so its head gets stuck every time */
       const lotthu = (A, dt, c) => { const b = A.b, T = 1.0 * c.N; if (!b.moB) { b.moB = 1; ke(A, "bao", { don: "lotthu", loai: "lot" }); } b.k = clamp(c.u / T); if (c.u > T) { A.dem.ket = (A.dem.ket || 0) + 1; ke(A, "ketdau"); A.lac = Math.max(A.lac || 0, 3); A.set("loang", 2.8); } };
       return {
         rantre: { hp: 3900, than: 1.7, r: 1.8, day: 2.0, R: 8.2, co: 2, than0: { x: 0, y: 7, z: 8 }, can: ["ngoam", "luon"],
@@ -92,13 +92,13 @@
           chon: (A, D, p) => [["mo", D > 5 ? 3 : 1.6], ["nembua", D > 5 ? 2.4 : 1.2], ["quatd", D < 8 ? 3 : 1], ["siet", D < 13 ? 1.9 : 1], ["ngoi", p > 1 ? 2 : 1.2], ["lotthu", p > 1 ? 1.4 : .6]],
           don: { nghi: M.rinh({ giu: 5.6, v: 6.4, quay: 3.4, ngang: 1.4 }), mo: M.lao({ T: .88, T2: .55, v: 26, w: 1.5, dmg: 15, n: p => p, met: 1.2, them: 5 }), nembua: M.dan({ kieu: "bua2", T: .6, dot: p => 1 + p, q: p => 1 + p, goc: .22, v: 13, dmg: 9, nhip: .5, z: 1.2, met: .6 }), quatd: M.quat({ T: .92, T2: .6, r: 7, go: 1.7, dmg: 14, n: p => p > 1 ? 2 : 1, met: 1.2 }), siet, ngoi: M.mua({ T: .55, n: p => 5 + 3 * p, src: "ngoi", r: 1.7, dmg: 11, cao: 3, Tb: 1.15, met: .7 }), lotthu } },
         lopda: { hp: 5000, than: 2.0, r: 1.8, day: 2.0, R: 8.4, co: 2, than0: { x: 0, y: 7, z: 8 }, can: ["tayao"], khoi(A) { if (A.lop === undefined) return; A.tamK = 0; },
-          /** còn mặc da thì đánh nó là đánh mình */
+          /** while wearing a skin, hitting it is hitting yourself */
           trung(A, dmg, o) { const m = A.m; if (o.tuyet || dmg > 125 || A.giai) return dmg; if (A.lop === 3) return dmg * 1.12; if (dmg > 12 && m.hp > 6 && !(A.tuT > A.t)) { A.tuT = A.t + .5; m.hp -= 1; ke(A, "tudau", { x: m.x, y: m.y, z: 1 }); } return dmg * .62; },
           chon: (A, D, p) => [["tayao", D < 8 ? 3 : 1.3], ["matna", 2], ["sautlung", p > 1 ? 2.4 : 1.8], ["vai", 2], ["khep", p > 1 ? 1.8 : 1]],
           don: { nghi: M.rinh({ giu: 5.6, v: 6, quay: 3.4, ngang: 1.6 }), tayao: M.quat({ T: .9, T2: .55, r: 6.8, go: 1.2, dmg: 14, n: p => p, met: 1.1 }), matna: M.dan({ kieu: "matna", dot: p => p, q: p => 4 + p, tron: true, v: 7, duoi: 1.1, cham: 6, L: 3.6, r: .55, dmg: 10, nhip: .85, z: 1.3, met: .7 }), sautlung: M.an({ T: .7, n: p => p, dmg: 14, met: 1.2 }), vai: M.net({ T: .6, n: p => 5 + p, nhip: .2, w: .85, Tb: 1.15, dmg: 11, src: "vai", kieu: "hang", met: .8 }), khep: M.kin({ T: 2.7, r: 3.3, dmg: 20, n: 1, met: 2.2 }) } },
       };
     },
-    /* ---- truyện */
+    /* ---- story */
     chuong: [
       { quai: "rantre", mo: { cap: 1 }, so: { mau: 1, dmg: .8 },
         truoc: [_("Chợ bến đá, nắng chín giờ. Dì Sáu bán bùa, trùm khăn kín mít. Dưới khăn là một con rắn. Sổ Trời ghi: biệt tích.", "The stone wharf market, nine o'clock sun. Auntie Six sells charms, wrapped in a scarf. Under it is a snake. The Ledger says: missing."), _("Ta ngồi ngay đây chứ biệt tích đâu. Cả chợ đang múa rắn tre, đuổi rắn cầu may. Ló cái đuôi ra là nháo hết.", "Missing? I'm sitting right here. The whole market is chasing a bamboo snake for luck. If my tail peeks out, there'll be a riot.")],

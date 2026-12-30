@@ -5,11 +5,11 @@ c = Chuong("ti")
 LUC, LUC2, LUC3, BUNG, TIM, TIM2, KEM, VANG, SON, TRE, TRE2, DA = (.72, .86, .30), (.30, .52, .20), (.90, .96, .52), (1, .95, .74), (.60, .28, .72), (.40, .17, .52), (.98, .93, .86), (.98, .76, .32), (.86, .16, .13), (.88, .74, .38), (.62, .48, .22), (.95, .74, .58)
 vay = dict(bong=.8, vien=1, lop=VAY, tso=.35)
 def thoi(a, b):
-    """hoa văn hình thoi viền sáng: trả (trong, viền)"""
+    """diamond pattern with a bright border: returns (inside, border)"""
     u, w = np.abs((a + 40) % 1 - .5), np.abs((b + 40) % 1 - .5); d = u + w; return ss(.33, .29, d), ss(.045, .02, np.abs(d - .36))
 def da_ran(P, N, a, b):
     t, v = thoi(a, b); q = tron(V3(*LUC), V3(.56, .76, .24), np.clip(fbm(P, 5., 1) * 1.4 - .3, 0, 1)); return tron(tron(q, V3(*LUC2), t * .92), V3(*LUC3), v * .8)
-# ---- đầu rắn con
+# ---- baby snake head
 def dau():
     def m(P, N):
         x, y, z = P.T; ax = np.abs(x); q = tron(V3(*LUC), V3(.56, .76, .24), np.clip(fbm(P, 5., 1) * 1.4 - .3 + .3 * ss(.3, .5, z), 0, 1)); q = tron(q, V3(*LUC2), ss(.028, .012, np.abs(ax - (.055 + .16 * ss(-.35, .25, y))) - .018) * ss(.22, .32, z + .25 * ss(-.3, -.5, y)) * ss(-.42, -.36, y)); q = tron(q, V3(*LUC2), ss(.02, -.02, kc(P, (0, .0, .56), (1, 1.5, 1)) - .055)); q = tron(q, V3(*LUC2), ss(.032, .016, np.abs(z - .17 + .25 * (y + .1))) * ss(.33, .36, ax) * ss(.3, .2, y))
@@ -20,7 +20,7 @@ c.dat("ti.0", dau); E = mat_con((1., .74, .14), 1, .122, .146); c.dat("ti.1", la
 if c.can("ti.da"):
     B = Than(); m = lambda P, N: (lambda b: tron(da_ran(P, N, np.arctan2(P[:, 0], P[:, 1]) * .955, P[:, 2] * 3.2), tron(V3(*BUNG), V3(.86, .74, .44), ss(.75, .96, np.sin(P[:, 2] * 66) * .5 + .5)), b))(ss(.16, .14, np.abs(P[:, 0])) * ss(-.03, -.07, P[:, 1])); B.than([((0, .10, .225), (.235, .230, .240)), ((0, .05, .40), (.195, .190, .21)), ((0, -.01, .53), (.180, .170, .172))], m, **vay); B.L.append(ong([(0, -.02, .60), (0, -.05, .80)], [.155, .145], mau=m, xuong="than", k=.10, **vay)); c.da(dung(B.L, .0125, 5000, None, 3, .006, .09, 16000))
 def ong_khuc(m, b=1., r=lambda y: 1., nu=24, nw=48):
-    """khúc thân tròn hai đầu để nối tiếp nhau, dọc y"""
+    """body segment rounded at both ends to chain together, along y"""
     def f(u, w): g = u * 2 - 1; e = np.clip((np.abs(g) - .72) / .28, 0, 1); y = np.sign(g) * (np.minimum(np.abs(g) / .72, 1) * .86 + .62 * np.sin(e * pi / 2)); q = np.maximum(np.cos(e * pi / 2), .02); a = w * tau; return np.stack([np.sin(a) * q, y, np.cos(a) * q * .96], 1)
     return dt(mat_cong(f, nu, nw, m, (0, 0, 0), .85, 1), 0)
 def m_kh(P, N, u, w): a = np.arctan2(P[:, 0], P[:, 2]); q = da_ran(P * .3, N, a * 3 / tau + .5, P[:, 1] * .80 + .5); b = ss(-.36, -.44, P[:, 2]); return tron(q, tron(V3(*BUNG), V3(.86, .74, .44), ss(.85, .97, np.cos(P[:, 1] * tau * 1.2) * .5 + .5)), b)
@@ -30,7 +30,7 @@ def chot():
 c.dat("ti.12", chot)
 def luoi_ran(): d = dict(mau=(.96, .22, .34), bong=.9, lop=THIT, k=.006); return luoi([ongcong([(0, .05, 0), (0, -.10, -.012), (0, -.20, .0)], [.018, .016, .014], **d)] + soi([ongcong([(0, -.19, 0), (.028, -.245, .012), (.058, -.275, .034)], [.012, .010, .002], **d)]), .0075, 420)
 c.dat("ti.10", luoi_ran)
-# ---- quần áo
+# ---- clothes
 def ca_ro(a, b, c1=KEM, c2=TIM): s = (np.floor(a + 80) % 2 + np.floor(b + 80) % 2) / 2; return tron(V3(*c1), V3(*c2), s * .92 + .04)
 def khan_mat(P, N, u=None, w=None): return ca_ro(np.arctan2(P[:, 0], P[:, 1]) * 24 / tau, P[:, 2] * 9.5)
 def trum():
@@ -39,7 +39,7 @@ def trum():
     m = lambda P, N, u, w: ca_ro(w * 28, u * 9); L = [tam_(f, 36, 84, m, VAI_, .5, .012, .2, .7)]; d = dict(mau=khan_mat, bong=.2, vien=.7, lop=VAI_); n = lambda P: .010 * np.sin(np.arctan2(P[:, 0], P[:, 1]) * 13 + P[:, 2] * 20); L.append(dung([bau((0, -.27, .015), (.362, .340, .180), k=.02, **d)], .020, 2600, n, 2, .008, .09, 5000)); L.append(dung([bau((0, .43, .02), (.075, .070, .07), k=.03, **d)] + soi([ongcong([(.03, .42, .02), (.14, .54, -.14), (.19, .60, -.44)], [.07, .098, .085], k=.03, **d)]), .017, 1800, n, 2, .008)); return khuat(gop(L), .25, .6)
 c.dat("ti.3", trum); c.dat("ti.13", trum)
 def ao_(mau, vien, tay=True, da=DA, hoa=None, nhe=False):
-    """áo dài phủ đất, tay thụng; hoa: màu bông nhỏ in trên vải"""
+    """floor-length tunic, loose sleeves; hoa: color of small flowers printed on the cloth"""
     a = np.array(mau, F); b = a * .72
     def m(P, N):
         z = P[:, 2]; q = tron(b, a, np.clip(.5 + .3 * N[:, 2] + .5 * np.sin(np.arctan2(P[:, 0], -P[:, 1]) * 11 + 2 * nhieu(P, 3.)) * ss(.6, .1, z), 0, 1))
@@ -51,7 +51,7 @@ def ao_(mau, vien, tay=True, da=DA, hoa=None, nhe=False):
         for s in (1, -1): M.append(dung([ongcong([(s * .22, 0, .70), (s * .40, -.08, .56), (s * .365, -.32, .42)], [.105, .118, .140], k=.02, mau=mt, **d), ong([(s * .36, -.30, .425), (s * .355, -.45, .39)], [.098, .118], tru=True, k=.012)], .0175, 700 if nhe else 1500, lambda P: .006 * np.sin(P[:, 1] * 40), 1 if nhe else 2, .008)); M.append(doi(luoi([bau((0, -.02, 0), (.055, .062, .048), mau=da, lop=THIT, k=.02)] + [ong([(x, -.05, .0), (x, -.095, -.012)], [.019, .015], mau=da, lop=THIT, k=.006) for x in (-.034, -.011, .012, .035)] + [ong([(-s * .04, -.02, .015), (-s * .058, -.055, .035)], [.018, .014], mau=da, lop=THIT, k=.01)], .0095, 420), (s * .345, -.355, .405)))
     return khuat(gop(M), .35, .65)
 def o_tam(P, tan, s=0):
-    """khoảng cách tới tâm ô Voronoi gần nhất"""
+    """distance to the nearest Voronoi cell center"""
     Q = np.asarray(P, F) * tan; I = np.floor(Q); d1 = np.full(len(Q), 9, F)
     for i in (-1, 0, 1):
         for j in (-1, 0, 1):
@@ -73,7 +73,7 @@ def na_tran(): return gop([doi(mat_na(), (0, -.10, .60), (1.02, 0, 0), (.97, 1, 
 c.dat("ti.7", na_tran); c.dat("ti.17", na_tran)
 def khan_co(): d = dict(mau=khan_mat, bong=.2, vien=.7, lop=VAI_); n = lambda P: .008 * np.sin(np.arctan2(P[:, 0], P[:, 1]) * 7 + P[:, 2] * 46); return khuat(gop([dung([vanh((0, -.01, .70), .265, .080, k=.02, **d), bau((.12, -.28, .67), (.07, .055, .06), k=.03, **d)] + [ongcong([(.12, -.28, .66), (.12 + s * .04, -.37, .50), (.12 + s * .055, -.345, .27)], [.055, .072, .068], k=.02, **d) for s in (1, -1)], .0145, 3600, n, 2, .006)]), .2, .5)
 c.dat("ti.9", khan_co)
-# ---- hình nhân: xác lột mặc áo
+# ---- mannequin: shed skin wearing clothes
 XAC = (.96, .92, .76)
 def mat_xac():
     m = lambda P, N: tron(tron(V3(*XAC), V3(.80, .74, .52), ss(.05, .015, o_vo(P, 11., 3)[0]) * .55), V3(.16, .12, .14), ss(.016, -.008, np.hypot((np.abs(P[:, 0]) - .13) / .062, (P[:, 2] - .95) / .078) * .07 - .07) * (P[:, 1] < 0)); return dung([bau((0, .02, .92), (.345, .325, .305), mau=m, bong=.5, vien=1, lop=THIT, k=.02)] + soi([bau((.13, -.315, .95), (.055, .045, .070), k=.02, tru=True)]) + [ongcong([(-.05, -.305, .80), (0, -.315, .785), (.05, -.305, .80)], .008, k=.01, tru=True)], .0185, 1500, lan=1, lmin=.007)
@@ -88,7 +88,7 @@ def quat():
     def m(P, N, u, w): r = np.hypot(P[:, 0], P[:, 2]); q = tron(V3(.98, .92, .80), V3(.90, .20, .16), ss(.40, .42, r)); q = tron(q, V3(*VANG), np.maximum(ss(.585, .595, r), ss(.012, .004, np.abs(r - .41)))); return q
     return tam_(f, 14, n * 4, m, GIAY, .5, .012, .4, .6)
 c.dat("ti.22", quat)
-# ---- cảnh: chợ phiên
+# ---- scene: fair-day market
 c.dat("ti.29", lambda: chat_(c.lay("ti.29"), NLAT, .5))
 VAIS = [((.94, .34, .26), KEM), ((.26, .60, .68), KEM), ((.98, .74, .28), (.98, .94, .82)), ((.46, .66, .30), KEM), ((.62, .32, .74), (.97, .90, .97))]; HANG = ((.95, .30, .22), (.98, .72, .22), (.52, .70, .26), (.86, .46, .72), (.98, .88, .52))
 def sap(k, k2):
@@ -125,7 +125,7 @@ def thuyen():
     def b(u, w): return np.stack([.05 + .85 * np.sin(pi * w) * (1 - u * .5), -2.4 + 4.6 * w - .7 * u, 1.8 + 6.3 * u - .5 * w * u], 1)
     m = lambda P, N, u, w: tron(tron(V3(.86, .42, .22), V3(.99, .68, .38), np.clip(.5 + .5 * np.sin(u * tau * 6 - 1.5), 0, 1)), V3(.46, .20, .12), ss(.05, .03, np.abs((u * 6 + .5) % 1 - .5))); return gop([tam_(f, 30, 20, g, GO_, .5, .10), hopv((0, 0, .75), (1.1, 3.2, .05), (.60, .43, .27), .02, GO_, .5), tru_(.15, .09, 8.2, (.50, .34, .2), (0, .4, .4), 10), tam_(b, 36, 24, m, VAI_, .5, .06, .2, .6), hopv((0, 2.2, 1.25), (.75, .9, .5), (.62, .43, .26), .05, GO_, .5), doi(mai_rom(2.1, 2.3, 1.75, .5, s=3), (0, 2.2, 0)), den((1, .44, .24), (0, -4.2, 2.4), .24)])
 c.dat("ti.38", thuyen); c.dat("ti.39", lambda: nui_(62, 13, (.24, .44, .20), (.56, .74, .36), 18, 3, 2, .22, k=240)); c.dat("ti.40", lambda: nui_(80, 25, (.36, .54, .54), (.58, .74, .74), 12, 4.5, 6, .5, k=240))
-# ---- Rắn Tre: lân tre dán giấy
+# ---- Rắn Tre: paper-covered bamboo dance dragon
 V1, V2, NG = (.96, .44, .16), (1, .80, .30), (.30, .74, .62)
 def khuc_tre(cc):
     a = np.array(cc, F)
@@ -141,7 +141,7 @@ def dau_lan():
     d = dict(mau=m, bong=.6, vien=.9, lop=GIAY, sang=(.05, .025, .005)); L = [bau((0, .05, .25), (.72, .66, .58), k=.03, **d), bau((0, -.55, .16), (.55, .42, .22), k=.14, **d), bau((0, -.92, .19), (.30, .20, .17), k=.08, **d)] + soi([bau((.40, -.44, .52), (.28, .22, .27), k=.06, **d), bau((.14, -1.05, .27), (.095, .085, .080), k=.05, **d), bau((.15, -1.12, .285), (.042, .04, .035), k=.02, tru=True), bau((.50, -.68, .14), (.14, .10, .12), k=.05, **d)]); M = [dung(L, .030, 9000, lan=2, lmin=.012)]
     for s in (1, -1):
         p = (s * .42, -.585, .535); M += [mat9(p, .205, .225, .13, (.46, .24, .08), 0, xoay=s * .34, lat=1, n=26)]; R = (pi / 2, 0, s * .34); M.append(luoi([vanh((s * .415, -.565, .535), .232, .040, R=R, mau=VANG, bong=1, lop=KIM, k=.01)], .028, 700))
-        B = []      # lông trắng quanh mắt
+        B = []      # white fur around the eyes
         for i in range(13): a = -.5 + i * (pi + 1.0) / 12; q = A(cos(a) * .27, 0, sin(a) * .27); o = A(s * .42, -.52, .535); e = A(q[0], .10, q[2]); B.append((o + q * .92, o + e * 1.35, o + e * 1.75 + A(0, .06, .04)))
         M.append(luoi(bom(B, .062, (.95, .90, .84), (1, 1, 1), k=.02), .024, 1200)); M.append(luoi([ongcong([(s * .24, .1, .74), (s * .46, .16, 1.08), (s * .40, .34, 1.40)], [.11, .080, .012], mau=lambda P, N: tron(V3(*VANG), V3(1, .94, .66), np.sin(P[:, 2] * 34) * .5 + .5), bong=1, lop=MEN, k=.02)], .025, 700))
         def vf(u, w, s=s): g = (w - .5) * 1.7 + .30; r = .06 + u * (.56 + .07 * np.cos((w - .5) * tau * 3)); return np.stack([s * (.60 + np.cos(g) * r * .85), .10 + .26 * u + .05 * np.sin(w * tau * 3) * u, .20 + np.sin(g) * r * .8], 1)
@@ -156,7 +156,7 @@ c.dat("rantre.4#303", ham_lan)
 # ---- Chằn Tinh
 C1, C2, C3, CB = (.62, .60, .27), (.20, .21, .10), (.88, .80, .44), (.97, .90, .66)
 def tran_(a, s, P, N):
-    """a: góc quanh thân (0 là lưng), s: dọc thân; đốm yên ngựa viền sáng"""
+    """a: angle around the body (0 is the back), s: along the body; saddle patches with a bright border"""
     j = nhieu(np.stack([s * 2.2, a * 1.3, s * 0], 1), 1., 5) - .5; t = (s + 40) % 1 - .5; d = np.hypot(t * 1.10, a * .30) + j * .10; t2 = (s + 40.5) % 1 - .5; d2 = np.hypot(t2 * 1.15, (np.abs(a) - 1.55) * .42) + j * .08; q = tron(V3(*C1), V3(.62, .54, .22), np.clip(fbm(P, 3., 2) * 1.5 - .3, 0, 1))
     for e, r in ((d, .33), (d2, .20)): q = tron(q, V3(*C3), ss(.045, .025, np.abs(e - r - .030))); q = tron(q, V3(*C2), ss(.018, -.018, e - r)); q = tron(q, V3(.40, .36, .16), ss(.02, -.03, e - r * .50) * .7)
     return q
@@ -186,10 +186,10 @@ def duoi_tran():
     def m(P, N): j = np.argmin(((P[:, None] - D[None]) ** 2).sum(2), 1); return tron(tran_(np.arctan2(np.hypot(N[:, 0], N[:, 1]) * np.sign(N[:, 1]), N[:, 2]), (P[:, 0] - P[:, 1] * .3) * 1.35, P, N), V3(*CB), ss(-.45, -.58, N[:, 2]))
     return dung([ong(D, R, mau=m, bong=.85, vien=1, lop=VAY, tso=.55, k=.01)], .038, 3200, lan=2, lmin=.012)
 c.dat("chantinh.12", duoi_tran)
-# ---- Bà Lớp Da
+# ---- Lady of Skins
 P6 = [np.array(x, F) for x in ((.86, .22, .16), (.98, .74, .28), (.60, .30, .70), (.24, .62, .62), (.96, .92, .84), (.95, .50, .26))]
 def va_vai(P, N=None, s=0):
-    """vải vá nhiều miếng, đường chỉ kem"""
+    """patchwork cloth, cream stitching"""
     a = (np.arctan2(P[:, 0], P[:, 1]) / tau + .5) * 9; z = P[:, 2] * 4.2 + 40; h = np.floor(z); a = a + .5 * (h % 2) + .3 * bam(np.stack([h, h, h], 1), 3); i = np.floor(a); k = (bam(np.stack([i % 9, h, h * 0 + s], 1), 5) * 5.99).astype(int); q = np.array(P6)[k]; e = np.minimum(np.minimum(a % 1, 1 - a % 1) * .24, np.minimum(z % 1, 1 - z % 1) * .24); f = a % 1 - .5; g = z % 1 - .5; cham = ss(.16, .12, np.hypot(((f * 3 + .5) % 1 - .5), ((g * 3 + .5) % 1 - .5))) * (k % 3 == 0); soc = (np.sin(g * 40) > .2) * (k % 3 == 1); q = tron(q, V3(*KEM), cham * .8); q = tron(q, np.clip(q * .72, 0, 1), soc * .7); return tron(q, V3(.98, .92, .82), ss(.018, .008, e))
 def va_ao(k):
     q = c.lay(k); M = tach(q); d = dict(mau=va_vai, bong=.3, vien=.9, lop=VAI_); L = [ong([(0, 0, -.76), (0, 0, -.30), (0, 0, .15), (0, 0, .58), (0, 0, .80)], [.80, .56, .36, .345, .20], k=.05, **d), hop((0, 0, -1.10), (1.5, 1.5, .34), .01, tru=True, k=.02)]; n = lambda P: .028 * np.sin(np.arctan2(P[:, 0], -P[:, 1]) * 12 + 2 * nhieu(P, 2.)) * ss(.2, -.7, P[:, 2]); X = [dung(L, .038, 4200, n, 3, .010, .10, 15000)]

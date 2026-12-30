@@ -1,26 +1,26 @@
-/* Hồi kết: bốn chặng cuối của Hành trình, mở khi cả mười hai chương đã xong.
-     kien  : đi kiện Trời. Nhập lại đủ mười một vai, mỗi vai một quãng ngắn, mở đường bằng đúng cái nó vừa sửa được; tới cổng thì đổi sang Mặc Liên.
-     tho   : cung trăng, trận với Thỏ Ngọc.
-     demvt : Đêm Vô Tận, con mèo bằng trời đêm. Máu cạn thì đồng hồ quay lại; muốn qua thì phải thôi đánh.
-     chua  : trong chùa. Giữ K thì ngồi lại, thả K thì trời sáng. Không có đồng hồ đếm và không có dòng nào bảo thả.
-   Phần hình ở ket3d.js, phim dài ở phimke.js và phimke3d.js. Tệp này không đụng tới màn hình nên chạy thử được bằng node (thu_ket.js). */
+/* Finale: the last four stages of Journey, unlocked once all twelve chapters are done.
+     kien  : suing Heaven. Play the other eleven characters again, a short stretch each, opening the way with exactly what each just fixed; at the gate switch to Ink Lotus.
+     tho   : moon palace, the fight with Jade Rabbit.
+     demvt : Endless Night, the night-sky cat. When HP runs out the clock rewinds; to pass you must stop fighting.
+     chua  : in the pagoda. Hold K to stay seated, release K and dawn comes. No countdown and no line telling you to release.
+   Visuals in ket3d.js, long cutscenes in phimke.js and phimke3d.js. This file never touches the screen, so it can be tested with node (thu_ket.js). */
 (function (root) {
   const G = typeof module !== "undefined" ? require("./giap.js") : root.HGiap, V_ = typeof module !== "undefined" ? require("./vai.js") : root.HVai;
   let K = null; const hyp = Math.hypot, clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ke = (A, k, d) => K.ke(A, k, d);
-  /** một câu hiện lên màn hình. n: 1 nếu là lời nhân vật; tre: chờ mấy giây rồi mới hiện */
+  /** one line shown on screen. n: 1 if spoken by a character; tre: seconds to wait before showing */
   const noi = (A, s, n = 1, T = 2.8, tre = 0) => { if (tre) (A.loiQ ||= []).push({ s, n, T, tre }); else { A.loiK = { s, n, T, t: 0 }; ke(A, "loik", { s }); } };
   const stepNoi = (A, dt) => { if (A.loiK && (A.loiK.t += dt) > A.loiK.T) A.loiK = null; if (A.loiQ) for (let i = A.loiQ.length; i--;) if ((A.loiQ[i].tre -= dt) <= 0) { const q = A.loiQ.splice(i, 1)[0]; noi(A, q.s, q.n, q.T); } };
 
-  /* ================================================================ chặng 1: đi kiện Trời
-     Đường mây rộng 11, dài từ y = -17 tới y = 17. w.chan: chưa làm xong việc thì không đi quá mốc này. w.goi: vừa bấm K; w.giu: vừa thả K sau khi giữ bấy nhiêu giây. */
+  /* ================================================================ stage 1: suing Heaven
+     Cloud road 11 wide, from y = -17 to y = 17. w.chan: can't pass this mark until the task is done. w.goi: K just pressed; w.giu: K just released after being held that many seconds. */
   const DAU = -17, CUOI = 16.4, NGANG = 5.2, HANG = ["ty", "suu", "dan", "thin", "ti", "ngo", "mui", "than", "dau", "hoi", "tuat"], VAI = { ty: "chuot", suu: "trau", dan: "cop", thin: "rongcon", ti: "ran", ngo: "ngua", mui: "de", than: "khi", dau: "ga", hoi: "heo", tuat: "cho", mao: "meo" };
-  /** ba mốc trên đường, làm xong mốc này thì mới tới được mốc kia */
+  /** three marks on the road; finish one before reaching the next */
   const moc = (w, ys, xs = [0, 0, 0]) => { w.moc = ys.map((y, i) => ({ y, x: xs[i], xong: 0, t: 0 })); }, dangCho = w => w.moc.find(q => !q.xong), chanMoc = (w, lui) => { const q = dangCho(w); w.chan = q ? q.y - lui : 99; return q; };
   const DOAN = {
     ty: { viec: "Tới chỗ nứt thì bấm K để báo trước", khoi(A, w) { moc(w, [-9, -.5, 8]); }, buoc(A, dt, w) {
       const m = A.m, q = chanMoc(w, 2), i = w.moc.indexOf(q); if (q && w.goi && q.y - m.y < 5.5) { q.xong = 1; q.t = 0; noi(A, ["Chỗ này sắp sập!", "Chỗ này cũng rỗng!", "Vòng qua bên này!"][i], 1, 1.7); noi(A, ["Con tin.", "Bọn tớ tin.", "Tin chứ!"][i], 1, 1.7, 1.8); ke(A, "sap", { x: 0, y: q.y }); }
       for (const h of w.moc) if (h.xong) { h.t += dt; if (h.t > .5 && Math.abs(m.y - h.y) < 1.7 && Math.abs(m.x) < 2.5) m.x += (m.x < 0 ? -1 : 1) * Math.min(2.5 - Math.abs(m.x), 9 * dt); } return !q; } },
-    suu: { viec: "Đi thẳng giữa đường, đừng để gió đẩy lệch", khoi(A, w) { w.cong = 1; w.lech = false; w.gio = 0; }, buoc(A, dt, w) {      // cõng cả nhóm trên lưng, gió tạt ngang; lệch khỏi giữa đường thì chưa đi tiếp được
+    suu: { viec: "Đi thẳng giữa đường, đừng để gió đẩy lệch", khoi(A, w) { w.cong = 1; w.lech = false; w.gio = 0; }, buoc(A, dt, w) {      // carry the whole group on its back with crosswind; drift off the middle and you can't go on
       const m = A.m, g = Math.sin(w.t * 1.15) * 3.4 + Math.sin(w.t * 2.7) * 1.4; w.gio = g; if (w.t > 1) m.x += g * dt; m.y = Math.min(m.y, w.y0 + 5.4 * dt); const lech = Math.abs(m.x) > 2.1; if (lech && !w.lech) { ke(A, "lech"); if (w.t - (w.tn || -9) > 5) { w.tn = w.t; noi(A, "Đi thẳng nha. Tui nhớ đường rồi.", 1, 2.4); } } w.lech = lech; w.chan = lech ? w.y0 : 99; if (m.y > 0 && !w.nua) { w.nua = 1; noi(A, "Vững ghê!", 1, 2); } return !lech; } },
     dan: { viec: "Đứng chắn giữa sét và cả nhóm, đừng dùng vuốt", khoi(A, w) { w.dungBan = -4; w.do = 0; w.cho = 1.6; w.set = null; }, buoc(A, dt, w) {
       const m = A.m; if (w.do >= 4) { w.dungBan = null; w.chan = 99; return true; } w.chan = 5; if (m.st === "cao") { if (!(w.vuot > 0)) noi(A, "Khoan. Hôm nay ta không dùng vuốt.", 1, 2.2); w.vuot = 1.4; } w.vuot = (w.vuot || 0) - dt;
@@ -28,7 +28,7 @@
       const s = w.set; s.t += dt; if (s.t < s.T) return false; const do_ = Math.abs(m.x - s.x) < 1.5 && m.y > -2.5 && m.y < 5.1, ok = do_ && !(w.vuot > 0); ke(A, ok ? "chansetok" : "setroi", { x: s.x, y: do_ ? m.y : 1 }); w.set = null; w.cho = .55; if (ok) { w.do++; noi(A, ["Đứng sau lưng ta.", "Không sao. Ta đứng được.", "Nhìn mặt ta đi. Không sợ đâu.", "Đi thôi."][w.do - 1], 1, 1.8); } return false; } },
     thin: { viec: "Tới gần mây thì bấm K để hỏi", khoi(A, w) { moc(w, [-8, 1, 10]); }, buoc(A, dt, w) {
       const m = A.m, q = chanMoc(w, 1.8), i = w.moc.indexOf(q); if (q) { if (q.hoi) { if ((q.t += dt) > 1.6) { q.xong = 1; q.t = 0; noi(A, ["Quen che rồi. Có ai hỏi đâu.", "Ừ nhỉ. Không nhớ nữa.", "Hết lý do rồi. Đi đi."][i], 1, 2.2); ke(A, "maytan", { x: 0, y: q.y }); } } else if (w.goi && q.y - m.y < 5) { q.hoi = 1; noi(A, ["Vì sao cậu đứng che ở đây?", "Còn cậu, che cho ai?", "Có hại ai không?"][i], 1, 1.6); } } for (const h of w.moc) if (h.xong) h.t += dt; return !q; } },
-    ti: { viec: "Bước vào chỗ sáng", khoi(A, w) { moc(w, [-8, 1, 10], [-3, 3, 0]); }, buoc(A, dt, w) {      // vai nào khác cũng né ánh đèn, rắn thì phải bước vào
+    ti: { viec: "Bước vào chỗ sáng", khoi(A, w) { moc(w, [-8, 1, 10], [-3, 3, 0]); }, buoc(A, dt, w) {      // other characters shy from the lamplight too; the snake has to step into it
       const m = A.m, q = chanMoc(w, -1.6), i = w.moc.indexOf(q); for (const h of w.moc) if (h.xong) h.t += dt; if (!q) return true; const d = hyp(m.x - q.x, m.y - q.y); q.t = d < 1.7 ? q.t + dt : Math.max(0, q.t - dt * 2); if (q.t > .85) { q.xong = 1; q.t = 0; noi(A, ["Mặt thật của ta đây.", "Ta là rắn, không phải ai khác.", "Đêm đó ta báo Trời đấy."][i], 1, 2.2); ke(A, "sangmat", { x: q.x, y: q.y }); if (i === 2) noi(A, "Biết rồi. Đi chung đi.", 1, 2, 2.3); } return false; } },
     ngo: { viec: "Tới vạch thì đứng lại, đợi mọi người theo kịp", khoi(A, w) { moc(w, [-7, 2, 11]); w.vBan = 4.6; }, buoc(A, dt, w) {
       const m = A.m, q = chanMoc(w, -.8), i = w.moc.indexOf(q); for (const h of w.moc) if (h.xong) h.t += dt; if (!q) return true; const xa = Math.max(...w.ban.map(b => hyp(b.x - m.x, b.y - m.y))), dung = m.spd < 1.2 && Math.abs(m.y - q.y) < 2.2; w.xa = xa; w.xum = Math.abs(m.y - q.y) < 2.4; if (Math.abs(m.y - q.y) < 2.2 && !q.keu && xa > 9) { q.keu = 1; noi(A, "Đợi với!", 1, 1.6); }
@@ -39,7 +39,7 @@
       const m = A.m, q = chanMoc(w, -1.5), i = w.moc.indexOf(q); for (const h of w.moc) if (h.xong) h.t += dt; if (!q) return true; if (w.goi && hyp(q.x - m.x, q.y - m.y) < 6.5) { q.xong = 1; q.t = 0; noi(A, ["Tớ đây! Giọng tớ đây!", "Khỉ đây! Đi về phía này!", "Ở đây nè! Không giả giọng ai hết!"][i], 1, 1.7); noi(A, "Có mặt!", 1, 1.4, 1.5); ke(A, "timthay", { x: q.x, y: q.y }); } return false; } },
     dau: { viec: "Lại gần đèn, bấm K gáy khẽ một tiếng", khoi(A, w) { moc(w, [-8, 1, 10], [-3.2, 3.2, -3.2]); }, buoc(A, dt, w) {
       const m = A.m, q = chanMoc(w, -1.5), i = w.moc.indexOf(q); for (const h of w.moc) if (h.xong) h.t += dt; if (!q) return true; if (w.giu >= 0 && hyp(q.x - m.x, q.y - m.y) < 6) { if (w.giu > .6) { noi(A, "Khoan. Tiếng to để dành.", 1, 2); ke(A, "demdanh"); } else { q.xong = 1; q.t = 0; noi(A, ["Ò...", "Ò ó...", "Còn tiếng cuối, chưa tới lúc."][i], 1, 1.8); ke(A, "gaykhe", { x: q.x, y: q.y }); } } return false; } },
-    hoi: { viec: "Người ta hỏi thì bước lên ô trả lời", khoi(A, w) { moc(w, [-8, 1, 10], [3, -3, 3]); for (const q of w.moc) q.sai = 0; }, buoc(A, dt, w) {      // q.x là ô "Em thấy", ô bên kia là "Em ngủ"
+    hoi: { viec: "Người ta hỏi thì bước lên ô trả lời", khoi(A, w) { moc(w, [-8, 1, 10], [3, -3, 3]); for (const q of w.moc) q.sai = 0; }, buoc(A, dt, w) {      // q.x is the "I saw" tile, the other one is "I slept"
       const m = A.m, q = chanMoc(w, -.9), i = w.moc.indexOf(q); for (const h of w.moc) if (h.xong) h.t += dt; if (!q) return true; if (q.y - m.y < 6 && !q.hoi) { q.hoi = 1; noi(A, ["Đêm đó ngươi có ngủ không?", "Ai đi qua cổng?", "Sao bữa trước không nói?"][i], 1, 2.4); } const o = Math.abs(m.y - q.y) < 1.5 ? hyp(m.x - q.x, m.y - q.y) < 1.5 ? 1 : hyp(m.x + q.x, m.y - q.y) < 1.5 ? -1 : 0 : 0; if (o !== 1) q.t = 0; if (o === -1 && !q.o) { q.sai++; noi(A, "Em ngủ... Ơ, không. Để em nói lại.", 1, 2.2); } q.o = o === -1;
       if (o === 1 && (q.t += dt) > .35) { q.xong = 1; q.t = 0; noi(A, ["Dạ không. Em thức, em thấy.", "Bạn em. Rồi một người trùm khăn.", "Em sợ. Giờ hết sợ rồi."][i], 1, 2.4); ke(A, "noithat", { x: q.x, y: q.y }); } return false; } },
     tuat: { viec: "Đẩy cổng", khoi(A, w) { w.mo = 0; w.cong2 = 1; }, buoc(A, dt, w) {
@@ -52,7 +52,7 @@
     Object.assign(m, { x: 0, y: id === "mao" ? 3 : DAU, z: 0, vx: 0, vy: 0, vz: 0, a: Math.PI, st: "di", t: 0, d: 0, combo: -1, nhay: 0, nap: false, giu: 0, spd: 0, iv: 0, lay: 0, ghi: 0 }); A.buf = null; A.p = []; A.h = []; if (A.V.dau) A.V.dau(A, m); m.y = id === "mao" ? 3 : DAU; m.x = 0;
     const ho = id === "mao" ? [...HANG] : HANG.filter(x => x !== id); w.ban = ho.map((k, j) => ({ id: k, x: (j % 2 ? 1 : -1) * (.8 + .2 * (j % 3)), y: (id === "mao" ? 1.5 : DAU) - 1.5 - j * .75, a: Math.PI, v: 0 })); DOAN[id].khoi(A, w); ke(A, "doivai", { id, i, x: 0, y: m.y });
   }
-  /** cả nhóm đi nối đuôi: mỗi con đuổi theo dấu chân người chơi, cách con trước một quãng */
+  /** the group follows in a line: each trails the player's footsteps, some distance behind the one ahead */
   function stepBan(A, dt, w) {
     const m = A.m, L = w.vet; if (!L.length || hyp(L[0][0] - m.x, L[0][1] - m.y) > .35) { L.unshift([m.x, m.y]); if (L.length > 60) L.pop(); } const v0 = w.vBan;
     w.ban.forEach((b, j) => { const lac = w.lac && Math.floor(j / 3.4) < 3 ? w.moc[Math.floor(j / 3.4)] : null; let q; if (lac && !lac.xong) q = [lac.x + (j % 3 - 1) * .8, lac.y + .6 * (j % 2)]; else { const p = L[Math.min(L.length - 1, 5 + j * 3)]; q = [p[0] + (j % 2 ? .75 : -.75), p[1] - .3]; if (L.length <= 5 + j * 3) q[1] = Math.min(q[1], m.y - 1.7 - j * .8); } if (w.xum) q = [(j % 4 - 1.5) * 1.5 + m.x * .4, m.y - 1.9 - Math.floor(j / 4) * 1.4]; if (w.dungBan != null) q = [(j % 5 - 2) * 1.5, w.dungBan - Math.floor(j / 5) * 1.5]; if (w.id === "ty") for (const h of w.moc) if (h.xong && Math.abs(q[1] - h.y) < 1.7 && Math.abs(q[0]) < 2.8) q[0] = q[0] < 0 ? -3 : 3;
@@ -69,7 +69,7 @@
     xoa() {},
   };
 
-  /* ================================================================ chặng 2: Thỏ Ngọc. Nó không muốn thắng, nó xin thêm giờ */
+  /* ================================================================ stage 2: Jade Rabbit. It doesn't want to win, it's asking for more time */
   const LOI_THO = [["Cho thỏ thêm một cối nữa thôi.", "Sắp xong rồi. Sắp xong thật mà.", "Trăng đứng yên thì bà còn thở."], ["Giã nữa là được. Lần này được.", "Đừng kéo trăng xuống."], ["Một cối nữa thôi...", "Thỏ hết lá thuốc rồi."]];
   const boss = (K_, M, H) => { K = K_; const { met, nghi, giu, clamp: cl, turn } = K_; return {
     kien: KIEN,
@@ -78,10 +78,10 @@
       trung(A, dmg, o) { const b = A.b; if (b.st === "gia" && b.fired && (o.nang || o.loai === "chuong" || o.k === "K2")) { A.dem.ngungcoi = (A.dem.ngungcoi || 0) + 1; ke(A, "docoi"); noi(A, "Đổ mất rồi...", 1, 2); A.set("loang", 2.6); return dmg * 1.4; } return dmg; },
       chon: (A, D, p) => [["dam", 3], ["quat", D < 6.5 ? 3 : .8], ["thuoc", 2], ["trang", p > 1 ? 2 : 0], ["gia", A.b.hp < A.b.max * .9 ? 1.5 : 0], ["song", p > 1 ? 1.6 : .6], ["lao", D > 7 ? 2.2 : .8]],
       don: { nghi: M.rinh({ giu: 5.4, v: 8.5, nhay: 1.1, nhip: .5 }), dam: M.dam({ r: 3.1, h: 7, dmg: 15, n: p => p, met: 1.15, song: p => p > 1 ? 9 : 0 }), quat: M.quat({ T: .82, T2: .55, r: 6, go: 1.15, dmg: 14, n: p => p, met: 1.1 }), thuoc: M.mua({ n: p => 4 + 2 * p, r: 1.8, dmg: 11, src: "thuoc", met: .6 }), trang: M.dan({ kieu: "trang", dot: p => p, q: p => 6 + 2 * p, tron: true, v: 9.5, dmg: 10, nhip: .7, met: .8 }), song: M.song({ n: p => 1 + p, dmg: 11, met: 1 }), lao: M.lao({ T: .85, v: 23, w: 1.4, dmg: 14, n: p => Math.min(2, p), met: 1.2 }),
-        /** về bên cối giã thuốc: mỗi chày hồi một chút, và trăng đứng yên thêm một chút. Đánh một đòn nặng là cối đổ */
+        /** return to the medicine mortar: each pestle stroke heals a bit, and the moon stands still a bit longer. A heavy hit tips the mortar */
         gia(A, dt, c) { const b = A.b, q = A.coi, d = hyp(q.x - b.x, q.y - 1.7 - b.y); if (!b.fired) { b.k = 0; if (d > .3 && c.u < 2.5) { const s = Math.min(d, 13 * dt); b.x += (q.x - b.x) / d * s; b.y += (q.y - 1.7 - b.y) / d * s; b.ha = b.a = turn(b.a, K_.ang(q.x - b.x, q.y - b.y), 8 * dt); b.toc = 1; return; } b.fired = true; b.t = 0; ke(A, "gia"); return; } b.ha = b.a = turn(b.a, Math.PI, 6 * dt); b.k = (c.u / .55) % 1; const n = Math.floor(c.u / .55); if (n > b.n) { b.n = n; b.hp = Math.min(b.max, b.hp + b.max * .008); ke(A, "chay", { x: q.x, y: q.y }); } if (c.u > 4.4) nghi(A, .6); } } },
-    /* ================================================================ chặng 3: Đêm Vô Tận
-       vong: đồng hồ đã quay lại mấy lần. yen: đã thôi đánh được bao lâu. Từ lần quay lại đầu tiên, càng yên thì nó càng dịu; yên đủ lâu là qua */
+    /* ================================================================ stage 3: Endless Night
+       vong: how many times the clock has rewound. yen: how long since you stopped attacking. From the first rewind, the calmer you are the gentler it gets; stay calm long enough to pass */
     demvt: { hp: 2600, than: 3.2, r: 3, day: 3.6, R: 10, co: 2, vaoKieu: "troi", vai: "meo", bay: 0,
       khoi(A) { A.vong = 0; A.yen = 0; A.diu = 0; A.quay = 0; A.nhip0 = A.L.nhip; A.nghi0 = A.L.nghi; A.L = { ...A.L }; A.finish = () => quayLui(A); },
       moi(A, dt) {
@@ -94,7 +94,7 @@
       don: { nghi: M.rinh({ giu: 7.5, v: 5.2, quay: 2.4 }), tat: M.quat({ T: .95, T2: .7, r: 9.5, go: 1.0, dmg: 15, n: p => Math.min(2, p), met: 1.2, di: 3, gan: 7 }), vuon: M.dam({ T0: .6, T: 1.05, r: 4.2, h: 6.5, dmg: 15, n: p => Math.min(2, p), met: 1.3, song: 10 }), sao: M.mua({ n: p => 5 + 3 * p, r: 1.9, dmg: 11, src: "saodem", met: .7 }), song: M.song({ n: p => 1 + p, dmg: 10, R: 20, met: 1 }), net: M.net({ kieu: "toa", T: .8, n: p => p, nhip: .95, Tb: 1.15, w: .8, dmg: 11, src: "vetdem", met: .9 }), duoi: M.quat({ T: .8, r: 11, go: 2.4, dmg: 13, src: "duoi", cao: 1.4, met: 1.2, di: 0 }),
         quay(A, dt, c) { const b = A.b; A.quay = 1; b.k = clamp(c.u / 2.2); b.hp = K_.lerp(b.hp0 || 0, b.max, 1 - (1 - b.k) ** 2); if (c.u > 2.5) { b.hp = b.max; nghi(A, 1); } },
         om(A, dt, c) { const b = A.b; b.k = clamp(c.u / 5); b.x += -b.x * dt; b.y += (5 - b.y) * dt; b.ha = b.a = turn(b.a, 0, 2 * dt); if (c.u > 5) { A.mode = "win"; A.emit("win"); } } } },
-    /* ================================================================ chặng 4: trong chùa. gd: "mo" cửa mở, "cho" chờ bấm, "giu" đang giữ, "tha" đã thả. kt: giây của đoạn đang chạy */
+    /* ================================================================ stage 4: in the pagoda. gd: "mo" door opens, "cho" waiting for input, "giu" holding, "tha" released. kt: seconds into the current segment */
     chua: { hp: 1000, than: 1, r: 1, vai: "meo", focus: () => ({ x: 0, y: 4, z: 1 }), parts: () => [], trung: () => false, chon: () => [["nghi", 1]], don: { nghi(A) { A.b.t = 0; } }, vao() {}, xoa() {},
       khoi(A) {
         A.finish = () => {}; A.kiemTra = () => {}; A.mode = "danh"; A.b.st = "nghi"; A.gd = "mo"; A.kt = 0; A.giuL = 0; A.keI = 0; A.moI = 0;
@@ -102,7 +102,7 @@
         A.step = dt => { if (A.mode !== "danh") return; A.t += dt; A.kt += dt; stepNoi(A, dt); const m = A.m; m.hp = m.max; const L = A.gd === "mo" ? CHUA.mo : A.gd === "tha" ? CHUA.sang : null; if (L) while (A.moI < L.loi.length && L.loi[A.moI][0] <= A.kt) { const [t0, t1, s, n] = L.loi[A.moI++]; noi(A, s, n, t1 - t0); } if (A.gd === "mo" && A.kt >= CHUA.mo.dai) { A.gd = "cho"; A.kt = 0; A.moI = 0; ke(A, "chok"); } else if (A.gd === "giu") { const c = CHUA.ke[A.keI]; if (c && A.kt >= c[0]) { noi(A, c[1], 1, 5); A.keI++; } } else if (A.gd === "tha" && A.kt >= CHUA.sang.dai) { A.mode = "win"; A.emit("win"); } };
       } },
   }; };
-  function quayLui(A) {      // máu cạn: kim đồng hồ quay lại một chút, và nó lại đầy
+  function quayLui(A) {      // HP empty: the clock hand turns back a little, and it's full again
     const b = A.b, i = A.vong++; b.hp0 = b.hp = 1; A.h = []; A.p = []; A.yen = 0; A.m.iv = Math.max(A.m.iv, 2.6); b.the = 0; b.pha = Math.min(3, Math.max(b.pha, A.vong)); A.set("quay", 2.5); ke(A, "quaylui", { n: A.vong }); noi(A, ["Thêm một chút nữa thôi.", "Thêm một chút nữa thôi mà.", "Chưa tới sáng đâu."][Math.min(2, i)], 1, 2.6);
     noi(A, ["Kim đồng hồ quay ngược. Nó lại đầy.", "Càng đánh, đêm càng dài.", "Nó không đánh để thắng. Nó chỉ xin thêm giờ.", "Nguyệt Ảnh lắc đầu, ngồi xuống."][Math.min(3, i)], 0, 3.4, 3);
   }
@@ -170,7 +170,7 @@
       { id: "coithuoc", ten: "Đổ mất cối thuốc", ta: "Làm đổ cối thuốc 3 lần trong một trận với Thỏ Ngọc", sao: 100, dat: r => !!r.dem && r.quai === "tho" && (r.dem.ngungcoi || 0) >= 3 },
       { id: "sang", ten: "Trời sáng rồi", ta: "Đi hết câu chuyện của Mặc Liên", sao: 1000, dat: r => r.thang && r.quai === "chua" }],
   };
-  /* âm thanh, ghi như bảng su của mười chương con giáp */
+  /* sounds, listed like the su table of the ten zodiac chapters */
   KET.su = {
     goik: { tieng: [["hien", .5, 1.4]] }, doivai: { tieng: [["nosen", .8, 1.1], ["hoanhao", .5, .9]] }, sap: { tieng: [["songda", .9, .7]] }, lech: { tieng: [["truot", .5, .9]] }, setbao: { tieng: [["canhbao", .3, .8]] }, chansetok: { tieng: [["tuongtia", .8, 1], ["hoanhao", .7, 1]] }, setroi: { tieng: [["tuongtia", .9, .7], ["truot", .4, .8]] }, maytan: { tieng: [["ne", .8, .5]] }, sangmat: { tieng: [["hoanhao", .6, 1.2]] }, dudu: { tieng: [["hoanhao", .6, 1]] }, nhuong: { tieng: [["hien", .5, 1.2]] }, timthay: { tieng: [["hoanhao", .7, 1.1]] }, demdanh: { tieng: [["bam", .5, 1]] }, gaykhe: { tieng: [["hien", .6, 1.6]] }, noithat: { tieng: [["hoanhao", .6, .9]] }, congmo: { tieng: [["damda", .8, .5]] }, congxong: { tieng: [["nosen", 1, .8], ["thaden", .7, .8]] }, loik: { tieng: [] },
     gia: { tieng: [["hien", .5, .8]], nhac: "Thỏ về cối thuốc! Đánh một đòn nặng" }, chay: { tieng: [["dap", .7, .7]] }, docoi: { tieng: [["songda", .8, 1.2]], giai: "ĐỔ CỐI!" },

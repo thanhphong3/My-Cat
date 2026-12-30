@@ -7,9 +7,9 @@ long_ = loang_(H2, H1, 5.); th = dict(bong=.45, vien=1, lop=THIT); kv = dict(mau
 def datn(P, N=None, *a_): v = fbm(P, 4.5, 3); q = tron(V3(*DT2), V3(*DT1), np.clip(v * 1.7 - .12, 0, 1)); q = tron(q, V3(*DT3), np.clip(.35 * np.sin(P[:, 2] * 46 + 5 * v) + .1, 0, 1)); return q if N is None else tron(q, V3(*DT3), ss(.3, 1., N[:, 2]) * .35)
 def go(P, N, *a_): return tron(V3(*GO2), V3(*GO1), np.clip(fbm(P * A(3, 3, .5), 3.) * 1.9 - .45, 0, 1))
 def ngh(P, N, k=1.):
-    """gạch lò: vân ngang so le, tính theo góc quanh trục"""
+    """kiln bricks: staggered horizontal courses, computed by angle around the axis"""
     r = np.floor(P[:, 2] / .20 / k); a = np.arctan2(P[:, 0], -P[:, 1]) * 20 / tau * 1.; f = (P[:, 2] / .20 / k) % 1; g = (a + (r % 2) * .5 + 40) % 1; h = np.sin(r * 12.9 + np.floor(a + (r % 2) * .5 + 40) * 78.2) * 43758.5; h -= np.floor(h); R_ = np.maximum(.2, np.hypot(P[:, 0], P[:, 1])); o = np.minimum(np.minimum(f, 1 - f) * .20 * k, np.minimum(g, 1 - g) * R_ * tau / 20); return tron(V3(.36, .19, .16), tron(V3(.70, .32, .22), V3(1, .62, .40), h), ss(.010 * k, .026 * k, o))
-# ---- heo
+# ---- pig
 def dau():
     def m(P, N):
         x, y, z = P.T; A3 = np.stack([np.abs(x), y, z], 1); q = long_(P, N); q = tron(q, V3(*H3), ss(.02, -.03, kc(A3, (.20, -.27, .24), (1.1, 1., 1.15)) - .150) * .55); q = tron(q, tron(V3(1, .60, .62), V3(.96, .48, .54), ss(-.52, -.57, y)), ss(-.36, -.40, y + .3 * np.maximum(0, np.hypot(x, z - .14) - .19))); return tron(q, V3(1, .36, .40), np.exp(-kc(A3, (.300, -.23, .070), .070) ** 2) * .7)
@@ -31,12 +31,12 @@ def tap_de():
     def m(P, N, u, w): q = tron(V3(.42, .28, .22), V3(.70, .50, .36), np.clip(fbm(P, 7.) * 1.4 - .15, 0, 1)); e = np.minimum(np.minimum(w, 1 - w) * 2.4, np.minimum(u, 1 - u)); q = tron(q, V3(.92, .72, .46), ss(.050, .040, e) * ss(.020, .028, e) * (np.sin(u * 170 + w * 330) > -.2)); k = np.maximum(np.abs(w - .5) / .17, np.abs(u - .66) / .17); q = tron(q, V3(.80, .56, .38), ss(1.02, .97, k)); q = tron(q, V3(.98, .82, .56), ss(.05, .02, np.abs(k - .88)) * (np.sin(u * 170 + w * 330) > -.2)); d = ss(.62, .70, fbm(P, 6., 21)); return tron(q, V3(*DT3), d * .7)
     M.append(tam_(f, 34, 74, m, VAI_, .5, .020, .3, .6)); M.append(luoi(soi([ongcong([(.17, -.33, .55), (.21, -.20, .64), (.17, -.02, .68)], .016, mau=(.62, .42, .30), k=.004, lop=VAI_), bau((.185, -.345, .525), (.022, .014, .022), k=.002, **kv)]) + [ong([(.06, -.462, .30), (.06, -.462, .20)], [.012, .012], mau=GO1, k=.002, lop=GO_), ong([(-.05, -.462, .30), (-.05, -.462, .22)], [.018, .018], mau=(.66, .70, .74), k=.002, lop=KIM, bong=1)], .0105, 700)); return khuat(gop(M), .25, .5)
 c.dat("hoi.5", tap_de)
-# ---- con giống đất nung
+# ---- terracotta figurines
 de = dict(mau=datn, lop=DAT_, bong=.35, vien=.7); ke = lambda D, r=.011: ongcong(D, r, tru=True, k=.010)
 def dg(c1, c2=None, **o): c2 = c2 or tuple(min(1, v + .16) for v in c1); return {**dict(mau=lambda P, N: tron(V3(*c1), V3(*c2), np.clip(.4 + .5 * N[:, 2] + (fbm(P, 9.) - .5) * .5, 0, 1)), lop=MEN, bong=.85, vien=.7), **o}
 KEMD = dg((.92, .78, .60), (1, .92, .78))
 def dau_dat(i, xa=1):
-    """đầu con giống thứ i (tí..tuất, hợi), tâm ở gốc; trả về các lưới"""
+    """head of the ith figurine (tí..tuất, hợi), centered at the origin; returns the meshes"""
     L = [bau((0, 0, 0), (.33, .30, .31), k=.02, **(de if i != 10 else {**de, "mau": lambda P, N: tron(datn(P, N), V3(1, .62, .58), .55)}))]; T = []; S = lambda x: L.extend(soi(x)); mui = dict(mau=MUC, bong=1, lop=MEN, k=.004); de2 = {**de, "mau": lambda P, N: datn(P, N) * .80}
     if i == 0: S([bau((.27, .04, .30), (.185, .055, .185), k=.03, **de), bau((.27, -.02, .30), (.120, .04, .120), k=.02, tru=True)]); L += [bau((0, -.32, -.06), (.12, .17, .105), k=.06, **de)]; T += [bau((0, -.485, -.035), (.045, .04, .04), **mui)] + soi([bau((.27, .025, .30), (.11, .03, .11), k=.004, **dg((1, .62, .54))), ongcong([(.07, -.42, -.05), (.24, -.44, .0)], [.008, .002], mau=MUC, k=.002)])
     if i == 1: L += [bau((0, -.28, -.08), (.20, .16, .135), k=.05, **{**de, **KEMD}), bau((.07, -.42, -.05), (.026, .03, .022), k=.01, tru=True), bau((-.07, -.42, -.05), (.026, .03, .022), k=.01, tru=True)]; S([bau((.33, .03, .12), (.12, .05, .065), k=.03, **de)]); T += soi([ongcong([(.20, 0, .20), (.44, -.02, .30), (.50, -.06, .56)], [.075, .055, .012], k=.004, **KEMD)]) + [vanh((0, -.435, -.13), .07, .017, R=(pi / 2, 0, 0), k=.002, **kv)]
@@ -120,7 +120,7 @@ def cui():
         for i in range(6 - h): x = (i - (5 - h) / 2) * .36; z = .18 + h * .31; k = .155 + .03 * r.random(); M.append(tienv([(0, -1.0), (k * .94, -1.0), (k, -.96), (k * .97, 0), (k, .96), (k * .94, 1.0), (0, 1.0)], lambda P, N, x=x, z=z: tron(tron(V3(*GO2), V3(.58, .40, .28), np.clip(fbm(P * A(1, .2, 1), 7.) * 1.7 - .3, 0, 1)), tron(V3(.98, .80, .54), V3(.74, .50, .30), .5 + .5 * np.sin(np.hypot(P[:, 0] - x, P[:, 2] - z) * 150)), ss(.965, .985, np.abs(P[:, 1]))), (x, 0, z), 14, GO_, .5, R=(pi / 2, 0, 0)))
     return khuat(gop(M), .4, .55)
 c.dat("hoi.28", cui); c.dat("hoi.34", lambda: cay_da(5, (.14, .28, .20), (.44, .60, .34), (.26, .18, .18), (.50, .38, .33), 4.6, 620)); c.dat("hoi.35", lambda: nui_(64, 15, (.18, .12, .26), (.46, .28, .36), 15, 4, 8, .45, k=220))
-# ---- đồ phim
+# ---- film props
 def tho():
     m = lambda P, N: tron(V3(.80, .76, .78), V3(1, .98, .95), np.clip(.45 + .5 * N[:, 2] + (fbm(P, 5.) - .5) * .7, 0, 1)); d = dict(mau=m, lop=DAT_, bong=.45, vien=.8); q = doi(than_dat(), (0, 0, 0)); L = [bau((0, 0, .46), (.32, .275, .28), k=.02, **d), bau((0, 0, .72), (.225, .19, .16), k=.10, **d), bau((0, 0, 1.08), (.33, .305, .305), k=.02, **d), bau((0, -.255, 1.00), (.13, .08, .085), k=.04, **d)] + soi([ong([(.15, 0, .24), (.15, 0, .05)], [.135, .125], k=.03, **d), bau((.15, -.05, .035), (.125, .155, .055), k=.02, **d), ongcong([(.20, 0, .70), (.36, -.08, .56), (.24, -.27, .52)], [.08, .078, .085], k=.03, **d), ongcong([(.11, .03, 1.30), (.17, .04, 1.62), (.19, .13, 1.98)], [.075, .110, .035], dep=((0, 1, 0), 2.0), k=.03, **d)])
     M = [luoi(L, .0215, 3400), luoi(soi([bau((.125, -.272, 1.12), (.050, .026, .062), mau=(.66, .14, .22), bong=1, lop=MEN, k=.002), bau((.215, -.225, 1.0), (.05, .022, .034), mau=(1, .66, .66), k=.002), ongcong([(.13, -.02, 1.40), (.17, -.028, 1.62), (.19, .06, 1.90)], [.03, .055, .015], mau=(1, .74, .74), k=.002)]) + [bau((0, -.335, 1.03), (.034, .022, .024), mau=(.96, .50, .54), bong=1, k=.002)], .0155, 700), luoi([bau((s * .125 + .016, -.296, 1.145), (.016, .008, .018), mau=(1, 1, 1), sang=(.3, .3, .3), k=.001) for s in (1, -1)], .009, 60)]; return khuat(gop(M), .35, .5)
@@ -145,7 +145,7 @@ def ghe():
         if h is not None: M.append(hinh(h, (-2.75 + i * 1.1, 0, .34), .85))
     return gop(M)
 c.dat("hoi.40", ghe)
-# ---- Lò Nung
+# ---- The Kiln
 def lo():
     b = lo_bau([(1.10, 0), (1.42, .20), (1.52, .75), (1.47, 1.35), (1.20, 1.92), (.80, 2.42), (.50, 2.76), (.41, 3.10), (.42, 3.36), (.55, 3.46), (.56, 3.60), (.46, 3.67), (.34, 3.60)], 3.7, lambda P, N: tron(ngh(P * A(1, 1.07, 1), N, 1.), V3(.24, .17, .18), np.clip(ss(.62, .82, fbm(P, 1.1, 4)) * .55 + ss(2.7, 3.5, P[:, 2]) * .55, 0, 1)), 150, 130); b["v"][:, 1] *= .94; M = [b]
     M.append(luoi([vanh((0, 0, z), r, .062, mau=lambda P, N: tron(V3(.26, .24, .30), V3(.58, .55, .62), np.clip(.4 + .5 * N[:, 2], 0, 1)), lop=KIM, bong=.8, k=.01) for z, r in ((.62, 1.505), (1.88, 1.235))], .055, 1500)); 
@@ -169,7 +169,7 @@ def cua():
 c.dat("lonung.7", cua)
 def chan_lo(): return luoi([ong([(0, 0, .05), (0, 0, -.42)], [.34, .31], mau=lambda P, N: ngh(P, N, 1.), lop=DA_, tso=.15, bong=.15, k=.02), bau((0, -.12, -.44), (.38, .47, .165), mau=lambda P, N: tron(V3(.50, .26, .19), V3(.84, .48, .34), np.clip(.3 + .5 * N[:, 2] + fbm(P, 5.) * .5 - .2, 0, 1)), lop=DAT_, bong=.3, k=.05)], .036, 1100)
 c.dat("lonung.8", chan_lo); c.dat("lonung.9", chan_lo)
-# ---- Ba Ông Đầu Rau
+# ---- The Three Kitchen Gods
 den_ = lambda P, N: tron(tron(V3(.17, .14, .17), V3(.40, .32, .34), np.clip(.35 + .4 * N[:, 2] + (fbm(P, 3.4, 2) - .5) * 1., 0, 1)), V3(.62, .36, .26), ss(.62, .74, fbm(P, 2.2, 7)) * .7)
 RAU = [((.86, .84, .82), (1, .98, .95)), ((.58, .56, .60), (.84, .82, .84)), ((.80, .58, .36), (1, .84, .58))]; KH = [(.88, .20, .16), (.30, .52, .62), (.80, .62, .26)]
 def ong_rau(i):
@@ -187,7 +187,7 @@ c.dat("daurau.9", than_hong)
 c.dat("daurau.10", lambda: doi(gop([tru_(.032, .036, .68, lambda P, N: tron(V3(.76, .52, .30), V3(.98, .78, .48), np.clip(P[:, 2] * 1.6, 0, 1)), (0, 0, -.33), 12, e=(.10, .07, .02)), tienv([(0, 0), (.036, 0), (.054, .03), (.044, .09), (.018, .15), (0, .18)], lambda P, N: tron(V3(.92, .86, .78), V3(.10, .08, .12), ss(.36, .43, P[:, 2])), (0, 0, .33), 12, LONG_)]), (0, 0, 0), (0, pi / 2, 0)))
 def to_giay(w, h, e, n=3): f = lambda u, v: np.stack([(v - .5) * w, .02 * np.sin(u * 5 + v * 2) , (u - .5) * h], 1); return tam_(f, 14, 10, lambda P, N, u, v: tron(V3(1, .95, .82), V3(.24, .20, .26), (np.abs((u * (n + 3)) % 1 - .5) < .13) * (np.abs(v - .5) < .34 - .10 * (np.floor(u * (n + 3)) % 2)) * (u > .15) * (u < .85) * 1.), GIAY, .5, .012, .2, .5, e)
 c.dat("daurau.11", lambda: to_giay(.26, .34, (.45, .42, .34)))
-# ---- Phiên Xử Đất Nung
+# ---- Terracotta Trial
 def be(): return khuat(gop([than_dat(False, .020, 2200), tienv([(0, 0), (.62, 0), (.70, .05), (.70, .09), (.64, .14), (.58, .17), (0, .17)], lambda P, N: tron(tron(V3(.46, .25, .19), V3(.78, .46, .33), np.clip(fbm(P, 5.) * 1.6 - .25, 0, 1)), V3(*KEM), ss(.010, .004, np.abs(P[:, 2] - .05 - .012 * np.sin(np.arctan2(P[:, 1], P[:, 0]) * 16)))), (0, 0, -.05), 44, DAT_, .5, bong=.4)]), .4, .5)
 c.dat("phienxu.0", be)
 def tay_px(s): return luoi([ongcong([(0, 0, 0), (s * .12, -.03, -.16), (s * .10, -.14, -.30)], [.095, .080, .072], k=.02, **de), bau((s * .10, -.155, -.315), (.095, .10, .095), k=.03, **de), bau((s * .035, -.20, -.29), (.035, .045, .035), k=.02, **de), vanh((s * .11, -.10, -.245), .078, .020, R=(.7, 0, 0), k=.01, **dg(MEN1))], .0165, 900)

@@ -13,7 +13,7 @@ def dau():
         x, y, z = P.T; ax = np.abs(x); q = long_(P, N); q = tron(q, V3(1, .80, .72), ss(-.45, -.60, y) * .75); q = tron(q, V3(*HONG_), ss(.012, -.012, kc(np.stack([ax, y, z], 1), (.028, -.675, .062), (1.25, 1.4, .72)) - .050)); return tron(q, V3(1, .56, .52), np.exp(-kc(np.stack([ax, y, z], 1), (.285, -.29, .095), .062) ** 2) * .55)
     d = dict(mau=m, **th); L = [bau((0, .04, .235), (.405, .380, .345), k=.02, **d), bau((0, -.28, .120), (.235, .24, .185), k=.11, **d), bau((0, -.50, .045), (.180, .180, .135), k=.08, **d), bau((0, -.44, -.070), (.125, .135, .055), k=.05, **d)] + soi([bau((.23, -.12, .10), (.17, .20, .16), k=.08, **d), bau((.165, -.28, .405), (.11, .050, .036), k=.06, **d), bau((.055, -.668, .065), (.022, .024, .014), R=(0, .5, .3), k=.014, tru=True), ongcong([(0, -.678, .035), (0, -.672, -.005), (.06, -.650, -.022), (.13, -.565, -.005), (.165, -.47, .022)], .0085, tru=True, k=.014)])
     M = [dung(L, .0140, 7600, lan=2, lmin=.005), dung(soi([sung_de([(.12, .02, .46), (.17, .03, .70), (.24, .18, .93), (.32, .42, .97), (.37, .62, .80), (.40, .66, .64)], .098)]), .0125, 2800, lan=1, lmin=.006)]
-    r = np.random.default_rng(3); B = []      # lông xoăn trên đỉnh đầu
+    r = np.random.default_rng(3); B = []      # curly fur on top of the head
     for i in range(16): a = i * 2.4; q = .19 * sqrt_(i / 16); B.append(bau((cos(a) * q * 1.05, -.05 + sin(a) * q * .95 - .06, .575 - 1.3 * q * q + .02 * r.random()), (.078, .074, .066), mau=long_, k=.016, **th))
     for x, y, z in ((.0, -.265, .535), (.085, -.255, .525), (-.085, -.255, .525), (.045, -.300, .480), (-.045, -.300, .480)): B.append(bau((x, y, z), (.056, .050, .050), mau=long_, k=.016, **th))
     M.append(luoi(B, .0145, 3000, gai=lambda P: may_(P, 13., .014)))
@@ -31,7 +31,7 @@ if c.can("mui.da"):
 if c.can("mui.duoi"):
     r = np.random.default_rng(2); B = [((cos(i * 2.4) * .02, sin(i * 2.4) * .02, -.02 + .012 * i), (cos(i * 2.4) * .075, sin(i * 2.4) * .075, .14 + .012 * i), (cos(i * 2.4) * .03, sin(i * 2.4) * .03 - .02, .33 + .05 * r.random())) for i in range(9)]; c.duoi(luoi(bom(B, .062, W2, W1, k=.025, bong=.4) + [ong([(0, 0, -.05), (0, 0, .2)], [.07, .05], mau=W2, k=.02, **th)], .0125, 1100))
 def tho_cam(u, v):
-    """thổ cẩm: u 0..1 vòng quanh, v 0..1 ngang dải; hoa thoi xen vạch"""
+    """brocade: u 0..1 around, v 0..1 across the band; lozenge flowers alternating with stripes"""
     q = np.tile(V3(*SON), (len(u), 1)); a = (u * 14) % 1 - .5; d = np.abs(a) * 1.0 + np.abs(v - .5) * 1.25; q = tron(q, V3(*VANG), ss(.40, .37, d)); q = tron(q, V3(*CHAM), ss(.28, .25, d)); q = tron(q, V3(*KEM), ss(.13, .10, d)); e = np.minimum(v, 1 - v); q = tron(q, V3(*CHAM), ss(.17, .15, e)); return tron(q, V3(*VANG), ss(.085, .070, e))
 def vong_co(R=.300, z=.60, y0=-.03, h=.13, ngh=-.04, k=1.):
     def f(u, w): a = w * tau; r = R + .016 * np.sin(u * pi); return np.stack([np.sin(a) * r, y0 - np.cos(a) * r * k, z + h * u + ngh * np.cos(a)], 1)
@@ -39,7 +39,7 @@ def vong_co(R=.300, z=.60, y0=-.03, h=.13, ngh=-.04, k=1.):
 def chuong(p, s=1.): return doi(gop([tienv([(0, .150), (.04, .148), (.070, .125), (.082, .07), (.100, .02), (.118, .0), (.108, -.006), (.09, .01)], VANG, (0, 0, 0), 24, KIM, .8, bong=1, e=(.10, .06, .01)), luoi([bau((0, 0, -.015), (.034, .034, .034), mau=(.45, .28, .12), bong=.8, lop=KIM, k=.003), vanh((0, 0, .165), .026, .009, R=(pi / 2, 0, 0), mau=VANG, bong=1, lop=KIM, k=.003)], .009, 300)]), p, s=s)
 def tua(P0, l=.10, r=.017): return luoi([k for i, p in enumerate(P0) for k in (bau(p, (r * 1.2,) * 3, mau=VANG, lop=VAI_, k=.003), ong([(p[0], p[1], p[2] - .01), (p[0] * 1.02, p[1] - .012, p[2] - l)], [r * .7, r * 1.25], mau=(SON, VANG, CHAM)[i % 3], lop=VAI_, k=.003))], r * .55, 60 * len(P0))
 c.dat("mui.5", lambda: gop([vong_co(), chuong((0, -.380, .47), 1.02), tua([(s * (.12 + .06 * i), -.318 + .028 * i, .60) for s in (1, -1) for i in range(3)])]))
-# ---- hai con dê đôi
+# ---- the twin goats
 def than_de():
     d = dict(mau=long_, **th); L = [ong([(0, .50, .08), (0, .18, .02), (0, -.20, .02), (0, -.50, .08)], [.27, .325, .33, .27], k=.08, **d)]; return luoi(L, .021, 4200, gai=lambda P: may_(P, 7.5, .036))
 c.dat("dedoi.0", than_de); c.dat("dekia.0", than_de)
@@ -55,7 +55,7 @@ def cang_s(): return cang(.080)()
 for t in ("dedoi", "dekia"):
     for i, f in ((4, dui_t), (6, dui_t), (8, dui_s), (10, dui_s), (5, cang_t), (7, cang_t), (9, cang_s), (11, cang_s)): c.dat(f"{t}.{i}", f)
     c.tu_dong(t, lambda cc, g, i, m: (LONG_, .5) if cc.min() > .5 else (DA_, .3), tam=700, mn=46, bo=[f"dekia.{i}" for i in range(18, 40)])
-# ---- cảnh: sân đá trên mây
+# ---- scene: stone courtyard above the clouds
 c.dat("dekia.18", lambda: hon_da((.27, .23, .20), D2, D1, 2, 220, .1)); c.dat("dekia.19", lambda: chat_(c.lay("dekia.19"), 0))
 def phien(k):
     m = lambda P, N: tron(V3(*D2), V3(*[(.74, .56, .47), (.66, .51, .48), (.80, .63, .52)][k]), np.clip(fbm(P, 1.7, k) * 1.5 - .15, 0, 1)); L = [hopv((0, 0, -.045), (.965, .605, .055), m, .035, DA_, .15, bong=.25)]; return gop(L)
@@ -85,7 +85,7 @@ MY = lambda D, b, t, a, tan, z: may_khoi(D, (.94, .74, .74), (1, .97, .92), b, t
 c.dat("dekia.29", lambda: MY([((0, 0, 0), (2.4, 1.6, .85)), ((1.9, .3, .2), (1.7, 1.4, .85)), ((-2.0, .1, .1), (1.7, 1.3, .75)), ((.4, -.3, .6), (1.3, 1.0, .65)), ((-.8, .2, .5), (1.1, .9, .6))], .20, 620, .20, .75, 1.2))
 c.dat("dekia.30", lambda: MY([((x, .5 * sin(x * 3), z), (r * 1.12, r, r * .8)) for x, z, r in ((0, 0, 3.2), (3.2, -.4, 2.5), (-3.1, -.3, 2.6), (1.5, 1.4, 2.2), (-1.4, 1.5, 2.3), (5.3, -.9, 1.7), (-5.2, -.9, 1.8))], .42, 900, .55, .38, 2.6))
 for i in (31, 32, 33): c.dat(f"dekia.{i}", lambda i=i: chat_(c.lay(f"dekia.{i}"), 0))
-# ---- Nàng Khung Cửi, Sứ Giả
+# ---- the Loom Lady, the Envoy
 go_ = lambda cc, g, i, m: (THIT, .5) if (abs(cc[0] - .97) < .03 and abs(cc[1] - .80) < .03) else (LONG_, .5) if cc.max() < .2 else (GO_, (.9, .5, .1)[int(np.ptp(m["v"], 0).argmax())]) if cc[0] > .3 and cc[2] < .62 * cc[0] and cc[1] < .72 * cc[0] and cc[1] > .42 * cc[0] else None
 c.nguoi("khungcui", da=(1, .83, .72), dau=dict(toc=(.12, .08, .12), kieu="ngan", mo=.2, mat=(.24, .30, .56), mieng=(.86, .30, .32), ma_hong=.9), chan=("hai", (.86, .24, .22)), nam=.6, them_lop=go_, bo_dau=(17, 18))
 def tam_vai(i):

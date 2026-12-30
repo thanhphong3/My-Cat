@@ -1,5 +1,5 @@
-/* Phần nhìn của Đêm Vô Tận và các đòn mới: lửa, sét, băng, mèo bóng, khiên sen, hào quang phong độ, cảnh hạ gục nhiều góc và cảnh chọn phúc sen.
-   canh3d.js gọi: on() khi luật chơi báo sự kiện, moiKhung() mỗi khung hình, haGuc() và chonPhuc() khi máy quay thuộc về hai cảnh đó. */
+/* Visuals for Endless Night and the new attacks: fire, lightning, ice, shadow cat, lotus shield, style aura, multi-angle knockout scene and the lotus boon choice.
+   canh3d.js calls: on() when the rules report events, moiKhung() every frame, haGuc() and chonPhuc() while the camera belongs to those two scenes. */
 (function (root) {
 root.HPhep = function (G) {
   const { AM, HN, THREE, C, K, KK, uT, uLoe, scFx, goc, mat, up3, cam, mg, cua, rg, DOTS, G_GAI, setCam, lay, catPose, cuaPose, rongPose, quad, burst, splash, ripple, glow, hat, slash, chan, bongMa, flash, vong, senGeo, tieng, tiLe, DA } = G, T = root.HTudo, { clamp, lerp, ang, dir, wrap, CS } = T;
@@ -7,7 +7,7 @@ root.HPhep = function (G) {
   const HE = { lua: [1, .42, .10], set: [.55, .78, 1], bong: [.72, .42, 1], sen: C.ngoc, trang: [1, .90, .62], mau: [1, .22, .32], bang: [.50, .86, 1] }, PDMAU = [, , , , C.kim, [1, .52, .18], [.95, .45, 1]];
   const SM = (u, vs, fs) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { uT, ...u }, vertexShader: vs, fragmentShader: fs }), _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3();
 
-  /* ------------------------------------------------------------ sét: dải gấp khúc luôn quay mặt về máy, một thân và ba nhánh */
+  /* ------------------------------------------------------------ lightning: zigzag strip always facing the camera, one trunk and three branches */
   const NS = 15, NN = 5, DAI = [NS, NN, NN, NN], ND = DAI.reduce((a, b) => a + b, 0), gSet = () => { const g = new THREE.BufferGeometry(), I = [], u = []; let o = 0; DAI.forEach((n, k) => { for (let i = 0; i < n; i++) { u.push(i / (n - 1), -1, k ? 1 : 0, i / (n - 1), 1, k ? 1 : 0); if (i) { const b = (o + i - 1) * 2; I.push(b, b + 1, b + 3, b, b + 3, b + 2); } } o += n; }); g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(ND * 6), 3)); g.setAttribute("aU", new THREE.Float32BufferAttribute(u, 3)); g.setIndex(I); return g; };
   const SET = Array.from({ length: 4 }, () => { const m = new THREE.Mesh(gSet(), SM({ uC: { value: new THREE.Vector3() }, uA: { value: 0 } }, "attribute vec3 aU;varying vec3 vU;void main(){vU=aU;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}", "uniform vec3 uC;uniform float uA;varying vec3 vU;void main(){float y=abs(vU.y),a=smoothstep(1.,.0,y);a=a*a*.55+smoothstep(.30,.10,y)*1.6;gl_FragColor=vec4((uC*a+smoothstep(.26,.06,y)*1.2)*uA*mix(1.,.6*(1.-vU.x),vU.z),1.);}")); m.visible = false; m.frustumCulled = false; scFx.add(m); return { m, t: 9, l: .34 }; }); let sI = 0;
   function dungSet(s) {
@@ -18,17 +18,17 @@ root.HPhep = function (G) {
     const s = SET[sI++ % SET.length]; Object.assign(s, { x, y, z, z0: 19, lx: rnd(5), ly: rnd(5), w: .34 * k, t: 0, l: .3 + .1 * k, ve: 0 }); s.m.material.uniforms.uC.value.set(...c); uLoe.value = max(uLoe.value, KK.giam ? .15 : .5 * k); quad(2, x, y, z, 1, 5.5 * k, .2, C.trang, .9, false, 2); quad(1, x, y, z, .5, 6 * k, .32, c, .9, false, 1.5); quad(0, x, y, z, 5 * k, 2, .3, c, .8, false, 2); burst(x, y, z, 26 * k, c, { v: 12, s: .2, l: .5, g: -8 }); ripple(x, y, 1.2 * k); chan(x, y, z, .03 * k, .4, .5); K.sh = max(K.sh, .6 * k); K.punch = max(K.punch, .5 * k);
   }
 
-  /* ------------------------------------------------------------ khiên sen, tinh thể băng */
+  /* ------------------------------------------------------------ lotus shield, ice crystals */
   const mKhien = SM({ uC: { value: new THREE.Vector3(...C.ngoc) }, uA: { value: 0 } }, "varying vec3 vN,vW,vP;void main(){vP=position;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vN=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*viewMatrix*w;}", "uniform float uT,uA;uniform vec3 uC;varying vec3 vN,vW,vP;void main(){float f=1.-abs(dot(normalize(vN),normalize(cameraPosition-vW)));float a=atan(vP.z,vP.x),l=smoothstep(.10,.0,abs(abs(cos(a*4.+uT*.6))*.9-abs(vP.y)-.02));gl_FragColor=vec4(uC*(pow(f,2.6)*1.1+l*.28*(.4+f))*uA,1.);}"), khien = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 18), mKhien); khien.visible = false; khien.frustumCulled = false; scFx.add(khien); let kT = 9, kA = 0;
   const G_BANG = (() => { const g = new THREE.BufferGeometry(), a = G_GAI.attributes, P = a.position, c = [], e = []; for (const k of ["position", "normal", "aG"]) g.setAttribute(k, a[k]); if (G_GAI.index) g.setIndex(G_GAI.index); let M = 0; for (let i = 0; i < P.count; i++) M = max(M, hypot(P.getX(i), P.getY(i), P.getZ(i))); for (let i = 0; i < P.count; i++) { const u = clamp(hypot(P.getX(i), P.getY(i), P.getZ(i)) / M); c.push(lerp(.20, .80, u), lerp(.52, .96, u), lerp(.80, 1, u)); e.push(.03 + .05 * u, .10 + .08 * u, .16 + .08 * u); } g.setAttribute("aC", new THREE.Float32BufferAttribute(c, 3)); g.setAttribute("aE", new THREE.Float32BufferAttribute(e, 3)); return g; })();
   const mBang = mat({ ki: 0 }), BANG = Array.from({ length: 12 }, () => { const e = new THREE.Mesh(G_BANG, mBang); e.visible = false; e.frustumCulled = false; e.rotation.order = "ZYX"; goc.add(e); return e; }); let bangT = 0, bangCu = 0;
   const goc0 = { cua: cua.mat.uniforms.uTi.value.clone(), rong: rg.mat.uniforms.uTi.value.clone(), anh: AM.mat.uniforms.uTi.value.clone(), ...Object.fromEntries(Object.keys(HN.tatCa).map(k => [k, new THREE.Vector3(1, 1, 1)])) }, NHUOM = { da: [.86, .92, 1.08], nang: [1.35, .72, .70], nhanh: [.78, 1.16, 1.02], cuong: [1.45, .66, .60], sao: [.92, .82, 1.35], can: [1.12, 1.02, .74] };
-  /** màu boss: màu gốc, nhuộm theo lời nguyền, đỏ lên khi cháy, xanh lại khi đóng băng */
+  /** boss color: base color, tinted by the curse, redder when burning, bluer when frozen */
   function nhuom(A, b) {
     const M = A.quai === "cua" ? [cua.mat] : A.quai === "anh" ? [AM.mat] : A.D ? HN.mats(A.quai) : [rg.mat, ...DOTS.map(d => d.m)], g = goc0[A.quai] ||= new THREE.Vector3(1, 1, 1), n = A.dvt && A.dvt.nguyen[0] && NHUOM[A.dvt.nguyen[0].id] || [1, 1, 1], ch = clamp(b.chay || 0) * (.85 + .15 * sin(uT.value * 17)); for (const m of M) { const u = m.uniforms; u.uTi.value.set(g.x * n[0] * (1 + .55 * ch), g.y * n[1] * (1 + .10 * ch), g.z * n[2] * (1 - .25 * ch)); if (bangT > 0) { u.uFc.value.set(.62, .90, 1); u.uFa.value = max(u.uFa.value, .46 * bangT); } else u.uFc.value.set(1, 1, 1); }
   }
 
-  /* ------------------------------------------------------------ đọc sự kiện */
+  /* ------------------------------------------------------------ read events */
   function on(n, d, A) {
     const m = A.m, b = A.b, f = A.focus, isC = A.quai === "cua", isA = A.quai === "anh" || (A.D && !A.D.co);
     if (n === "phu") {
@@ -47,10 +47,10 @@ root.HPhep = function (G) {
     else if (n === "bodat") { const v = G.vuot(); splash(d.x, d.y, 2); vong(d.x, d.y, .8, 5.4, 1.7, .55, C.nuoc); quad(1, d.x, d.y, .15, .6, 9, .45, v, .8, true); quad(2, d.x, d.y, .7, 1, 5, .16, C.kem, .6); burst(d.x, d.y, .3, 26, C.nuoc, { v: 9, up: 2, s: .2, g: -14 }); chan(d.x, d.y, .5, .055, .55, .7); K.sh = max(K.sh, 1); K.punch = max(K.punch, .9); K.lac = rnd(.04); }
     else if (n === "phongdo" && d >= 4) { const c = PDMAU[d]; quad(3, m.x, m.y, m.z + .8, .8, 5 + d * .6, .6, c, .9); quad(1, m.x, m.y, .12, .6, 6 + d, .6, c, .9, true); burst(m.x, m.y, m.z + .5, 18 + d * 5, c, { v: 5, g: 2, s: .2, l: 1 }); }
   }
-  /** băng vỡ tan */
+  /** ice shatters */
   function vo(A, k = 1) { const f = A.focus; for (const e of BANG) if (e.visible) burst(e.position.x, e.position.y, e.position.z + .8, 6, HE.bang, { v: 8 * k, s: .22, l: .7, g: -10 }); burst(f.x, f.y, f.z, 40 * k, HE.bang, { v: 11 * k, s: .26, l: .9, g: -9 }); quad(1, f.x, f.y, f.z, 1, 9 * k, .35, C.trang, .8, false, 2); bangT = 0; }
 
-  /* ------------------------------------------------------------ thứ kéo dài nhiều khung hình */
+  /* ------------------------------------------------------------ things lasting several frames */
   function moiKhung(dt, A, danh) {
     const m = A.m, b = A.b, t = uT.value, isC = A.quai === "cua", isA = A.quai === "anh", f = A.focus;
     for (const s of SET) { s.t += dt; const u = s.t / s.l; s.m.visible = u < 1; if (u >= 1) continue; const q = u < .4 ? 1 : 2; if (q !== s.ve) { s.ve = q; dungSet(s); } s.m.material.uniforms.uA.value = (u < .3 ? 1 : u < .4 ? .25 : 1 - (u - .4) / .6) * 1.25; }
@@ -60,20 +60,20 @@ root.HPhep = function (G) {
     nhuom(A, b);
     if (danh && b.chay > 0) for (let i = 0; i < 4; i++) { let x, y, z; if (isC) { const a = random() * TAU, r = 3 * CS * random() ** .5; x = b.x + cos(a) * r; y = b.y + sin(a) * r; z = b.z + 1.5 + 2.4 * random(); } else if (isA || A.D) { const r = A.D ? HN.bk(A.quai) * .8 : .4; x = f.x + rnd(r); y = f.y + rnd(r); z = f.z + rnd(.8); } else { const q = random() < .3 ? b : A.seg[floor(random() * 9)]; x = q.x + rnd(.6); y = q.y + rnd(.6); z = q.z + rnd(.4); } hat(x, y, z, rnd(.8), rnd(.8), 2.5 + 3 * random(), i % 3 ? HE.lua : C.kim, .30 + .35 * random(), .45 + .3 * random(), 1, .4); }
     if (danh && b.chay > 0) glow(f.x, f.y, f.z, isC ? 7 : A.D ? 2 + 2 * HN.bk(A.quai) : isA ? 2.6 : 4, HE.lua, .22 + .06 * sin(t * 21));
-    // khiên
+    // shield
     kT += dt; const co = danh && (m.giap && A.ph.giap || m.giapH); kA = lerp(kA, co ? .55 + .12 * sin(t * 3) : 0, 1 - Math.exp(-dt * 10)); const vk = kT < .3 ? kT / .3 : 0; khien.visible = kA > .02 || vk > 0; if (khien.visible) { up3(m.x, m.y, m.z + .72, khien.position); khien.scale.setScalar(vk ? 1.25 + 1.4 * out(vk) : 1.25); khien.rotation.y = t * .5; mKhien.uniforms.uA.value = vk ? (1 - vk) * 1.6 : kA; }
-    // hào quang phong độ
+    // style aura
     const i = A.pdi || 0; if (danh && i >= 4) { const c = PDMAU[i], k = clamp(A.pd - 4 + .4); DA.khi(m.x, m.y, m.z - .1, 1.05 + .16 * (i - 4), c, (.30 + .10 * (i - 4)) * k); glow(m.x, m.y, .12, 2.6 + .5 * (i - 4), c, .22 * k); if (random() < .25 + .2 * (i - 4)) { const a = random() * TAU; hat(m.x + cos(a) * .7, m.y + sin(a) * .7, m.z + .2, rnd(.4), rnd(.4), 2.2 + 2 * random(), c, .15, .7, 0, .2); } }
-    // vệt bay theo các đòn lao
+    // trails following dash attacks
     if (danh && (m.st === "bo" || (m.st === "cao" && m.combo >= 3 && m.t < .3) || m.st === "ne")) DA.vet(0, m.x, m.y, m.z + .55, m.st === "ne" ? .28 : .55, m.combo === 3 && m.st === "cao" ? C.kim : G.vuot()); if (danh && m.st === "bo" && m.t > T.BO.cho) { hat(m.x + rnd(.3), m.y + rnd(.3), m.z + 1, 0, 0, 5, G.vuot(), .4, .3, 0, 0); KK.quaD = max(KK.quaD, .05); }
   }
 
-  /* ------------------------------------------------------------ hạ gục: hai góc máy lặp lại cú đánh cuối, rồi mèo quay lưng đi khi boss tan thành cánh sen */
+  /* ------------------------------------------------------------ knockout: two angles replay the final blow, then the cat walks away as the boss dissolves into lotus petals */
   let hg = null; const NO = 1.5;
-  /** hướng gần v nhất mà mèo và máy quay đứng cách boss L đơn vị vẫn còn trên mặt nước trống */
+  /** direction nearest v where the cat and camera, L units from the boss, are still over open water */
   const huong = (f, v, L) => { for (let i = 0; i < 12; i++) for (const s of [1, -1]) { const a = v + s * i * PI / 12, [x, y] = dir(a); if (hypot(f.x + x * L, f.y + y * L) < T.RA - 2) return a; } return ang(-f.x, -f.y); };
   function haGuc(dt, A, cut, be) {
-    const m = A.m, b = A.b, u = A.mt, isC = A.quai === "cua", isH = !!A.D, f = { ...A.focus }, tl = tiLe(), hep = min(1, tl / 1.5), xa = 1 / hep ** .55; if (!hg || u < hg.u) { const v = huong(f, ang(m.x - f.x, m.y - f.y), max(13, (isC ? 9.7 : 6.9) + 3.3 * xa)), s = be < 0 ? -1 : 1; hg = { u: 0, v, s, c: isH ? HN.MAU[A.quai] : isC ? C.tim : C.lua, x: f.x, y: f.y }; b.a = b.ha = v + (isC ? .42 : .35) * s; let q = b, d = 1.45; A.seg.forEach((e, i) => { const [x, y] = dir(v + PI + 1.15 * sin(i * .6) * s), l = .75 * cos(i * .45); e.x = q.x + x * d * cos(l); e.y = q.y + y * d * cos(l); e.z = max(.6, q.z + d * sin(l)); q = e; d = 1.3 * (1 - .025 * i); }); } /* boss quay mặt về phía mèo để thấy rõ mặt nó lúc trúng đòn */ const [nx, ny] = dir(hg.v), sx = -ny * hg.s, sy = nx * hg.s, moc = x => hg.u < x && u >= x, R = isC ? 4.1 : isH ? HN.bk(A.quai) + .7 : 1.9; f.x = hg.x; f.y = hg.y;
+    const m = A.m, b = A.b, u = A.mt, isC = A.quai === "cua", isH = !!A.D, f = { ...A.focus }, tl = tiLe(), hep = min(1, tl / 1.5), xa = 1 / hep ** .55; if (!hg || u < hg.u) { const v = huong(f, ang(m.x - f.x, m.y - f.y), max(13, (isC ? 9.7 : 6.9) + 3.3 * xa)), s = be < 0 ? -1 : 1; hg = { u: 0, v, s, c: isH ? HN.MAU[A.quai] : isC ? C.tim : C.lua, x: f.x, y: f.y }; b.a = b.ha = v + (isC ? .42 : .35) * s; let q = b, d = 1.45; A.seg.forEach((e, i) => { const [x, y] = dir(v + PI + 1.15 * sin(i * .6) * s), l = .75 * cos(i * .45); e.x = q.x + x * d * cos(l); e.y = q.y + y * d * cos(l); e.z = max(.6, q.z + d * sin(l)); q = e; d = 1.3 * (1 - .025 * i); }); } /* the boss turns toward the cat so its face is clearly seen when hit */ const [nx, ny] = dir(hg.v), sx = -ny * hg.s, sy = nx * hg.s, moc = x => hg.u < x && u >= x, R = isC ? 4.1 : isH ? HN.bk(A.quai) + .7 : 1.9; f.x = hg.x; f.y = hg.y;
     const dan = (w, z) => { const d = lerp(R + 3.4, R - .2, out(w * 2.2)), mm = { ...m, x: f.x + nx * d, y: f.y + ny * d, z: lerp(z, max(.4, f.z - 1), out(w * 2.2)), a: ang(-nx, -ny), st: "cao", combo: 2, d: .48, t: .06 + .34 * w, iv: 0, vz: 0, spd: 0, nap: false }; catPose(mm, dt, { st: "cao", ngay: w < .1 }); return mm; };
     const trung = (k, r) => { const x = f.x + nx * R * .8, y = f.y + ny * R * .8, z = f.z; quad(2, x, y, z, 1, 6, .15, C.trang, .8, false, 1); quad(1, x, y, z, 1, 11, .4, C.kim, .55); slash(x, y, z, 3.0, r, C.kim, 1, .55); slash(x, y, z, 2.4, r + 1.9, G.vuot(), -1, .5); burst(x, y, z, 34, hg.c, { v: 13, s: .22, l: .8 }); chan(x, y, z, .045, .6); K.sh = 1.1; K.punch = 1.2; if (!KK.giam) KK.man = 1; flash.a = .08; tieng("trungnang", 1, k); };
     KK.toiD = u < 1 ? .3 : 0; const hien = u < NO + .05; cua.roots[0].visible = isC && hien; G.rong.visible = !isC && !isH && hien; if (!hien) HN.an(); if (isH && !A.D.bay) b.z *= Math.exp(-dt * 6); const E = hien ? { E: 1 + 2.6 * ease((u - .9) / .6), jaw: .9, core: 1 + 1.2 * ease((u - .9) / .6), W: { "-1": [-6, 1.4, 4.4], 1: [6, 1.4, 4.4] }, kr: u < .1 ? 300 : 4, tl: -.12 } : {};
@@ -90,9 +90,9 @@ root.HPhep = function (G) {
     } hg.u = u;
   }
 
-  /* ------------------------------------------------------------ chọn phúc sen: ba đoá sen lơ lửng trước mặt mèo, phía xa là trăng */
+  /* ------------------------------------------------------------ lotus boon choice: three lotuses float before the cat, the moon far behind */
   const HO = {}, hoaHe = he => HO[he] = HO[he] || (() => { const c = HE[he].map(x => .25 + .75 * x), e = HE[he].map(x => .62 * x ** .7), c2 = HE[he].map(x => .45 + .55 * x), e2 = HE[he].map(x => .75 * x ** .5); return senGeo(c, e, c2, e2); })(), DOA = Array.from({ length: 3 }, () => { const e = new THREE.Mesh(hoaHe("sen"), mat()); e.visible = false; e.frustumCulled = false; e.rotation.order = "ZYX"; goc.add(e); return { e, k: 0 }; }); for (const d of DOA) d.e.rotation.order = "XYZ"; let cp = null;
-  /** o: { he: hệ của ba phúc, chon: đoá đang trỏ tới, nhan: đoá vừa chọn hoặc -1 (3 là nghỉ chân), t: số giây từ lúc mở, tn: số giây từ lúc chọn, dem: màn hình dọc thì các đoá đứng gần nhau hơn } */
+  /** o: { he: elements of the three boons, chon: lotus pointed at, nhan: lotus just picked or -1 (3 is rest), t: seconds since opening, tn: seconds since picking, dem: on portrait screens the lotuses stand closer } */
   function chonPhuc(dt, A, o, cut) {
     const m = A.m, t = uT.value, v = [.386, .922], r = [.922, -.386], doc = tiLe() < 1, rong = doc ? 1.55 : 2.7; if (o.t < dt * 2) cp = null; cp = cp || { no: false }; Object.assign(m, { x: 0, y: -4, z: 0, a: ang(...v), spd: 0, iv: 0, nap: false, st: "di", vz: 0 }); const nhan = o.nhan >= 0, w = nhan ? clamp(o.tn / .45) : 0;
     catPose(m, dt, { st: "ngoi", p: nhan ? { nod: -.3 + .25 * w, eye: w >= 1 ? 1.1 : 1, brow: .3, mouth: w >= 1 ? .6 : 0 } : { nod: -.2, turn: clamp(((o.chon ?? 1) - 1) * -.35, -.4, .4) } }); if (nhan && w >= 1 && !cp.no) { cp.no = true; const c = o.nhan > 2 ? C.ngoc : HE[o.he[o.nhan]]; quad(3, m.x, m.y, m.z + .8, .8, 7, .8, c, 1); quad(1, m.x, m.y, .1, .6, 12, .7, c, 1, true); quad(0, m.x, m.y, m.z + .8, 5, 2, .5, c, .9); burst(m.x, m.y, m.z + .7, 60, c, { v: 7, g: 2, s: .26, l: 1.2 }); vong(m.x, m.y, .6, 7, 1.8, .8, c); ripple(m.x, m.y, 1.4); K.sh = .5; }
