@@ -20,7 +20,11 @@ Esc, or a click on the scene, closes an open panel. If the 3D scene cannot start
 - **Auto-run**: a choreographed duel. The cat moves by itself; hit J, K, L as each ring closes.
 - **Free roam**: run, jump, dodge and claw anywhere on the lake.
 
-**Journey** (free roam) is the place to start. Each chapter puts you in the body of one zodiac animal, with its own moves, land and opponents. Choose the chapter on the wheel under **Pick a fight**.
+**Journey** is the place to start, in free roam. Each chapter puts you in the body of one zodiac animal, with its own moves, land and opponents. Under **Pick a fight**, tap an animal on the wheel, choose the stage and the difficulty, then press **Fight**.
+
+Every Journey chapter can also be played as auto-run, and stages cleared that way still count. Each boss has its own cinematic and finishing script. The ending has no auto-run.
+
+On your first visit you get a **Tap to begin** screen, then an opening film that tells the story (it can be skipped), then the chapter wheel. The first stage of each chapter, in free roam, opens with a **move lesson**: you try every move in turn, including all three ultimate tiers, and then the fight carries on as usual.
 
 - **Chapter 1: Ty**, the rat, in three stages. It gnaws fast (every ninth bite tears off a big chunk), sends mice instead of lotuses, and dives under the water to dodge. It always calls the next attack out loud, and it is always right, though nobody in the street believes it. Snatch twelve scraps of paper back from a wooden hand, choke Lord Cat while it eats, and catch Heaven's Ledger lying: the red circle it calls deadly is the only safe place. The chapter ends with a short film.
 - **Chapter 4: Ink Lotus**, the cat, in eight stages. The cat has every move and all three ultimate tiers from the start. Finishing all eight stages unlocks a coat.
@@ -42,7 +46,7 @@ Finish all twelve chapters and the ending opens: four last stages, playable, and
 | 11: Tuat | dog | a village gate after dark | your legs turn to stone if you leave the gate | Old Three Sacks, Heaven's Torchbearers, the Gate |
 | 12: Hoi | pig | a pottery village | your eyelids droop, and you must press a key in time to stay awake | the Kiln, the Three Hearth Uncles, the Clay Trial |
 
-You can play the chapters in any order. Finishing one offers you the next.
+Settings has a cheat, **open 12 chapters**, which is on by default, so you can play the chapters in any order. With it off, they unlock one at a time in zodiac order, starting with Ty the rat: finishing one opens the next, and a chapter in which you have already cleared a stage stays open. The ending still needs all twelve chapters finished. A second cheat, off by default, opens every boss fight, the ending included, without overwriting your saved progress.
 
 Each opponent's picture shows your best rank for the chosen mode and difficulty. The **Endless Night**, **Boss Rush** and Practice Room rules are still in the code, but they are not on the menu at the moment.
 
@@ -157,7 +161,7 @@ One night, as many floors as you can clear. All eight opponents turn up, never t
 Winning, or clearing floors in Endless Night, earns star shards. Spend them on:
 
 - **Upgrades**: health, claws, palm, ultimate charge, dodge and healing.
-- **Talismans**: eight charms that change how you fight, each with a drawback. The Lotus Beads throw three lotuses at once but take away the charged palm, for example. Equip up to two. They belong to the cat: they work only in the Cat chapter and the ending, when you control the fight.
+- **Talismans**: eight charms that change how you fight, each with a drawback. The Lotus Beads throw three lotuses at once but take away the charged palm, for example. Buy them in the talisman tab of the upgrades panel and equip up to two. They belong to the cat: they work only in the Cat chapter and the ending, when you control the fight.
 - **Coats**: five more looks for the cat, each with its own claw colour. They change nothing in the fight. Three also need 3, 5 or 10 finished chapters.
 - **Accessories**: four things for the head (leaf hat, lotus crown, moon pin, dragon horns) and four for the neck (checkered scarf, golden bell, pearl necklace, night cape). Wear one of each. They are only for looks. Hover or tap to try one on. Coats and accessories share the **Wardrobe** button under **Your gear**.
 
@@ -169,7 +173,7 @@ Winning, or clearing floors in Endless Night, earns star shards. Spend them on:
 
 ## Run it locally
 
-Open `index.html` in a browser. There is no build step. The 3D fights load three.js 0.159 from jsDelivr, so they need an internet connection. The pre-rendered film (about 30 MB) is only downloaded if you turn on the intro, or if the device cannot open the 3D scene.
+Open `index.html` in a browser. There is no build step. The 3D fights load three.js 0.159 from jsDelivr, so they need an internet connection. The opening film (`data/modau.mp4`, about 16 MB) is downloaded on your first visit. The pre-rendered film of the star seed intro (about 30 MB) is only downloaded if you turn on the intro, or if the device cannot open the 3D scene.
 
 ## Files
 
@@ -195,6 +199,7 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 - `hoi.js`: rules of the five lake spirits, no DOM
 - `kich.js`: auto-run script: exchanges, beats, timing and damage, no DOM
 - `dienanh.js`: auto-run staging: poses, camera and effects for every beat, also used by the free roam finale
+- `kichban/<chapter>.js`: the auto-run scripts of the zodiac chapter bosses, one file per chapter; see `kichban/README.md`
 - `dienhoi.js`: the same staging for Moonshade and the five lake spirits
 - `dienmo.js`: the story intro before each boss (4 shots each; captions and shot times live in the `MO` table of `hanhtrinh.js`)
 - `dienhau.js`: the story ending after each boss is beaten (3 or 4 shots each; captions in the `HAU` table). Heaven's Ledger has the chapter film instead
@@ -215,75 +220,4 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 - `nhac.js`: boss themes and roars, synthesised in a worker, no DOM
 - `chu.js`: English and Vietnamese text
 - `data/`: film frames, models and sound
-- `thu_*.js`: rule tests, for example `node thu_tudo.js 8`, `node thu_tudo.js 8 rong` for one boss, `node thu_tuchay.js 12 coc` for one auto-run boss, `node thu_dem.js` for Endless Night, `node thu_chieu.js` for the Practice Room, `node thu_hanh.js` for Journey, talismans and the long Boss Rush, `node thu_chuot.js 8 quan` for the rat chapter, `node thu_giap.js 4 dan` for one of the other ten chapters, `node thu_phukien.js` for the accessories, `node thu_day.js` for the move lessons and chapter unlocking, or `node thu_nhac.js` for the music
-
----
-
-## Tiếng Việt
-
-Game hành động 3D chạy trên trình duyệt. Mười hai con giáp bị đày xuống trần, mỗi con một lỗi, và trong Hành trình bạn lần lượt nhập vai từng con đi chuộc lỗi. Đã có đủ mười hai chương, từ chuột Tý ở kinh thành chuột dưới gốc đa tới heo Hợi bên lò gốm đang đỏ lửa. Dài nhất là chương của mèo Mặc Liên ở hồ sen, đấu cua đá Giáp Uyên, rồng đèn lồng Đăng Long, Nguyệt Ảnh (cái bóng của chính mình dưới trăng máu) và năm đối thủ của hội hồ sen. Có hai chế độ: **Tự chạy** (trận đấu dàn dựng như phim, bấm J, K, L theo nhịp) và **Tự do** (tự di chuyển). Đổi ngôn ngữ trong Cài đặt.
-
-**Tự chạy trong Hành trình** (chọn ở bảng Chọn trận, cả mười hai chương, vẫn tính tiến độ chặng): nhân vật tự di chuyển, bạn bấm đúng nút khi vòng tròn khép lại. Mỗi boss có kịch bản điện ảnh và kịch bản hạ gục riêng: chương Mặc Liên ở `kich.js`, các chương con giáp ở `kichban/` (cách viết: `kichban/README.md`), thử bằng `node thu_kich.js`. Hồi kết không có chế độ này.
-
-Màn hình chính để trống cho thấy cảnh, chỉ có bốn nút: **Chọn trận** (Hành trình, chế độ và độ khó), **Vào trận**, **Hành trang** (nâng cấp và bùa, tủ đồ, bảng chiêu, thành tích) và nút **Cài đặt** (ngôn ngữ, âm thanh, hình ảnh, toàn màn hình). Bấm Esc hoặc bấm ra cảnh để đóng bảng đang mở.
-
-Luật của **Đêm Vô Tận**, **Liên chiến** và Phòng tập vẫn còn trong mã nguồn nhưng hiện không có trên menu.
-
-Trận nào cũng khép lại bằng một hồi kết dàn dựng. Mỗi đối thủ bị dứt điểm một kiểu, với chuỗi nút riêng: Giáp Uyên đấu chưởng; Đăng Long bị cưỡi lên lưng, cào dọc sống lưng rồi nện đầu xuống hồ; Nguyệt Ảnh đấu tay đôi và thua đúng một nhát trong im lặng; Cóc Tía nuốt bom sen, phồng lên rồi bị đá bay như bóng xì hơi; Kim Lý bị rượt trên mặt nước, đá hất lên và sút qua Vũ Môn; Chú Tễu đấu trống năm tiếng rồi bị hồi trống cuối hất tung lên trời; Kim Quy bị cướp gươm và gươm sáng chém đôi mặt hồ; Dạ Điệp bị đạp đèn đuổi theo, cuốn vào lốc rồi khoan xuyên từ mặt trăng xuống. Trượt nhịp nào thì chỉ làm lại nhịp đó. Đánh xong, Giáp Uyên chìm xuống hồ, còn những con khác đều dịu lại và làm hoà với mèo. Ở Đêm Vô Tận, chỉ tầng trùm mới có hồi kết; các tầng khác hạ gục nhanh để giữ nhịp.
-
-**Nguyệt Ảnh** nhỏ và nhanh như bạn. Cào trả lưỡi trăng, nó có thể đánh trả lại, càng qua lại càng nhanh và đau. Khi vầng trăng đỏ dựng lên thì đừng cào, giữ K rồi thả để tung chưởng phá thế thủ. Lúc nó choáng, đòn mạnh tung nó lên không để cào tiếp.
-
-**Hội hồ sen**: năm đối thủ, mỗi con có một chiêu riêng và một cách hoá giải.
-
-- **Cóc Tía**: khi nó há miệng hút gió, tung chưởng vào miệng cho nghẹn.
-- **Kim Lý**: khi nó đang bay trên không, tung chưởng hoặc bổ nhào cho rơi.
-- **Chú Tễu**: chú quay lưng thì cào, chú ngoảnh lại thì đứng im.
-- **Kim Quy**: khi nó thu mình lăn tới, phản đòn, tung chưởng hoặc bổ nhào để lật ngửa.
-- **Dạ Điệp**: khi nó hoá thành bốn con, đánh con có đèn sáng dưới bụng.
-
-**Đêm Vô Tận**: gặp đủ tám đối thủ, thắng một tầng thì chọn một phúc sen, boss mạnh dần, gục là hết đêm. Có 19 phúc để ghép thành lối đánh riêng, boss mang lời nguyền từ tầng 2, cứ năm tầng gặp một trùm. Chọn **Đêm nay** thì ai chơi cùng ngày cũng gặp cùng một đêm, nâng cấp tạm tắt cho công bằng, và chép được kết quả để khoe.
-
-**Hành trình**: nên chơi đầu tiên. Mỗi chương bạn nhập vai một con giáp, có chiêu, vùng đất và đối thủ riêng. Vào **Chọn trận**, chạm vào một con giáp trên vòng, chọn chặng và độ khó rồi bấm **Vào trận**. Phim nào cũng có nút Bỏ qua. Đầu trận, lúc tạm dừng và lúc gục đều có mẹo đánh và lời nguyền của chương. Bùa chỉ có tác dụng ở chương Mão và hồi kết.
-
-Lần đầu vào game có màn **Chạm để bắt đầu**, phim mở đầu kể cả truyện, rồi vòng chương mở ra với một mình Tý. Chặng đầu của mỗi chương (chế độ tự di chuyển) có phần **tập chiêu**: thử lần lượt mọi chiêu, kể cả ba cấp tuyệt chiêu, xong thì đánh tiếp như thường.
-
-- **Chương 1: Tý**, chuột, ba chặng. Gặm nhanh, cứ chín miếng thì mẻ một mảng to; sai chuột con thay cho ném sen; lặn xuống nước để né. Tý luôn nói trước đòn sắp tới và luôn nói đúng, chỉ là cả phố không ai tin. Giành lại mười hai mảnh sổ từ bàn tay gỗ, cho Quan Mèo nghẹn lúc nó đang ăn, rồi bắt Sổ Trời nói dối: vòng đỏ nó bảo là chết mới là chỗ an toàn. Hết chương có một đoạn phim ngắn.
-- **Chương 4: Mặc Liên**, mèo, tám chặng. Mèo có đủ chiêu và ba cấp tuyệt chiêu ngay từ đầu. Xong cả tám chặng được một bộ lông riêng.
-
-Mười chương còn lại, mỗi chương ba chặng. Con nào cũng mang một cái án làm đổi cách điều khiển, hết chương thì được gỡ. Mỗi chương có vùng đất, ba đối thủ và tuyệt chiêu riêng, trận nào cũng có phim mở và phim kết, cuối chương có một đoạn phim chừng 30 giây, rồi tới một phim dài kể lại đêm đó qua mắt con giáp ấy. Mỗi phim dài vẽ theo một lối dân gian khác nhau: tranh Đông Hồ, rối nước, khảm sành, sơn mài...
-
-Xong đủ mười hai chương thì hồi kết mở ra: bốn chặng cuối chơi được và hai phim dài nữa.
-
-| Chương | Nhập vai | Ở đâu | Án | Đối thủ |
-| --- | --- | --- | --- | --- |
-| 2: Sửu | trâu | ruộng bậc thang, quá nửa đêm | chân cứ bị kéo thành vòng | Cậu Bé Thả Diều, Hồ Tinh, Trâu Bùn |
-| 3: Dần | cọp | đường núi lên cổng trời | ai thấy cũng bỏ chạy, phải đứng yên cất vuốt | Bẫy Cọp, Ma Trành, Thiên Lôi |
-| 5: Thìn | rồng | vịnh đá đầy sương | thân tan thành sương, mỗi chặng gom lại một phần | Thuồng Luồng, Thần Cụt Đầu, Tấm Màn Mây |
-| 6: Tỵ | rắn | chợ trên bến đá | phải mặc da người khác, mỗi lớp da đánh một kiểu | Rắn Tre, Chằn Tinh, Những Lớp Da Cũ |
-| 7: Ngọ | ngựa | đồng cỏ giữa trưa | chạy hoài không dừng được, chỉ bẻ lái | Ngựa Sắt, Tốp Khiêng Kiệu Trẻ, Cỗ Xe Không Người Cầm |
-| 8: Mùi | hai con dê | cầu đá giữa hai vách núi | con này tiến thì con kia lùi | Khung Cửi Nàng Bân, Sứ Giả Nhà Trời, Dê Đen và Dê Trắng |
-| 9: Thân | khỉ | rừng vọng tiếng | đánh bằng chiêu nhại, đối thủ ra đòn nào thì nhại lại đòn đó | Gánh Hát Mặt Nạ, Mộc Tinh, Tiếng Vọng |
-| 10: Dậu | gà | phố đèn lồng chập tối | tuyệt chiêu không ra tiếng; mổ đúng nhịp thì mạnh hơn | Đèn Kéo Quân, Ngư Tinh, Đồng Hồ Câm |
-| 11: Tuất | chó | cổng làng vừa tối | rời cổng thì chân hoá đá | Ông Ba Bị, Đuốc Quân Trời, Cánh Cổng |
-| 12: Hợi | heo | làng gốm | mí mắt cứ sụp, phải bấm kịp để tỉnh | Lò Nung, Ba Ông Đầu Rau, Phiên Xử Bằng Đất |
-
-Các chương mở lần lượt theo thứ tự mười hai con giáp, bắt đầu từ Tý; xong chương này thì chương sau mở. Ai đã chơi dở một chương thì chương đó vẫn mở.
-
-**Bảng chiêu** trong Hành trang và ở màn tạm dừng, nút bấm hiện đúng theo bàn phím, màn chạm hoặc tay cầm.
-
-- **Phản đòn**: cào đúng lúc đòn của boss chạm tới.
-- **Né**: né liền tay từ lần thứ ba thì hụt hơi. Né chuẩn hoặc nghỉ một chút là lại sức.
-- **Chơi tiếp**: gục thì được chơi tiếp với 60 máu, điểm chia đôi. Độ khó Khó chỉ cho một lần mỗi trận.
-- **Trảm nguyệt**: né sát giờ rồi cào ngay.
-- **Lướt cào**: né rồi cào ngay khi còn đang lướt.
-- **Bổ nhào**: nhảy, cào ba nhát rồi cào thêm một nhát để lao xuống.
-- **Phong độ**: đổi đòn liên tục để lên hạng từ D tới SSS, hạng càng cao điểm càng nhân nhiều.
-- **Tuyệt chiêu**: vòng nộ quanh chân dung có ba vạch. Bấm U (tay cầm: RT) là dùng hết số vạch đã đầy, phần lẻ được giữ lại: 1 vạch Liên Hoa Pháo, 2 vạch Vạn Liên Tinh Trảm, 3 vạch Hạt Sao Giáng Thế. Để dành càng nhiều, chiêu càng mạnh.
-- **Sen hồi máu**: nở khi boss đổi giai đoạn và sau mỗi hai lần boss choáng, chạy tới để nhặt.
-- **Hạng**: chấm ba mặt là né đòn, tốc độ và phong độ. Muốn lên S phải xuất sắc ít nhất hai mặt, mặt còn lại cũng gần nhất. Màn thắng cho biết từng mặt còn thiếu gì. Đã chơi tiếp thì hạng dừng ở C.
-- **Đăng Long**: có thêm cú quật đuôi (nhảy qua hoặc phản đòn) và từ giai đoạn 2 biết lặn xuống hồ rồi trồi lên ngay dưới chân.
-- **Nhạc**: cả tám đối thủ có bài nhạc riêng, mỗi bài ba lớp, boss càng giận nhạc càng dồn.
-- **Mảnh sao**: nhận sau mỗi trận, dùng để nâng cấp, mua bùa, bộ lông và phụ kiện ở menu.
-- **Phụ kiện**: bốn món đội đầu (nón lá, vòng sen, trâm trăng, sừng rồng) và bốn món đeo cổ (khăn rằn, chuông vàng, chuỗi ngọc, áo choàng đêm), mỗi chỗ đeo một món, chỉ để đẹp. Mở **Tủ đồ** trong Hành trang, rê hoặc chạm vào để đeo thử.
-- **Bùa**: tám lá đổi cách đánh, lá nào cũng có cái được và cái mất, đeo tối đa hai lá. Mua ở thẻ Bùa trong bảng Nâng cấp.
-- **Thành tích**: 44 mục, mỗi mục thưởng mảnh sao một lần.
+- `thu_*.js`: rule tests, for example `node thu_tudo.js 8`, `node thu_tudo.js 8 rong` for one boss, `node thu_tuchay.js 12 coc` for one auto-run boss, `node thu_dem.js` for Endless Night, `node thu_chieu.js` for the Practice Room, `node thu_kich.js` for the chapter auto-run scripts, `node thu_hanh.js` for Journey, talismans and the long Boss Rush, `node thu_chuot.js 8 quan` for the rat chapter, `node thu_giap.js 4 dan` for one of the other ten chapters, `node thu_phukien.js` for the accessories, `node thu_day.js` for the move lessons and chapter unlocking, or `node thu_nhac.js` for the music
