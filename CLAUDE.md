@@ -59,7 +59,7 @@ Chapter `<id>` values: `suu dan thin ti ngo mui than dau tuat hoi`. Here `ti` is
 ## Conventions
 
 - UI text: the source string is Vietnamese; add the English version in `chu.js`. Zodiac chapters use the `_(vi, en)` helper in `giap/<id>.js`.
-- Identifiers and file names are unaccented Vietnamese; comments are in Vietnamese.
+- Identifiers and file names are unaccented Vietnamese; comments are in English.
 - Rule files export for both Node (`require`) and the browser (globals). Keep that pattern.
 - `data/mohinh.js`, `data/chuyendong.js` and `data/dep_*.js` are exported from Blender. Do not edit them by hand.
 - Progress is saved in `localStorage` under keys prefixed `hatsao.`.
