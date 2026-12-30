@@ -22,7 +22,7 @@ root.HGiap.ve.dau = K => {
   let chanGa = 0; const nhipGa = A => { const u = clamp((A.m.nhipT || 0) / (A.nhipP || .62)); return Math.exp(-u * 5); };
   const vai = { da: R, mau: [1, .72, .34],
     dan(p, A) { ve(LONG, p.x, p.y, p.z, 0, uT.value * 16 + p.id, ang(p.vx, p.vy) || p.a, p.big ? 1.7 : 1.05); if (random() < .5) hat(p.x, p.y, p.z, rnd(1), rnd(1), 0, CO_, .16, .35, -2); },
-    tuyet: (dt, A, cut) => { const m = A.m, f = A.focus; if (A.mt < 1.2) glow(f.x, f.y + 9, 1 + 7 * A.mt, 9, [1, .62, .28], .6); K.tuyetGiang(dt, A, cut, { mau: [1, .72, .34], danh(i, x, y) { for (let j = 0; j < 7; j++) { const a = random() * TAU; ve(LONG, x + cos(a) * 1.6, y + sin(a) * 1.6, 1 + 2 * random(), 0, a, a, 1.4); } }, dang: { pitch: -.12, nod: -.75, mouth: 1, f1: -1.2, f2: -1.2, p1: 1.2, p2: 1.2, e: 1, h1: 0, h2: 0, sq: 1.10 } }); },
+    tuyet: (dt, A, cut) => K.rieng("dau", dt, A, cut, { long: (x, y, z, rx, a, s, ry = 0) => ve(LONG, x, y, z, rx, ry, a, s) }),
     dang(m, dt, A) {
       const t = uT.value, k = nhipGa(A), sp = clamp(m.spd / 9.6), air = m.z > .15, u = m.d ? clamp(m.t / m.d) : 0; if (m.ninT > 0) { const g = m.ninT, x = clamp((.9 - g) * 5) * clamp(g * 4); catPose(m, dt, { st: "di", p: { pitch: -.10 * x + .2, nod: -.62 * x, sq: 1 + .16 * x, mouth: g > .45 ? .9 * x : 0, eye: g > .45 ? .5 : 1, f1: .35 * x, f2: .35 * x, p1: .5 * x + .15, p2: .5 * x + .15, e: 1, h1: 0, h2: 0, g1: 1, g2: 1, brow: .8 }, k: 26 }); return true; }
       if (m.st === "xoe") { catPose({ ...m, st: "di", spd: 0 }, dt, { st: "di", p: { pitch: .12, sq: .94, nod: .25, f1: -1.35, f2: -1.35, p1: 1.15, p2: 1.15, r1: 1.08, r2: 1.08, e: 1, h1: .22, h2: -.22, brow: 1, bx: .1 }, k: 46 }); return true; }

@@ -106,18 +106,18 @@ root.HTuyet3d = function (G) {
   const MA = [null, [C.ngoc, C.kem], [TIM, HONG], [VANG, NANG]];
   /** một nhát của tuyệt chiêu trúng boss */
   function trung(d, A) {
-    const cap = A.tc.cap, [c, c2] = MA[cap]; if (d.nang) { quad(2, d.x, d.y, d.z, 1, 6 + cap * 2, .24, C.trang, 1, false, 2); K.sh = max(K.sh, 1); return; }
+    const cap = A.tc.cap, [c, c2] = A.tc.mau || MA[cap]; if (d.nang) { quad(2, d.x, d.y, d.z, 1, 6 + cap * 2, .24, C.trang, 1, false, 2); K.sh = max(K.sh, 1); return; }
     quad(2, d.x, d.y, d.z, .6, cap === 1 ? 3 : 5, .16, c, .9, false, 2); quad(1, d.x, d.y, d.z, .4, 3, .26, c2, .7, false, 1); burst(d.x, d.y, d.z, cap === 1 ? 7 : 12, random() < .5 ? c : c2, { v: 8, s: .2, l: .5 }); K.sh = max(K.sh, cap === 1 ? .35 : .65); K.punch = max(K.punch, .35);
-    if (cap === 2) { slash(d.x, d.y, d.z, 4.4, rnd(PI), A.tc.n % 3 ? TIM : HONG, random() < .5 ? 1 : -1, 1.15); chan(d.x, d.y, d.z, .035, .35, .6); KK.qua = .12; bongMa(A.tc.n % 2 ? TIM : HONG, .5); } else if (cap === 3) { splash(d.x, d.y, 1.2); quad(3, d.x, d.y, d.z, .5, 5, .45, VANG, .9, false, 2); quad(1, d.x, d.y, .15, .4, 7, .4, VANG, .8, true); }
+    if (cap === 2) { slash(d.x, d.y, d.z, 4.4, rnd(PI), A.tc.n % 3 ? TIM : HONG, random() < .5 ? 1 : -1, 1.15); chan(d.x, d.y, d.z, .035, .35, .6); KK.qua = .12; bongMa(A.tc.n % 2 ? TIM : HONG, .5); } else if (cap === 3) { splash(d.x, d.y, 1.2); if (!A.tc.mau) quad(3, d.x, d.y, d.z, .5, 5, .45, VANG, .9, false, 2); quad(1, d.x, d.y, .15, .4, 7, .4, A.tc.mau ? c : VANG, .8, true); }
   }
   function on(n, d, A) {
-    const m = A.m, cap = A.tc ? A.tc.cap : 1, [c, c2] = MA[cap]; flash.c = "#fff";
-    if (n === "tuyet") { truoc = 0; if (cap < 3) quad(3, m.x, m.y, .12, 1, 10 + 6 * cap, 1.4, c, 1, true); chan(m.x, m.y, 1, .06, .8); K.punch = 1; }
+    const m = A.m, cap = A.tc ? A.tc.cap : 1, [c, c2] = (A.tc && A.tc.mau) || MA[cap]; flash.c = "#fff";
+    if (n === "tuyet") { truoc = 0; if (cap < 3 && A.vai === "meo") quad(3, m.x, m.y, .12, 1, 10 + 6 * cap, 1.4, c, 1, true); chan(m.x, m.y, 1, .06, .8); K.punch = 1; }
     else if (n === "tuyetxa") { quad(1, m.x, m.y, .1, .6, 6, .5, c, .8, true); ripple(m.x, m.y, 1); if (cap === 3) splash(m.x, m.y, 1); }
     else if (n === "tuyetno") {
-      const k = [0, .62, 1, 1.35][cap]; quad(3, d.x, d.y, d.z, 2, 26 * k, 1.1, c, 1.1, false, 4); quad(0, d.x, d.y, d.z, 6, 36 * k, .8, c, 1.1, false, 4); quad(2, d.x, d.y, d.z, 3, 24 * k, .4, C.trang, 1, false, 5); quad(1, d.x, d.y, .3, 2, 40 * k, 1, c2, 1, true); if (cap > 1) quad(3, d.x, d.y, .15, 3, 34 * k, 1.3, c2, 1, true);
-      burst(d.x, d.y, d.z, Math.round(150 * k), c, { v: 13 + 6 * k, s: .34, l: 1.5, g: -2 }); burst(d.x, d.y, d.z, Math.round(100 * k), c2, { v: 10, s: .3, l: 1.8, g: 1 }); ripple(d.x, d.y, 2.6); chan(d.x, d.y, d.z, .06 + .05 * cap, 1, 1.3); K.sh = [0, 1.4, 2.0, 2.8][cap]; K.punch = 1.2 + .2 * cap; flash.a = [0, .45, .7, .9][cap]; if (cap > 1) KK.man = cap === 3 ? 2.4 : 1.5;
-      if (cap === 1) splash(d.x, d.y, 2.4); if (cap === 3) { flash.c = "#fff3cf"; vong(d.x, d.y, 1, 24, 5.5, 1.3, VANG); vong(d.x, d.y, .5, 15, 8, .9, C.nuoc); for (let i = 0; i < 4; i++) splash(d.x + rnd(5), d.y + rnd(5), 2.6); }
+      const rieng = A.tc && A.tc.mau, k = [0, .62, 1, 1.35][cap] * (rieng ? .34 : 1); if (!rieng) quad(3, d.x, d.y, d.z, 2, 26 * k, 1.1, c, 1.1, false, 4); quad(0, d.x, d.y, d.z, 6, 36 * k, .8, c, 1.1, false, 4); quad(2, d.x, d.y, d.z, 3, 24 * k, .4, C.trang, 1, false, 5); quad(1, d.x, d.y, .3, 2, 40 * k, 1, c2, 1, true); if (cap > 1 && !rieng) quad(3, d.x, d.y, .15, 3, 34 * k, 1.3, c2, 1, true);
+      burst(d.x, d.y, d.z, Math.round(150 * k), c, { v: 13 + 6 * k, s: .34, l: 1.5, g: -2 }); burst(d.x, d.y, d.z, Math.round(100 * k), c2, { v: 10, s: .3, l: 1.8, g: 1 }); ripple(d.x, d.y, 2.6); chan(d.x, d.y, d.z, .06 + .05 * cap, 1, 1.3); K.sh = [0, 1.4, 2.0, 2.8][cap]; K.punch = 1.2 + .2 * cap; flash.a = [0, .45, .7, .9][cap] * (rieng ? .4 : 1); if (cap > 1 && !rieng) KK.man = cap === 3 ? 2.4 : 1.5;
+      if (cap === 1) splash(d.x, d.y, 2.4); if (cap === 3 && !rieng) { flash.c = "#fff3cf"; vong(d.x, d.y, 1, 24, 5.5, 1.3, VANG); vong(d.x, d.y, .5, 15, 8, .9, C.nuoc); for (let i = 0; i < 4; i++) splash(d.x + rnd(5), d.y + rnd(5), 2.6); }
     }
   }
   return { dung, on, trung, an, DEN };

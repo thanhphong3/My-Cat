@@ -24,7 +24,7 @@ root.HGiap.ve.than = K => {
   const vongTron = (x, y, z, r, n = 3, k = 1) => { const t = uT.value * 1.1; for (let i = 0; i < n; i++) { const u = (t + i / n) % 1; ve(VONGK, x, y, z, 0, 0, 0, r * (.25 + .75 * u) * k * sin(PI * clamp(u + .12)) ** .3); } };
   const RE_L = [], DE = [];
   const vai = { da: R, mau: [1, .84, .50],
-    tuyet: (dt, A, cut) => K.tuyetCuon(dt, A, cut, { mau: VONG_, dot(i, x, y, z, a, s) { ve(VONGK, x, y, z, 0, PI / 2, a, s * .75); if (i % 4 === 0) ve(QUA, x, y, z, i, uT.value * 6, i, s * 1.6); if (i % 7 === 0) glow(x, y, z, 1.6 * s, VONG_, .4); } }),
+    tuyet: (dt, A, cut) => K.rieng("than", dt, A, cut, { vong: (x, y, z, rx, ry, a, r) => ve(VONGK, x, y, z, rx, ry, a, r), dao: (x, y, z, a, s) => ve(QUA, x, y, z, a, a * .7, a, s) }),
     dan(p, A) { const a = ang(p.vx, p.vy); if (p.big) { for (let i = 0; i < 3; i++) ve(VONGK, p.x - sin(a) * .35 * i, p.y + cos(a) * .35 * i, p.z, PI / 2, 0, a, (.62 - .13 * i) * (1 + .15 * sin(uT.value * 14 - i))); glow(p.x, p.y, p.z, 2.2, VONG_, .5); } else { ve(QUA, p.x, p.y, p.z, uT.value * 11 + p.id, uT.value * 7, p.id, 1); glow(p.x, p.y, p.z, 1.1, [1, .62, .30], .35); } },
     dang(m, dt, A) { const s = m.st, u = clamp(m.t / (m.d || 1)), di = (o, p) => { catPose({ ...m, st: "di", spd: 0, ...o }, dt, { st: "di", ...p }); return true; };
       if (s === "jquat") return di({ a: m.a + TAU * ease(u) }, { ngay: true, p: { pitch: .9, f1: -1.7, f2: -1.7, mouth: .6, brow: 1 } }); if (s === "jdam" || s === "lnhay") return di({}, { p: { pitch: lerp(.9, -.3, u), f1: -2.4, f2: -2.4, h1: .8 - u, h2: .8 - u, fly: 1, mouth: .5 } }); if (s === "lluot") return di({ spd: 14 }, { p: { pitch: .1, f1: -1.7, f2: -1.7, ear: .8 } });
