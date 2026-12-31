@@ -64,5 +64,6 @@ Chapter `<id>` values: `ox tiger dragon snake horse goat monkey rooster dog pig`
 - Identifiers, file names and comments are in English. UI source strings are still Vietnamese.
 - Rule files export for both Node (`require`) and the browser (globals). Keep that pattern.
 - `data/models.js`, `data/animations.js` and `data/detail_*.js` are exported from Blender. Do not edit them by hand.
-- The Python/Blender scripts in `source/` still use Vietnamese variable and mesh-block names internally (only some were renamed). Re-exporting from them would not match the renamed block names the game uses (for example `source/blender3d/bundle.py` still writes `meo`, `cua`, `rong`, while `data/models.js` has `cat2`, `crab`, `lanternDragon`). Rename those scripts before re-exporting any `data/*.js`.
+- The scripts in `source/` use the same English names as the game. The committed `.blend`, `.fbx` and `.glb` files there were built before the rename and still hold the old object names: rebuild them with the `build_*.py` scripts (and `blender3d/animations.py`) before running a script that opens one.
+- Some script inputs are not in the repository: `_temp/detail/blocks_*.json`, `_temp/export/*.json`, `_temp/sculpt.json` and `_temp/sculpt_horse.json` are dumps recorded from the running game.
 - Progress is saved in `localStorage` under keys prefixed `starSeed.` (see `store` in `game.js`).

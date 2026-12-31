@@ -1,6 +1,6 @@
 /* Self-running staging for the next six opponents: Nguyệt Ảnh and the five from the lotus pond festival. Giáp Uyên and Đăng Long are in cinematics.js.
-   This file borrows cinematics.js's tools (DA.kit: place cat, place camera, strikes, aura, flight trails) and the boss poses from moonshade3d.js, spirits3d.js.
-   Each beat in autorun.js is a function in CANH[id][j]. Shared parts (dodge, claw combo, launch, counter, hold, cleave) take parameters; each opponent's own part is how it attacks.
+   This file borrows cinematics.js's tools (CINE.kit: place cat, place camera, strikes, aura, flight trails) and the boss poses from moonshade3d.js, spirits3d.js.
+   Each beat in autorun.js is a function in SCENES[id][j]. Shared parts (dodge, claw combo, launch, counter, hold, cleave) take parameters; each opponent's own part is how it attacks.
    Each one's finale is in finishers.js. */
 (function (root) {
 root.HSpiritShow = function (G) {
@@ -9,7 +9,7 @@ root.HSpiritShow = function (G) {
   const { sin, cos, PI, hypot, random, abs, min, max, floor } = Math, TAU = PI * 2, PH = PI / 2, ease = u => { u = clamp(u); return u * u * (3 - 2 * u); }, out = u => 1 - (1 - clamp(u)) ** 3, easeIn = u => clamp(u) ** 2.4, span_ = (t, a, b) => clamp((t - a) / (b - a)), rnd = (a = 1) => (random() - .5) * 2 * a, mixHash = (a, b, u) => a.map((x, i) => lerp(x, b[i], u)), PURPLE = [.80, .62, 1];
 
   /* ------------------------------------------------------------ boss controller */
-  // R: half body; H: height of the hit point; Z: height at rest; X: position while fighting; M: face center; xa: camera distance for close-ups; khi: size of the surrounding aura; nz: look-at height when behind the cat's shoulder
+  // R: half body; H: height of the hit point; Z: height at rest; X: position while fighting; M: face center; far_: camera distance for close-ups; aura: size of the surrounding aura; nz: look-at height when behind the cat's shoulder
   const BAMBOO_JOINTS = {
     moonshade: { R: .45, H: .85, Z: 0, X: 1.4, M: 1.0, far_: 3.3, aura: 1.6, nz: 1.45 }, puppet: { R: .85, H: 1.4, Z: 0, X: 1.7, M: 2.05, far_: 4.6, aura: 2.2, nz: 1.75 },
     ly: { R: 1.6, H: .85, Z: 0, X: 2.4, M: .85, far_: 4.9, aura: 2.3, nz: 1.55 }, moth: { R: 1.0, H: -.1, Z: 2.1, X: 2.2, M: 0, far_: 5.2, aura: 2.4, nz: 2.0 },
@@ -17,14 +17,14 @@ root.HSpiritShow = function (G) {
   let A, m, b, s = {}, dt = 0, t = 0, CRAWL = null, pid = 0; const Ka = () => BAMBOO_JOINTS[A.foe], moonshade = () => A.foe === "moonshade", color_ = () => moonshade() ? C.do : HN.COLORS[A.foe] || C.gold;
   function camFrame(o) { A = o.A; m = o.m; b = o.b; if (o.s) s = o.s; dt = o.dt; t = o.t; charging(A.foe); A.h = []; A.p = []; pid = 0; b.bend2 = null; if (A.sword2) A.sword2 = []; if (A.mirage) A.mirage = []; if (A.shadow_) A.shadow_ = []; }
   function ap(snapNow2) { const o = CRAWL; if (!o) return; if (moonshade()) { if (o.p || o.ms) AN.earned2(snapNow2 ? 0 : dt, { x: b.x, y: b.y, z: b.z, a: b.a, st: o.ms || "walk", combo: o.combo || 0, d: o.d || 0, t: o.time_ ?? 9, spd: o.spd || 0 }, { p: o.p, spin: o.spin, k: o.kk, snapNow2 }, b); else snapNow2 ? AN.snapNow2(A) : AN.pose_(dt, A); } else snapNow2 ? HN.snapNow2(A) : HN.pose_(dt, A); }
-  /** place boss: x, y, z position; st, k, fired, n… as in that boss's rules; lat: lean back; p, ms: cat pose (Nguyệt Ảnh only) */
+  /** place boss: x, y, z position; st, k, fired, n… as in that boss's rules; flipOver: lean back; p, ms: cat pose (Nguyệt Ảnh only) */
   function slam(x, o = {}) {
     const st = o.st || "resting", fresh = b.st !== st, a = o.a ?? -PH; Object.assign(b, { x, y: o.y || 0, z: o.z ?? Ka().Z, a, aimLow: o.aimLow ?? a, st, k: o.k || 0, fired: !!o.fired, n: o.n || 0, s: o.s || 1, upgrade_: !!o.upgrade_, intro2: !!o.intro2, mesh: o.mesh || 0, swordFace: !!o.swordFace, make: o.make || null, rotate_: o.rotate_ || 0, room: o.room || 1, supine: o.flipOver || 0, vat: o.vat || 0, tumble: false, charge: !!o.charge, hide: 0, ice: 0, spd: o.spd || 0 });
     if (A.D && A.D.armor) { b.sit = b.arm = b.bowHead = b.lightLamps = b.cut2 = b.stomp = b.strike_ = undefined; b.kind_ = o.kind_ || ""; Object.assign(b, o.b); }
     b.t = o.t ?? (fresh ? 0 : b.t + dt); if (o.walk) b.wf = (b.wf || 0) + o.walk * dt; CRAWL = o; ap(false);
   }
   const snapNow2 = () => ap(true), emitFx = (k, d = {}) => { const e = { k, x: b.x, y: b.y, z: b.z + Ka().H, a: b.a, ...d }; (moonshade() ? AN : HN).on(e, A); }, cry = (v = 1) => sound("cry", v), wavePh = (x, y, r) => A.h.push({ k: "hoop", x, y, r, R: 40 });
-  /** one small sword of Kim Quy; dung: 1 tip down, −1 pointing skyward, 0 horizontal along direction a */
+  /** one small sword of Kim Quy; assemble: 1 tip down, −1 pointing skyward, 0 horizontal along direction a */
   const sword = (x, y, z, a, co = 1, assemble = 0, spin2 = 1) => A.sword2.push({ x, y, z, a, t: 9, puppet: 1, T: 99, co, assemble, spin2 });
   /** one of this boss's projectiles: crescent blade, water orb, scale, fan, sword, wind blade */
   function cast(x, y, z, a, reflect_ = false, k = 1) {
@@ -56,7 +56,7 @@ root.HSpiritShow = function (G) {
   /* ------------------------------------------------------------ shared beats */
   /** close-up of the boss's face as it winds up */
   const needEye = (u, key = "a", l = 1) => { const k = Ka(); orbitCam(key, [b.x - k.R * .3, b.y, max(k.H, b.z + k.M)], (-PH + (.62 - .22 * u) * l), k.far_ * (1.04 - .1 * u), max(.45, b.z + k.M - .7), 56, { sharpness: .14, tiltAngle: .06 * l }); };
-  /** dodge: kieu ngang (sidestep), nhay (jump over), lui (backflip), lach (duck), len (spring into the sky).
+  /** dodge: style_ landscape (sidestep), jump (jump over), pullBack (backflip), dodgeThrough (duck), len (spring into the sky).
       c.cast(u): boss winds up; c.darkness(q): attack incoming, q = 1 is contact; c.past(T): attack has passed, T seconds */
   const dodge = (style_, c) => () => {
     const xm = c.xm ?? -4, v = s.beat.enter, h = v > .8 ? v - .45 : 0;
@@ -94,7 +94,7 @@ root.HSpiritShow = function (G) {
     const f = span_(s.t, .1, .6), l = span_(s.t, .72, 1.35); if (l > 0) { if (past(.72)) { splash(xd, -.2, 2.2); quad(1, xd, -.2, .2, .5, 7, .4, auraColor(), 1, true); ghost(auraColor(), .4); sound("jump", 1, 1.2); } catAt(xd + .5 * l, -.8, 11 * l ** 1.6, PH, { p: { ...POSE.soar, pitch: .12, nod: -.6 } }); streak2(0, m.x, m.y, m.z + .4, .5, auraColor()); } else catAt(xd + .3 * f, -.2, 2.0 * sin(PI * f), PH, f < 1 ? { p: POSE.skin, spin: -TAU * ease(span_(f, .25, 1)) } : { p: { ...POSE.test_(1), nod: -.5 } }); if (s.t < .7) slashLine(.5);
     if (l <= 0) cam2("k", [xd - 1.6 - .8 * u, -4.4 - 5.0 * u, .45 + .4 * u], [lerp(xb - .6, xb - .5, u), 0, lerp(k.H + .6, 5.5, ease(u * 1.15))], 60 + 6 * u, { lia: .16, sharpness: 0, tiltAngle: .08 * u }); else { cam2("l", [m.x - 2.2, m.y - 4.9, max(.6, m.z - 1.8)], [xb, .3, m.z + lerp(4.0, .8, l)], 66, { lia: .2, sharpness: 0, tiltAngle: .10 - .16 * l }); KK.shutter = .05; slashLine(.4); }
   };
-  /** counter projectiles: i is the round; c.dau: boss winding up on the first round; c.throwAttack(q): boss after throwing */
+  /** counter projectiles: i is the round; c.rooster2: boss winding up on the first round; c.throwAttack(q): boss after throwing */
   const returnShot = (i, c) => () => {
     const k = Ka(), x0 = -4.6, xb = k.X + 1.4, z1 = [1.15, 1.8, .85][i], zz = A.foe === "turtle" ? 1 : max(1, k.Z + k.H), D0 = [xb - k.R - .4, .2, zz], D1 = [x0 + 1.15, -.1, z1], soar = q => { const p = mixHash(D0, D1, q); p[1] += [1.2, -1.5, .4][i] * sin(PI * q); p[2] += [.7, 1.6, -.1][i] * sin(PI * q); return p; }, throwAttack = o => { b.x = xb; c.throwAttack(xb, i, o); };
     const g = () => cam2(s.slot_ ? "a" : "h", [x0 - [2.9, 3.2, 2.5][i] + (s.slot_ ? .3 * s.q : .8), -[1.9, 1.7, 2.7][i] - (s.slot_ ? 0 : .4), [.85, 1.8, .5][i]], [x0 + 6.4, .3, [k.nz + .1, k.nz - .3, k.nz + .2][i]], s.slot_ ? 58 : 64, { lia: s.slot_ ? .3 : .16, sharpness: .05, tiltAngle: [.05, -.06, .07][i] * (s.slot_ ? s.q : 1) });

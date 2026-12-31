@@ -6,7 +6,7 @@ root.HEpilogueScene = function (G, X) {
   const { C, K, KK, STONE, cg, lanternDragon, AM, quad, burst, splash, ripple, glow, particles, block2, blink_, flash, hoop, AN, HN, NB, sound } = G, { clamp, lerp, ang } = root.HFreeRoam, CB = HN.CB;
   const { shard, lamp, place_, lamp1, tr, narrow, noCat, sit, hideAll, boss, cry, pm, dropped_, CAT_LAMP, blackMat, ZODIAC_IDS, CRACKS, mCrack, catAt, orbitCam, column, aura, risingBits, crabAt, gam, ease, out, span_, dragonPose, rnd } = X, { sin, cos, PI, random, abs, min, max, floor } = Math, TAU = PI * 2, PH = PI / 2;
   const arcPoint = (P, R, k, h) => [lerp(P[0], R[0], k), lerp(P[1], R[1], k), lerp(P[2], R[2], k) + h * sin(PI * k)];
-  // portrait screens are narrow, so the camera backs off xa times farther from the look-at point to fit both characters
+  // portrait screens are narrow, so the camera backs off far_ times farther from the look-at point to fit both characters
   const pullBack = (c, far_) => { if (!narrow() || far_ === 1) return c; const [x, y, z, X_, Y, Z] = c; return [X_ + (x - X_) * far_, Y + (y - Y) * far_, Z + (z - Z) * (1 + (far_ - 1) * .4), ...c.slice(3)]; };
   const m_ = (k, p, l, f, { far_ = 1.25, ...o } = {}) => X.m_(k, pullBack([...p, ...l], far_).slice(0, 3), l, f, o), b_ = (k, c, d, u, { far_ = 1.25, ...o } = {}) => X.b_(k, pullBack(c, far_), pullBack(d, far_), u, o);
   /** star piece i flies from P to R along a curve, from second a to second c; on arrival it hovers there */

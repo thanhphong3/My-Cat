@@ -1,5 +1,5 @@
 /* Visuals for chapter 6, Tỵ: the snake in Aunt Sáu's clothes, the stone-wharf market at nine in the morning, the collapsed shrine, marketgoers, Rắn Tre, Chằn Tinh, the Old Skins and the film scenes. Rules and lines are in snake.js.
-   The snake body is a chain of trailing segments (veThan); in disguise only a bit of tail shows, longer as A.lo rises. Each layer's outfit is a group toggled by A.lop. */
+   The snake body is a chain of trailing segments (drawBody); in disguise only a bit of tail shows, longer as A.lo rises. Each layer's outfit is a group toggled by A.layer. */
 (function (root) {
 root.HZodiac2.drawCmd.snake = K => {
   const { C, sculpt, ball2, cyl, panelBox, torus, ong, plane_, crack, mesh, backdrop, matte, hard, drawCmd, loft, ball, hat, dazed, person, makeRole, roundEyes, near_, scene, tr, n2, h2, sin, cos, PI, TAU, abs, max, min, hypot, random, atan2, floor, rnd, clamp, lerp, ease, out, ang, dir, turn, uT, glow, particles, quad, burst, splash, beam, mg, catPose, loe, toss2, LACQUER2, GOLD2, INK, CREAM, WHITE, X } = K;
@@ -40,7 +40,7 @@ root.HZodiac2.drawCmd.snake = K => {
   };
   /** add an already built mesh to a pool: build two pools and draw them together */
   const hard2 = (B, g) => { const a = hard(B.rush(), 10), b = g ? hard(g, 10) : null; return (...v) => { drawCmd(a, ...v); if (b) drawCmd(b, ...v); }; };
-  /** shed skin: outfit intact but empty inside. HINH[layer], plus six more styles for films */
+  /** shed skin: outfit intact but empty inside. SHAPES[layer], plus six more styles for films */
   const STONE_DRAGON = [.93, .90, .72], effigy = o => { const B = sculpt(); (o.mirage || (Q => mirage(Q, o.c, o.trim_ || o.c)))(B); ball(B, 0, .02, .92, .34, .32, .30, o.mat || STONE_DRAGON, { n: 18, g: .3 }); for (const s of [1, -1]) ball(B, s * .13, o.bossFight ? -.375 : -.285, o.bossFight ? 1.0 : .95, .062, .03, o.eyesShut ? .012 : .075, INK, { n: 9, g: 0 }); if (o.mu) { const M = sculpt(); o.mu(M); const g = M.rush(); g.translate(0, 0, o.high_ ?? .68); return hard2(B, g); } return hard2(B); };
   const SHAPES = [0, 1, 2].map(i => effigy({ ...LAYERS[i], high_: i === 1 ? .84 : .68, bossFight: i === 0 })), VOX = (() => { const B = sculpt(); B.addFoe(ong([[0, -.2, .75], [0, .05, .45], [0, .15, .14], [.35, .55, .10], [.15, 1.15, .09], [-.30, 1.65, .08]], u => .23 * (1 - u * .75), 26, 12), { c: (x, y, z) => ((x + y + z) * 4 + 40) % 1 < .2 ? [.78, .72, .50] : STONE_DRAGON, g: .5 }); ball(B, 0, -.28, .84, .27, .30, .17, STONE_DRAGON, { n: 14 }); for (const s of [1, -1]) ball(B, s * .13, -.48, .90, .05, .03, .06, [.40, .36, .24], { n: 8 }); const k = hard(B.rush(), 10); return (...v) => drawCmd(k, ...v); })(); SHAPES.push(VOX);
   const drawStone = (l, x, y, a, s = 1.2, wrapLines2 = 0) => SHAPES[l](x, y, 0, wrapLines2 * 1.2, .10 * wrapLines2, a, [s * (1 + .15 * wrapLines2), s * (1 + .1 * wrapLines2), s * (1 - .72 * wrapLines2)]);

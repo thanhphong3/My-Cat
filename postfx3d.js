@@ -25,12 +25,12 @@ root.HPostFx = function (THREE, R) {
   const isEnding = make(U, `uniform sampler2D tS,tB,tT;uniform vec2 uPx;uniform float uAs,uT,uBl,uXoa,uTr,uQua,uSac,uToi,uDau,uHat,uVi,uBao,uTp,uNen,uMan,uVien;uniform vec2 uVach;uniform vec3 uBt,uBs,uCam;uniform vec4 uSo[4];uniform mat4 uV0,uIV;uniform float uMo;
     float hs(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
     void main(){ vec2 uv=vU; for(int i=0;i<4;i++){vec4 s=uSo[i];if(s.w>.001&&uMan<.5){vec2 d=(uv-s.xy)*vec2(uAs,1.);float l=length(d)+1e-4,b=.05+s.z*.16,w=smoothstep(b,0.,abs(l-s.z));uv-=d/l*w*s.w/vec2(uAs,1.);}}
-      vec2 c=uv-.5; float r2=dot(c,c); vec4 s0=texture2D(tS,uv); vec3 col=s0.rgb,dm=vec3(1.); float mo=0.;      // dm: phần đã làm tối, mo: độ mờ; tách màu ở rìa phải theo đúng hai thứ này
+      vec2 c=uv-.5; float r2=dot(c,c); vec4 s0=texture2D(tS,uv); vec3 col=s0.rgb,dm=vec3(1.); float mo=0.;      // dm: how much has been darkened, mo: blur amount; the edge colour split has to follow the same two
       if(uXoa>.01){ float k=clamp(abs(s0.a-uTr)/max(s0.a,.5)*1.5-.12,0.,1.)*uXoa; mo=min(1.,k*3.); vec3 a=col;float w=1.; if(k>.02){ for(int i=1;i<22;i++){float f=float(i),q=sqrt(f/22.)*11.*k,t=f*2.39996+hs(gl_FragCoord.xy)*.8;vec4 s=texture2D(tS,uv+vec2(cos(t),sin(t))*q*uPx);float ks=clamp(abs(s.a-uTr)/max(s.a,.5)*1.5-.12,0.,1.),m=s.a>s0.a-.4?1.:smoothstep(0.,.5,ks);m*=1.+min(dot(s.rgb,vec3(.33)),2.)*.9;a+=s.rgb*m;w+=m;} col=a/w; } }
-      // nhoè chuyển động: chỉ phông tĩnh (mặt nước và cảnh quanh hồ) bị kéo vệt theo máy, nhân vật vẫn sắc nét
+      // motion blur: only the static backdrop (water and the scenery round the lake) smears with the camera, characters stay sharp
       if(uMo>.01){ vec4 f=uIV*vec4(uv*2.-1.,1.,1.); vec3 w=uCam+normalize(f.xyz/f.w-uCam)*s0.a; float tinh=max(smoothstep(19.5,21.,length(w.xz)),smoothstep(.12,.03,w.y)); vec4 p=uV0*vec4(w,1.);
         if(tinh>.01&&p.w>.05){ vec2 v=(uv-(p.xy/p.w*.5+.5))*uMo; float l=length(v),px=length(v/uPx); v*=min(1.,.07/max(l,1e-5)); if(px>1.){ float j=hs(gl_FragCoord.xy+fract(uT)*37.)-.5,n=1.; vec3 a=s0.rgb; for(int i=0;i<10;i++){ vec4 s=texture2D(tS,uv+v*((float(i)+.5+j)/10.-.5)); float k=smoothstep(.45,.75,s.a/max(s0.a,.1)); a+=min(s.rgb,vec3(6.))*k; n+=k; } float k=tinh*smoothstep(1.,4.,px); col=mix(col,a/n,k); mo=max(mo,k); } } }
-      // cảnh tự chạy: viền nét quanh vật ở gần, nền xa tối bớt để nhân vật nổi rõ
+      // auto-run scenes: outline nearby objects and darken the far background so the characters stand out
       float xa=smoothstep(uTr*1.35,uTr*2.4,s0.a); if(uVien>.01){float q=1.35;float g=min(min(texture2D(tS,uv+vec2(q,0.)*uPx).a,texture2D(tS,uv-vec2(q,0.)*uPx).a),min(texture2D(tS,uv+vec2(0.,q)*uPx).a,texture2D(tS,uv-vec2(0.,q)*uPx).a));float net=smoothstep(.10,.30,(s0.a-g)/max(g,.1))*smoothstep(uTr*1.8,uTr*1.2,g)*uVien;dm*=1.-net*(1.-smoothstep(.6,1.4,max(col.r,max(col.g,col.b))));}
       if(uNen>.01)dm*=mix(vec3(1.),vec3(.34,.38,.50),uNen*xa); col*=dm;
       if(uQua>.002){ vec3 a=col;float j=hs(gl_FragCoord.xy+uT); for(int i=1;i<9;i++)a+=texture2D(tS,uv-c*uQua*(float(i)+j-.5)/8.).rgb; col=mix(col,a/9.,smoothstep(.02,.16,r2)); }
@@ -86,7 +86,7 @@ root.HPostFx = function (THREE, R) {
 
   let primary = null, mip = [], tt = null, W = 0, H = 0, Q = null;
   const slam = () => { for (const t of [primary, tt, rk, ...mip]) if (t) t.dispose(); primary = tt = rk = null; mip = []; };
-  /** w, h: real pixels; q: quality level { hau, aa, tia } */
+  /** w, h: real pixels; q: quality level { outro, aa, beamFx } */
   function size(w, h, q) {
     w = max(1, round(w)); h = max(1, round(h)); if (w === W && h === H && q === Q) return; W = w; H = h; Q = q; slam(); if (!q.outro) return;
     primary = rt(w, h, { depthBuffer: true, samples: q.aa }); let a = w / 2, b = h / 2; for (let i = 0; i < BOULDER3 && min(a, b) >= 4; i++) { mip.push(rt(a, b)); a /= 2; b /= 2; } if (q.beamFx) tt = rt(w / 4, h / 4);

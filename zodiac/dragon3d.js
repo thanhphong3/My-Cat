@@ -1,5 +1,5 @@
 /* Visuals for chapter 5, Thìn: the dragon (as a mist cluster or full-bodied), the misty rocky bay at dawn, Thuồng Luồng wearing fake horns, the Headless God holding a fan, the Cloud Curtain and the film scenes. Rules and lines are in dragon.js.
-   The dragon body is a chain of swimming segments (veThan), length set by A.than; head and chest use the cat's skeleton. */
+   The dragon body is a chain of swimming segments (drawBody), length set by A.than; head and chest use the cat's skeleton. */
 (function (root) {
 root.HZodiac2.drawCmd.dragon = K => {
   const { C, sculpt, ball2, cyl, panelBox, torus, ong, plane_, crack, mesh, backdrop, matte, hard, drawCmd, loft, ball, hat, dazed, person, makeRole, roundEyes, near_, scene, tr, n2, h2, sin, cos, PI, TAU, abs, max, min, hypot, random, atan2, floor, rnd, clamp, lerp, ease, out, ang, dir, turn, uT, glow, particles, quad, burst, splash, ripple, beam, blink_, KK, mg, catPose, rootNode, loe, toss2, LACQUER2, GOLD2, INK, CREAM, WHITE, flash, X } = K;

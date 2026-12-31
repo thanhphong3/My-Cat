@@ -1,5 +1,5 @@
 /* Achievements: each earned once, rewarding star pieces. Nothing touches the screen, so it's testable with node.
-   Input of check_(): { thang, quai, lien, tu, muc, hang, t, best, dem, miss, cap, lien8, hanh, ht, bua }: result of the fight just won (hanh: number of the cat's finished stages, ht: this fight is in the Journey), { cap } on an upgrade, or { dvt, tang, phuc, ngay, dem } when a night in the Endless Night ends. */
+   Input of check_(): { win2, foe, chain2, autoPlay, difficulty, hang, t, best, tally, miss, cap, chain28, journey, ht, talisman }: result of the fight just won (journey: number of the cat's finished stages, ht: this fight is in the Journey), { cap } on an upgrade, or { endless, tier2, blessing, snapNow2, tally } when a night in the Endless Night ends. */
 (function (root) {
   const freeWin = r => r.win2 && !r.autoPlay, DS = [
     { id: "crab", name_: "Đáy hồ yên giấc", desc: "Thắng Giáp Uyên", star2: 60, earned2: r => r.win2 && (r.foe === "crab" || r.chain2) },

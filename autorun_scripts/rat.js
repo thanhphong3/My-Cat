@@ -1,5 +1,5 @@
 /* Cinematic script for the Rat chapter (playing the Rat). How to write: autorun_scripts/README.md.
-   The three foes are drawn in rat_finale3d.js (outside the giap frame), so slam() doesn't take `b:`; custom fields (go, toc…) are set straight on S.b after slam(). */
+   The three foes are drawn in rat_finale3d.js (outside the giap frame), so slam() doesn't take `b:`; custom fields (go, speed_…) are set straight on S.b after slam(). */
 (function (root) {
   const R = typeof module !== "undefined" ? require("../autorun.js") : root.HAutorun;
   const { J, K, L, DODGE, JUMP, SPRING, DODGE_THROUGH, COMBO, KNOCK_UP, COUNTER, PARRY, CHAPTERS, HOLD, SPIN, PUNCH, CHARGE, rain, CK, CHARGE2, ATTACKS, TOUCH_ } = R;
@@ -159,7 +159,7 @@
     scene: S => {
       const { slam, emitFx, cry, wavePh, dodge, particle_, returnShot: replyK, bell, parry, bash, hold2, dashX, missed, finisher, firework, wagon, nuocXe, cam2, orbitCam, catAt, catRoll, burn, prev2, heavyHit, waterBreak, column, streak2, aura, past, auraColor, slashLine, windup, flowerRain, needEye,
         C, K: ORANGE, KK, quad, burst, splash, ripple, glow, particles, beam, slash, hoop, flash, sound, sin, cos, PI, PH, TAU, random, rnd, abs, min, max, clamp, lerp, ease, out, easeIn, span_, POSE } = S;
-      /** place Lord Cat; toc: 1 moving jerkily; nh: step rhythm; s: which hand slaps; vat: leaning back */
+      /** place Lord Cat; speed_: 1 moving jerkily; beat: step rhythm; s: which hand slaps; vat: leaning back */
       const catG = (x, o = {}) => { Object.assign(S.b, { speed_: o.speed_ || 0, beat: o.beat || 0, wf: o.wf || 0 }); slam(x, o); };
       const lanternDragon = x => { if (random() < .5) particles(x - 2 + rnd(.6), rnd(.6), 2.3 + rnd(.6), -2, rnd(.5), rnd(.5), [.55, .16, .06], .2, .6, 0); };
       const go = (k = 1) => { emitFx("indoors", { isEnding: k > 1 }); sound("indoors", .8, k > 1 ? .55 : .75); };
@@ -296,7 +296,7 @@
     scene: S => {
       const { slam, emitFx, cry, wavePh, cast, dodge, chain2, returnShot: replyK, slashHit, hold2, rotate_, dashX, missed, finisher, sit, cam2, orbitCam, shoulderCam, catAt, catRoll, burn, prev2, heavyHit, waterBreak, column, streak2, aura, past, auraColor, slashLine, windup, risingBits, flowerRain,
         C, K: ORANGE, KK, quad, burst, splash, ripple, glow, particles, beam, slash, hoop, flash, sound, sin, cos, PI, PH, TAU, random, rnd, abs, min, max, clamp, lerp, ease, out, easeIn, span_, POSE } = S;
-      /** place the ledger; vat: sideways tilt, lat: forward/back tilt */
+      /** place the ledger; vat: sideways tilt, flipOver: forward/back tilt */
       const ledger = (x, o = {}) => slam(x, o);
       const RED_ = [1, .22, .18], INK_ = [.22, .15, .46];
       /** red circles drawn by the ledger; that: the real circle, baby rats run into it */

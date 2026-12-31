@@ -1,10 +1,10 @@
 /* Lotus pond festival: rules for the five opponents in Free fight and Endless Night (auto-run follows the scripts in autorun.js, spirit_cinematics.js). Doesn't touch the screen, can be tested with node.
-   coc  Cóc Tía   : hops in bursts, lashes its tongue, calls lightning. While it sucks: strike into its mouth to choke it.
+   toad  Cóc Tía   : hops in bursts, lashes its tongue, calls lightning. While it sucks: strike into its mouth to choke it.
    ly   Kim Lý    : dives out of sight then bursts up from below. Hit by a palm strike or a dive while airborne, it falls.
-   roi  Chú Tễu   : attacks on the drumbeat. While he turns his back to sing, keep hitting; when he looks round, stand still.
-   rua  Kim Quy   : magic sword and hard shell. When it tucks in and rolls, counter with a palm strike or dive to flip it over.
-   buom Dạ Điệp   : sprinkles powder, flies in spirals. When it splits into four, only the one with the lamp lit is real.
-   free_roam.js reads the DS table: each has dau, parts, focus, trung (return false means the hit doesn't land), biPhan, don (one step of each attack), xoa (clean up an unfinished attack). */
+   puppet  Chú Tễu   : attacks on the drumbeat. While he turns his back to sing, keep hitting; when he looks round, stand still.
+   turtle  Kim Quy   : magic sword and hard shell. When it tucks in and rolls, counter with a palm strike or dive to flip it over.
+   moth Dạ Điệp   : sprinkles powder, flies in spirals. When it splits into four, only the one with the lamp lit is real.
+   free_roam.js reads the DS table: each has rooster2, parts, focus, isHit (return false means the hit doesn't land), countered, don (one step of each attack), clear_ (clean up an unfinished attack). */
 (function (root) {
   const { fan, routeOf, portrait } = typeof module !== "undefined" ? require("./moonshade.js") : root.HMoonshade, RAT = typeof module !== "undefined" ? require("./rat.js") : root.HRat, ZODIAC = typeof module !== "undefined" ? require("./zodiac.js") : root.HZodiac2;
   const TAU = Math.PI * 2, clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, u) => a + (b - a) * u, hyp = Math.hypot, wrap = a => { a = (a + Math.PI) % TAU; return (a < 0 ? a + TAU : a) - Math.PI; }, dir = a => [Math.sin(a), -Math.cos(a)], ang = (x, y) => Math.atan2(x, -y), turn = (a, b, m) => a + clamp(wrap(b - a), -m, m);
@@ -12,7 +12,7 @@
   const emitFx = (A, k, d = {}) => A.emit("hoi", { k, x: A.b.x, y: A.b.y, z: A.b.z + A.D.torso, a: A.b.a, ...d });
   const hold2 = (o, R = ARENA_R - 1.5) => { const r = hyp(o.x, o.y); if (r > R) { o.x *= R / r; o.y *= R / r; } return o; };
   const walk = (b, a, l) => { const [x, y] = dir(a); b.x += x * l; b.y += y * l; }, resting = (A, k = .7) => A.set("resting", k * A.L.resting), tired = (A, s) => A.set("tired", s);
-  /** a projectile: tra: can be scratched back; duoi: how strongly it homes on the cat; ve: after this many seconds it returns to the thrower */
+  /** a projectile: returnShot: can be scratched back; tail2: how strongly it homes on the cat; drawCmd: after this many seconds it returns to the thrower */
   const fire = (A, style_, x, y, z, a, v, o = {}) => { const [p, q] = dir(a); A.p.push({ id: ++A.id, k: "cast", style_, x, y, z, vx: p * v, vy: q * v, vz: 0, a, v, t: 0, L: 2.8, r: .5, dmg: 10, returnShot: true, tail2: 0, ...o }); };
   const bash = (A, x, y, r, T, dmg, src, wavePh = 0, high_ = 2.2) => { const h = hold2({ x, y }, ARENA_R); return A.warn(h.x, h.y, r, T, dmg, src, wavePh, high_); };
   /** a zone that follows the boss, only for drawing and knowing where to avoid; damage is computed by the attack itself */
@@ -197,7 +197,7 @@
     b.wf += dt * 1.5; hold2(b, DEPTH_.soar ? ARENA_R + 1 : ARENA_R - 2);
   }
 
-  /** flying projectiles: water bubbles, scales, paper fans, wind blades, light orbs. Returns "phan" when the cat counters just as the projectile touches */
+  /** flying projectiles: water bubbles, scales, paper fans, wind blades, light orbs. Returns "reflect_" when the cat counters just as the projectile touches */
   function cast(A, p, bd) {
     const b = A.b, m = A.m; p.t += bd;
     if (p.reflect_) { const f = A.D ? A.D.focus(A) : b, l = hyp(f.x - p.x, f.y - p.y, f.z - p.z) || 1, v = 27 * bd; p.x += (f.x - p.x) / l * v; p.y += (f.y - p.y) / l * v; p.z += (f.z - p.z) / l * v; if (p.t > 1.6 || b.z < -1) p.L = 0; else if (l < 1.6) { p.L = 0; const h = p.style_ === "shadow_" ? 30 : 17; A.hurtBoss(h, h * .5, p.x, p.y, p.z, { upgrade_: p.style_ === "shadow_", k: "reflect_", lotusPower: 4 }); } return; }

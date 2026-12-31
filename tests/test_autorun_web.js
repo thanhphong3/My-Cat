@@ -6,7 +6,7 @@ window.CHECK_SCRIPTS = async function (MOVES) {
     const foe = D.bell[i].foe; if (!KI.SCRIPTS[foe] || (MOVES && !MOVES.includes(foe))) continue;
     try {
       HS.store.set("journey.role_", D.id); HS.store.set("journey.autoPlay", "1"); HS.store.set(D.choose, String(i)); HS.selectFight("journey"); HS.skipFilm(); HS.startAuto(); HS.endFilm();
-      const ar = HS.ar; if (ar.foe !== foe || !ar.autoPlay) { lines.push(foe + ": khong vao duoc tran (" + ar.foe + ")"); continue; }
+      const ar = HS.ar; if (ar.foe !== foe || !ar.autoPlay) { lines.push(foe + ": could not enter the fight (" + ar.foe + ")"); continue; }
       const burn = n => { for (let k = 0; k < n; k++) HS.frame(1 / 20); };
       burn(150); ar.mode = "strike_"; ar.m.hp = 1e9;
       for (const h of [...KI.ACTS[foe], KI.PHASES[2], KI.PHASES[3], KI.finaleCrab(foe)]) for (let j = 0; j < h.beat2.length; j++) for (const isHit of [false, true]) {
@@ -15,7 +15,7 @@ window.CHECK_SCRIPTS = async function (MOVES) {
           const t = ar.autoPlay; if (t.period === "qte" && isHit) { const q = t.Q; if (q.type === "hold") ar.press(t.k); else if (q.type === "mash") ar.press(t.k); else if (t.toBeat <= .03) ar.press(t.k); }
           HS.frame(1 / 20); if (!isHit && t.period === "missed") failedR = true; else if (failedR) break; if (ar.mode !== "strike_") break;
         }
-        if (k >= 400) lines.push(`${foe} ${h.id}[${j}] ${isHit ? "isHit" : "missed"}: khong het nhip`);
+        if (k >= 400) lines.push(`${foe} ${h.id}[${j}] ${isHit ? "isHit" : "missed"}: beats not used up`);
       }
       rush.push(foe);
     } catch (e) { lines.push(foe + " " + (HS.ar && HS.ar.autoPlay && HS.ar.autoPlay.hoi && HS.ar.autoPlay.hoi.id + "[" + HS.ar.autoPlay.j + "] ") + e.stack.split("\n").slice(0, 3).join(" | ")); }
@@ -23,7 +23,7 @@ window.CHECK_SCRIPTS = async function (MOVES) {
   localStorage.clear(); Object.assign(localStorage, saved);
   return { rush, lines };
 };
-/** freeze for screenshots: build beat j of act id, hit it, then run until `paper` seconds after the hit (giay < 0: while waiting for input) */
+/** freeze for screenshots: build beat j of act id, hit it, then run until `paper` seconds after the hit (paper < 0: while waiting for input) */
 window.PREVIEW = function (foe, id, j = 0, paper = 0) {
   const HS = window.HS; window.HS_TEST = 1; window.requestAnimationFrame = () => 0;
   if (!HS.ar || HS.ar.foe !== foe || !HS.ar.autoPlay) {
@@ -35,7 +35,7 @@ window.PREVIEW = function (foe, id, j = 0, paper = 0) {
   const q = ar.autoPlay.Q; let c = 0; while (ar.autoPlay.period === "qte" && c++ < 300) { if (q.type === "tap") { if (ar.autoPlay.toBeat <= .03) ar.press(ar.autoPlay.k); } else ar.press(ar.autoPlay.k); HS.frame(1 / 30); }
   k = 0; while (ar.autoPlay.period === "isHit" && ar.autoPlay.t < paper && k++ < 900) HS.frame(1 / 30); return ar.autoPlay.period + " " + ar.autoPlay.t.toFixed(2);
 };
-/** contact sheet for visual review: muc = [[quai, idHoi, beat, seconds, caption]], one frozen frame per cell, overlaid on the page (click to dismiss) */
+/** contact sheet for visual review: difficulty = [[foe, idHoi, beat, seconds, caption]], one frozen frame per cell, overlaid on the page (click to dismiss) */
 window.GALLERY = function (difficulty, column = 4) {
   const W = innerWidth, H = innerHeight, w = W / column | 0, h = w * H / W | 0, to = document.getElementById("plane_") || document.body.appendChild(document.createElement("canvas")), sources_ = [...document.querySelectorAll("canvas")].filter(c => c !== to), lines = [];
   to.id = "plane_"; to.width = W; to.height = h * Math.ceil(difficulty.length / column); to.style.cssText = "position:fixed;left:0;top:0;z-index:99999;background:#000;width:" + W + "px"; to.onclick = () => to.remove();

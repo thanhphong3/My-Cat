@@ -71,7 +71,7 @@
     };
     const hard = {}, pose_ = { rooster2: "", co: "" };
     return {
-      /** deo: { dau, co } are ids of worn items, empty means nothing worn */
+      /** wear: { rooster2, co } are ids of worn items, empty means nothing worn */
       wear2(wear) { for (const c of ["rooster2", "co"]) { const id = (wear && wear[c]) || ""; if (pose_[c] === id) continue; if (pose_[c]) hard[pose_[c]].visible = false; pose_[c] = id; if (!id) continue; if (!hard[id]) { hard[id] = BLUE_MAKERS[id](); (c === "rooster2" ? J.Head : J.Neck || J.InkLotus_Body).add(hard[id]); } hard[id].visible = true; } },
       hooks(dt, t, p) { for (const c of ["rooster2", "co"]) { const f = hooks[pose_[c]]; if (f) f(dt, t, p); } }, get pose_() { return { ...pose_ }; }, m };
   }

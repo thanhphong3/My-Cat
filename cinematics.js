@@ -1,6 +1,6 @@
 /* Cutscene staging for auto mode: each beat in autorun.js has preset positions, poses, effects and camera angles.
    Camera convention: wide lens, low and close, behind the cat's shoulder for depth; cat in the left foreground, boss looming further in.
-   The camera sweeps continuously from one shot to the next (lia) and only hard-cuts on big impacts; in slow motion it still moves in real time, so it orbits the characters (gio). */
+   The camera sweeps continuously from one shot to the next (lia) and only hard-cuts on big impacts; in slow motion it still moves in real time, so it orbits the characters (wind). */
 (function (root) {
 root.HCinematics = function (G) {
   const { THREE, C, K, KK, CB, RB, uT, scFx, gfx, rootNode, mat, up3, cam, MJ, mg, setCam, jolt, catPose, catRepose, cuaPose, rongPose, quad, burst, splash, ripple, glow, particles, beam, slash, block2, ghost, blink_, flash, hoop, gaiL, STONE, LAMPS, WHIRL, sound } = G;
@@ -36,7 +36,7 @@ root.HCinematics = function (G) {
   let NB = null, H6 = false;      // NB: controller for the last six opponents (spirit_cinematics.js); H6: fighting one of those six
   let A, m, b, s, dt, t, isC, awakened = false, camMode = "", vertMap = -1, tr = 0, m0 = {}, b0 = {}, breath = 0, moonPin = 0; const auraColor = () => awakened ? C.gold : C.gem, colorB = () => isC ? C.purple : H6 ? NB.color_() : C.fire2, flashB = () => { CB.fl = RB.fl = 1; if (H6) NB.loe(); }, past = x => tr < x && s.t >= x;
   let CAM_LAST = null, LI = null, tk = 0;      // last camera frame, running sweep, real seconds since entering this angle
-  /** set camera: p position, l look-at; r: half-width that must be visible; net: background blur; nghieng: roll; lia: seconds to sweep from the previous angle (0 is a hard cut) */
+  /** set camera: p position, l look-at; r: half-width that must be visible; net: background blur; tiltAngle: roll; lia: seconds to sweep from the previous angle (0 is a hard cut) */
   function cam2(key, p, l, fov, { r = 0, sharpness = .22, tiltAngle = 0, setPhase = 0, lia = 0 } = {}) {
     if (key !== camMode) { camMode = key; tk = 0; if (lia && CAM_LAST) LI = { t: 0, T: lia, o: CAM_LAST }; else { LI = null; K.cut = K.snapNow = true; for (const v of TRAILS) v.P.length = v.fresh ? min(1, v.P.length) : 0; } }
     let [x, y, z] = p, d = hypot(x - l[0], y - l[1], z - l[2]); const a = G.aspect_(), th = tan(fov * PI / 360) * (a < 1.5 ? min(1.55, 1.5 / a) : 1) * a; if (r) { const q = (a < 1 ? r * .74 : r) / th; if (q > d) { const k = q / d; x = l[0] + (x - l[0]) * k; y = l[1] + (y - l[1]) * k; z = l[2] + (z - l[2]) * k; d = q; } } else if (a < 1) { const k = 1.12; x = l[0] + (x - l[0]) * k; y = l[1] + (y - l[1]) * k; z = l[2] + (z - l[2]) * k; d *= k; }
@@ -54,7 +54,7 @@ root.HCinematics = function (G) {
   const orbitCam = (key, T, g, R, h, fov, o) => cam2(key, [T[0] + sin(g) * R, T[1] - cos(g) * R, h], T, fov, o);
   /** camera flies from frame A to frame B; each frame is [x, y, z, look x, y, z, fov] */
   const flyCam = (key, A, B, u, o) => { const c = mixHash(A, B, ease(u)); cam2(key, c.slice(0, 3), c.slice(3, 6), c[6], o); };
-  /** over the cat's shoulder: behind, offset south, above the cat's feet; look at a point xa meters from the cat, at height nz */
+  /** over the cat's shoulder: behind, offset south, above the cat's feet; look at a point far_ meters from the cat, at height nz */
   const shoulderCam = (key, pullBack, offset_, high_, far_, nz, fov, o) => cam2(key, [m.x - pullBack, m.y - offset_, m.z + high_], [m.x + far_, m.y * .4, nz], fov, o);
   /** feint: the camera waits behind where the cat will fall, and the cat flies straight at the lens */
   const flyAtCam = (x, y, o) => { const k = .9 * ease(clamp((m.z - 2.4) / 3.4)); cam2("topple", [x - 3.1 + .12 * wind("topple"), y - 2.9, .75], [lerp(x + 4.4, m.x + .8, k), lerp(y * .5 + .9, m.y, k), lerp(2.2, m.z + .3, k)], 62, { sharpness: .1, tiltAngle: -.05, ...o }); }; // cat falling from high up: the camera looks up, then descends with the cat

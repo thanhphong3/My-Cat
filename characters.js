@@ -1,6 +1,6 @@
 /* The playable characters. Each zodiac animal has its own movement and attacks; shared rules (perfect dodge, counter, rage, form) are the same for all.
-   cao: [three-hit combo, hit after a perfect dodge, hit right after a dodge]. d: how long the hit lasts, h: moment of contact, dmg: damage, the: stagger bar fill.
-   v: run speed. nhay: first and second jump force. ne: speed, duration, invulnerable time and cooldown. gam: after this many bites a big chunk breaks off. Doesn't touch the screen. */
+   high_: [three-hit combo, hit after a perfect dodge, hit right after a dodge]. d: how long the hit lasts, h: moment of contact, dmg: damage, the: stagger bar fill.
+   v: run speed. jump: first and second jump force. dodge: speed, duration, invulnerable time and cooldown. gam: after this many bites a big chunk breaks off. Doesn't touch the screen. */
 (function (root) {
   const ROLES = {
     cat2: { name_: "Mèo", animal: "Mão", v: 9.6, jump: [12, 10.5], dodge: { v: 24, d: .26, iv: .30, slot_: .5 }, gam: 0,

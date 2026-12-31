@@ -1,5 +1,5 @@
-/* Opening films: a short four- or five-shot piece per opponent, telling why it holds a star shard. Lines and timings are in HT.MO in journey.js.
-   Borrows the camera and poses of cinematics.js (DA.kit); props modeled in blender3d/props.py.
+/* Opening films: a short four- or five-shot piece per opponent, telling why it holds a star shard. Lines and timings are in HT.INTRO in journey.js.
+   Borrows the camera and poses of cinematics.js (CINE.kit); props modeled in blender3d/props.py.
    The story requires: no daylight, and the empty spot on Chú Tễu's stage is left for viewers to notice on their own. */
 (function (root) {
 root.HIntroScenes = function (G) {
@@ -7,7 +7,7 @@ root.HIntroScenes = function (G) {
   const { POSE, cam2, orbitCam, flyCam, catAt, column, aura, risingBits, dropUp, past, crabAt, gam, ease, out, span_, dragonPose, SM, addFoe, NOISE_GLSL } = X, { sin, cos, PI, hypot, random, abs, min, max, floor } = Math, TAU = PI * 2, PH = PI / 2, rnd = (a = 1) => (random() - .5) * 2 * a, easeIn = u => clamp(u) ** 2.2;
 
   /* ------------------------------------------------------------ props */
-  const D = (root.HS_MODELS || {}).phu, mesh = (name_, m) => { const q = D && D.L["props." + name_], e = q ? new THREE.Mesh(root.HMesh2.solve(THREE, setG, D, q[1]), m) : new THREE.Object3D(); e.visible = false; e.frustumCulled = false; e.rotation.order = "ZYX"; rootNode.add(e); return e; };
+  const D = (root.HS_MODELS || {}).extras, mesh = (name_, m) => { const q = D && D.L["props." + name_], e = q ? new THREE.Mesh(root.HMesh2.solve(THREE, setG, D, q[1]), m) : new THREE.Object3D(); e.visible = false; e.frustumCulled = false; e.rotation.order = "ZYX"; rootNode.add(e); return e; };
   const starMat = mat(), mCrack = mat(), blackMat = mat(), SHARDS = Array.from({ length: 8 }, () => mesh("starShard", starMat)), CAT_LAMP = mesh("catLamp", blackMat), ZODIAC_IDS = ["rat", "ox", "tiger", null, "dragon", "snake", "horse", "goat", "monkey", "rooster", "dog", "pig"], CRACKS = ZODIAC_IDS.map(k => k && mesh("puppet_" + k, mCrack));
   // glowing purple cracks spreading on the water as Giáp Uyên stirs
   const CRACK = addFoe(new THREE.PlaneGeometry(1, 1).rotateX(-PH), SM({ uP: { value: 0 }, uA: { value: 0 } }, "varying vec2 vU;void main(){vU=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}", `uniform float uT,uP,uA;varying vec2 vU;${NOISE_GLSL}float nut(vec2 p){float r=length(p),a=atan(p.y,p.x)+(n(p*7.)-.5)*.9+(n(p*19.)-.5)*.28,k=a/6.28318*9.,d=abs(fract(k)-.5);float v=(.5-d)*r*4.4;float b=abs(n(p*9.+4.)-.5)*1.1+smoothstep(.1,.7,r)*.05;return min(v,b);}void main(){float r=length(vU);if(r>1.)discard;float d=nut(vU),e=smoothstep(.035,.0,d),h=smoothstep(.22,.0,d);float m=smoothstep(uP,uP-.16,r)*smoothstep(1.,.6,r);vec3 c=vec3(.62,.20,1.)*(h*.55+e*1.5)+vec3(1.,.8,1.)*e*e*.6;gl_FragColor=vec4(c*m*uA*(.85+.15*sin(uT*9.+r*14.)),1.);}`));
@@ -154,7 +154,7 @@ root.HIntroScenes = function (G) {
   /* ending films are in boss_endings.js, sharing tools with the opening films */
   const OUTRO = root.HEpilogueScene(G, { shard, lamp, place_, lamp1, tr, narrow, noCat, sit, hideAll, boss, cry, pm, dropped_, m_, b_, CAT_LAMP, blackMat, ZODIAC_IDS, CRACKS, mCrack, catAt, orbitCam, column, aura, risingBits, crabAt, gam, ease, out, span_, dragonPose, rnd });
   HN.GP.linkFilm({ shard, lamp, place_, lamp1, tr, narrow, noCat, sit, hideAll, boss, cry, pm, dropped_, m_, b_, CAT_LAMP, blackMat, puppet, ZODIAC_IDS, CRACKS, catAt, orbitCam, column, aura, risingBits, gam, ease, out, span_, sound, A: () => A, dt: () => dt });      // films for the ten zodiac chapters are in zodiac/*3d.js
-  /** render the film frame at second T_; arena.phimL: "MO" is the opening film, "HAU" the ending film */
+  /** render the film frame at second T_; arena.filmKind: "INTRO" is the opening film, "OUTRO" the ending film */
   function drawCmd(d, arena, T_) {
     if (arena.foe === "temple" && !arena.filmKind) { const c = HN.GP.getChapter("temple"), { L, milestone, k } = c.filmClock(arena), T1 = arena.period === "letGo" || arena.period === "intro2" ? arena.timer : 0; hide(); A = arena; m = A.m; b = A.b; dt = d; t = uT.value; A.filmGate = null; let i = milestone.findIndex((x, j) => T1 < milestone[j + 1]); if (i < 0) i = L.length - 1; t0 = milestone[i]; u = max(0, T1 - t0); nowT = Q !== k + i; Q = k + i; CINE.relay(d, A, T1, () => L[i]({ u, t, dt, A, m, b, Q })); if (arena.period !== "letGo") c.presculpt(d, A); return; }
     if (arena.filmKind === "STORY") { const k = arena.filmK, P = root.HJourney.STORY[k], film3 = STORY3 ||= root.HStoryFilms3(HN.GP.kit), L = film3.F[k]; hide(); A = arena; m = A.m; b = A.b; dt = d; t = uT.value; A.filmGate = null; if (T_ <= d * 1.5) film3.sculptAll(k); let i = P.milestone.findIndex((x, j) => T_ < P.milestone[j + 1]); if (i < 0) i = L.length - 1; t0 = P.milestone[i]; u = max(0, T_ - t0); nowT = Q !== k + "e" + i; Q = k + "e" + i; if (nowT) b.t = 0; CINE.relay(d, A, T_, () => { if (P.bell && past(P.bell)) sound("bell", 1, 1); L[i]({ u, t, dt, A, m, b, Q }); }); return; }      // long films: painting styles in postfx3d.js, models in story_films3d.js

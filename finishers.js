@@ -1,4 +1,4 @@
-/* Finale: each opponent is finished off in its own way (Giáp Uyên's palm duel is in cinematics.js). Button chains are in KET in autorun.js, each beat is a function in KET[opponent][j].
+/* Finale: each opponent is finished off in its own way (Giáp Uyên's palm duel is in cinematics.js). Button chains are in FINALE in autorun.js, each beat is a function in FINALE[opponent][j].
      Đăng Long   ride its back, cling, claw down the spine, slam the head into the pond   Nguyệt Ảnh  parry, weave, parry, one cut in silence
      Cóc Tía     throw a lotus into its mouth, punch the belly swollen, kick it off like a deflating balloon      Kim Lý      chase across the water, leap off the gate post, kick it over the Vũ Môn gate
      Chú Tễu     drum duel to the beat, the last stroke flings him into the sky              Kim Quy     ride the sword, seize the sword, cleave the pond in two
@@ -21,11 +21,11 @@ root.HFinishers = function (G, H) {
   const at_ = (p, a, o) => catAt(p[0], p[1], p[2], a, o);
   const DRILL = { pitch: 2.35, sq: 1.26, f1: -2.9, p1: .22, f2: -2.9, p2: .22, e: 1, h1: -.3, h2: .1, fly: 1, ear: 1, brow: 1, mouth: 1, hk: .7, amp: .1 }, SLAM = { pitch: 1.15, sq: .9, f1: -1.5, p1: .5, f2: -1.4, p2: .5, e: 1, h1: -.9, h2: .7, brow: 1, ear: 1, mouth: .5, amp: .4, fly: .5 };
   const firework = (x, y, z, c, k = 1) => { burst(x, y, z, 74 * k, c, { v: 9 * k, s: .46, l: 1.7, g: -3 }); burst(x, y, z, 14, C.moonPin, { v: 5, s: .2, l: .8, g: -2 }); quad(1, x, y, z, .5, 7 * k, .5, c, .9); glow(x, y, z, 5 * k, c, 1); sound("lanternPop", .7, 1 + rnd(.2)); }, flowerRain = (x, y, n = 1, c = C.fail2) => { for (let i = 0; i < n; i++) particles(x + rnd(9), y + rnd(7), 7 + rnd(2), rnd(.6), rnd(.6), -1.3, random() < .6 ? c : auraColor(), .18, 2.4, 0, 0); };
-  /** cat sits still once it's all over; v: seconds since cutting to this scene; nhin: how far the head turns toward you */
+  /** cat sits still once it's all over; v: seconds since cutting to this scene; gaze: how far the head turns toward you */
   const sit = (x, y, z, a, v, gaze = 0) => { catAt(x, y, z, a, { st: "sit", p: { eye: v < 1.1 ? .1 : 1, nod: -.1, turn: gaze * ease((v - 1) / .5), sq: 1 + .02 * sin(t * 2) } }); if (z > .2) X.catZ(z); };
   /** lantern number i at point p, size k */
   const lamp = (i, p, k = .52, setPhase = 1.7) => { const e = LAMPS[i]; if (!e) return; e.visible = true; e.position.set(...p); e.rotation.set(0, .12 * sin(t + i), t * .4 + i); e.scale.setScalar(max(.01, k)); e.material.uniforms.uE.value = setPhase; e.material.uniforms.uFa.value = 0; glow(...p, 4.4 * k, C.gold, .35); };
-  /** the handheld sword: held still at tilt dung (-1 tip to the sky, 0 level, 1 tip down) */
+  /** the handheld sword: held still at tilt assemble (-1 tip to the sky, 0 level, 1 tip down) */
   const cam_ = (x, y, z, a, co, assemble) => sword(x, y, z, a, co, assemble || .001, 0);
   /** two upright walls of water, used when the pond is cleft in two */
   const WALLS = [1, -1].map(() => { const e = X.addFoe(new X.THREE.PlaneGeometry(1, 1, 60, 1).rotateX(PH).translate(0, 0, .5), X.SM({ uA: { value: 0 }, uC: { value: new X.THREE.Vector3() } }, "varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}", `uniform float uT,uA;uniform vec3 uC;varying vec2 vU;${X.NOISE_GLSL}void main(){vec2 p=vec2(vU.x*34.,vU.y*3.-uT*3.4);float f=n(p)*.55+n(p*vec2(2.3,2.6)+4.)*.45,e=.80+.20*n(vec2(vU.x*20.,uT*1.6));float a=smoothstep(.20,.80,f)*.8+smoothstep(e-.16,e-.02,vU.y)*.9+.16;a*=smoothstep(e+.03,e-.04,vU.y)*smoothstep(0.,.05,vU.x)*smoothstep(1.,.95,vU.x);gl_FragColor=vec4((uC*(.35+.5*f)+vec3(.7,1.,.95)*pow(f,3.)*.8)*a*uA,1.);}`), X.gfx); return e; });
@@ -242,7 +242,7 @@ root.HFinishers = function (G, H) {
   /* ============================================================ Dạ Điệp: climb the lanterns, whirl up, drill through */
   {
     const XB = 3.2, DP = [[-1.5, -1.0, 2.7], [5.6, -1.5, 5.2], [-.4, -1.2, 7.6]], BZ = [4.6, 4.8, 7.2, 7.6];
-    /** lanterns floating around the pond; bo_: the ones in use as jump steps */
+    /** lanterns floating around the pond; dropped_: the ones in use as jump steps */
     const bind_ = (r, z0, v, dropped_ = []) => { for (let i = 3; i < 15; i++) { const g = i * 2.4 + t * v, q = r * (.75 + (i * 37 % 10) / 22); lamp(i, [XB + cos(g) * q, 1 + sin(g) * q, z0 + (i * 53 % 11) * .75 + .2 * sin(t * 1.3 + i)], .42); } DP.forEach((p, i) => { if (!dropped_.includes(i)) lamp(i, [p[0], p[1], p[2] + .08 * sin(t * 2 + i)], .85); }); }, lampPos = i => { const p = DP[i]; return [p[0], p[1], p[2] + .72]; };
     const moth = (z, o = {}) => slam(XB, { st: "resting", z: z + .15 * sin(t * 2.2), ...o });
     const jump = i => () => {      // leap from lantern i to lantern i + 1

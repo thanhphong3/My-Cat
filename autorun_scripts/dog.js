@@ -40,7 +40,7 @@
       const { slam, emitFx, wavePh, dodge, chain2, hold2, dashX, needEye, cam2, orbitCam, shoulderCam, catAt, burn, prev2, heavyHit, streak2, aura, slashLine, past, auraColor, windup, risingBits, gold2, flyAtCam, missed, finisher, flowerRain,
         C, K: ORANGE, quad, burst, glow, particles, beam, sound, sin, cos, PI, PH, TAU, abs, random, rnd, max, min, clamp, lerp, ease, out, span_, POSE } = S;
       const { beatStep, skin, drought, bark, wrapUp } = common(S);
-      /** place Ông Ba Bị. bi: sacks left; xep: sack deflated; an: ducked into the bush (0..1); tre: kids that have run out */
+      /** place Ông Ba Bị. ball: sacks left; wrapLines2: sack deflated; an: ducked into the bush (0..1); delay_: kids that have run out */
       const granny = (x, o = {}) => { S.A.delay_ = o.delay_ || 0; slam(x, { ...o, b: { ball: o.ball ?? 3, wrapLines2: !!o.wrapLines2, hide: o.hide || 0, sit: o.sit || 0, arm: o.arm, bowHead: o.bowHead || 0 } }); };
       /** leaves and dust sucked toward the sack mouth */
       const missCost = (x, k) => { for (let i = 0; i < 4; i++) { const a = rnd(.9), r = 2 + 5 * random(), px = x - r, py = a * r * .5; particles(px, py, .3 + 2 * random(), r * 2 * k, -py * 2 * k, .4, i % 2 ? [.6, .7, .3] : [.62, .55, .42], .2, .4, 0, 0); } glow(x - 1.3, 0, 1.6, 2.6 * k, [.30, .22, .40], .8); };
@@ -140,7 +140,7 @@
       const { slam, emitFx, wavePh, dodge, chain2, returnShot, parry, hold2, dashX, cam2, orbitCam, shoulderCam, catAt, burn, prev2, heavyHit, column, streak2, aura, slashLine, past, auraColor, windup, risingBits, gold2, flyAtCam, missed, finisher, cast,
         C, K: ORANGE, quad, burst, glow, particles, beam, sound, sin, cos, PI, PH, TAU, abs, random, rnd, max, min, clamp, lerp, ease, out, span_, POSE } = S;
       const { beatStep, skin, drought, bark, wrapUp } = common(S);
-      /** place the captain. day: ropes left; anLinh: hide the six soldiers following */
+      /** place the captain. day: ropes left; eatenSouls: hide the six soldiers following */
       const dual2 = (x, o = {}) => slam(x, { ...o, b: { thread: o.thread || 0, eatenSouls: o.eatenSouls || 0, sit: o.sit || 0, arm: o.arm, bowHead: o.bowHead || 0 } });
       /** a column of soldiers marching along a road across the arena */
       const row = (i, x, w) => S.A.h.push({ id: i, k: "routeOf", src: "bell2", x, y: 7, a: 0, r: 14, w: 1, t: clamp(w, .03, .97), T: 1 });
@@ -232,7 +232,7 @@
       const { slam, emitFx, wavePh, dodge, returnShot, hold2, cam2, orbitCam, shoulderCam, catAt, burn, prev2, heavyHit, waterBreak, streak2, aura, slashLine, past, auraColor, windup, risingBits, gold2, flyAtCam, missed, finisher, flowerRain,
         C, K: ORANGE, quad, burst, glow, particles, beam, sound, sin, cos, PI, PH, TAU, abs, random, rnd, max, min, clamp, lerp, ease, out, span_, POSE } = S;
       const { beatStep, skin, drought, bark, wrapUp } = common(S);
-      /** place the gate. dong: how far shut (0 wide open, 1 fully closed) */
+      /** place the gate. halt_: how far shut (0 wide open, 1 fully closed) */
       const cg = (x, o = {}) => slam(x, { ...o, b: { halt_: o.halt_ ?? .35, filmClosed: undefined, appear: false } });
       const wind = k => { for (let i = 0; i < 5; i++) particles(-7 + rnd(2), rnd(4), .3 + 3.4 * random(), 17 * k, rnd(1), rnd(.5), i % 2 ? [.62, .82, .78] : [.45, .60, .28], .18, .8, 0, 0); };
       const sit = (i, x, y, w) => S.A.h.push({ id: 600 + i, k: "mixHash", src: "sit", x, y, r: 1.2, t: clamp(w, .02, .98), T: 1 });

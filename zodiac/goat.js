@@ -3,7 +3,7 @@
    Curse: the two can't stand on the same side. After the chapter they merge; the other only runs out when called. */
 (function (root) {
   const G = typeof module !== "undefined" ? require("../zodiac.js") : root.HZodiac2, hyp = Math.hypot, { H } = G;
-  /** m.dg: the other goat { x, y, z, a, st: theo | huc | ve, t }. In the last fight it's the opponent, so there's none */
+  /** m.otherGoat2: the other goat { x, y, z, a, st: theo | ram2 | drawCmd, t }. In the last fight it's the opponent, so there's none */
   const hasPartner = A => A.foe !== "hungrygoat", pinch = (A, m) => { if (A.t - (m.clampTime ?? -9) > 5) { m.clampTime = A.t; G.K.emitFx(A, "pinch", { x: A.b.x, y: A.b.y }); } A.tally.pinch = (A.tally.pinch || 0) + 1; };
   const isHit = (A, dmg, poise, o) => { const P = A.parts(), p = P[0], f = A.focus; if (!p) return false; A.stop = .05; A.hurtBoss(dmg * p.m, poise, f.x, f.y, f.z, { upgrade_: true, k: "toward", kind_: "lotusPower", lotusPower: 3, ...o }); return true; };
   G.addFoe({
@@ -47,9 +47,9 @@
         "Đầy một vạch nộ là dùng được. Để dành hai, ba vạch thì mạnh hơn nhiều.": "Đầy một vạch nộ là hai con đổi vai cho nhau. Để dành hai vạch thì cả cầu rung lên." } },
     vow: "Hai con dê không đứng cùng một phía được. Con này tiến thì con kia lùi.", stature: ["Hai con đổi vai cho nhau rồi cùng xông vào. Đầy một vạch nộ rồi bấm nút tuyệt chiêu.", "Đủ hai vạch nộ thì đen trắng chạm đầu, rung cả cây cầu."],
     foe: {
-      loom: { name_: "Khung Cửi Nàng Bân", phu: "Cái áo may hoài không xong", desc: "Sợi chỉ cột vào chân cả hai con dê. Chạy vòng quanh khung cửi thì con kia cũng chạy vòng theo, chỉ rối hết vào nhau.", color_: "#8fc4ff", precise: [105, 2.2], attack_: [["shuttle", "Phóng thoi"], ["beater", "Dập khổ dệt", 1], ["gold", "Mưa kim"], ["frost", "Gió rét"], ["branch", "Cột chỉ"]] },
-      envoy: { name_: "Sứ Giả Nhà Trời", phu: "Vẫn cầm tờ lệnh đêm đó", desc: "Ông ra đòn đều như đếm nhịp, chỉ muốn qua cầu cho xong việc. Đứng chặn một đầu cầu, con kia sẽ chặn đầu còn lại.", color_: "#ffcf6a", precise: [110, 2.3], attack_: [["rooster2", "Đóng dấu", 1], ["decree", "Trải tờ lệnh"], ["hooks", "Bước đúng phép", 1], ["indoors", "Trống canh"], ["past", "Đòi qua cầu"]] },
-      hungrygoat: { name_: "Dê Đen và Dê Trắng", phu: "Không ai chịu lùi", desc: "Càng húc cầu càng nứt. Lúc nó đứng nhìn chằm chằm thì đừng húc, bước lùi ba bước.", color_: "#d9c7ff", precise: [115, 2.4], attack_: [["charge", "Húc thẳng", 1], ["particles", "Hất sừng", 1], ["slam", "Nhảy vách", 1], ["skin", "Đá sỏi"], ["gaze", "Nhìn chằm chằm"]] },
+      loom: { name_: "Khung Cửi Nàng Bân", subtitle: "Cái áo may hoài không xong", desc: "Sợi chỉ cột vào chân cả hai con dê. Chạy vòng quanh khung cửi thì con kia cũng chạy vòng theo, chỉ rối hết vào nhau.", color_: "#8fc4ff", precise: [105, 2.2], attack_: [["shuttle", "Phóng thoi"], ["beater", "Dập khổ dệt", 1], ["gold", "Mưa kim"], ["frost", "Gió rét"], ["branch", "Cột chỉ"]] },
+      envoy: { name_: "Sứ Giả Nhà Trời", subtitle: "Vẫn cầm tờ lệnh đêm đó", desc: "Ông ra đòn đều như đếm nhịp, chỉ muốn qua cầu cho xong việc. Đứng chặn một đầu cầu, con kia sẽ chặn đầu còn lại.", color_: "#ffcf6a", precise: [110, 2.3], attack_: [["rooster2", "Đóng dấu", 1], ["decree", "Trải tờ lệnh"], ["hooks", "Bước đúng phép", 1], ["indoors", "Trống canh"], ["past", "Đòi qua cầu"]] },
+      hungrygoat: { name_: "Dê Đen và Dê Trắng", subtitle: "Không ai chịu lùi", desc: "Càng húc cầu càng nứt. Lúc nó đứng nhìn chằm chằm thì đừng húc, bước lùi ba bước.", color_: "#d9c7ff", precise: [115, 2.4], attack_: [["charge", "Húc thẳng", 1], ["particles", "Hất sừng", 1], ["slam", "Nhảy vách", 1], ["skin", "Đá sỏi"], ["gaze", "Nhìn chằm chằm"]] },
     },
     boss(K, M, H) {
       const { tired, emitFx, dir, hold2, clamp, turn, wrap } = K, frost = M.wind({ T: .8, S: 2.2, F: -8.5, r: 24, go: .6, byId: .9, dmg: 13, tired: .8 });

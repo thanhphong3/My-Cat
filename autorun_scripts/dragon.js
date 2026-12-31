@@ -10,11 +10,11 @@
     const { catAt, clamp, missed } = S;
     /** lash: c 0 lash right, 1 lash left, 2 raise high; u 0..1 is lash progress */
     const fan = (x, y, z, a, u, c = 0) => { const m = S.m; m.combo = c; m.d = .4; m.t = .39 * clamp(u); catAt(x, y, z, a, { st: "high_" }); };
-    /** flying dragon: st di ban may bo ne dau */
+    /** flying dragon: st walk ban may slam dodge rooster2 */
     const soar = (x, y, z, a, st = "walk", spd = 0) => catAt(x, y, z, a, { st, spd });
-    /** frame for one beat: slot_(u lead-in 0..1, q closing circle), out_(t seconds after the hit), hong: boss on a miss */
+    /** frame for one beat: slot_(u lead-in 0..1, q closing circle), out_(t seconds after the hit), fail2: boss on a miss */
     const beat = o => () => { const s = S.s; if (s.slot_) o.slot_(s.cast ? clamp(s.t / s.beat.enter) : 1, s.q); else if (s.fail2) missed(() => o.fail2(s.t), o.x ?? -6); else o.out_(s.t); };
-    /** dragon projectiles: da (rock), mua (raindrop), song (wave) */
+    /** dragon projectiles: da (rock), rain (raindrop), song (wave) */
     const spit = (style_, x, y, z, vx = 1, vy = 0, i = 0) => S.A.p.push({ id: 900 + i, k: "lotusPower", style_, x, y, z, vx, vy, vz: 0, t: S.t % 3 + 1 });
     /** pull clouds over the bay, k 0..1 */
     const pullClouds = k => { S.A.guard2 = k <= 0 ? 0 : 2.9 - .34 * clamp(k); };
@@ -149,7 +149,7 @@
       };
       /* ---- Thuồng Luồng's own extras */
       function nuocXe(x) { if (random() < .7) splash(x + .8, rnd(.8), .9); particles(x + 1.2, rnd(.8), .4 + random(), 5, rnd(1), 1.5, C.water, .2, .5, -6); }
-      /** meoO resets m.t, so set the rock lift afterwards */
+      /** catAt resets m.t, so set the rock lift afterwards */
       function catPose_(st, k) { const m = S.m; S.catAt(m.x, m.y, m.z, PH, { st }); m.t = k; }
       function b_() { return S.b; }
       function dragonCheek(q) { orbitCam("m", [-4, 0, 1.2], -PH + .75 - .2 * q, 4.8 - .6 * q, 1.0, 58, { lia: .25, sharpness: .15, tiltAngle: .06 }); }
@@ -302,7 +302,7 @@
       const { slam, emitFx, cry, cast, returnShot, missed, cam2, orbitCam, needEye, aura, auraColor, streak2, slashLine, prev2, heavyHit, waterBreak, hoop, past, windup, ghost, finisher, lotusBurst,
         C, K: ORANGE, KK, quad, burst, splash, ripple, glow, particles, beam, slash, flash, blink_, sound, sin, cos, PI, PH, TAU, random, rnd, abs, min, max, floor, clamp, lerp, ang, dir, ease, out, easeIn, span_ } = S;
       const { fan, soar, beat, spit, pullClouds } = onSound(S);
-      /** place the curtain: day thickness, lop layers opened, tinh eyes open, hoi the ring of "why" around the dragon */
+      /** place the curtain: day thickness, layer layers opened, wake eyes open, hoi the ring of "why" around the dragon */
       const screen_ = (x, o = {}) => { slam(x, { ...o, b: { layerAmount: o.thread ?? .3, layer: o.layer || 0, intro_: o.layer >= 5 ? 5 : undefined, wake: !!o.wake, breathing: !!o.hoi, inLayer: false, hoi: o.hoi || 0, hide: o.hide || 0 } }); const A = S.A; A.torso = 8; A.segment = []; A.skin = []; pullClouds(o.guard2 || 0); };
       /** one cloud layer parts */
       const cloudGap = (x, z = 3.4) => { emitFx("openLayer", { x, y: 0, layer: 1 }); quad(3, x - 1.6, -1, z, 1, 8, .7, C.water, 1); sound("stun", .8, 1.2); sound("lotusBurst3", .8, .9); };

@@ -4,7 +4,7 @@
 (function (root) {
   function lines() {
     const SAMPLE_RATE = 32000, TAU = Math.PI * 2;
-    /* ---- tracks. buoc: seconds per step; o: steps per bar; goc: root note (MIDI number); thang: scale; hoa: root degree of each bar, to check the melody agrees with the bass
+    /* ---- tracks. hooks: seconds per step; o: steps per bar; goc: root note (MIDI number); win2: scale; hoa: root degree of each bar, to check the melody agrees with the bass
        Each part: [instrument, octave, volume, pan, notes]. In the notes: 0..9 a..e are scale degrees, "-" sustain, "." rest. Percussion: x loud, o soft. Shorter parts repeat to fill. */
     const LESSONS = {
       // Cóc Tía: heavy, swaggering, downpour and frog croaks

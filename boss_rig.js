@@ -14,7 +14,7 @@ root.HBossRig = function (THREE, { loXo }) {
   const _m = new THREE.Matrix4(), _x = V(), _y = V(), _z = V(), D = V(), K = V(), G = V(), H = V(), A = V(), B = V();
   /** the joint's -y axis points along d, z axis toward len */
   const orient = (q, d, len) => { _y.copy(d).negate(); _z.copy(len).addScaledVector(_y, -_y.dot(len)); if (_z.lengthSq() < 1e-4) _z.set(0, 1, 0).addScaledVector(_y, -_y.y); _z.normalize(); _x.crossVectors(_y, _z); return q.setFromRotationMatrix(_m.makeBasis(_x, _y, _z)); };
-  /** the middle joint of two segments l1, l2 linking root A to target B, bending toward cuc */
+  /** the middle joint of two segments l1, l2 linking root A to target B, bending toward elbow */
   const elbow2 = (A, B, l1, l2, elbow, out_) => { D.copy(B).sub(A); let d = D.length() || .01; D.divideScalar(d); d = clamp(d, abs(l1 - l2) + .02, (l1 + l2) * .9995); const c = clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1); K.copy(elbow).addScaledVector(D, -elbow.dot(D)); if (K.lengthSq() < 1e-5) K.set(0, 0, 1); K.normalize(); B.copy(A).addScaledVector(D, d); return out_.copy(A).addScaledVector(D, l1 * c).addScaledVector(K, l1 * sqrt(1 - c * c)); };
 
   /** CS: crab size; hooks(x, y, strength): reported each time a leg plants in the water */
@@ -34,7 +34,7 @@ root.HBossRig = function (THREE, { loXo }) {
     /** rotation taking direction a (leg plane pa) to direction b (plane pb) */
     const rotate_ = (R, a, pa, b, pb) => { const co = (M, d, n) => { _y.copy(d).normalize(); _x.crossVectors(_y, n).normalize(); _z.crossVectors(_x, _y); return M.makeBasis(_x, _y, _z); }; return R.copy(co(_b1, b, pb)).multiply(co(_b0, a, pa).transpose()); };
     const VT = { x: 0, y: 0, vx: 0, vy: 0, co: false };
-    /** o: { x, y, a, z: body position, dt, ngay, bay: 0 standing, 1 hovering, choai: how far legs splay, cuon: curled into the belly, sau: sunk under water } ; call after goc has been positioned */
+    /** o: { x, y, a, z: body position, dt, snapNow2, bay: 0 standing, 1 hovering, splay: how far legs splay, coil: curled into the belly, depth_: sunk under water } ; call after goc has been positioned */
     function block2(o) {
       const SLAM2 = -.55 + (o.depth_ || 0); rootNode.updateMatrix(); inv.copy(rootNode.matrix).invert(); const dt = o.dt, c = cos(o.a), sn = sin(o.a), ca = VT.co && !o.snapNow2 && hypot(o.x - VT.x, o.y - VT.y) < 4; if (ca && dt > 1e-5) { const e = 1 - Math.exp(-dt * 12); VT.vx += ((o.x - VT.x) / dt - VT.vx) * e; VT.vy += ((o.y - VT.y) / dt - VT.vy) * e; } else VT.vx = VT.vy = 0; VT.x = o.x; VT.y = o.y; VT.co = true; const walk = [CH.some(q => q.t < .7 && q.group_ === 0), CH.some(q => q.t < .7 && q.group_ === 1)], speed_ = hypot(VT.vx, VT.vy);
       for (const q of CH) {

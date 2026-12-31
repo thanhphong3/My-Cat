@@ -1,5 +1,5 @@
 /* Cinematic script for the Mùi (Goat) chapter, where you play the goat. How to write: autorun_scripts/README.md.
-   The player leads one goat; the other is at S.m.dg (goat3d.js draws it): in the script, place it with fire(); st "huc" means charging, "dung" means standing. */
+   The player leads one goat; the other is at S.m.otherGoat2 (goat3d.js draws it): in the script, place it with fire(); st "ram2" means charging, "assemble" means standing. */
 (function (root) {
   const R = typeof module !== "undefined" ? require("../autorun.js") : root.HAutorun;
   const { J, K, L, DODGE, JUMP, SPRING, COMBO, KNOCK_UP, COUNTER, PARRY, HOLD, CHAPTERS, CHARGE, SLAM2, CK, CHARGE2, ATTACKS, rain } = R;
@@ -25,7 +25,7 @@
       const MOVES = [.62, .82, 1], CLOUD = [1, .92, .84], FUR = [.97, .94, .87], LAMPS = [.24, .22, .28];
       /** place the other goat */
       const fire = (x, y, z = 0, a = -PH, st = "assemble") => { const d = S.m.otherGoat2; if (d) Object.assign(d, { x, y, z, a, st }); };
-      /** loom; chi: { w: how far the thread reaches 0..1, g: angle wound so far }, roi: tangled thread clump 0..1. k2: where the other one stands; if omitted it stands behind the loom (sandwiching) */
+      /** loom; branch: { w: how far the thread reaches 0..1, g: angle wound so far }, puppet: tangled thread clump 0..1. k2: where the other one stands; if omitted it stands behind the loom (sandwiching) */
       const bow = (x, o = {}, k2) => { slam(x, { ...o, b: { branch: o.branch || null, puppet: o.puppet || 0 } }); if (k2 === undefined) fire(x + 3.6, 1.2, 0, -PH); else if (k2) fire(...k2); };
       const frost = k => { for (let i = 0; i < 5; i++) particles(3 + rnd(3), rnd(5), .3 + 2.6 * random(), -17 * k, rnd(1), .2, i % 2 ? C.moonPin : MOVES, .15, .55, 0, 0); };
       const gold = (i, x, y, w) => S.A.h.push({ id: 80 + i, k: "mixHash", src: "gold", x, y, r: 1.4, t: w, T: 1, rage: false });

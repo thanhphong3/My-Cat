@@ -1,9 +1,9 @@
 /* Auto mode: cinematic battle script. A fight is a chain of "acts", each made of several "beats"; each beat has one button to press.
    This file only keeps timing, buttons and damage (testable with node); positions, poses and camera angles live in cinematics.js, those of Moonshade and the pond gathering in spirit_cinematics.js.
-   Each beat goes through: mo (lead-in) → qte (ring closes, world slows) → trung (hit) or truot (miss). */
+   Each beat goes through: mo (lead-in) → qte (ring closes, world slows) → isHit (hit) or missed (miss). */
 (function (root) {
   const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), WINDUP2 = 6.4, EXHAUSTED = .2, THRESHOLDS = [0, .68, .44];
-  // don: [second, weight, 0 light | 1 heavy | 2 very heavy]; cham: [from, to, speed]; T, truot: play duration; hut: when the cat gets hit on a miss; tru: HP lost
+  // don: [second, weight, 0 light | 1 heavy | 2 very heavy]; contact: [from, to, speed]; T, missed: play duration; hut: when the cat gets hit on a miss; cyl: HP lost
   const beat2 = (type, key, label, enter, lead, T, attack_, o = {}) => ({ type, key, label, enter, lead, T, attack_, missed: 1.7, missCost: .3, cyl: 12, x: 0, y: 0, ...o });
   const J = (...a) => beat2("tap", "J", ...a), K = (...a) => beat2("tap", "K", ...a), L = (label, enter, lead, T, o) => beat2("tap", "L", label, enter, lead, T, [], { cyl: 17, test_: true, ...o });
   const rain = (t0, n, d, w = 1) => Array.from({ length: n }, (_, i) => [+(t0 + i * d).toFixed(3), w, 0]);
@@ -12,7 +12,7 @@
   const DODGE = (enter, label = "NÉ!") => L(label, enter, 1.0, 1.3, { contact: [[.05, .55, .4]], missCost: .06 }), JUMP = enter => L("NÉ!", enter, 1.0, 1.3, { contact: [[.12, .7, .4]], missCost: .06 }), SPRING = enter => L("BẬT LÊN!", enter, 1.0, 1.3, { missCost: .1 }), DODGE_THROUGH = enter => L("LÁCH!", enter, .8, .6, { missCost: .12 });
   const COMBO = (label, enter = .6) => J(label, enter, .9, 2.5, [...rain(.42, 6, .13), [1.25, 4, 2]], { contact: [[1.25, 1.4, .35]], missCost: .3 }), KNOCK_UP = J("HẤT TUNG!", .6, .9, 1.4, [[.12, 3, 1]], { contact: [[.12, .45, .45]], missCost: .25 }), COUNTER = enter => J("ĐÁNH TRẢ!", enter, .9, .7, [[.5, 1.5, 1]], { missCost: .1 }), PARRY = enter => J("GẠT!", enter, .8, .6, [[.04, 1, 1]], { missCost: .12 });
   const CHAPTERS = (label = "CHƯỞNG!") => K(label, .4, .95, 2.4, [[.6, 5, 2]], { missCost: .2 }), SPIN = J("XOÁY!", .4, .9, 2.2, [...rain(.2, 6, .11), [1.15, 5, 2]], { missCost: .2 }), PUNCH = K("ĐẤM THẲNG!", .3, .95, 2.3, [[.16, 6, 2]], { contact: [[0, .14, .5]], missCost: .2 }), HOLD = enter => beat2("hold", "K", "", enter, 0, 1.4, [[.12, 3, 2]], { missCost: .15, cyl: 17 }), SLASH = J("CHÉM ĐÔI!", .4, .9, 1.35, [[.12, 2, 2]], { contact: [[.12, .5, .4]], missCost: .15 }), CHARGE = K("LAO XUỐNG!", .5, .95, 3.0, [[.2, 1, 1], [.66, 6, 2]], { contact: [[0, .2, .5]] });
-  // mau: share of boss HP lost if the whole act lands; pha: earliest phase it can be used
+  // color_: share of boss HP lost if the whole act lands; phase: earliest phase it can be used
   const ACTS = {
     crab: [
       { id: "rush", phase: 1, color_: .16, beat2: [J("XÔNG LÊN!", 1.5, 1.0, 2.2, [...rain(.44, 5, .14), [1.36, 3, 1]], { contact: [[1.36, 1.5, .35]], missCost: .42 }), J("HẤT TUNG!", .6, .9, 1.4, [[.12, 3, 1]], { contact: [[.12, .45, .45]], missCost: .25 }), SLAM2] },

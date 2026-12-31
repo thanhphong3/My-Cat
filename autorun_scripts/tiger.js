@@ -25,7 +25,7 @@
       const topple = (x = -8, y = 0) => { gold2(x, y); flyAtCam(x, y); };
       /** place the machine and rope pullers (lang: villager list, none by default) */
       const camMode = (x, o = {}) => { slam(x, { ...o, b: { wrapLines2: o.wrapLines2, noRope: !!o.noRope } }); S.A.lang = o.lang || []; };
-      /** three people around the machine; st[i]: keo | ngoi | chay */
+      /** three people around the machine; st[i]: rope | sit | burn */
       const faction = (x, st = ["rope", "rope", "rope"], o = {}) => [[x + 1.6, -4.4], [x + .2, 5.4], [x + 4.6, 2.6]].map(([px, py], i) => ({ i, x: px, y: py, a: ang(x - px, -py), st: st[i], ledger: o.ledger || 0 }));
       const shatter = (x, y, n = 30) => { burst(x, y, 1.6, n, BAMBOO, { v: 10, up: 1.4, s: .26, l: .9, g: -12 }); burst(x, y, .6, n >> 1, EARTH, { v: 6, s: .35, l: .7, g: -6 }); };
       /** log rolling along row y, q: 0 at the machine, 1 at the tiger */
@@ -235,7 +235,7 @@
         C, K: ORANGE, quad, burst, splash, ripple, glow, particles, beam, slash, blink_, sound, sin, cos, PI, PH, TAU, random, rnd, abs, min, max, clamp, lerp, ease, out, ang, span_ } = S;
       const BLUE = [.62, .78, 1], CINE = [.66, .54, .42];
       const topple = (x = -8, y = 0) => { gold2(x, y); flyAtCam(x, y); };
-      /** place Thiên Lôi; o.hung: aggression 0..1, o.lang: villagers */
+      /** place Thiên Lôi; o.fury2: aggression 0..1, o.lang: villagers */
       const lines = (x, o = {}) => { slam(x, { ...o, b: { fury2: o.fury2 || 0, noLunge: false, bowHead: o.bowHead, arm: o.arm } }); S.A.lang = o.lang || []; };
       const lang = (x = -8, ledger = 0) => [0, 1, 2].map(i => ({ i, x: x - .5 * (i % 2), y: -1.8 + 1.8 * i, a: PH, st: "hiding", ledger }));
       /** a forked bolt from the sky (or from x0, y0, z0) down */

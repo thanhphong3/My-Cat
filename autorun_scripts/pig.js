@@ -13,7 +13,7 @@
     const tumble = (x, y, v, z = 0) => catAt(x, y, z, PH, v > 0 && v < 1 ? { p: { ...POSE.kneel, pitch: .95, sq: .8, eye: .3 }, spin: TAU * 2 * v } : { p: POSE.test_(.4) });
     /** pig ram: head down, charging snout first */
     const ui = (x, y = 0, z = 0) => catAt(x, y, z, PH, { p: { ...POSE.slam, nod: .4, pitch: 1.15 } });
-    /** how far the eyelids droop (0 open, 1.4 shut); call after meoO */
+    /** how far the eyelids droop (0 open, 1.4 shut); call after catAt */
     const noodle = v => { S.m.moveT = v; };
     /** the pig lies asleep */
     const sleep = (x, y, o = {}) => catAt(x, y, 0, o.a ?? PH, { p: { pitch: 1.34, roll: .3, z: -.13, sq: .98 + .03 * Math.sin(S.t * 2.2), f1: -2.75, f2: -2.55, e: 1, eye: .03, ear: 0, nod: .16, tilt: .5, amp: .04, fly: 1.1, mouth: .25 + .25 * Math.sin(S.t * 2.2) } });
@@ -44,7 +44,7 @@
       const { beatStep, tumble, ui, noodle, sleep, wrapUp } = common(S);
       const FIRE = [1, .56, .18], EARTH = [.70, .40, .28], SMOKE = [.55, .48, .48];
       const gust = (x, o = {}) => slam(x, o);
-      /** the kiln's fire stream toward the pig; chan: fire stops where the brick stands */
+      /** the kiln's fire stream toward the pig; block2: fire stops where the brick stands */
       const fire2 = (x, k = 1, block2) => { const x0 = x - 1.8; for (let i = 0; i < 9 * k; i++) { const v = 13 + 6 * random(), q = block2 === undefined ? .7 : max(.08, (x0 - block2) / v); particles(x0 + rnd(.3), rnd(.3), 1.0 + rnd(.3), -v, rnd(3.4), 1 + rnd(1.6), i % 3 ? FIRE : [1, .86, .46], .55 + .6 * random(), q, .4, .1); } glow(x0, 0, 1.1, 3 * k, FIRE, .7); if (block2 !== undefined) for (let i = 0; i < 2; i++) particles(block2 + .4, rnd(1), 1.4 + rnd(.5), rnd(2), rnd(6), 3 * random(), FIRE, .34, .45, -2); };
       const brick = (x, y = 0, moveKit = false) => S.A.brick.push({ x, y, t: .5, do: moveKit ? 1 : 0 });
       const dirtClod = (p, k = 1) => { glow(...p, 1.6 * k, EARTH, .9); quad(2, ...p, .3 * k, .9 * k, .06, EARTH, .9); particles(p[0], p[1], p[2], rnd(1), rnd(1), 0, EARTH, .35 * k, .3, -5); };
@@ -141,7 +141,7 @@
         C, K: ORANGE, quad, burst, glow, particles, beam, sound, sin, cos, PI, PH, TAU, abs, random, rnd, max, min, clamp, lerp, ease, out, span_, POSE } = S;
       const { beatStep, tumble, ui, noodle, sleep, wrapUp } = common(S);
       const ASH = [.66, .62, .60], FIRE = [1, .56, .18];
-      /** place the three uncles. quay: standing circle angle (PI: uncle 0 faces front); but: who has dropped a brush; so: pages written */
+      /** place the three uncles. spin2: standing circle angle (PI: uncle 0 faces front); but: who has dropped a brush; so: pages written */
       const ong = (x, o = {}) => slam(x, { ...o, b: { spin2: o.spin2 ?? PI, pen: o.pen || [0, 0, 0], ledger: o.ledger || [0, 0, 0], brushDropped: !!o.rot, sitFlag: !!o.sit, spinRate: undefined } });
       /** where uncle i stands */
       const standSpot = (x, i, q = PI) => [x + cos(q + i * TAU / 3) * 1.55, sin(q + i * TAU / 3) * 1.55];
@@ -232,7 +232,7 @@
         C, K: ORANGE, quad, burst, glow, particles, beam, sound, sin, cos, PI, PH, TAU, abs, random, rnd, max, min, clamp, lerp, ease, out, span_, POSE } = S;
       const { beatStep, tumble, ui, noodle, sleep, wrapUp } = common(S);
       const EARTH = [.70, .40, .28], EARTH3 = [.84, .54, .38], GOLD = [1, .78, .48];
-      /** place the standing clay figure. hinh: 0 Rat … 9 Dog, 10 Pig; vo: crumbles into a pile of earth */
+      /** place the standing clay figure. shape_: 0 Rat … 9 Dog, 10 Pig; shatter: crumbles into a pile of earth */
       const soil_ = (x, shape_, o = {}) => slam(x, { ...o, b: { shape_, filmShape: undefined, shatter: o.shatter || 0 } });
       /** the old figure crumbles, the new one pushes up: k 0→1 */
       const dual2 = (x, old_, fresh, k) => { soil_(x, k < .5 ? old_ : fresh, { st: "resting", shatter: k < .5 ? k * 2 : 2 - k * 2 }); };

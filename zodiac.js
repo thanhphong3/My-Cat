@@ -6,15 +6,15 @@
 (function (root) {
   const SPRINGS = typeof module !== "undefined" ? require("./characters.js") : root.HCharacters, TEXTS = typeof module !== "undefined" ? require("./i18n.js") : root.HText;
   const TAU = Math.PI * 2, hyp = Math.hypot, CHAPTERS = {}, FOES = {}, IDS = ["ox", "tiger", "dragon", "snake", "horse", "goat", "monkey", "rooster", "dog", "pig"];
-  let K = null;      // tools from spirits.js: clamp, lerp, wrap, dir, ang, turn, giu, di, nghi, met, ke, ban, dam, tam, duong, quat, RA, vong4
+  let K = null;      // tools from spirits.js: clamp, lerp, wrap, dir, ang, turn, hold2, walk, resting, tired, emitFx, ban, bash, plane_, routeOf, fan, ARENA_R, hoop4
 
   /* ================================================================ move templates
      Each function takes a parameter table and returns one move step (A, dt, c), used directly in an opponent's "don" table. Any parameter may be a function of the phase: n: p => p + 1.
-     T: first telegraph time; T2: later ones within the same move; n: count; dmg: damage; met: seconds winded after the move (0: just a normal rest).
-     b.k runs 0..1 during the telegraph, b.fired is set on release, b.n counts releases: the visuals read these three. Events: "bao" when the telegraph starts, "ra" on release, with don and loai. */
+     T: first telegraph time; T2: later ones within the same move; n: count; dmg: damage; tired: seconds winded after the move (0: just a normal rest).
+     b.k runs 0..1 during the telegraph, b.fired is set on release, b.n counts releases: the visuals read these three. Events: "announce" when the telegraph starts, "out_" on release, with don and kind_. */
   const g = (v, A) => typeof v === "function" ? v(A.b.phase, A) : v, endAttack = (A, s, k = .7) => s ? K.tired(A, s) : K.resting(A, k), announce = (A, kind_, d) => K.emitFx(A, "announce", { attack_: A.b.st, kind_, ...d }), out_ = (A, kind_, d) => K.emitFx(A, "out_", { attack_: A.b.st, kind_, n: A.b.n, ...d });
   const M = {
-    /** stalk: approach until giu away, nhay > 0 moves in hops; ngang: circle while stalking */
+    /** stalk: approach until hold2 away, jump > 0 moves in hops; landscape: circle while stalking */
     stalk: ({ hold2 = 5.2, v = 7, spin2 = 4, jump = 0, beat2 = .55, landscape = 0 } = {}) => (A, dt, c) => {
       const b = A.b; if (c.u < dt * 1.5) b.hoop = A.rnd() < .5 ? 1 : -1; b.aimLow = b.a = K.turn(b.a, c.to, spin2 * dt); b.speed_ = 0; const q = g(hold2, A), money = c.D > q ? 1 : c.D < q * .55 ? -.5 : 0;
       if (jump) { b.beat = ((b.beat || 0) + dt / beat2) % 1; const w = K.clamp(b.beat / .62); if ((money || landscape) && w < 1) { K.walk(b, b.a, v * money * dt); if (landscape) K.walk(b, b.a + b.hoop * Math.PI / 2, landscape * dt); b.z = jump * K.hoop4(w); b.speed_ = 1; b.dn = 1; } else { b.z = 0; if (b.dn) { b.dn = 0; K.emitFx(A, "footQ"); } } }
@@ -34,29 +34,29 @@
       if (!b.make) { b.x0 = b.x; b.y0 = b.y; b.z0 = b.z; const [px, py] = offset_ ? K.plane_(A, offset_) : [m.x, m.y]; b.make = K.bash(A, px, py, r, t, g(dmg, A), src, b.n >= ledger - 1 ? g(wavePh, A) : 0, 2.6); announce(A, "bash"); } const w = K.clamp((c.u - t0) / t); if (w < byId && !offset_) { const k = 1 - Math.exp(-dt * 6), q = K.hold2({ x: m.x, y: m.y }, 18); b.make.x += (q.x - b.make.x) * k; b.make.y += (q.y - b.make.y) * k; }
       b.x = K.lerp(b.x0, b.make.x, w); b.y = K.lerp(b.y0, b.make.y, w); b.z = b.z0 * (1 - w) + h * K.hoop4(w); b.flyWeight = w; if (w < .8) b.aimLow = b.a = K.turn(b.a, c.to, 5 * dt); if (w >= 1) { b.z = 0; b.flyWeight = 0; b.make = null; out_(A, "bash", { to: b.n >= ledger - 1 }); if (++b.n < ledger) b.t = 0; else endAttack(A, g(tired, A)); }
     },
-    /** charge in a straight line, can be countered. them: overshoot past the player; tuong: extra stun seconds when hitting the arena edge */
+    /** charge in a straight line, can be countered. them: overshoot past the player; wall: extra stun seconds when hitting the arena edge */
     charge: ({ T = .95, T2 = .62, v = 25, w = 1.6, dmg = 17, n = p => p, tired = 1.4, addFoe = 8, high_ = 2.4, wall = 0, pullBack = 2, z, overreach = 26 } = {}) => (A, dt, c) => {
       const b = A.b, m = A.m, t = (b.n ? T2 : T) * c.N; b.k = c.u / t; if (z !== undefined) b.z += (z - b.z) * 7 * dt;
       if (!b.fired) { if (!b.make) { b.make = K.routeOf(A, b.x, b.y, b.a, 20, w, t, 0, { vertMap: true }); announce(A, "charge"); } if (c.u < t * .76) b.aimLow = b.a = K.turn(b.a, c.to, 7 * dt); K.walk(b, b.aimLow, -pullBack * dt); K.hold2(b, K.ARENA_R - 2); Object.assign(b.make, { x: b.x, y: b.y, a: b.aimLow, r: K.clamp(c.D + addFoe, 12, overreach) }); if (c.u >= t) { b.fired = true; b.len = b.make.r; b.make.L = 0; b.hitCat = false; out_(A, "charge"); } return; }
       b.speed_ = 2; K.walk(b, b.aimLow, v * dt); b.len -= v * dt; if (!b.hitCat && hyp(m.x - b.x, m.y - b.y) < w + .7 && Math.abs(m.z - (A.D.soar ? 0 : b.z)) < high_) { const st = b.st; if (A.hurtCat(g(dmg, A), b.x - Math.sin(b.aimLow), b.y + Math.cos(b.aimLow), "charge")) b.hitCat = true; if (b.st !== st) return; }
       const edge = hyp(b.x, b.y) > K.ARENA_R - 2.2; if (b.len <= 0 || edge) { b.make = null; if (edge && wall) { K.emitFx(A, "wall"); A.set("dazed", wall); return; } if (++b.n < g(n, A)) { b.t = 0; b.fired = false; } else endAttack(A, g(tired, A)); }
     },
-    /** fire volleys of fanned shots. goc: angle between two shots; tron: a full even circle */
+    /** fire volleys of fanned shots. goc: angle between two shots; mixHash: a full even circle */
     cast: ({ style_ = "firefly", T = .65, dot = p => 1 + p, q = 5, rootNode = .24, mixHash = false, v = 12.5, beat2 = .5, z = 1.05, returnShot = true, tail2 = 0, contact, dmg = 10, r = .48, L = 2.6, tired = 0, high_, spread2 = 1.2, offset_ = 0 } = {}) => (A, dt, c) => {
       const b = A.b, t = T * c.N, ledger = g(dot, A); b.k = K.clamp(c.u / t); if (!b.opened_) { b.opened_ = 1; announce(A, "cast"); } b.aimLow = b.a = K.turn(b.a, c.to, 5 * dt); if (high_ !== undefined) b.z += (high_ - b.z) * 4 * dt; if (c.u > t + b.n * beat2 * c.N && b.n < ledger) { b.fired = true; const Q = g(q, A), [x, y] = K.dir(b.a); for (let i = 0; i < Q; i++) { const a = mixHash ? b.a + (i + (b.n % 2) * .5) * TAU / Q : b.a + (i - (Q - 1) / 2) * g(rootNode, A) + (A.rnd() - .5) * offset_; K.fire(A, style_, b.x + x * (mixHash ? 0 : spread2), b.y + y * (mixHash ? 0 : spread2), z, a, g(v, A), { r, L, dmg: g(dmg, A), returnShot, tail2, ...(tail2 ? { contact: contact || g(v, A) } : {}) }); } out_(A, "cast"); b.n++; } if (c.u > t + ledger * beat2 * c.N + .35) endAttack(A, g(tired, A));
     },
-    /** many circles raining around the player. src decides how the falling thing looks; dung: every how many one is aimed straight */
+    /** many circles raining around the player. src decides how the falling thing looks; assemble: every how many one is aimed straight */
     rain: ({ T = .5, n = p => 5 + 3 * p, r = 1.8, strew = 7, beat2 = .15, Tb = 1.15, dmg = 12, src = "puppet", high_ = 3, assemble = 3, wavePh = 0, tired = 0, z } = {}) => (A, dt, c) => { const b = A.b, t = T * c.N, ledger = g(n, A); b.k = K.clamp(c.u / t); if (!b.opened_) { b.opened_ = 1; announce(A, "rain"); } b.aimLow = b.a = K.turn(b.a, c.to, 3 * dt); if (z !== undefined) b.z += (z - b.z) * 4 * dt; if (c.u > t + b.n * beat2 && b.n < ledger) { b.fired = true; const [x, y] = b.n % assemble ? K.plane_(A, strew) : [A.m.x + A.m.vx * .4, A.m.y + A.m.vy * .4]; K.bash(A, x, y, r, Tb * c.N, g(dmg, A), src, wavePh, high_); if (b.n % 3 === 0) out_(A, "rain"); b.n++; } if (c.u > t + ledger * beat2 + Tb * .8) endAttack(A, g(tired, A)); },
     /** shockwave rings you must jump over */
     wavePh: ({ T = .7, n = p => 2 + p, beat2 = .62, dmg = 12, R = 17, tired = .9, attack_ = .24, z } = {}) => (A, dt, c) => { const b = A.b, t = T * c.N, ledger = g(n, A), force_ = i => t + i * beat2 * c.N - (i === ledger - 1 ? attack_ * c.N : 0); b.k = K.clamp(c.u / t); if (!b.opened_) { b.opened_ = 1; announce(A, "wavePh"); } b.aimLow = b.a = K.turn(b.a, c.to, 2 * dt); if (z !== undefined) b.z += (z - b.z) * 6 * dt; if (b.n < ledger && c.u > force_(b.n)) { b.fired = true; A.wave(b.x, b.y, g(dmg, A), R); out_(A, "wavePh", { isEnding: b.n === ledger - 1 }); b.n++; } if (c.u > force_(ledger - 1) + .7) endAttack(A, g(tired, A)); },
-    /** long streaks across the arena. kieu "qua": every streak passes through the player; "toa": radiating from the opponent; "hang": a parallel row sweeping forward */
+    /** long streaks across the arena. style_ "past": every streak passes through the player; "radiate": radiating from the opponent; "hang": a parallel row sweeping forward */
     sharpness: ({ T = .55, n = p => 3 + 2 * p, beat2 = .34, w = .8, Tb = 1, dmg = 13, src = "sharpness", style_ = "past", overreach = 34, tired = 0, z } = {}) => (A, dt, c) => {
       const b = A.b, m = A.m, t = T * c.N, ledger = g(n, A); b.k = K.clamp(c.u / t); if (!b.opened_) { b.opened_ = 1; announce(A, "sharpness"); b.rootNode = A.rnd() * TAU; } b.aimLow = b.a = K.turn(b.a, c.to, 3 * dt); if (z !== undefined) b.z += (z - b.z) * 4 * dt; const addFoe = (x, y, a, L) => K.routeOf(A, x, y, a, L, w, Tb * c.N, g(dmg, A), { src });
       if (c.u > t + b.n * beat2 && b.n < ledger) { b.fired = true; if (style_ === "radiate") for (let i = 0; i < 5 + b.phase; i++) addFoe(b.x, b.y, c.to + i * TAU / (5 + b.phase) + b.n * .35, 24); else if (style_ === "row") { const a = b.rootNode, [x, y] = K.dir(a), s = (b.n - (ledger - 1) / 2) * (30 / ledger); addFoe(-x * 21 - y * s, -y * 21 + x * s, a, 42); } else { b.rootNode += 1.25 + A.rnd() * .7; const [x, y] = K.dir(b.rootNode), o = b.n % 3 === 2 ? 2.6 * (A.rnd() - .5) * 2 : 0; addFoe(m.x + m.vx * .3 - x * 17 - y * o, m.y + m.vy * .3 - y * 17 + x * o, b.rootNode, overreach); } out_(A, "sharpness"); b.n++; } if (c.u > t + ledger * beat2 + Tb * .9) endAttack(A, g(tired, A));
     },
     /** a whirlwind column chasing the player */
     whirl: ({ T = .8, n = 2, style_ = "wind", r = 1.4, L = 8, dmg = 12, tired = 0 } = {}) => (A, dt, c) => { const b = A.b; b.k = K.clamp(c.u / (T * c.N)); if (!b.opened_) { b.opened_ = 1; announce(A, "whirl"); } b.aimLow = b.a = K.turn(b.a, c.to, 3 * dt); if (c.u > T * c.N && !b.fired) { b.fired = true; const ledger = g(n, A); for (let i = 0; i < ledger; i++) { const a = b.a + (i - (ledger - 1) / 2) * 1.4 + .6, [x, y] = K.dir(a), q = K.hold2({ x: b.x + x * 4, y: b.y + y * 4 }, 17); A.h.push({ id: ++A.id, k: "whirl", style_, x: q.x, y: q.y, r, vx: 0, vy: 0, t: 0, T: .9, L, dmg }); } out_(A, "whirl"); } if (c.u > T * c.N + .7) endAttack(A, g(tired, A)); },
-    /** wind stream. F > 0 pulls in, F < 0 pushes out; cham: HP lost on touching the mouth; can stand firm if m.ghi > 0 */
+    /** wind stream. F > 0 pulls in, F < 0 pushes out; contact: HP lost on touching the mouth; can stand firm if m.pinned2 > 0 */
     wind: ({ T = .75, S = 2.4, F = 5, r = 13, go = .55, dmg = 16, byId = .6, tired = 0, jerk = 0 } = {}) => (A, dt, c) => { const b = A.b, m = A.m, t = T * c.N, s = g(S, A); b.k = K.clamp(c.u / t); if (!b.make && !b.fired) { b.make = K.fan(A, t, r, go, 0, { vertMap: true, once: false }); announce(A, "wind"); } b.aimLow = b.a = K.turn(b.a, c.to, (c.u < t ? 3.4 : byId) * dt); if (b.make) Object.assign(b.make, { x: b.x, y: b.y, a: b.a }); if (c.u < t) return; if (!b.fired) { b.fired = true; b.make.L = b.make.t + s; out_(A, "wind"); }
       if (c.u < t + s) { const enter = c.D < r && Math.abs(K.wrap(c.to - b.a)) < go + .1; b.inWind = enter; if (enter && m.st !== "dodge" && !(m.pinned2 > 0)) { const f = g(F, A) * (jerk ? .5 + .9 * Math.max(0, Math.sin(c.u * jerk)) : 1) * dt; m.x -= c.tx * f; m.y -= c.rat3 * f; const far_ = hyp(m.x, m.y); K.hold2(m, K.ARENA_R); if (F < 0 && far_ > K.ARENA_R - .8 && A.hurtCat(g(dmg, A), m.x * 1.1, m.y * 1.1, "wind")) { if (b.st !== "stun") K.resting(A, .6); return; } } if (F > 0 && c.D < 2.8 && m.z < 2.4 && A.hurtCat(g(dmg, A), b.x, b.y, "swallow")) { K.resting(A, .6); return; } return; } b.make = null; b.inWind = false; endAttack(A, g(tired, A)); },
     /** the whole arena turns deadly, safe only inside the circle. n circles, one real. ten: event name on detonation */
@@ -68,7 +68,7 @@
 
   /* ================================================================ helpers for the player's moves */
   const H = {
-    /** throw a projectile at the opponent, counts as move K. o: { kieu, big, dmg, the, v, lech, thang (no homing), z } */
+    /** throw a projectile at the opponent, counts as move K. o: { style_, big, dmg, the, v, offset_, thang (no homing), z } */
     throwAttack(A, o = {}) { const m = A.m, f = A.focus, big = !!o.big, [x, y] = K.dir(K.ang(f.x - m.x, f.y - m.y) + (o.offset_ || 0)), dz = f.z - m.z - .9, d = hyp(f.x - m.x, f.y - m.y) || 1, l = hyp(d, dz), v = o.v || (big ? 28 : 25), p = { id: ++A.id, k: "lotusPower", x: m.x + x * .9, y: m.y + y * .9, z: m.z + (o.z || .9), vx: x * v * d / l, vy: y * v * d / l, vz: dz / l * v, t: 0, L: 1.6, ...o, big }; A.p.push(p); return p; },
     /** throwing stance: turn to the opponent, spend lotus if it is a big move */
     throwBase(A, big, d = big ? .42 : .24) { const m = A.m, f = A.focus; m.st = "fire"; m.t = 0; m.d = d; m.cdShot = d + .06; m.a = K.ang(f.x - m.x, f.y - m.y); if (big) m.lotusPower -= A.lotusCost; A.emit("fire", big); },
@@ -83,11 +83,11 @@
   };
 
   /* ================================================================ registry */
-  /** c: { id, vai, V, quai: { id: { ten, phu, ta, kq, mau, don, chuan, nghe, gam } }, boss(K, M, H), chuong, ten, mo, hau, phim, nhac, en }. See zodiac/ox.js as the example */
+  /** c: { id, role_, V, foe: { id: { name_, subtitle, desc, results_, color_, attack_, precise, nghe, gam } }, boss(K, M, H), chuong, ten, mo, hau, phim, nhac, en }. See zodiac/ox.js as the example */
   function addFoe(c) {
     CHAPTERS[c.id] = c; c.V.armor = c.id; SPRINGS.ROLES[c.role_] = c.V; const G = SPRINGS.ZODIAC.find(x => x.id === c.id); G.role_ = c.role_; for (const q in c.foe) FOES[q] = { ...c.foe[q], id: q, armor: c.id }; Object.assign(TEXTS.EN, c.en || {});
   }
-  /** the finale (finale.js): not a zodiac animal, so it stays outside IDS and CHUONG. Each opponent has its own land (dat) in place of giap */
+  /** the finale (finale.js): not a zodiac animal, so it stays outside IDS and CHAPTERS. Each opponent has its own land (earned2) in place of armor */
   function addFinale(c) { api.FINALE = c; for (const q in c.foe) FOES[q] = { ...c.foe[q], id: q, armor: c.foe[q].earned2, finale: true }; Object.assign(TEXTS.EN, c.en || {}); }
   /** spirits.js calls this once with its tools and gets back the rules for every opponent */
   function assemble(kit) {

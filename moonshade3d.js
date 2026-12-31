@@ -3,7 +3,7 @@
 (function (root) {
 root.HMoon3d = function (G) {
   const { THREE, C, K, KK, uT, uDo, SEATED, scFx, rootNode, up3, cam, AM, catPose, setCam, jolt, quad, burst, splash, ripple, glow, particles, slash, block2, ghost, blink_, flash, hoop, points_, sound, aspect_, CINE } = G, T = root.HFreeRoam, { clamp, lerp, ang, dir, wrap } = T;
-  const { sin, cos, PI, hypot, random, abs, min, max, floor } = Math, TAU = PI * 2, ease = u => { u = clamp(u); return u * u * (3 - 2 * u); }, out = u => 1 - (1 - clamp(u)) ** 3, rnd = (a = 1) => (random() - .5) * 2 * a, RED_ = C.do, SMOKE = [.34, .05, .16], CROWD = [.36 / Math.hypot(.36, .8607), .8607 / Math.hypot(.36, .8607)], MOON_Z = .36;      // NG: direction of the moon over the lake
+  const { sin, cos, PI, hypot, random, abs, min, max, floor } = Math, TAU = PI * 2, ease = u => { u = clamp(u); return u * u * (3 - 2 * u); }, out = u => 1 - (1 - clamp(u)) ** 3, rnd = (a = 1) => (random() - .5) * 2 * a, RED_ = C.do, SMOKE = [.34, .05, .16], CROWD = [.36 / Math.hypot(.36, .8607), .8607 / Math.hypot(.36, .8607)], MOON_Z = .36;      // CROWD: direction of the moon over the lake
   const SM = (u, vs, fs) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { uT, ...u }, vertexShader: vs, fragmentShader: fs }), VU = "varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}", _v = new THREE.Vector3(), color_ = () => ({ value: new THREE.Vector3() });
   const addFoe = (g, m) => { const e = new THREE.Mesh(g, m); e.visible = false; e.frustumCulled = false; e.rotation.order = "ZYX"; gfx.add(e); return e; }, gfx = new THREE.Group(); gfx.rotation.x = -PI / 2; scFx.add(gfx);
 

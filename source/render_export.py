@@ -21,7 +21,7 @@ elif mode == "frames":
     bpy.ops.render.render(animation=True)
 elif mode == "export":
     sc.frame_set(sc.frame_end)
-    pairs = [("hat_sao_hoa", "HatSao"), ("linh_thu_" + sc.get("linh_thu", "dom_la"), "LinhThu")]
+    pairs = [("star_seed_evolved", "StarSeed"), ("spirit_beast_" + sc.get("spirit_beast", "leaf_spot"), "SpiritBeast")]
     if a:                                   # export FILE_NAME COLLECTION_NAME [frame]
         pairs = [(a[0], a[1])]
         sc.frame_set(int(a[2]) if len(a) > 2 else sc.frame_end)
@@ -39,15 +39,15 @@ elif mode == "export":
 elif mode == "video":
     fr = sorted(f for f in os.listdir(a[0]) if f.startswith("f_") and f.endswith(".png"))
     se = sc.sequence_editor_create()
-    st = se.strips.new_image("Phim", os.path.join(a[0], fr[0]), 1, 1)
+    st = se.strips.new_image("Film", os.path.join(a[0], fr[0]), 1, 1)
     for f in fr[1:]:
         st.elements.append(f)
-    se.strips.new_sound("AmThanh", a[1], 2, 1)
+    se.strips.new_sound("Audio", a[1], 2, 1)
     sc.frame_start, sc.frame_end = 1, len(fr)
     r.fps, r.resolution_x, r.resolution_y, r.resolution_percentage = 24, 1280, 720, 100
     sc.view_settings.view_transform = "Standard"      # color already baked into the PNG
-    im = r.image_settings
-    im.media_type, im.file_format = "VIDEO", "FFMPEG"
+    hushed = r.image_settings
+    hushed.media_type, hushed.file_format = "VIDEO", "FFMPEG"
     ff = r.ffmpeg
     ff.format, ff.codec, ff.constant_rate_factor, ff.audio_codec, ff.audio_bitrate = "MPEG4", "H264", "HIGH", "AAC", 192
     r.filepath = a[2]

@@ -1,7 +1,7 @@
 /* Endless Night: lotus boons, boss curses, per-floor difficulty and cat coats. Doesn't touch the screen, so it can be tested in node.
-   A run (Luot) is one night: win a floor and pick a lotus boon, fall and the night ends. All randomness comes from a seed, so everyone's "Tonight" is the same. */
+   A run (Run) is one night: win a floor and pick a lotus boon, fall and the night ends. All randomness comes from a seed, so everyone's "Tonight" is the same. */
 (function (root) {
-  /* he: element (color and effect); so: value per rank, substituted into {n}; mo: highest floor ever reached to unlock; doi: requires both of these boons to appear */
+  /* he: element (color and effect); so: value per rank, substituted into {n}; mo: highest floor ever reached to unlock; dual2: requires both of these boons to appear */
   const PHUC = [
     { id: "fire2", element_: "fire2", name_: "Vuốt Lửa", desc: "Cào làm boss bốc cháy, {n} sát thương mỗi giây", ledger: [14, 24, 36], intro2: 0 },
     { id: "set", element_: "set", name_: "Vuốt Sét", desc: "Cứ 5 đòn trúng, sét giáng {n} sát thương", ledger: [45, 75, 110], intro2: 0 },
@@ -71,7 +71,7 @@
   /** boons newly unlocked when the floor record goes from a to b */
   const unlocks = (a, b) => PHUC.filter(p => p.intro2 > a && p.intro2 <= b);
 
-  /* coats: mau: fur color, sang: emission, vuot: claw streak color; gia: star shards; tang: floor you must have reached in Endless Night */
+  /* coats: color_: fur color, setPhase: emission, swipe: claw streak color; price: star shards; tier2: floor you must have reached in Endless Night */
   const FUR = [
     { id: "wear2", name_: "Mặc Liên", desc: "Mực đen, vuốt ngọc", price: 0, tier2: 0, color_: null, swipe: [.25, 1, .82] },
     { id: "snow", name_: "Tuyết Liên", desc: "Trắng như sương, vuốt băng", price: 250, tier2: 0, color_: [.62, .66, .80], swipe: [.45, .80, 1] },

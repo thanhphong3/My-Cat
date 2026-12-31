@@ -9,7 +9,7 @@
     V: { name_: "Ngựa", animal: "Ngọ", v: 12, jump: [11.6, 9.6], dodge: { v: 25, d: .27, iv: .28, slot_: .4 }, gam: 0,
       high_: [{ d: .30, h: .11, dmg: 13, poise: 2.4 }, { d: .30, h: .11, dmg: 13, poise: 2.4 }, { d: .48, h: .19, dmg: 31, poise: 7, upgrade_: true }, { d: .46, h: .15, dmg: 66, poise: 15, upgrade_: true }, { d: .40, h: .12, dmg: 32, poise: 7, upgrade_: true }],
       rooster2(A, m) { m.repeatable = m.a; m.assemble = 0; },
-      previous(A, m, inp, dt) {      // curse: legs run forever, the stick only steers. m.dung: braking in front of the cart (only used in the last fight)
+      previous(A, m, inp, dt) {      // curse: legs run forever, the stick only steers. m.assemble: braking in front of the cart (only used in the last fight)
         const inputLen = hyp(inp.x, inp.y), pinned3 = A.foe === "cart" && A.b.st === "tail2" && A.b.fired && inputLen < .15 && m.st === "walk" && gaze(A, m); m.assemble = pinned3 ? Math.min(1, (m.assemble || 0) + dt * 1.9) : Math.max(0, (m.assemble || 0) - dt * 3);
         if (A.solve) return inp; const { dir, ang, turn, ARENA_R } = G.K; if (m.st !== "walk" && m.st !== "fire") { m.repeatable = m.a; return inp; }
         if (inputLen > .15) m.repeatable = turn(m.repeatable, ang(inp.x, inp.y), 7.5 * dt); let [x, y] = dir(m.repeatable); const r = hyp(m.x, m.y); if (r > ARENA_R - 3 && x * m.x + y * m.y > 0) { const s = x * -m.y + y * m.x > 0 ? 1 : -1; m.repeatable = turn(m.repeatable, ang(-m.y * s - m.x * .4, m.x * s - m.y * .4), 9 * dt); [x, y] = dir(m.repeatable); }
@@ -44,14 +44,14 @@
         "Đầy một vạch nộ là dùng được. Để dành hai, ba vạch thì mạnh hơn nhiều.": "Đầy một vạch nộ là kéo được vệt nắng. Để dành hai vạch thì nắng cắt qua cả đồng." } },
     vow: "Ngọ chạy hoài không dừng được. Buông tay ra nó vẫn chạy, chỉ bẻ lái được thôi.", stature: ["Kéo được vệt nắng cắt qua đồng cỏ. Đầy một vạch nộ rồi bấm nút tuyệt chiêu.", "Đủ hai vạch nộ thì vệt nắng cắt qua cắt lại cả cánh đồng."],
     foe: {
-      ironHorse: { name_: "Ngựa Sắt", phu: "Đứng đợi người cưỡi", desc: "Mình nó đỏ rực, đá vào chỉ rát chân. Chạy song song sát bên cho gió thổi nó nguội rồi hãy đánh.", color_: "#ff8a4a", precise: [115, 2.4], attack_: [["spit", "Phun lửa"], ["charge", "Phi thẳng", 1], ["reduceMotion", "Giậm vó", 1], ["torso", "Mưa than"], ["race_", "Chạy đua"]] },
-      sedanbearers: { name_: "Tốp Khiêng Kiệu Trẻ", phu: "Bốn anh la cà", desc: "Bốn anh dàn hàng ngang chắn đường. Tìm khe hở mà lách qua, họ mất đà là té chồng lên nhau.", color_: "#ff7fa8", precise: [115, 2.4], attack_: [["charge", "Tạt kiệu", 1], ["rotate_", "Xoay kiệu", 1], ["leftSide", "Ném trái cây"], ["upgrade_", "Nắng rọi"], ["block2", "Dàn hàng ngang"]] },
-      cart: { name_: "Cỗ Xe Không Người Cầm", phu: "Cỗ xe mặt trời", desc: "Chạy nhanh bao nhiêu nó đuổi nhanh bấy nhiêu. Quay mặt lại rồi buông cần, nó sẽ dừng.", color_: "#ffd257", precise: [110, 2.3], attack_: [["tail2", "Đuổi theo"], ["charge", "Lao dốc", 1], ["cake", "Bánh xe lửa"], ["upgrade_", "Nan nắng"], ["pullBack", "Lùi xe"]] },
+      ironHorse: { name_: "Ngựa Sắt", subtitle: "Đứng đợi người cưỡi", desc: "Mình nó đỏ rực, đá vào chỉ rát chân. Chạy song song sát bên cho gió thổi nó nguội rồi hãy đánh.", color_: "#ff8a4a", precise: [115, 2.4], attack_: [["spit", "Phun lửa"], ["charge", "Phi thẳng", 1], ["reduceMotion", "Giậm vó", 1], ["torso", "Mưa than"], ["race_", "Chạy đua"]] },
+      sedanbearers: { name_: "Tốp Khiêng Kiệu Trẻ", subtitle: "Bốn anh la cà", desc: "Bốn anh dàn hàng ngang chắn đường. Tìm khe hở mà lách qua, họ mất đà là té chồng lên nhau.", color_: "#ff7fa8", precise: [115, 2.4], attack_: [["charge", "Tạt kiệu", 1], ["rotate_", "Xoay kiệu", 1], ["leftSide", "Ném trái cây"], ["upgrade_", "Nắng rọi"], ["block2", "Dàn hàng ngang"]] },
+      cart: { name_: "Cỗ Xe Không Người Cầm", subtitle: "Cỗ xe mặt trời", desc: "Chạy nhanh bao nhiêu nó đuổi nhanh bấy nhiêu. Quay mặt lại rồi buông cần, nó sẽ dừng.", color_: "#ffd257", precise: [110, 2.3], attack_: [["tail2", "Đuổi theo"], ["charge", "Lao dốc", 1], ["cake", "Bánh xe lửa"], ["upgrade_", "Nan nắng"], ["pullBack", "Lùi xe"]] },
     },
     boss(K, M) {
       const { tired, emitFx, resting, dir, ang, hold2, clamp, turn } = K;
       return {
-        /* nong: 0 cold to 1 red hot. Running alongside while it gallops slowly cools it; fully cold, it stops dead */
+        /* heat: 0 cold to 1 red hot. Running alongside while it gallops slowly cools it; fully cold, it stops dead */
         ironHorse: { hp: 4100, torso: 1.7, r: 1.8, thread: 2.3, R: 8, co: 2, torso0: { x: 0, y: 7, z: 8 }, startFight(A) { A.b.heat = 1; A.b.personT = 0; },
           fresh(A, dt) {
             const b = A.b, m = A.m; if (A.mode !== "strike_" || dt <= 0) { b.px = b.x; b.py = b.y; return; } const bx = (b.x - (b.px ?? b.x)) / dt, by = (b.y - (b.py ?? b.y)) / dt, bv = hyp(bx, by), mv = hyp(m.vx, m.vy); b.px = b.x; b.py = b.y;

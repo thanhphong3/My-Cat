@@ -22,7 +22,7 @@
       const { slam, emitFx, cry, wavePh, cast, dodge, returnShot, bell, chain2, missed, needEye, cam2, orbitCam, catAt, burn, prev2, heavyHit, lotusBurst, streak2, aura, past, auraColor, slashLine, windup, risingBits, finisher, flowerRain,
         C, K: ORANGE, KK, quad, burst, glow, particles, beam, slash, hoop, sound, sin, cos, PI, PH, TAU, random, rnd, max, min, clamp, lerp, ease, out, easeIn, span_ } = S;
       const COLORS_ = { J: [.16, .84, .70], K: [1, .76, .28], L: [1, .36, .34] }, PHIM = ["J", "K", "L"];
-      /** place the troupe: na is the mask worn ("J" general, "K" maiden, "L" clown, "" bare face), bayNa: three masks orbiting */
+      /** place the troupe: na is the mask worn ("J" general, "K" maiden, "L" clown, "" bare face), flyingFruit: three masks orbiting */
       const gh = (x, o = {}) => slam(x, { ...o, b: { na: o.na, flyingFruit: o.flyingFruit || 0, ball2: o.ball2 || null, slam: o.scarf || 0, hide: o.hide || 0, arm: o.arm, bowHead: o.bowHead, sit: o.sit } });
       /** a falling or flying mask: color halo and rim */
       const mask_ = (x, y, z, k, co = 1) => { glow(x, y, z, 1.6 * co, COLORS_[k], .9); quad(2, x, y, z, .5 * co, .7 * co, .08, COLORS_[k], .9); particles(x + rnd(.3), y + rnd(.3), z, 0, 0, -.4, COLORS_[k], .14 * co, .5, 0); };
@@ -136,7 +136,7 @@
       const { slam, emitFx, cry, cast, dodge, bell, hold2, missed, cam2, orbitCam, catAt, burn, prev2, heavyHit, lotusBurst, streak2, aura, past, auraColor, slashLine, windup, risingBits, finisher,
         C, K: ORANGE, KK, quad, burst, glow, particles, beam, slash, hoop, sound, sin, cos, PI, PH, TAU, random, rnd, max, min, clamp, lerp, ease, out, easeIn, span_ } = S;
       const LEAF = [.56, .72, .30], WOOD = [.56, .40, .22], UPGRADE = [1, .80, .44], JADE_GLOW = [.42, 1, .88];
-      /** place the tree; tg: three floating voices [{x, y, bay}], ngu: asleep */
+      /** place the tree; tg: three floating voices [{x, y, bay}], sleep: asleep */
       const mc = (x, o = {}) => slam(x, { ...o, b: { tg: o.tg || null, sleep: o.sleep || 0, hide: o.hide || 0, arm: o.arm, bowHead: o.bowHead } });
       /** root stabbing up at (x, y): w < 1 still warning (only the tip shows) */
       const rootList = (x, y, w, r = 1.4) => S.A.h.push({ id: (x * 7 + y * 3) | 0, k: "mixHash", src: "rootList", x, y, r, t: w, T: 1, rage: false });
@@ -248,7 +248,7 @@
       const { slam, emitFx, cry, wavePh, cast, dodge, chain2, returnShot, bell, missed, cam2, orbitCam, catAt, prev2, heavyHit, lotusBurst, streak2, aura, past, auraColor, slashLine, windup, risingBits, finisher,
         C, K: ORANGE, KK, quad, burst, glow, particles, beam, slash, hoop, sound, sin, cos, PI, PH, TAU, random, rnd, max, min, clamp, lerp, ease, out, easeIn, span_ } = S;
       const JADE_GLOW = [.42, 1, .88], VG2 = [.20, .60, .66];
-      /** place the echo; an: 1 is fully vanished, thuoc: the button it's mimicking */
+      /** place the echo; an: 1 is fully vanished, medicine: the button it's mimicking */
       const roleText = (x, o = {}) => slam(x, { ...o, b: { vg: 1, hide: o.hide || 0, intro_: o.intro_ || 0, medicine: o.medicine || "", arm: o.arm, bowHead: o.bowHead } });
       /** echo ring bursting in place; w: 0 just appeared → 1 about to explode */
       const vg = (x, y, w, r = 1.9) => S.A.h.push({ id: (x * 5) | 0, k: "mixHash", src: "hoop", x, y, r, t: w, T: 1, rage: false });

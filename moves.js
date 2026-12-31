@@ -1,6 +1,6 @@
 /* The cat's move list and each opponent's attack list. Used by the move board, Practice room and Journey. Doesn't touch the screen so it runs in node. */
 (function (root) {
-  // phim: the buttons pressed in order; "K_" is holding K. goi: short Practice room prompt, ev: the free_roam.js event name reporting that move was just done
+  // movie: the buttons pressed in order; "K_" is holding K. toward: short Practice room prompt, ev: the free_roam.js event name reporting that move was just done
   const MOVES2 = [
     { id: "high_", name_: "Cào liên hoàn", movie: ["J", "J", "J"], toward: "J ba lần liền tay", desc: "Ba nhát liền tay, nhát thứ ba đau nhất." },
     { id: "dodge", name_: "Né chuẩn|chiêu", movie: ["L"], toward: "L khi vùng đỏ vừa đầy", desc: "Né đúng lúc đòn chạm tới. Thời gian chậm lại, được thêm sen và nộ." },

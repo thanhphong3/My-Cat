@@ -28,10 +28,10 @@ def out(f):
     return float(OUTN)
 def gl(f): return INTRO - XF + out(f)          # frame indices in the full film
 # QTE: (type, key, label, start, press time) in full-film frames
-QTE = [("bam", "J", "ĐÁNH THỨC", 60, 75), ("bam", "K", "NỞ SEN", 90, 105), ("bam", "L", "GIẢI PHONG", 120, 137),
-       ("bam", "L", "NÉ!", gl(90), gl(94)), ("bam", "J", "CÀO", gl(122), gl(125.3)), ("bam", "K", "SONG TRẢO", gl(132), gl(134.3)),
-       ("bam", "J", "LĂN XOÁY", gl(141), gl(143.4)), ("bam", "L", "BỔ NHÀO", gl(150.6), gl(153.3)),
-       ("giu", "K", "GIỮ: TỤ SEN LỰC", gl(174), gl(191.5)), ("lientuc", "J", "NHẤN LIÊN TỤC!", gl(193.6), gl(238)), ("bam", "L", "KẾT LIỄU", gl(239.1), gl(242.4))]
+QTE = [("tap", "J", "ĐÁNH THỨC", 60, 75), ("tap", "K", "NỞ SEN", 90, 105), ("tap", "L", "GIẢI PHONG", 120, 137),
+       ("tap", "L", "NÉ!", gl(90), gl(94)), ("tap", "J", "CÀO", gl(122), gl(125.3)), ("tap", "K", "SONG TRẢO", gl(132), gl(134.3)),
+       ("tap", "J", "LĂN XOÁY", gl(141), gl(143.4)), ("tap", "L", "BỔ NHÀO", gl(150.6), gl(153.3)),
+       ("keep", "K", "GIỮ: TỤ SEN LỰC", gl(174), gl(191.5)), ("continuous", "J", "NHẤN LIÊN TỤC!", gl(193.6), gl(238)), ("tap", "L", "KẾT LIỄU", gl(239.1), gl(242.4))]
 def mash_times():
     a, b = QTE[9][3], QTE[9][4]
     r, t = [], a + 4
@@ -43,4 +43,4 @@ def mash_times():
 MASH = mash_times()
 CLASH = [(193, .50), (199, .46), (211, .17), (221, .20), (229, .52), (238, .98)]
 if __name__ == "__main__":
-    print("OUTN", OUTN, "TOTAL", TOTAL, "giay", round(TOTAL / FPS, 1), "so lan nhan", len(MASH))
+    print("OUTN", OUTN, "TOTAL", TOTAL, "seconds", round(TOTAL / FPS, 1), "presses", len(MASH))

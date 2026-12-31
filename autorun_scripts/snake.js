@@ -9,7 +9,7 @@
   /** shared kit for the chapter, built from S */
   const onSound = S => {
     const { catAt, clamp, missed } = S;
-    /** slither (di), flatten (ep), throw charms (ban), shed (lotmoi), wind up (ne) */
+    /** slither (walk), flatten (squash2), throw charms (ban), shed (slipBait), wind up (dodge) */
     const snake2 = (x, y, a, st = "walk", spd = 0, z = 0) => catAt(x, y, z, a, { st, spd });
     /** snap: u 0..1 is the snap progress, c 0 1 turns the head to either side */
     const tap = (x, y, a, u, c = 0, z = 0) => { const m = S.m; m.combo = c; m.d = .4; m.t = .39 * clamp(u); catAt(x, y, z, a, { st: "high_" }); };
@@ -18,7 +18,7 @@
     const mirage = () => { const A = S.A; A.layer = A.solve ? 3 : 0; A.gust = 0; A.fresh = null; A.plane_ = false; A.shelterT = 0; A.shakeAmt = 0; };
     /** the shed skin left at (x, y) */
     const skin = (x, y, a, layer) => { const A = S.A; A.fresh = { x, y, a, t: .3, L: 99, layer: layer ?? A.layer }; };
-    /** the snake's projectiles: bua, den, quatg, noc */
+    /** the snake's projectiles: talisman, den, quatg, noc */
     const spit = (style_, x, y, z, vx = 1, vy = 0, i = 0) => S.A.p.push({ id: 900 + i, k: "lotusPower", style_, x, y, z, vx, vy, vz: 0, t: S.t % 3 + 1 });
     return { snake2, tap, beat, mirage, skin, spit };
   };
@@ -313,7 +313,7 @@
       const { slam, emitFx, cry, cast, missed, cam2, orbitCam, needEye, aura, auraColor, streak2, slashLine, prev2, heavyHit, hoop, past, windup, ghost, finisher, lotusBurst,
         C, K: ORANGE, KK, quad, burst, splash, glow, particles, beam, slash, blink_, sound, sin, cos, PI, PH, TAU, random, rnd, abs, min, max, floor, clamp, lerp, ang, ease, out, easeIn, span_ } = S;
       const { snake2, tap, beat, mirage, skin, spit } = onSound(S);
-      /** place the pile of old skins; lop: the coat the snake wears; mat: the face turned forward; bo_: the robes trailing along */
+      /** place the pile of old skins; layer: the coat the snake wears; mat: the face turned forward; dropped_: the robes trailing along */
       const ld = (x, o = {}, layer) => { slam(x, { ...o, b: { mat: o.mat, dropped_: o.dropped_ || 0, one: !!o.one, hide: o.hide || 0 } }); mirage(); if (layer !== undefined) S.A.layer = layer; };
       const ROLES_ = [[.56, .26, .66], [.64, .44, .26], [.86, .18, .14], [1, .64, .34], [.93, .9, .72]], shards2 = (x, y, z, n = 16, c = -1) => { for (let i = 0; i < n; i++) particles(x + rnd(.6), y + rnd(.6), z + rnd(.6), rnd(5), rnd(5), 1 + 3 * random(), ROLES_[c < 0 ? floor(random() * 5) : c], .28, .9, -5, .3); };
       /** the cloth band stretched across the yard */

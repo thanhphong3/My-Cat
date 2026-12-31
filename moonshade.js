@@ -1,7 +1,7 @@
 /* Moonshade: Ink Lotus's shadow under the blood moon, a small opponent as fast as the cat itself. Game rules only, nothing touching the screen.
    free_roam.js calls: hooks() every frame, isHit() when about to be hit (returning false blocks the hit), countered() when countered, mesh() for the moon blades.
-   Attacks: vo (lunge with a slash combo), dao (throws a moon blade, can be clawed back), nhao (diving pounce), thu (guard stance: don't claw, use a palm strike),
-   phanthan (four shadows dash past in turn), nguyet (blood moon: long slashes across the whole pond). */
+   Attacks: shatter (lunge with a slash combo), knife (throws a moon blade, can be clawed back), tumble2 (diving pounce), test_ (guard stance: don't claw, use a palm strike),
+   clone_ (four shadows dash past in turn), moon2 (blood moon: long slashes across the whole pond). */
 (function (root) {
   const TAU = Math.PI * 2, clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, u) => a + (b - a) * u, hyp = Math.hypot, wrap = a => { a = (a + Math.PI) % TAU; return (a < 0 ? a + TAU : a) - Math.PI; }, dir = a => [Math.sin(a), -Math.cos(a)], ang = (x, y) => Math.atan2(x, -y), turn = (a, b, m) => a + clamp(wrap(b - a), -m, m);
   const ARENA_R = 21, G = 26, CHARCOAL = 1.15;      // THAN: how high the body center is above the feet
@@ -14,9 +14,9 @@
   /** straight-line slash: telegraphed T seconds ahead, then cuts in a blink */
   const routeOf = (A, x, y, a, r, w, T, dmg, o = {}) => { const h = { id: ++A.id, k: "routeOf", x, y, a, r, w, t: 0, T, dmg, src: "swipe", by: true, ...o }; A.h.push(h); return h; };
   const hold2 = b => { const r = hyp(b.x, b.y); if (r > ARENA_R - 1) { b.x *= (ARENA_R - 1) / r; b.y *= (ARENA_R - 1) / r; } };
-  /** if the cat claws repeatedly without changing moves, the boss reads it. Returns true when it's time to react; afterwards it must wait cho seconds before reading again */
+  /** if the cat claws repeatedly without changing moves, the boss reads it. Returns true when it's time to react; afterwards it must wait slot_ seconds before reading again */
   function portrait(A, ledger = READ_CFG.ledger, slot_ = READ_CFG.slot_) { const b = A.b; b.readCount = A.t - (b.readTime || -9) < 1.5 ? (b.readCount || 0) + 1 : 1; b.readTime = A.t; if (b.readCount < ledger || A.t < (b.readCooldown || 0)) return false; b.readCount = 0; b.readCooldown = A.t + slot_; return true; }
-  const READ_CFG = { ledger: 3, slot_: 9, lake: .45 };      // so: how many hits in a row get read; cho: how long before reading again; ho: a freshly raised guard only blocks and doesn't counter yet, so a stray claw isn't punished unfairly
+  const READ_CFG = { ledger: 3, slot_: 9, lake: .45 };      // so: how many hits in a row get read; slot_: how long before reading again; ho: a freshly raised guard only blocks and doesn't counter yet, so a stray claw isn't punished unfairly
   const clearShadows = A => { A.shadow_ = []; A.b.hide = 0; };
 
   function rooster2(A) { A.m.y = -4.2; Object.assign(A.b, { x: 0, y: 6, z: 14, a: 0, aimLow: 0, vx: 0, vy: 0, vz: 0, hide: 0, spd: 0, jerk: 0, hoop: 1, attack_: 0, footT: 0 }); A.shadow_ = []; }
@@ -78,7 +78,7 @@
       if (b.n < dot && u > T + b.n * spacing_) { const a = b.rootNode + b.n * 1.05, [x, y] = dir(a); if (b.n < 2) for (let i = -2; i <= 2; i++) { const cx = m.x - y * i * 5.4, cy = m.y + x * i * 5.4; routeOf(A, cx - x * 26, cy - y * 26, a, 52, 1.05, T1, 14, { overreach: true }); } else for (let i = 0; i < 4; i++) { const e = a + i * Math.PI / 4, [p, q] = dir(e); routeOf(A, m.x - p * 26, m.y - q * 26, e, 52, .95, T1 * 1.15, 14, { overreach: true }); } b.n++; emitFx(A, "drawCmd", { n: b.n }); }
       if (u > T + (dot - 1) * spacing_ + T1 * 1.15 + .35) { b.vz = -14; A.set("tired", 1.9); }
     }
-    if (!["shatter", "tumble2", "counterStrike"].includes(b.st)) b.make = null; if (b.st !== "shatter") b.repeatable = false; if (b.st !== "test_") b.lake = 0; if (b.st !== "stun") b.hangUp = 0;      /* treo: keeping it airborne only extends the stun for a while */
+    if (!["shatter", "tumble2", "counterStrike"].includes(b.st)) b.make = null; if (b.st !== "shatter") b.repeatable = false; if (b.st !== "test_") b.lake = 0; if (b.st !== "stun") b.hangUp = 0;      /* hangUp: keeping it airborne only extends the stun for a while */
     if (FREE_STATES[b.st]) {      // gravity, knockback momentum
       if (b.z > 0 || b.vz > 0) { b.vz -= (b.st === "stun" && b.vz > -20 ? 17 : G) * dt; b.z += b.vz * dt; if (b.z <= 0) { b.z = 0; if (b.backdrop) { b.backdrop = false; b.vz = 5.5; emitFx(A, "slamDown"); } else { if (b.vz < -5) emitFx(A, "puppet"); b.vz = 0; } } } const q = Math.exp(-dt * (b.z > .2 ? 1.2 : 6)); b.vx *= q; b.vy *= q; b.x += b.vx * dt; b.y += b.vy * dt;
     } else { b.vx = b.vy = 0; if (b.st !== "moon2") b.vz = 0; }

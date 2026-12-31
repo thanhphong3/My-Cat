@@ -22,7 +22,7 @@
       const { slam, emitFx, cry, cast, dodge, chain2, returnShot, bell, hold2, dashX, catAt, burn, cam2, orbitCam, gold2, flyAtCam, prev2, heavyHit, waterBreak, lotusBurst, column, streak2, aura, past, auraColor, risingBits, slashLine, windup, missed, finisher,
         C, K: ORANGE, KK, quad, burst, splash, glow, particles, beam, slash, block2, flash, sound, sin, cos, PI, PH, TAU, random, rnd, abs, min, max, clamp, lerp, ang, ease, out, easeIn, span_ } = S;
       const FIRE = [1, .50, .16], UPGRADE = [1, .84, .42], STEAM = [.92, .95, 1], SMOKE = [.45, .42, .44];
-      /** place the iron horse; nong: 1 red hot, 0 cold */
+      /** place the iron horse; heat: 1 red hot, 0 cold */
       const supine = (x, o = {}) => slam(x, { ...o, b: { heat: o.heat ?? 1, ...o.b } });
       const skin = { pitch: 1.55, sq: 1.05, h1: 1.5, h2: 1.35, f1: -.5, p1: .7, f2: -.45, p2: .7, e: .8, brow: 1, ear: 1, nod: .3, fly: .5 };
       /** dust billowing backward: both are galloping and the frame follows */
@@ -188,9 +188,9 @@
       const { slam, emitFx, cry, cast, dodge, chain2, returnShot, bell, dashX, catAt, burn, cam2, orbitCam, gold2, flyAtCam, prev2, heavyHit, column, streak2, aura, past, auraColor, risingBits, slashLine, windup, missed, finisher, flowerRain,
         C, K: ORANGE, KK, quad, burst, splash, glow, particles, beam, slash, flash, sound, sin, cos, PI, PH, TAU, random, rnd, abs, min, max, clamp, lerp, ang, ease, out, easeIn, span_ } = S;
       const UPGRADE = [1, .84, .42], DUST = [.92, .80, .54], FRUIT2 = [1, .72, .22];
-      /** place the whole team; te: fallen in a heap (0..1), rao: human fence, lac: palanquin sway, ven: curtain lifted */
+      /** place the whole team; fallen: fallen in a heap (0..1), fence_: human fence, shakeAmt: palanquin sway, lift: curtain lifted */
       const goal2 = (x, o = {}) => slam(x, { ...o, b: { fence_: o.fence_ || null, fallen: o.fallen ?? (/^(dazed|stun)$/.test(o.st) ? 1 : 0), shakeAmt: o.shakeAmt || 0, lift: o.lift || 0 } });
-      /** the human fence faces the horse, fence line at x, gap at y = khe; also returns where the palanquin stands */
+      /** the human fence faces the horse, fence line at x, gap at y = slit; also returns where the palanquin stands */
       const fence_ = (x, slit, w, o = {}) => { const k = -slit, O = k > 0 ? k - 5 : k + 5; goal2(x, { y: -O, st: "block2", kind_: "sealed", k: w, fence_: { a: -PH, x, y: 0, slit: k, w, lanternDragon: o.lanternDragon ?? 2 }, ...o }); };
       const dustPuff = (x, y, n = 3) => { for (let i = 0; i < n; i++) particles(x + rnd(1.5), y + rnd(1.5), .1, rnd(2), rnd(2), 2.4 * random(), DUST, .4, .6, -5); };
       /** sunbeam from inside the palanquin onto one spot */

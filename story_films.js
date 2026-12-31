@@ -1,5 +1,5 @@
 /* Long films: the same single day and night, each film seen through the eyes of one zodiac animal. Scene marks, lines and bell times; visuals are in story_films3d.js.
-   moc: start second of each scene, the last number is the film's end. loi: [from, to, line, 1 if spoken]. Each film has exactly one bell, except the cat's film and the snake film, which doesn't let you see it all. */
+   milestone: start second of each scene, the last number is the film's end. lines: [from, to, line, 1 if spoken]. Each film has exactly one bell, except the cat's film and the snake film, which doesn't let you see it all. */
 (function (root) {
 const en = {}, _ = (a, b, vi, e, n) => { en[vi] = e; return n ? [a, b, vi, 1] : [a, b, vi]; };
 const STORY = {

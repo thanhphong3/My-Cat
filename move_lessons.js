@@ -2,8 +2,8 @@
    try every move of your current animal in turn, then both sides reset and fight for real. Doesn't touch the screen, so it can be tested in node (test_lessons.js).
    "Practice attacks" (for perfect dodge and counter) are launched by the lesson right after the press, so any press time lands on beat. */
 (function (root) {
-  const hyp = Math.hypot, TOUCH_ = .25;      // CHAM: world speed while waiting for input
-  /* id: move name in moves.js ("nhay" and "tuyet1..3" are special); phim: buttons to press in order; xa: distance from the opponent; don: after which press the opponent attacks, and how */
+  const hyp = Math.hypot, TOUCH_ = .25;      // TOUCH_: world speed while waiting for input
+  /* id: move name in moves.js ("jump" and "snow1..3" are special); movie: buttons to press in order; xa: distance from the opponent; don: after which press the opponent attacks, and how */
   const STEPS = [
     { id: "high_", movie: ["J", "J", "J"], far_: 2.2 },
     { id: "throwAttack", movie: ["K"], far_: 7, name_: "Ném sen", desc: "Bấm nhanh một cái để đánh từ xa." },
@@ -19,7 +19,7 @@
     { id: "snow3", movie: ["U"], far_: 6, rage: 3 }];
 
   class Lesson {
-    constructor(A) { this.A = A; this.i = -1; this.n = 0; this.rush = false; this.slot_ = 0; this.lang = 0; this.timers = []; this.autoPlay = null; this.t = 0; this.solve = A.solve; A.solve = true; A.tap = { attack_: "still", phase: 1, speed_: 1 }; }      // giai: during the lesson, lift the zodiac curse, so legs don't petrify or drift midway
+    constructor(A) { this.A = A; this.i = -1; this.n = 0; this.rush = false; this.slot_ = 0; this.lang = 0; this.timers = []; this.autoPlay = null; this.t = 0; this.solve = A.solve; A.solve = true; A.tap = { attack_: "still", phase: 1, speed_: 1 }; }      // solve: during the lesson, lift the zodiac curse, so legs don't petrify or drift midway
     get hooks() { return this.i >= 0 && !this.rush ? STEPS[this.i] : null; }
     get comboTotal() { return STEPS.length; }
     /** the button to press now, null while watching the move play out */

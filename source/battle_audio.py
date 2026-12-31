@@ -3,15 +3,15 @@ import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 src = open(os.path.join(HERE, "audio.py"), encoding="utf-8").read()
 exec(src[:src.index("t = T(1.46)")].replace("DUR = 44100, 24, 10.0", "DUR = 44100, 24, 14.0"))
-def boom(fr, vol=1.0, d=1.2, lo=38):
-    t = T(d); add(sweep(170, lo, d) * np.exp(-t*3.2/d), fr, .8*vol); add(noise(d, 60, 2600) * np.exp(-t*5.5/d), fr, .55*vol)
-def whoosh(fr, d=.3, vol=.3, lo=400, hi=5000, pan=0):
-    t = T(d); add(noise(d, lo, hi) * np.sin(np.pi*t/d)**1.5, fr, vol, pan)
+def boom(fr, vol=1.0, d=1.2, gust=38):
+    t = T(d); add(sweep(170, gust, d) * np.exp(-t*3.2/d), fr, .8*vol); add(noise(d, 60, 2600) * np.exp(-t*5.5/d), fr, .55*vol)
+def whoosh(fr, d=.3, vol=.3, gust=400, hi=5000, pan=0):
+    t = T(d); add(noise(d, gust, hi) * np.sin(np.pi*t/d)**1.5, fr, vol, pan)
 def growl(fr, d, vol):
-    t = T(d); f = 58 + 10*np.sin(2*np.pi*3.1*t); ph = 2*np.pi*np.cumsum(f)/SR
+    t = T(d); f = 58 + 10*np.sin(2*np.pi*3.1*t); ph = 2*np.pi*np.cumsum(f)/SAMPLE_RATE
     x = np.sign(np.sin(ph))*.4 + np.sin(ph*.5) + .5*noise(d, 80, 700); add(np.tanh(x)*np.sin(np.pi*t/d)**.8, fr, vol)
 def meow(fr, f0, f1, d=.38, vol=.13):
-    t = T(d); f = f0 + (f1-f0)*np.sin(np.pi*t/d); ph = 2*np.pi*np.cumsum(f)/SR
+    t = T(d); f = f0 + (f1-f0)*np.sin(np.pi*t/d); ph = 2*np.pi*np.cumsum(f)/SAMPLE_RATE
     add((np.sin(ph) + .5*np.sin(2*ph) + .3*np.sin(3*ph)) * np.sin(np.pi*t/d)**.7, fr, vol)
 # drums and backing: self-composed, 120 bpm
 for b in range(0, 21):
@@ -47,8 +47,8 @@ t = T(.25); add(sweep(140, 60, .25)*np.exp(-t*13), 276, .5)
 for i, f in enumerate((554.4, 659.3, 880, 1108.7, 987.8, 880, 1108.7, 1318.5, 1760)): add(bell(f, 1.8), 272+i*5, .09, (-1)**i*.5)
 meow(306, 600, 880, .45, .15)
 for D, X in ((.11, .20), (.23, .13)):
-    k = int(SR*D); l, r = L.copy(), R.copy(); L[k:] += r[:-k]*X; R[k:] += l[:-k]*X
+    k = int(SAMPLE_RATE*D); l, r = L.copy(), R.copy(); L[k:] += r[:-k]*X; R[k:] += l[:-k]*X
 x = np.tanh(np.stack([L, R], 1)*1.05); x *= .9/np.abs(x).max(); x[-6000:] *= np.linspace(1, 0, 6000)[:, None]
 with wave.open(sys.argv[-1], "wb") as w:
-    w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x*32767).astype("<i2").tobytes())
-print("WAV", x.shape, "rms/giay", [round(float(np.sqrt((x[i*SR:(i+1)*SR]**2).mean())), 2) for i in range(14)])
+    w.setnchannels(2); w.setsampwidth(2); w.setframerate(SAMPLE_RATE); w.writeframes((x*32767).astype("<i2").tobytes())
+print("WAV", x.shape, "rms per second", [round(float(np.sqrt((x[i*SAMPLE_RATE:(i+1)*SAMPLE_RATE]**2).mean())), 2) for i in range(14)])

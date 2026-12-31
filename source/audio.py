@@ -1,14 +1,14 @@
 """Synthesizes original audio for the film Hat Sao (no existing samples)."""
 import numpy as np, wave, sys
-SR, FPS, DUR = 44100, 24, 10.0
-n = int(SR * DUR); L = np.zeros(n); R = np.zeros(n); rng = np.random.default_rng(5)
+SAMPLE_RATE, FPS, DUR = 44100, 24, 10.0
+n = int(SAMPLE_RATE * DUR); L = np.zeros(n); R = np.zeros(n); rng = np.random.default_rng(5)
 def add(x, frame, vol=1.0, pan=0.0):
-    i = int((frame - 1) / FPS * SR); m = min(len(x), n - i)
+    i = int((frame - 1) / FPS * SAMPLE_RATE); m = min(len(x), n - i)
     L[i:i+m] += x[:m] * vol * (1 - max(0, pan)); R[i:i+m] += x[:m] * vol * (1 + min(0, pan))
-def T(d): return np.arange(int(SR * d)) / SR
-def noise(d, lo, hi):
-    m = int(SR * d); F = np.fft.rfft(rng.standard_normal(m)); f = np.fft.rfftfreq(m, 1 / SR)
-    x = np.fft.irfft(F * ((f > lo) & (f < hi)), m); return x / np.abs(x).max()
+def T(d): return np.arange(int(SAMPLE_RATE * d)) / SAMPLE_RATE
+def noise(d, gust, hi):
+    m = int(SAMPLE_RATE * d); F = np.fft.rfft(rng.standard_normal(m)); f = np.fft.rfftfreq(m, 1 / SAMPLE_RATE)
+    x = np.fft.irfft(F * ((f > gust) & (f < hi)), m); return x / np.abs(x).max()
 def bell(f, d=2.0):
     t = T(d); return sum(a * np.sin(2*np.pi*f*k*t) * np.exp(-t*q) for k, a, q in ((1,1,2.6),(2.01,.45,4),(3.02,.22,6),(5.4,.1,10))) * np.minimum(1, t/.004)
 def sweep(f0, f1, d): t = T(d); return np.sin(2*np.pi*(f0*t + (f1-f0)*t*t/(2*d)))
@@ -28,8 +28,8 @@ for fr, a, b in ((178, 720, 1050), (197, 820, 1280), (203, 1000, 1420)):
     t = T(.15); add((sweep(a, b, .15) + .3 * sweep(2*a, 2*b, .15)) * np.sin(np.pi*t/.15)**.7, fr, .11)
 t = T(.22); add(sweep(130, 60, .22) * np.exp(-t*14), 209, .5)
 for D, X in ((.11, .22), (.19, .15), (.31, .09)):
-    k = int(SR * D); l, r = L.copy(), R.copy(); L[k:] += r[:-k] * X; R[k:] += l[:-k] * X
+    k = int(SAMPLE_RATE * D); l, r = L.copy(), R.copy(); L[k:] += r[:-k] * X; R[k:] += l[:-k] * X
 x = np.tanh(np.stack([L, R], 1) * 1.15); x *= .89 / np.abs(x).max(); x[-2000:] *= np.linspace(1, 0, 2000)[:, None]
 with wave.open(sys.argv[-1], "wb") as w:
-    w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x * 32767).astype("<i2").tobytes())
+    w.setnchannels(2); w.setsampwidth(2); w.setframerate(SAMPLE_RATE); w.writeframes((x * 32767).astype("<i2").tobytes())
 print("WAV", x.shape, round(float(np.sqrt((x**2).mean())), 3))

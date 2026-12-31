@@ -144,7 +144,7 @@
       const { slam, emitFx, cry, wavePh, cast, dodge, chain2, returnShot, bell, missed, cam2, orbitCam, catAt, prev2, heavyHit, lotusBurst, streak2, aura, past, auraColor, slashLine, windup, risingBits, finisher,
         C, K: ORANGE, KK, quad, burst, splash, glow, particles, beam, slash, hoop, sound, sin, cos, PI, PH, TAU, random, rnd, abs, max, min, clamp, lerp, ease, out, easeIn, span_ } = S;
       const TIERS = [.74, .90, 1], WHITE_C = [.96, .95, .92], RED_ = [.90, .12, .10], INTRO = [.98, .70, .22];
-      /** place the fish; tat: how many lantern rows are out, trut: whether the rooster feathers have been shed */
+      /** place the fish; tat: how many lantern rows are out, shed4: whether the rooster feathers have been shed */
       const ca = (x, o = {}) => { S.A.lightsOff = o.hideAll2 || 0; slam(x, { ...o, b: { shed4: !!o.shed4, hide: o.hide || 0 } }); };
       const long = (x, y, z, n, c = WHITE_C, v = 3) => { for (let i = 0; i < n; i++) particles(x + rnd(.6), y + rnd(.6), z + rnd(.5), rnd(v), rnd(v), 2 * random(), c, .26, 1.8, -2.4, 1.2); };
       /** the fake crow: silver rings rising from the beak to the sky */
@@ -233,7 +233,7 @@
       const { slam, emitFx, cry, cast, dodge, chain2, returnShot, bell, missed, cam2, orbitCam, catAt, prev2, heavyHit, lotusBurst, streak2, aura, past, auraColor, slashLine, windup, risingBits, finisher,
         C, K: ORANGE, KK, quad, burst, glow, particles, beam, slash, hoop, sound, sin, cos, PI, PH, TAU, random, rnd, abs, max, min, clamp, lerp, ease, out, easeIn, span_ } = S;
       const STEEL = [.62, .62, .78], BRONZE = [1, .80, .42], LACQUER2 = [.90, .18, .12];
-      /** place the clock cabinet; gio: which watch the hour hand points to (3 is Mão) */
+      /** place the clock cabinet; wind: which watch the hour hand points to (3 is Mão) */
       const dh = (x, o = {}) => slam(x, { ...o, b: { filmTime: o.wind, arm: o.arm, bowHead: o.bowHead, sit: o.sit, lightLamps: o.lightLamps, crab: false, hide: 0 } });
       /** clock face on the ground, centre (x, 0): n watches lit, hand points to g. The 3 (Mão) faces the rooster */
       const floorFx = (x, g, n = 0, r = 4.6) => { for (let i = 0; i < 12; i++) { const a = (i - 3) / 12 * TAU - PH, px = x + sin(a) * r, py = -cos(a) * r, feline = i === 3, on = i < n || feline; glow(px, py, .2, feline ? 2.2 : on ? 1.1 : .6, feline ? C.gem : on ? C.gold : BRONZE, on ? 1 : .6); quad(1, px, py, .08, .3, feline ? 1 : .5, .06, feline ? C.gem : BRONZE, .8, true); } const a = (g - 3) / 12 * TAU - PH; beam(x, 0, .15, x + sin(a) * r * .9, -cos(a) * r * .9, .15, .12, LACQUER2); };

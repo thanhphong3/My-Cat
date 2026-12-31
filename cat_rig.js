@@ -1,13 +1,13 @@
 /* The cat's rig (shared by Mặc Liên and Nguyệt Ảnh). Each leg has two real joints (shoulder, elbow, paw) solved with IK so lengths stay exact, and paws grip when they meet the water.
    Body and legs are one seamless skin mesh sculpted in Blender (blender3d/cat.py), wrapped around those joints (mesh3d.js).
-   The spine bends: chest, head and front legs rotate with the "Nguc" joint. Squash and stretch apply only to the body mesh, so head, ears and legs never skew.
-   Ears and tail lag behind body motion (buoc). scene3d.js calls: assemble() once, hooks() every frame, earned2() on every pose change. */
+   The spine bends: chest, head and front legs rotate with the "Chest" joint. Squash and stretch apply only to the body mesh, so head, ears and legs never skew.
+   Ears and tail lag behind body motion (hooks). scene3d.js calls: assemble() once, hooks() every frame, earned2() on every pose change. */
 (function (root) {
 root.HCatRig = function (THREE, { setG }) {
   const { sin, cos, PI, abs, min, max, sqrt, acos, exp, hypot } = Math, clamp = (x, a = 0, b = 1) => max(a, min(b, x)), lerp = (a, b, u) => a + (b - a) * u, ease = u => { u = clamp(u); return u * u * (3 - 2 * u); }, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), Qn = () => new THREE.Quaternion();
   /* Base pose. f, p, q: swing, splay and yaw angles of the front legs; h: hind leg angle; r, g: reach of front and hind legs (1 is extended, less bends the knee);
-     e: 0 crouched, 1 standing or flying; bx, bz: spine bend and twist; vuot: claws out; fly: tail streams back;
-     spin, lan, quay, nhac: somersault, barrel roll, turn about the vertical axis, lift the whole body (these four apply directly, not through springs) */
+     e: 0 crouched, 1 standing or flying; bx, bz: spine bend and twist; swipe: claws out; fly: tail streams back;
+     spin, tumble, spin2, hint_2: somersault, barrel roll, turn about the vertical axis, lift the whole body (these four apply directly, not through springs) */
   const SEATED = { z: 0, pitch: 0, roll: 0, yaw: 0, spin: 0, tumble: 0, spin2: 0, hint_2: 0, sq: 1, f1: -.08, p1: 0, f2: -.08, p2: 0, q1: 0, q2: 0, h1: 0, h2: 0, r1: 1, r2: 1, g1: 1, g2: 1, bx: 0, bz: 0, e: 0, nod: 0, turn: 0, tilt: 0, hk: .78, ear: 0, eye: 1, brow: 0, mouth: 0, fly: 0, amp: .1, puff: 1, swipe: 0 };
   /** joints with inertia: spring-driven, giving anticipation and follow-through instead of stopping abruptly */
   const SPRUNG = new Set(["z", "pitch", "roll", "yaw", "sq", "f1", "p1", "f2", "p2", "q1", "q2", "h1", "h2", "r1", "r2", "g1", "g2", "bx", "bz", "nod", "turn", "tilt"]);
@@ -18,20 +18,20 @@ root.HCatRig = function (THREE, { setG }) {
   function assemble(cat2, mg) {
     const J = cat2.J, T = J.InkLotus_Body, rotate_ = J.CatSpin, D0 = cat2.D, HMesh = root.HMesh2, skinNew = k => HMesh.skin(THREE, setG, D0, D0.skin[k], D0.bones_, D0.rootNode), joint = () => new THREE.Object3D(), mesh = (g, parent_, name_) => { const o = new THREE.Object3D(), me = new THREE.Mesh(g, cat2.mat); me.frustumCulled = false; me.name = name_; o.add(me); o.userData.me = me; parent_.add(o); return o; };
     const catMesh = mesh(HMesh.accept_("cat2.skin", skinNew("cat2"), true), T, "Skin").userData.me, G_CLAW = HMesh.solve(THREE, setG, D0, D0.skin.swipe);
-    const chest = J.Chest = new THREE.Object3D(); chest.rotation.order = "ZYX"; T.add(chest); chest.add(J.Head); const co = J.Neck = new THREE.Object3D(); chest.add(co); const C = {};      // Co: collar attachment at the neck
+    const chest = J.Chest = new THREE.Object3D(); chest.rotation.order = "ZYX"; T.add(chest); chest.add(J.Head); const co = J.Neck = new THREE.Object3D(); chest.add(co); const C = {};      // Neck: collar attachment at the neck
     for (const s of [1, -1]) { chest.add(J["Paw" + s]); C[s] = { t: joint(), d: joint(), u: joint(), c: joint(), m: mesh(G_CLAW, chest, "Rump") }; C[s].m.visible = false; }
-    // seamless skin: torso deforms along the spine, limbs along bones (HLuoi.boc). MX: matrices of the twelve bones, in the body frame
+    // seamless skin: torso deforms along the spine, limbs along bones (HMesh2.wrapUp). MX: matrices of the twelve bones, in the body frame
     const MX = D0.bones_.map(() => new Float32Array(16)), XI = Object.fromEntries(D0.bones_.map((t, i) => [t, i])), VX = V(), QXu = Qn(), Mx = new THREE.Matrix4(), S1 = V(1, 1, 1), placeBone = (name_, p, q, k = 1, ng = false) => { VX.copy(p); QXu.copy(q); if (ng) { VX.applyQuaternion(chest.quaternion).add(chest.position); QXu.premultiply(chest.quaternion); } S1.set(1, 1, k); Mx.compose(VX, QXu, S1).toArray(MX[XI[name_]]); };
-    const phu = d => { if (d.w0) return d; const { p0, n } = d; d.w0 = Float32Array.from({ length: n }, (_, i) => ease((p0[i * 3 + 2] - .10) / .46)); d.th0 = Float32Array.from(d.w0, (_, i) => ease((p0[i * 3 + 2] - .14) / .2) * ease((.62 - p0[i * 3 + 2]) / .14)); return d; };
+    const sample = d => { if (d.w0) return d; const { p0, n } = d; d.w0 = Float32Array.from({ length: n }, (_, i) => ease((p0[i * 3 + 2] - .10) / .46)); d.th0 = Float32Array.from(d.w0, (_, i) => ease((p0[i * 3 + 2] - .14) / .2) * ease((.62 - p0[i * 3 + 2]) / .14)); return d; };
     const P0 = V(), Qx = Qn(), Qg = Qn(), Qi = Qn(), Qp = Qn(), Qa = Qn(), Qb = Qn(), e = new THREE.Euler(), M = new THREE.Matrix4(), S = V(), D = V(), K = V(), G = V(), H = V(), X = V(), Y = V(), Z = V(), W = V(), cyl = V(); let breath = 0;
     function shapeBody(bx, bz, sq) {
-      const d = phu(catMesh.geometry.userData.skin), { p0, n0, wt, w0, th0, pa, na, n } = d, q = 1 / sqrt(sq), l = hypot(bx, bz) || 1e-6, kx = bx / l, kz = bz / l, ox = cyl.x, oy = cyl.y, oz = cyl.z;
+      const d = sample(catMesh.geometry.userData.skin), { p0, n0, wt, w0, th0, pa, na, n } = d, q = 1 / sqrt(sq), l = hypot(bx, bz) || 1e-6, kx = bx / l, kz = bz / l, ox = cyl.x, oy = cyl.y, oz = cyl.z;
       for (let j = 0, i = 0; j < n; i += 3, j++) { if (wt[j] < .004) continue; const a = l * w0[j], c = cos(a), s = sin(a), f = q * (1 + breath * th0[j]), x = p0[i] * f - ox, y = p0[i + 1] * f - oy, z = p0[i + 2] * sq - oz, d = (kx * x + kz * z) * (1 - c); pa[i] = ox + x * c - kz * y * s + kx * d; pa[i + 1] = oy + y * c + (kz * x - kx * z) * s; pa[i + 2] = oz + z * c + kx * y * s + kz * d; const u = n0[i], v = n0[i + 1], w = n0[i + 2], m = (kx * u + kz * w) * (1 - c); na[i] = u * c - kz * v * s + kx * m; na[i + 1] = v * c + (kz * u - kx * w) * s; na[i + 2] = w * c + kx * v * s + kz * m; }
       return d;
     }
-    /** rotate so the joint's -z axis points along d, with the joint's front facing goi */
+    /** rotate so the joint's -z axis points along d, with the joint's front facing toward */
     const orient = (q, d, toward) => { Z.copy(d).negate(); Y.copy(toward).addScaledVector(Z, -toward.dot(Z)); if (Y.lengthSq() < 1e-5) Y.set(0, 1, .01).addScaledVector(Z, -Z.y - .01 * Z.z); Y.normalize(); X.crossVectors(Y, Z); M.makeBasis(X, Y, Z); return q.setFromRotationMatrix(M); };
-    /** two bones from A to target B, knee bending toward goi; returns the lower bone's direction in H */
+    /** two bones from A to target B, knee bending toward toward; returns the lower bone's direction in H */
     function twoBone(o1, o2, A, B, l1, l2, toward, co1 = 1, scale2 = 1) {
       D.copy(B).sub(A); let d = max(.05, D.length()), k = 1; const L = (l1 + l2) * .996; D.divideScalar(d); if (d > L) { k = min(1.14, d / L); if (d > L * k) { d = L * k; B.copy(A).addScaledVector(D, d); } } l1 *= k; l2 *= k; const c = clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1), s = sqrt(1 - c * c);
       K.copy(toward).addScaledVector(D, -toward.dot(D)); if (K.lengthSq() < 1e-5) K.set(0, 1, 0); K.normalize(); G.copy(A).addScaledVector(D, l1 * c).addScaledVector(K, l1 * s); H.copy(G).sub(A).normalize(); o1.position.copy(A); orient(o1.quaternion, H, K); H.copy(B).sub(G).normalize(); o2.position.copy(G); orient(o2.quaternion, H, K); o1.scale.set(co1, co1, k); o2.scale.set(scale2, scale2, k); return G;
@@ -39,7 +39,7 @@ root.HCatRig = function (THREE, { setG }) {
     /** lift point p (coordinates in a frame with origin go and orientation Q) out of the water; returns grip 0..1 */
     const cling = (p, Q, Qn_, go, water, r) => { W.copy(p).applyQuaternion(Q).add(go); const h = W.z - water; if (h < r) { W.z = water + r; p.copy(W).sub(go).applyQuaternion(Qn_); } return 1 - ease((h - r) / .10); };
     const goX = V(), goN = V(), X_ = V(), QFLIP = Qn().setFromAxisAngle(V(0, 0, 1), PI);
-    /** apply pose p. d: { chop: eyes closed, tai: ears swept by wind, dn, dd: lateral and vertical offsets per tail segment, song: tail wave phase } */
+    /** apply pose p. d: { chop: eyes closed, earAmt: ears swept by wind, dn, dd: lateral and vertical offsets per tail segment, song: tail wave phase } */
     function earned2(p, d) {
       const sq = 1 + (p.sq - 1) * .62, water = -mg.position.z / mg.scale.z, bx = p.bx, bz = p.bz; rotate_.rotation.set(p.pitch + p.spin, p.roll + p.tumble, p.yaw + p.spin2); rotate_.position.z = .45 + p.z + p.hint_2; Qx.setFromEuler(rotate_.rotation); T.scale.set(1, 1, 1);
       cyl.set(LEG.x, LEG.y, LEG.z * sq); { const l = hypot(bx, bz); if (l > 1e-5) Qg.setFromAxisAngle(X.set(bx / l, 0, bz / l), l); else Qg.identity(); } chest.quaternion.copy(Qg); chest.position.copy(cyl).applyQuaternion(Qg).negate().add(cyl); breath = d.breath || 0; const CINE = shapeBody(bx, bz, sq);

@@ -1,15 +1,15 @@
 /* The Rat (Tý) chapter: rules for its three stages, the player is the Rat (characters.js). Doesn't touch the screen, can be tested with node.
-   manh  Gathering words  : twelve scraps of Heaven's register fall across the underground city, the Cat Official's wooden hand reaches down to snatch them. It holds the last scrap: lure it into slamming so the hand gets stuck, then gnaw.
-   quan  Cat Official   : a red-lacquered, gilded wooden cat, hollow inside, that lives on the offerings of rats. When it opens its belly to eat, call the whole pack to dive in.
+   shard  Gathering words  : twelve scraps of Heaven's register fall across the underground city, the Cat Official's wooden hand reaches down to snatch them. It holds the last scrap: lure it into slamming so the hand gets stuck, then gnaw.
+   pants  Cat Official   : a red-lacquered, gilded wooden cat, hollow inside, that lives on the offerings of rats. When it opens its belly to eat, call the whole pack to dive in.
    so    Heaven's Register    : the gnawed book comes alive to reclaim its words. It even writes lies: where it says death is where life is.
-   spirits.js calls this function with its kit and merges the result into the DS table. moi: runs at the start of each step; khoi: when the fight is set up; dongBo: fixes health after each hit. */
+   spirits.js calls this function with its kit and merges the result into the DS table. fresh: runs at the start of each step; startFight: when the fight is set up; sync: fixes health after each hit. */
 (function (root) {
   const TAU = Math.PI * 2, hyp = Math.hypot;
   const assemble2 = ({ clamp, lerp, wrap, dir, ang, turn, hold2, walk, resting, tired, emitFx, fire, bash, plane_, routeOf, fan, ARENA_R, hoop4 }) => {
     const lake = A => /^(tired|dazed|stun)$/.test(A.b.st);
 
     /* ================================================================ Stage 1: gathering words */
-    // [scrap type, health, hitbox radius, angle]: giay floats on water, hom is stored in a lacquer chest that must be gnawed open, bay circles in the air, chan is held in the wooden hand
+    // [scrap type, health, hitbox radius, angle]: paper floats on water, crate is stored in a lacquer chest that must be gnawed open, bay circles in the air, block2 is held in the wooden hand
     const FLIGHTS = [["paper", 26, 6, .3], ["paper", 26, 9, 1.9], ["crate", 130, 11, 5.6], ["soar", 26, 8, 3.4], ["paper", 26, 14, 4.4], ["crate", 130, 13, 2.6], ["soar", 26, 12, .9], ["paper", 26, 16, 3.1], ["paper", 26, 15, 5.1], ["crate", 130, 15.5, 1.2], ["soar", 26, 14, 5.9], ["block2", 180, 0, 0]];
     const shard = {
       name_: "Mười hai mảnh sổ", hp: FLIGHTS.reduce((s, b) => s + b[1], 0), sideSign: 1e6, torso: 0, R: 8, co: 1, arm: true, row: true, role_: "rat2", onSound: true, tally: FLIGHTS.length, torso0: { x: 0, y: 0, z: 0 },

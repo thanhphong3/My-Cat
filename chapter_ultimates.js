@@ -1,7 +1,7 @@
 /* Each zodiac animal's own ultimate: three levels each, every level a completely different scene (composition, camera, finisher).
    Ink Lotus keeps three scenes in ultimates3d.js; the rat keeps levels 1 and 2 in rat3d.js, only level 3 is here.
-   Timing comes from the rules (free_roam.js: TUYET): [0, h0) wind-up, [h0, no) attack, no is the finisher, [no, T] aftermath.
-   Each scene receives s (see dung below). Coordinates (fwd, side) follow the direction from standing spot k to opponent f: s.K is around the spot, s.F around the opponent.
+   Timing comes from the rules (free_roam.js: ULTIMATE): [0, h0) wind-up, [h0, no) attack, no is the finisher, [no, T] aftermath.
+   Each scene receives s (see assemble below). Coordinates (fwd, side) follow the direction from standing spot k to opponent f: s.K is around the spot, s.F around the opponent.
    each animal's o (set in zodiac/<id>3d.js): prop drawing functions. */
 (function (root) {
   /** names of each animal's three moves, with English versions */
@@ -37,7 +37,7 @@
         me(p, z = 0, face = a, pose = {}, st = "walk", more = {}) { catPose({ ...m, x: p[0], y: p[1], z, a: face, st, spd: 0, vz: 0, iv: 0, ...more }, dt, { st, p: pose }); },
         hoa(p, z, color_, n = 1, v = 1) { for (let i = 0; i < n; i++) particles(p[0] + rnd(.5), p[1] + rnd(.5), z + rnd(.3), rnd(2 * v), rnd(2 * v), rnd(2 * v), color_, .2, .5, -3); },
         /** finisher: main color, secondary color, size */
-        finale(color_, phu = WHITE, co = 1) { if (!this.once("finale")) return; const z = f.z; quad(2, f.x, f.y, z, .8, 5 * co, .22, WHITE, .8, false, 3); quad(1, f.x, f.y, .3, 1, 11 * co, .6, color_, .7, true); burst(f.x, f.y, z, floor(40 * co), color_, { v: 12 * co, s: .24, l: 1.1 }); burst(f.x, f.y, z, floor(22 * co), phu, { v: 9, s: .26, l: 1.5, g: 1 }); splash(f.x, f.y, 3); hoop(f.x, f.y, 1, 9 * co, 2.6, .8, color_); block2(f.x, f.y, z, .09, .8, 1.2); K.sh = 1.2 + .6 * co; flash.a = .08 + .05 * co; },
+        finale(color_, extras = WHITE, co = 1) { if (!this.once("finale")) return; const z = f.z; quad(2, f.x, f.y, z, .8, 5 * co, .22, WHITE, .8, false, 3); quad(1, f.x, f.y, .3, 1, 11 * co, .6, color_, .7, true); burst(f.x, f.y, z, floor(40 * co), color_, { v: 12 * co, s: .24, l: 1.1 }); burst(f.x, f.y, z, floor(22 * co), extras, { v: 9, s: .26, l: 1.5, g: 1 }); splash(f.x, f.y, 3); hoop(f.x, f.y, 1, 9 * co, 2.6, .8, color_); block2(f.x, f.y, z, .09, .8, 1.2); K.sh = 1.2 + .6 * co; flash.a = .08 + .05 * co; },
       };
       return s;
     }

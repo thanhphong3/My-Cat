@@ -1,4 +1,4 @@
-/* Mặc Liên's three ultimate scenes, one per rage segment (rules in free_roam.js: TUYET, tuyetChieu, stepTuyet):
+/* Mặc Liên's three ultimate scenes, one per rage segment (rules in free_roam.js: ULTIMATE, tuyetChieu, stepTuyet):
    level 1 Lotus Cannon: hold a jade lotus in the mouth and spit it out as a beam of light; level 2 Myriad Lotus Star Slash: nine purple cuts around the boss, turn away, lotuses burst;
    level 3 Star Seed Descends: leap up to the moon, call a rain of golden lotus, dive as a shooting star, a giant lotus blooms mid-pond.
    scene3d.js calls: assemble() every frame to place the cat, camera and effects; on() when the rules report an event; hide() outside the scene. */

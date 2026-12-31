@@ -20,12 +20,12 @@ const avg = a => a.reduce((x, y) => x + y, 0) / a.length;
 for (const lv of Object.keys(LEVELS)) for (const [name_, b] of [["gioi", human(.05, .25, 7.5)], ["medium", human(.11, .32, 6)], ["fresh playing", human(.20, .45, 4.5, .06)]]) {
   const r = Array.from({ length: 200 }, () => play(lv, b)); const rk = {}; r.forEach(x => rk[x.rank] = (rk[x.rank] || 0) + 1);
   console.log(lv.padEnd(7), name_.padEnd(9), "win2", r.filter(x => x.mode === "win").length + "/200", "paper", avg(r.map(x => x.t)).toFixed(0), "missed", avg(r.map(x => x.miss)).toFixed(1), "accept_", avg(r.map(x => x.taps)).toFixed(0), JSON.stringify(rk));
-  ok(r.every(x => !x.bad), "g/pos sai " + lv); if (!(lv === "hard" && name_ === "fresh playing")) ok(r.filter(x => x.mode === "win").length >= 190, "kho thang qua: " + lv + " " + name_);
+  ok(r.every(x => !x.bad), "wrong g/pos " + lv); if (!(lv === "hard" && name_ === "fresh playing")) ok(r.filter(x => x.mode === "win").length >= 190, "hard is too easy: " + lv + " " + name_);
 }
-const p = play("regular", human(0, .1, 8)); ok(p.rank === "S" && p.miss === 0, "choi hoan hao phai duoc S: " + JSON.stringify(p));
-const n = play("regular", none, { intro: false }); ok(n.mode === "over" && n.miss === 5, "khong bam phai thua sau 5 lan: " + n.mode + n.miss);
-const n2 = play("regular", none); ok(n2.mode === "play" || n2.at === 0, "reflect_ intro2 rooster2 airTime gain_ cyl color_"); ok(n2.hp === 100, "hp mo dau");
-const sp = Array.from({ length: 50 }, () => play("regular", spam)); console.log("bam loan xa: truot trung binh", avg(sp.map(x => x.miss)).toFixed(1), "hang S", sp.filter(x => x.rank === "S").length); ok(!sp.some(x => x.rank === "S"), "bam loan khong duoc S");
+const p = play("regular", human(0, .1, 8)); ok(p.rank === "S" && p.miss === 0, "perfect play must earn S: " + JSON.stringify(p));
+const n = play("regular", none, { intro: false }); ok(n.mode === "over" && n.miss === 5, "pressing nothing must lose after 5 tries: " + n.mode + n.miss);
+const n2 = play("regular", none); ok(n2.mode === "play" || n2.at === 0, "reflect_ intro2 rooster2 airTime gain_ cyl color_"); ok(n2.hp === 100, "starting hp");
+const sp = Array.from({ length: 50 }, () => play("regular", spam)); console.log("wild mashing: average miss", avg(sp.map(x => x.miss)).toFixed(1), "hang S", sp.filter(x => x.rank === "S").length); ok(!sp.some(x => x.rank === "S"), "wild mashing must not earn S");
 { const s = new Sim(D, "regular"); s.reset(false); ok(s.next === 3, "slam past intro2 rooster2"); }
 { // hold button: letting go falls behind
   const s = new Sim(D, "regular"); s.next = D.qte.findIndex(q => q.type === "hold"); s.g = D.qte[s.next].a - 1; while (s.mode !== "qte") s.step(.016); s.press("K"); for (let i = 0; i < 60; i++) s.step(.016); const u = s.u; s.release("K"); for (let i = 0; i < 30; i++) s.step(.016); ok(s.u < u && u > .4, "hold2/letGo"); }

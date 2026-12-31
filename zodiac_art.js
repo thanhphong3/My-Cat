@@ -1,5 +1,5 @@
 /* Art of the twelve zodiac animals for the chapter wheel: heads facing forward, drawn as SVG in a -50..50 box, colors following the in-game 3D bodies.
-   Just strings, nothing touches the screen. "ket" is the twelve-petal lotus in the middle of the wheel. */
+   Just strings, nothing touches the screen. "finale" is the twelve-petal lotus in the middle of the wheel. */
 (function (root) {
   const M = "#0b0e1c";
   const sharpness = (d, fill, addFoe = "") => `<path d="${d}" fill="${fill}"${addFoe}/>`;

@@ -4,13 +4,13 @@
 root.HScenery = function (THREE, { rootNode, gfx, scFx, setG, mat, petals, ringP, lotusGeo, uT, uH0, uMood, uPx, ARENA_R }) {
   const { sin, cos, PI, abs, hypot, max, min, sqrt } = Math, TAU = PI * 2, lerp = (a, b, u) => a + (b - a) * u, V3 = (x, y, z) => new THREE.Vector3(x, y, z);
   const sr = (() => { let s = 77; return () => (s = (s * 16807) % 2147483647) / 2147483647; })(), rn = (a = 1) => (sr() - .5) * 2 * a;
-  const mirror = new THREE.Group(), solo = new THREE.Group(), bind_ = new THREE.Group(), lamp = []; rootNode.add(mirror, solo); scFx.add(bind_);      // guong: objects reflected in the water; den: light dots [x, y, z, size, colour, brightness]
+  const mirror = new THREE.Group(), solo = new THREE.Group(), bind_ = new THREE.Group(), lamp = []; rootNode.add(mirror, solo); scFx.add(bind_);      // mirror: objects reflected in the water; den: light dots [x, y, z, size, colour, brightness]
 
   /* ---- sculptor: merge many shapes into one vertex-coloured mesh */
   const _e = new THREE.Euler(), earned2 = (x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, sx = 1, sy = sx, sz = sx) => new THREE.Matrix4().compose(V3(x, y, z), new THREE.Quaternion().setFromEuler(_e.set(rx, ry, rz, "ZYX")), V3(sx, sy, sz));
   function breath() {
     const P = [], N = [], C = [], E = [], G = [], T = {
-      /** c: colour, or a function (x, y, z, nz) returning a colour; phang: chiselled-stone style flat faces */
+      /** c: colour, or a function (x, y, z, nz) returning a colour; isFlat: chiselled-stone style flat faces */
       addFoe(g, m, c, { e = [0, 0, 0], shadow_ = .15, trim_ = .45, isFlat = true, dazed = .07 } = {}) {
         g = g.index ? g.toNonIndexed() : g.clone(); if (m) g.applyMatrix4(m); if (isFlat) g.computeVertexNormals(); const p = g.attributes.position.array, n = g.attributes.normal.array; for (let i = 0; i < p.length; i += 9) { const k = 1 + rn(dazed); for (let j = 0; j < 9; j += 3) { const q = i + j, tintColor = typeof c === "function" ? c(p[q], p[q + 1], p[q + 2], n[q + 2]) : c; P.push(p[q], p[q + 1], p[q + 2]); N.push(n[q], n[q + 1], n[q + 2]); C.push(tintColor[0] * k, tintColor[1] * k, tintColor[2] * k); E.push(...e); G.push(shadow_, trim_); } } return T;
       },
@@ -77,7 +77,7 @@ root.HScenery = function (THREE, { rootNode, gfx, scFx, setG, mat, petals, ringP
   { const P = [], C = [], S = []; for (let i = 0; i < 240; i++) { P.push(sr(), sr(), sr()); C.push(1, 1, 1, .5 + sr() * .5); S.push(.06 + sr() * .12); } const o = points_(P, C, S, "uniform vec3 uTan;void main(){" + wrapBox(".5,1.1,.3", "46.,15.,46.") + "p.x+=sin(uT*.8+position.y*40.)*.7;p.z+=cos(uT*.6+position.x*40.)*.7;vC=vec4(uTan,aCo.a*uMood*smoothstep(0.,1.,p.y)*(.6+.4*sin(uT*7.+position.z*90.)));vec4 m=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*m;gl_PointSize=min(40.,aS*2.2*uPx/max(.6,-m.z));}", { uSlant }); bind_.add(o); }
   { const g = new THREE.PlaneGeometry(1, 1), n = 13; for (let i = 0; i < n; i++) { const a = TAU * (i + sr() * .5) / n, r = 34 + sr() * 62, w = 55 + sr() * 45, h = 7 + sr() * 8, o = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: { uT, uH0, uMood, uI: { value: i * 7.3 } }, transparent: true, depthWrite: false, side: THREE.DoubleSide, vertexShader: "varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}", fragmentShader: "uniform float uT,uI,uMood;uniform vec3 uH0;varying vec2 vU;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}void main(){vec2 p=vec2(vU.x*5.+uI+uT*.02,vU.y*1.6-uT*.012);float f=n(p)*.6+n(p*2.3+4.)*.4;float a=smoothstep(.30,.85,f)*smoothstep(0.,.22,vU.x)*smoothstep(1.,.78,vU.x)*smoothstep(1.,.25,vU.y)*smoothstep(0.,.06,vU.y);gl_FragColor=vec4(uH0*1.35+vec3(.05,.08,.08),a*.34*(1.-.35*uMood));}" })); o.position.set(cos(a) * r, h * .42, -sin(a) * r); o.lookAt(0, h * .42, 0); o.scale.set(w, h, 1); o.renderOrder = -9; bind_.add(o); } }
 
-  /** o: { mua, den, tan } targets 0..1 and the ember colour */
+  /** o: { rain, den, tan } targets 0..1 and the ember colour */
   return { mirror, solo, bind_, firefly, fireflies, update_(dt, o) { const k = 1 - Math.exp(-dt * .9); uRain.value += (o.rain - uRain.value) * k; rain.visible = uRain.value > .02; rain.geometry.setDrawRange(0, 2 * Math.round(RAIN_COUNT * min(1, uRain.value + .15) * (o.mat || 1))); uLamp.value += (o.lamp - uLamp.value) * k; uSlant.value.set(...o.tan); }, get rain() { return uRain.value; } };
 };
 })(typeof self !== "undefined" ? self : this);

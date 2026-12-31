@@ -23,7 +23,7 @@
       pa[a] = x; pa[a + 1] = y; pa[a + 2] = z; na[a] = u; na[a + 1] = v; na[a + 2] = t; }
   }
   /** meshes replacing code-built primitives: key "name.index", with the original's vertex count to confirm it is still the same primitive */
-  function swap(THREE, setG, name_, ledger) { const D = (root.HS_MODELS || {}).phu, q = D && D.L[name_]; return q && q[0] === ledger ? solve(THREE, setG, D, q[1], true) : null; }
+  function swap(THREE, setG, name_, ledger) { const D = (root.HS_MODELS || {}).extras, q = D && D.L[name_]; return q && q[0] === ledger ? solve(THREE, setG, D, q[1], true) : null; }
   /* Each chapter's detailed meshes (source/blender3d/detail, packed into data/dep_<chapter>.js). Every shape is first built in code, then swapped in place when the file arrives, so nobody waits and the game still plays without the file. */
   const MODELS2 = new Map(), PENDING = new Map(), LOADING_ = new Map(); let BASE = null;
   function swapGeo(g, D, r, skin) { const m = skin ? root.HMesh2.skin(BASE[0], BASE[1], D, r, D.bones_, D.rootNode) : solve(BASE[0], BASE[1], D, r, true); for (const t in g.attributes) if (!m.attributes[t]) g.deleteAttribute(t); for (const t in m.attributes) g.setAttribute(t, m.attributes[t]); g.setIndex(m.index); const kn = g.userData.onLoad_; g.userData = { ...m.userData, onLoad_: kn }; if (g.boundingSphere) g.computeBoundingSphere(); if (kn) for (const f of kn) f(g); }
@@ -33,7 +33,7 @@
   /** shapes that skip the sculptor (cat, lotus pond): name them to receive detailed meshes */
   const name_ = (k, g) => { const a = g.attributes, n = a.position.count; if (root.HS_SLAT) { const L = b => { const r = []; for (let i = 0; i < n; i++) for (let j = 0; j < b.itemSize; j++) r.push(b["get" + "XYZ"[j]](i)); return r; }; root.HS_SLAT.push({ k, P: L(a.position), N: L(a.normal), C: L(a.aC), E: L(a.aE), G: L(a.aG), I: g.index ? [...g.index.array] : [...Array(n).keys()], M: [0] }); } return accept_(k + "#" + n, g); };
   const openSculpt = (THREE, setG) => { BASE = [THREE, setG]; charging("feline"); };
-  /** animations built in Blender (blender3d/animations.py -> data/animations.js): write the pose at time u (0..1) into P. vong: looping */
+  /** animations built in Blender (blender3d/animations.py -> data/animations.js): write the pose at time u (0..1) into P. hoop: looping */
   const AN = root.HS_ANIM || {};
   function color_(name_, u, P = {}, hoop) { const C = AN[name_]; if (!C) return P; u = hoop ? u - Math.floor(u) : Math.max(0, Math.min(1, u)); for (const k in C) { const L = C[k], x = u * (L.length - 1), i = Math.min(L.length - 2, Math.floor(x)); P[k] = L[i] + (L[i + 1] - L[i]) * (x - i); } return P; }
   /** boss: steady breathing, squash then burst on stance change, jerk when hit. S holds state; returns [height, width] to multiply into body size */

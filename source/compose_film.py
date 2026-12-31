@@ -8,5 +8,5 @@ for i in range(n - X): shutil.copyfile(f"{a}/{A[i]}", f"{out}/f_{i+1:04d}.png")
 for i in range(X, len(B_)): shutil.copyfile(f"{b}/{B_[i]}", f"{out}/f_{n-X+i+1:04d}.png")
 for k in range(X):
     (p, s), (q, _) = px(f"{a}/{A[n-X+k]}"), px(f"{b}/{B_[k]}"); t = (k + 1) / (X + 1); t = t * t * (3 - 2 * t)
-    im = bpy.data.images.new("m", *s); im.pixels.foreach_set(p * (1 - t) + q * t); im.filepath_raw = f"{out}/f_{n-X+k+1:04d}.png"; im.file_format = "PNG"; im.save()
-print("GHEP", len(os.listdir(out)))
+    hushed = bpy.data.images.new("m", *s); hushed.pixels.foreach_set(p * (1 - t) + q * t); hushed.filepath_raw = f"{out}/f_{n-X+k+1:04d}.png"; hushed.file_format = "PNG"; hushed.save()
+print("EDIT", len(os.listdir(out)))

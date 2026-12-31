@@ -14,12 +14,12 @@ function playing(D, i, lv, bot) {
 const NN = +process.argv[2] || 3, MOVES = process.argv[3] && process.argv[3].split(","), avg = a => a.reduce((x, y) => x + y, 0) / a.length; let fail = 0, ledger = 0; const ok = (c, m) => { if (!c) { fail++; console.log("  FAIL:", m); } };
 for (const D of Object.values(HH.ROADS).filter(D => !D.finale)) for (let i = 0; i < D.bell.length; i++) {
   const foe = D.bell[i].foe; if (!(ACTS.DS[foe] || {}).row || (MOVES && !MOVES.includes(foe))) continue; ledger++;
-  const kb = KI.SCRIPTS[foe]; if (!kb) { ok(false, "temple co script2 fire " + foe); continue; }
-  ok(kb.hoi.reduce((s, h) => s + h.color_, 0) >= .8, "tong mau cac hoi < .8: " + foe); ok([1, 2, 3].every(p => kb.hoi.some(h => h.phase === p)), "lacking solve span_ " + foe); ok(kb.finale[kb.finale.length - 1].T > 8, "nhip cuoi cua hoi ket ngan " + foe);
-  for (const h of kb.hoi) ok(h.id.startsWith(foe + "_"), "id phai bat dau bang ten doi thu: " + h.id);
+  const kb = KI.SCRIPTS[foe]; if (!kb) { ok(false, "no script for " + foe); continue; }
+  ok(kb.hoi.reduce((s, h) => s + h.color_, 0) >= .8, "total stage health < .8: " + foe); ok([1, 2, 3].every(p => kb.hoi.some(h => h.phase === p)), "missing phase " + foe); ok(kb.finale[kb.finale.length - 1].T > 8, "the last beat of the finishing sequence is too short " + foe);
+  for (const h of kb.hoi) ok(h.id.startsWith(foe + "_"), "id must start with the foe name: " + h.id);
   for (const lv of ["goat2", "regular", "hard"]) for (const bot of [{ react: .2, sd: .05, beat2: .1 }, { react: .4, sd: .2, beat2: .14 }]) {
-    const r = Array.from({ length: NN }, () => playing(D, i, lv, bot)); ok(r.every(x => !x.wrongAct), "trang thai sai " + [foe, lv]); ok(r.every(x => x.win2 && x.finale), "airTime win2 " + [foe, lv, bot.react]);
-    if (lv === "regular") console.log(D.id.padEnd(4), foe.padEnd(9), "react", bot.react, "paper", avg(r.map(x => x.t)).toFixed(0), "hoi sinh", avg(r.map(x => x.hoi)).toFixed(1));
+    const r = Array.from({ length: NN }, () => playing(D, i, lv, bot)); ok(r.every(x => !x.wrongAct), "wrong state " + [foe, lv]); ok(r.every(x => x.win2 && x.finale), "did not beat " + [foe, lv, bot.react]);
+    if (lv === "regular") console.log(D.id.padEnd(4), foe.padEnd(9), "react", bot.react, "paper", avg(r.map(x => x.t)).toFixed(0), "revive", avg(r.map(x => x.hoi)).toFixed(1));
   }
 }
 console.log(ledger, "doi thu;", fail ? "FAILURES: " + fail : "ALL PASS"); process.exitCode = fail ? 1 : 0;

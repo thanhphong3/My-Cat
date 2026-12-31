@@ -34,7 +34,7 @@ root.HZodiac2.drawCmd.goat = K => {
   };
   const hungrygoat = goat2("hungrygoat"), THAT_ONE = goat2("otherGoat"), kS = {}, kV = {}; hungrygoat.pose_ = (f => (dt, A, S, q) => { hungrygoat.long(A.b.long ?? (A.b.lamp ? 1 : 0)); f(dt, A, S, q); })(hungrygoat.pose_);
   hungrygoat.zm = 1.45; hungrygoat.far_ = 9; hungrygoat.radius_ = 1.7; hungrygoat.color_ = [.86, .80, 1]; hungrygoat.camDef = [.55, [.4, -6.6, 1.9], [.05, 0, 1.15], 42]; hungrygoat.backdrop = [1.9, 4.6, .45, -.1, 4.8];
-  /** draw the other goat. o: merged into the fake b (st, k, loai, nam, cuiDau, long) */
+  /** draw the other goat. o: merged into the fake b (st, k, kind_, lightLamps, bowHead, long) */
   const drawOther = (dt, x, y, z, a, o = {}) => {
     THAT_ONE.long(o.long ?? 1); THAT_ONE.g.visible = true; THAT_ONE.g.position.set(x, y, z); THAT_ONE.g.rotation.set(0, 0, a); THAT_ONE.g.scale.setScalar(1); const S = kS; if (S.x !== undefined && dt > 1e-5 && hypot(x - S.x, y - S.y) < 3) { const k = 1 - exp(-dt * 14); S.vx = lerp(S.vx || 0, (x - S.x) / dt, k); S.vy = lerp(S.vy || 0, (y - S.y) / dt, k); } else S.vx = S.vy = 0; Object.assign(S, { x, y, z, gam: 0 });
     const m = (n, v, k = 12) => S["_" + n] = S["_" + n] === undefined ? v : lerp(S["_" + n], v, 1 - exp(-k * dt)); m.s = (n, v, w = 14, zt = .55) => { const c = "_" + n; if (S[c] === undefined) { S[c] = v; kV[c] = 0; } else K.loXo(S, kV, c, v, w, dt, zt); return S[c]; }; m.k = () => {}; THAT_ONE.pose_(dt, { mode: "relay", D: {}, mirage: [], b: { x, y, z, a, aimLow: a, st: "still", k: 0, n: 0, s: 1, phase: 1, t: 0, ...o } }, S, m);

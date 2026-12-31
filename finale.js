@@ -1,18 +1,18 @@
 /* Finale: the last four stages of Journey, unlocked once all twelve chapters are done.
-     kien  : suing Heaven. Play the other eleven characters again, a short stretch each, opening the way with exactly what each just fixed; at the gate switch to Ink Lotus.
-     tho   : moon palace, the fight with Jade Rabbit.
-     demvt : Endless Night, the night-sky cat. When HP runs out the clock rewinds; to pass you must stop fighting.
-     chua  : in the pagoda. Hold K to stay seated, release K and dawn comes. No countdown and no line telling you to release.
+     lawsuit  : suing Heaven. Play the other eleven characters again, a short stretch each, opening the way with exactly what each just fixed; at the gate switch to Ink Lotus.
+     breath   : moon palace, the fight with Jade Rabbit.
+     cosmos : Endless Night, the night-sky cat. When HP runs out the clock rewinds; to pass you must stop fighting.
+     temple  : in the pagoda. Hold K to stay seated, release K and dawn comes. No countdown and no line telling you to release.
    Visuals in finale3d.js, long cutscenes in story_films.js and story_films3d.js. This file never touches the screen, so it can be tested with node (test_finale.js). */
 (function (root) {
   const G = typeof module !== "undefined" ? require("./zodiac.js") : root.HZodiac2, SPRINGS = typeof module !== "undefined" ? require("./characters.js") : root.HCharacters;
   let K = null; const hyp = Math.hypot, clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), emitFx = (A, k, d) => K.emitFx(A, k, d);
-  /** one line shown on screen. n: 1 if spoken by a character; tre: seconds to wait before showing */
+  /** one line shown on screen. n: 1 if spoken by a character; delay_: seconds to wait before showing */
   const say = (A, s, n = 1, T = 2.8, delay_ = 0) => { if (delay_) (A.lineQueue ||= []).push({ s, n, T, delay_ }); else { A.loreLine = { s, n, T, t: 0 }; emitFx(A, "lineK", { s }); } };
   const stepNoi = (A, dt) => { if (A.loreLine && (A.loreLine.t += dt) > A.loreLine.T) A.loreLine = null; if (A.lineQueue) for (let i = A.lineQueue.length; i--;) if ((A.lineQueue[i].delay_ -= dt) <= 0) { const q = A.lineQueue.splice(i, 1)[0]; say(A, q.s, q.n, q.T); } };
 
   /* ================================================================ stage 1: suing Heaven
-     Cloud road 11 wide, from y = -17 to y = 17. w.chan: can't pass this mark until the task is done. w.goi: K just pressed; w.giu: K just released after being held that many seconds. */
+     Cloud road 11 wide, from y = -17 to y = 17. w.block2: can't pass this mark until the task is done. w.toward: K just pressed; w.hold2: K just released after being held that many seconds. */
   const HEAD = -17, END = 16.4, HORIZ = 5.2, ROW = ["rat", "ox", "tiger", "dragon", "snake", "horse", "goat", "monkey", "rooster", "pig", "dog"], ROLES = { rat: "rat2", ox: "buffalo", tiger: "tiger2", dragon: "babyDragon", snake: "snake2", horse: "supine", goat: "goat2", monkey: "aura", rooster: "chicken", pig: "pig2", dog: "slot_", feline: "cat2" };
   /** three marks on the road; finish one before reaching the next */
   const milestone = (w, ys, xs = [0, 0, 0]) => { w.milestone = ys.map((y, i) => ({ y, x: xs[i], rush: 0, t: 0 })); }, pendingMark = w => w.milestone.find(q => !q.rush), blockMilestone = (w, pullBack) => { const q = pendingMark(w); w.block2 = q ? q.y - pullBack : 99; return q; };
@@ -81,7 +81,7 @@
         /** return to the medicine mortar: each pestle stroke heals a bit, and the moon stands still a bit longer. A heavy hit tips the mortar */
         price(A, dt, c) { const b = A.b, q = A.mortar, d = hyp(q.x - b.x, q.y - 1.7 - b.y); if (!b.fired) { b.k = 0; if (d > .3 && c.u < 2.5) { const s = Math.min(d, 13 * dt); b.x += (q.x - b.x) / d * s; b.y += (q.y - 1.7 - b.y) / d * s; b.aimLow = b.a = turn(b.a, K_.ang(q.x - b.x, q.y - b.y), 8 * dt); b.speed_ = 1; return; } b.fired = true; b.t = 0; emitFx(A, "price"); return; } b.aimLow = b.a = turn(b.a, Math.PI, 6 * dt); b.k = (c.u / .55) % 1; const n = Math.floor(c.u / .55); if (n > b.n) { b.n = n; b.hp = Math.min(b.max, b.hp + b.max * .008); emitFx(A, "burn", { x: q.x, y: q.y }); } if (c.u > 4.4) resting(A, .6); } } },
     /* ================================================================ stage 3: Endless Night
-       vong: how many times the clock has rewound. yen: how long since you stopped attacking. From the first rewind, the calmer you are the gentler it gets; stay calm long enough to pass */
+       hoop: how many times the clock has rewound. still: how long since you stopped attacking. From the first rewind, the calmer you are the gentler it gets; stay calm long enough to pass */
     cosmos: { hp: 2600, torso: 3.2, r: 3, thread: 3.6, R: 10, co: 2, enterStyle: "bind_", role_: "cat2", soar: 0,
       startFight(A) { A.hoop = 0; A.still = 0; A.calm2 = 0; A.spin2 = 0; A.beat20 = A.L.beat2; A.resting0 = A.L.resting; A.L = { ...A.L }; A.finish = () => rewind2(A); },
       fresh(A, dt) {
@@ -94,7 +94,7 @@
       attack_: { resting: M.stalk({ hold2: 7.5, v: 5.2, spin2: 2.4 }), hideAll2: M.fan({ T: .95, T2: .7, r: 9.5, go: 1.0, dmg: 15, n: p => Math.min(2, p), tired: 1.2, walk: 3, near_: 7 }), stretch_: M.bash({ T0: .6, T: 1.05, r: 4.2, h: 6.5, dmg: 15, n: p => Math.min(2, p), tired: 1.3, wavePh: 10 }), star2: M.rain({ n: p => 5 + 3 * p, r: 1.9, dmg: 11, src: "nightstar", tired: .7 }), wavePh: M.wavePh({ n: p => 1 + p, dmg: 10, R: 20, tired: 1 }), sharpness: M.sharpness({ style_: "radiate", T: .8, n: p => p, beat2: .95, Tb: 1.15, w: .8, dmg: 11, src: "nightStreak", tired: .9 }), tail2: M.fan({ T: .8, r: 11, go: 2.4, dmg: 13, src: "tail2", high_: 1.4, tired: 1.2, walk: 0 }),
         spin2(A, dt, c) { const b = A.b; A.spin2 = 1; b.k = clamp(c.u / 2.2); b.hp = K_.lerp(b.hp0 || 0, b.max, 1 - (1 - b.k) ** 2); if (c.u > 2.5) { b.hp = b.max; resting(A, 1); } },
         hug(A, dt, c) { const b = A.b; b.k = clamp(c.u / 5); b.x += -b.x * dt; b.y += (5 - b.y) * dt; b.aimLow = b.a = turn(b.a, 0, 2 * dt); if (c.u > 5) { A.mode = "win"; A.emit("win"); } } } },
-    /* ================================================================ stage 4: in the pagoda. gd: "mo" door opens, "cho" waiting for input, "giu" holding, "tha" released. kt: seconds into the current segment */
+    /* ================================================================ stage 4: in the pagoda. period: "mo" door opens, "cho" waiting for input, "hold2" holding, "letGo" released. timer: seconds into the current segment */
     temple: { hp: 1000, torso: 1, r: 1, role_: "cat2", focus: () => ({ x: 0, y: 4, z: 1 }), parts: () => [], isHit: () => false, choose: () => [["resting", 1]], attack_: { resting(A) { A.b.t = 0; } }, enter() {}, clear_() {},
       startFight(A) {
         A.finish = () => {}; A.checkBoss = () => {}; A.mode = "strike_"; A.b.st = "resting"; A.period = "intro2"; A.timer = 0; A.holdL = 0; A.askIndex = 0; A.openIndex = 0;
@@ -115,10 +115,10 @@
   const FINALE = {
     id: "finale", name_: "Đi kiện Trời", role_: null, FOE_IDS: ["lawsuit", "breath", "cosmos", "temple"], TEMPLE, SEGMENTS: ACT_LIST, ROLES_: ROLES, task: id => SEGMENTS[id].task, boss, say,
     foe: {
-      lawsuit: { earned2: "finale", name_: "Đường Lên Trời", phu: "Mười một người đi, một người vào", desc: "Đi lại đủ mười một vai. Mỗi vai mở đường bằng đúng cái nó vừa sửa được. Không có ai để đánh.", outcome: "Cổng trời mở", color_: "#ffd98a", attack_: [["resting", "Đi"]] },
-      breath: { earned2: "moonPin", name_: "Thỏ Ngọc", phu: "Người giữ trăng đứng yên", desc: "Thỏ chạy về cối thuốc thì máu hồi dần. Đánh một đòn nặng hay tung chưởng vào lúc đó là cối đổ. Nó không muốn thắng, nó xin thêm giờ.", outcome: "Trăng bắt đầu lặn", color_: "#cfe0ff", precise: [100, 2.2], attack_: [["bash", "Giáng chày", 1], ["fan", "Vung chày", 1], ["medicine", "Rắc lá thuốc"], ["moonPin", "Vành trăng"], ["wavePh", "Nện đất"], ["charge", "Lao tới", 1], ["price", "Giã thuốc"]] },
-      cosmos: { earned2: "temple", name_: "Con Mèo Trời Đêm", phu: "Thêm một chút nữa thôi", desc: "Con mèo bằng trời đêm ôm lấy ngôi chùa. Máu cạn thì đồng hồ quay lại một chút, và nó lại đầy.", outcome: "Đêm buông tay", color_: "#8f9cff", precise: [100, 2.2], attack_: [["hideAll2", "Tát", 1], ["stretch_", "Vươn tay", 1], ["star2", "Mưa sao"], ["wavePh", "Trở mình"], ["sharpness", "Vệt đêm"], ["tail2", "Quét đuôi"]] },
-      temple: { earned2: "temple", name_: "Trong Chùa", phu: "Đèn còn sáng", desc: "Bà Sen ngồi đợi.", outcome: "Trời sáng rồi", color_: "#ffcf8a", attack_: [["resting", "Ngồi"]] },
+      lawsuit: { earned2: "finale", name_: "Đường Lên Trời", subtitle: "Mười một người đi, một người vào", desc: "Đi lại đủ mười một vai. Mỗi vai mở đường bằng đúng cái nó vừa sửa được. Không có ai để đánh.", outcome: "Cổng trời mở", color_: "#ffd98a", attack_: [["resting", "Đi"]] },
+      breath: { earned2: "moonPin", name_: "Thỏ Ngọc", subtitle: "Người giữ trăng đứng yên", desc: "Thỏ chạy về cối thuốc thì máu hồi dần. Đánh một đòn nặng hay tung chưởng vào lúc đó là cối đổ. Nó không muốn thắng, nó xin thêm giờ.", outcome: "Trăng bắt đầu lặn", color_: "#cfe0ff", precise: [100, 2.2], attack_: [["bash", "Giáng chày", 1], ["fan", "Vung chày", 1], ["medicine", "Rắc lá thuốc"], ["moonPin", "Vành trăng"], ["wavePh", "Nện đất"], ["charge", "Lao tới", 1], ["price", "Giã thuốc"]] },
+      cosmos: { earned2: "temple", name_: "Con Mèo Trời Đêm", subtitle: "Thêm một chút nữa thôi", desc: "Con mèo bằng trời đêm ôm lấy ngôi chùa. Máu cạn thì đồng hồ quay lại một chút, và nó lại đầy.", outcome: "Đêm buông tay", color_: "#8f9cff", precise: [100, 2.2], attack_: [["hideAll2", "Tát", 1], ["stretch_", "Vươn tay", 1], ["star2", "Mưa sao"], ["wavePh", "Trở mình"], ["sharpness", "Vệt đêm"], ["tail2", "Quét đuôi"]] },
+      temple: { earned2: "temple", name_: "Trong Chùa", subtitle: "Đèn còn sáng", desc: "Bà Sen ngồi đợi.", outcome: "Trời sáng rồi", color_: "#ffcf8a", attack_: [["resting", "Ngồi"]] },
     },
     bell: [
       { foe: "lawsuit", intro2: { name_: "Cổng trời mở", desc: "Đi hết đường cùng mười một người bạn." }, ledger: { color_: 1, dmg: 0 },
@@ -170,7 +170,7 @@
       { id: "herbMortar", name_: "Đổ mất cối thuốc", desc: "Làm đổ cối thuốc 3 lần trong một trận với Thỏ Ngọc", star2: 100, earned2: r => !!r.tally && r.foe === "breath" && (r.tally.mortarStop || 0) >= 3 },
       { id: "setPhase", name_: "Trời sáng rồi", desc: "Đi hết câu chuyện của Mặc Liên", star2: 1000, earned2: r => r.win2 && r.foe === "temple" }],
   };
-  /* sounds, listed like the su table of the ten zodiac chapters */
+  /* sounds, listed like the gloss table of the ten zodiac chapters */
   FINALE.gloss = {
     callK: { sound: [["appear", .5, 1.4]] }, swapRole: { sound: [["lotusBurst3", .8, 1.1], ["perfect2", .5, .9]] }, collapse_: { sound: [["shockwave", .9, .7]] }, offset_: { sound: [["missed", .5, .9]] }, boltWarn: { sound: [["warning", .3, .8]] }, blockedBolt: { sound: [["wallBeam", .8, 1], ["perfect2", .7, 1]] }, lightningFall: { sound: [["wallBeam", .9, .7], ["missed", .4, .8]] }, cloudClear: { sound: [["dodge", .8, .5]] }, eyesBright: { sound: [["perfect2", .6, 1.2]] }, fullHouse: { sound: [["perfect2", .6, 1]] }, yielded: { sound: [["appear", .5, 1.2]] }, found: { sound: [["perfect2", .7, 1.1]] }, rollCall: { sound: [["cling", .5, 1]] }, softPluck: { sound: [["appear", .6, 1.6]] }, truthTold: { sound: [["perfect2", .6, .9]] }, gateOpen: { sound: [["stoneImpact", .8, .5]] }, gateDone: { sound: [["lotusBurst3", 1, .8], ["blackDrop", .7, .8]] }, lineK: { sound: [] },
     price: { sound: [["appear", .5, .8]], hint_2: "Thỏ về cối thuốc! Đánh một đòn nặng" }, burn: { sound: [["stomp", .7, .7]] }, mortarSpill: { sound: [["shockwave", .8, 1.2]], solve: "ĐỔ CỐI!" },

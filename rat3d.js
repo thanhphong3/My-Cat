@@ -9,7 +9,7 @@ root.HRat3d = function (G) {
 
   /* ------------------------------------------------------------ rat skin: same skeleton and gait as the cat, only mesh and colors swapped */
   const DRAGON = setG(new THREE.BufferGeometry(), new Float32Array(9), new THREE.BufferAttribute(new Float32Array(9), 3), new THREE.BufferAttribute(new Float32Array(9), 3), [new THREE.BufferAttribute(new Float32Array(9), 3), new THREE.BufferAttribute(new Float32Array(6), 2)], new Uint16Array([0, 1, 2]));
-  /** recolor each vertex, keeping the shape (the body bends along the spine so the vertex arrays must be shared); bo: drop faces of this color (the lotus-petal ring on the cat's neck) */
+  /** recolor each vertex, keeping the shape (the body bends along the spine so the vertex arrays must be shared); slam: drop faces of this color (the lotus-petal ring on the cat's neck) */
   function recolor(g, f, slam) {
     const c = g.attributes.aC, n = c.count, K_ = new Float32Array(n * 3), o = new THREE.BufferGeometry(); for (let i = 0; i < n; i++) K_.set(f(c.getX(i), c.getY(i), c.getZ(i)), i * 3); for (const k in g.attributes) if (k !== "aC") o.setAttribute(k, g.attributes[k]); o.setAttribute("aC", new THREE.BufferAttribute(K_, 3)); const I = g.index.array;
     if (!slam) { o.setIndex(g.index); return o; } const J = []; for (let i = 0; i < I.length; i += 3) if (![0, 1, 2].some(k => slam(c.getX(I[i + k]), c.getY(I[i + k]), c.getZ(I[i + k])))) J.push(I[i], I[i + 1], I[i + 2]); o.setIndex(J); return o;
@@ -35,7 +35,7 @@ root.HRat3d = function (G) {
     B.addFoe(plane_((u, w) => { const x = (w - .5) * .30, y = .40 + .05 * sin(u * 5 + x * 6) + .05 * u; return [x + .20, y, .38 - .20 * u - .035 * (floor(w * 9) % 2) * u]; }, 6, 18), { c: PAPER, e: [.03, .025, .015] }); mesh(RED_, B.rush(), CAT_J.mat);      // a corner of paper sticks out, its edge raggedly gnawed
     mesh(beltK, sculpt().addFoe(plane_((u, w) => [(w - .5) * (.12 + .05 * u), -.05 - .02 * sin(u * 4), -.26 * u], 8, 4), { c: LACQUER2, e: [.05, .005, .005] }).rush(), CAT_J.mat); }
   RED_.visible = false; let role_ = "cat2", vertMap = null, GP = null; const MG0 = J.MouthBase.position.clone();
-  /** wear the "meo" or "chuot" skin; maG: the ghost meshes drawn from the cat body */
+  /** wear the "cat2" or "rat2" skin; maG: the ghost meshes drawn from the cat body */
   function wear2(v, maG) { vertMap = maG || vertMap; if (v === "rat2") root.HMesh2.charging("rat"); if (v === role_) return; role_ = v; const R = GP && GP.wear2(v), c = v === "rat2", M = R ? R.M : c ? G_RAT : G_CAT; CAT_J.mesh.forEach((e, i) => { e.geometry = M.get(e) || e.geometry; if (vertMap && vertMap[i]) vertMap[i].geometry = e.geometry; }); RED_.visible = c; mg.scale.setScalar(R ? R.co : c ? 1.08 : 1.25); if (R) J.MouthBase.position.copy(R.fresh); else if (c) J.MouthBase.position.set(0, -.50, .02); else J.MouthBase.position.copy(MG0); }
 
   /* ------------------------------------------------------------ mice swarm */
@@ -53,7 +53,7 @@ root.HRat3d = function (G) {
     else { B.addFoe(cyl(.15, .15, .15, 12), { p: [0, -.28, .36], r: [.35, 0, 0], c: (x, y, z, nx, ny, nz) => abs(nz) > .7 ? CREAM : LACQUER2 }); }      // beating a drum
     return B.rush(); };
   const SHIRT_LIST = [[[.80, .17, .15], FUR, 0], [[.15, .42, .34], [.52, .50, .54], 1], [[.88, .62, .20], [.90, .84, .74], 2], [[.26, .24, .52], FUR, 1], [[.72, .28, .42], [.90, .84, .74], 0]], RAT_HORDE = SHIRT_LIST.map(a => hard(cast(...a), 16));
-  /** a citizen at (x, y), facing direction a; vui: cheering */
+  /** a citizen at (x, y), facing direction a; joy: cheering */
   const person = (i, x, y, z, a, joy = 0, s = 1) => { const t = uT.value * (2.2 + joy * 5) + i * 1.7; drawCmd(RAT_HORDE[i % 5], x, y, z + joy * .30 * max(0, sin(t)) ** 2, .05 * sin(t * .7), .06 * sin(t * .5), a + .15 * sin(t * .3), s * (.92 + .2 * h2(i, 7))); };
 
   /* ------------------------------------------------------------ underground capital beneath the banyan: underground lake, earthen banks around it, hanging banyan roots, houses built from things people left behind */
@@ -94,7 +94,7 @@ root.HRat3d = function (G) {
   function rooster2() { for (const k of [...SWARM, ...RAT_HORDE]) k.n = 0; }
   /** end of each frame: upload counts to the GPU; dt for timing the dive */
   function isEnding() { for (const k of [...SWARM, ...RAT_HORDE]) { k.e.count = k.n; k.e.visible = k.n > 0; if (k.n) k.e.instanceMatrix.needsUpdate = true; } if (beltK.visible) { const f = CAT_J.P.fly || 0, t = uT.value; beltK.rotation.x = -.25 - 1.1 * f + .16 * sin(t * (4 + 9 * f)) * (.3 + f); beltK.rotation.z = .12 * sin(t * 3.1); } }
-  /** citizens watching around the lake. vui: 0 silent, 1 cheering */
+  /** citizens watching around the lake. joy: 0 silent, 1 cheering */
   function watch_(joy, n = 44) { for (let i = 0; i < n; i++) { const a = TAU * (i + .5 * h2(i, 51)) / n, r = 22.9 + 1.7 * h2(i, 52); person(i, cos(a) * r, sin(a) * r, .40, ang(-cos(a), -sin(a)), joy * (.4 + .6 * h2(i, 53)), 1.15); } }
   /* ------------------------------------------------------------ rat moves */
   let lastTime = false; const streak2_ = { t: 0 };

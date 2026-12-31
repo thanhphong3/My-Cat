@@ -1,6 +1,6 @@
 /* Chapter 11, Tuất (Dog): "I'm waiting". The stone dog guarding the village gate thinks trouble happened because it opened the gate.
    Role: every fight is guarding the gate. Curse: going too far from the gate makes the legs heavier then turns you to stone. After the chapter you can run anywhere.
-   The gate is at A.cong { x, y, han }; m.nang: how heavy the legs are (0..1); m.hoi: sniffing; m.keoT: being dragged off. */
+   The gate is at A.bend2 { x, y, until }; m.upgrade_: how heavy the legs are (0..1); m.hoi: sniffing; m.pulledT: being dragged off. */
 (function (root) {
   const G = typeof module !== "undefined" ? require("../zodiac.js") : root.HZodiac2, hyp = Math.hypot, { H } = G, CX = 0, CY = -18.6, K_ = { emitFx() {} };
   const rope = (A, t) => { A.b.pulledT = t; }, far_ = m => hyp(m.x - CX, m.y - CY), nuiDa = (A, m, t, s) => { H.enter(A, "rockslide", t, { depth_: s }); A.emit("roleMove", s ? "petrify" : "skin"); };
@@ -49,9 +49,9 @@
         "Đầy một vạch nộ là dùng được. Để dành hai, ba vạch thì mạnh hơn nhiều.": "Đầy một vạch nộ là tru được. Để dành hai vạch thì cả làng cùng thắp đuốc." } },
     vow: "Ra khỏi vạch vôi là chân Tuất nặng dần, đứng lâu thì hoá đá. Đừng để ai dụ hay lôi nó đi xa cổng.", stature: ["Đầy một vạch nộ là Tuất tru một tiếng. Trong làng có nhà thắp đuốc chạy ra.", "Đủ hai vạch nộ thì cả làng cùng thắp đuốc, sáng rực đầu ngõ."],
     foe: {
-      babi: { name_: "Ông Ba Bị", phu: "Ba bị chín quai", desc: "Ông nhặt trẻ lạc bỏ vào bị. Lúc ông mở miệng bị hút tới, cắn trúng ba cái là giật được. Mấy đứa nhỏ sẽ chạy ra giữ cổng giùm.", color_: "#c9a36a", precise: [100, 2.2], attack_: [["bagOpen", "Mở miệng bị"], ["fan", "Vung bị", 1], ["throwAttack", "Ném bị"], ["mat", "Mười hai con mắt"], ["charge", "Đuổi bắt", 1], ["hide", "Núp bụi tre", 1]] },
-      heavenTorch: { name_: "Đuốc Quân Trời", phu: "Lính tới bắt chó đi", desc: "Họ không đánh, họ kéo. Bị ba sợi thừng quàng vào thì bấm J ba lần để cắn đứt. Đứt hết là cả đội ngã ngửa.", color_: "#ff9d4a", precise: [100, 2.2], attack_: [["rope", "Ba sợi thừng"], ["noose", "Thòng lọng"], ["sweep", "Gạt đuốc", 1], ["row", "Dàn hàng"], ["rain", "Ném đuốc"], ["rush", "Xông vào", 1]] },
-      gate: { name_: "Cánh Cổng", phu: "Cánh cổng khép hờ", desc: "Thanh máu của nó là cái đồng hồ, cổng còn mở thì kim mới chạy. Cắn cho cổng mở ra. Cổng sắp sập thì đứng sát vào mà hoá đá.", color_: "#9fd0c0", precise: [80, 1.8], attack_: [["collapse_", "Sập cổng"], ["wind", "Gió đêm"], ["la", "Lá bay"], ["then", "Quật then", 1], ["sit", "Ngói rơi"]] },
+      babi: { name_: "Ông Ba Bị", subtitle: "Ba bị chín quai", desc: "Ông nhặt trẻ lạc bỏ vào bị. Lúc ông mở miệng bị hút tới, cắn trúng ba cái là giật được. Mấy đứa nhỏ sẽ chạy ra giữ cổng giùm.", color_: "#c9a36a", precise: [100, 2.2], attack_: [["bagOpen", "Mở miệng bị"], ["fan", "Vung bị", 1], ["throwAttack", "Ném bị"], ["mat", "Mười hai con mắt"], ["charge", "Đuổi bắt", 1], ["hide", "Núp bụi tre", 1]] },
+      heavenTorch: { name_: "Đuốc Quân Trời", subtitle: "Lính tới bắt chó đi", desc: "Họ không đánh, họ kéo. Bị ba sợi thừng quàng vào thì bấm J ba lần để cắn đứt. Đứt hết là cả đội ngã ngửa.", color_: "#ff9d4a", precise: [100, 2.2], attack_: [["rope", "Ba sợi thừng"], ["noose", "Thòng lọng"], ["sweep", "Gạt đuốc", 1], ["row", "Dàn hàng"], ["rain", "Ném đuốc"], ["rush", "Xông vào", 1]] },
+      gate: { name_: "Cánh Cổng", subtitle: "Cánh cổng khép hờ", desc: "Thanh máu của nó là cái đồng hồ, cổng còn mở thì kim mới chạy. Cắn cho cổng mở ra. Cổng sắp sập thì đứng sát vào mà hoá đá.", color_: "#9fd0c0", precise: [80, 1.8], attack_: [["collapse_", "Sập cổng"], ["wind", "Gió đêm"], ["la", "Lá bay"], ["then", "Quật then", 1], ["sit", "Ngói rơi"]] },
     },
     boss(K, M, H) {
       K_.emitFx = K.emitFx; const { tired, emitFx, hold2, clamp, turn } = K, SUCK = M.wind({ T: .95, S: 2.6, F: 6.2, r: 11, go: .7, dmg: 18, tired: 1.1 }), WIND = M.wind({ T: .8, S: p => 1.6 + .3 * p, F: -5, r: 14, go: .6, dmg: 12, tired: .7 });
