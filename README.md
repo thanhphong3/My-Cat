@@ -78,7 +78,9 @@ The camera is a real one inside the 3D scene, not a side view:
 
 The camera sits low behind one shoulder and leaves room on the side you run to. It moves in while you charge or land a close dodge, lifts when the lake fills with danger, and cuts briefly to a closer angle on parries, staggers and phase changes. The cat stays in frame except during the short phase-change shot, and you cannot be hit while that plays.
 
-When the boss is down to its last fifth of health, the fight ends in the same staged finale as auto-run. Every boss is finished in its own way, with its own run of buttons:
+When you fight by hand, you have to empty the boss's health bar completely. Only then does the finale start: a run of buttons and scenes written for that boss, for all twelve animals. (Auto-run still enters it with a fifth of the bar left.) Land the last beat and your animal's **finisher** plays before the boss's own ending: the armour flies on, the giant beast roars behind you, and you both strike. Each of the twelve strikes in its own way: a flood of rats, a dragon diving out of the clouds, a snake coiling round the boss, three hounds closing in from three sides.
+
+The cat's bosses each end like this:
 
 | Boss | How the cat finishes it |
 |---|---|
@@ -197,6 +199,7 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 - `anh.js`: Moonshade's rules, no DOM
 - `hoi.js`: rules of the five lake spirits, no DOM
 - `kich.js`: auto-run script: exchanges, beats, timing and damage, no DOM
+- `dutdiem3d.js`: the finisher of each of the twelve animals in free roam (timing in `DUT` in `kich.js`, names in `hoathan.js`)
 - `dienanh.js`: auto-run staging: poses, camera and effects for every beat, also used by the free roam finale
 - `dienhoi.js`: the same staging for Moonshade and the five lake spirits
 - `dienmo.js`: the story intro before each boss (4 shots each; captions and shot times live in the `MO` table of `hanhtrinh.js`)
@@ -236,7 +239,7 @@ Màn hình chính để trống cho thấy cảnh, chỉ có bốn nút: **Chọ
 
 Luật của **Đêm Vô Tận**, **Liên chiến** và Phòng tập vẫn còn trong mã nguồn nhưng hiện không có trên menu.
 
-Trận nào cũng khép lại bằng một hồi kết dàn dựng. Mỗi đối thủ bị dứt điểm một kiểu, với chuỗi nút riêng: Giáp Uyên đấu chưởng; Đăng Long bị cưỡi lên lưng, cào dọc sống lưng rồi nện đầu xuống hồ; Nguyệt Ảnh đấu tay đôi và thua đúng một nhát trong im lặng; Cóc Tía nuốt bom sen, phồng lên rồi bị đá bay như bóng xì hơi; Kim Lý bị rượt trên mặt nước, đá hất lên và sút qua Vũ Môn; Chú Tễu đấu trống năm tiếng rồi bị hồi trống cuối hất tung lên trời; Kim Quy bị cướp gươm và gươm sáng chém đôi mặt hồ; Dạ Điệp bị đạp đèn đuổi theo, cuốn vào lốc rồi khoan xuyên từ mặt trăng xuống. Trượt nhịp nào thì chỉ làm lại nhịp đó. Đánh xong, Giáp Uyên chìm xuống hồ, còn những con khác đều dịu lại và làm hoà với mèo. Ở Đêm Vô Tận, chỉ tầng trùm mới có hồi kết; các tầng khác hạ gục nhanh để giữ nhịp.
+Trận nào cũng khép lại bằng một hồi kết dàn dựng, cả mười hai con giáp đều có. Khi tự đánh, phải đánh cạn sạch máu đối thủ thì hồi kết mới bắt đầu; bấm trúng nhịp cuối thì con giáp tung **đòn dứt điểm** của riêng mình (giáp bay vào người, thần thú gầm sau lưng, cả hai cùng lao tới) rồi mới tới đoạn kết của đối thủ đó. Mỗi đối thủ bị dứt điểm một kiểu, với chuỗi nút riêng: Giáp Uyên đấu chưởng; Đăng Long bị cưỡi lên lưng, cào dọc sống lưng rồi nện đầu xuống hồ; Nguyệt Ảnh đấu tay đôi và thua đúng một nhát trong im lặng; Cóc Tía nuốt bom sen, phồng lên rồi bị đá bay như bóng xì hơi; Kim Lý bị rượt trên mặt nước, đá hất lên và sút qua Vũ Môn; Chú Tễu đấu trống năm tiếng rồi bị hồi trống cuối hất tung lên trời; Kim Quy bị cướp gươm và gươm sáng chém đôi mặt hồ; Dạ Điệp bị đạp đèn đuổi theo, cuốn vào lốc rồi khoan xuyên từ mặt trăng xuống. Trượt nhịp nào thì chỉ làm lại nhịp đó. Đánh xong, Giáp Uyên chìm xuống hồ, còn những con khác đều dịu lại và làm hoà với mèo. Ở Đêm Vô Tận, chỉ tầng trùm mới có hồi kết; các tầng khác hạ gục nhanh để giữ nhịp.
 
 **Nguyệt Ảnh** nhỏ và nhanh như bạn. Cào trả lưỡi trăng, nó có thể đánh trả lại, càng qua lại càng nhanh và đau. Khi vầng trăng đỏ dựng lên thì đừng cào, giữ K rồi thả để tung chưởng phá thế thủ. Lúc nó choáng, đòn mạnh tung nó lên không để cào tiếp.
 

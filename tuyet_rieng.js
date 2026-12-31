@@ -43,7 +43,9 @@
           this.cam(key, [l[0] - fx * cos(g) * r - fy * sin(g) * r, l[1] - fy * cos(g) * r + fx * sin(g) * r], z, l, lz, fov, roll);
         },
         /** quanh đối thủ, xa gấp n lần khoảng cách an toàn của con đó */
-        quanh(key, g, n, z, lz, fov, roll) { this.vong(key, [f.x, f.y], lz, g, XA * n * (tiLe() < 1 ? .56 : .87), z, fov + (tiLe() < 1 ? 5 : 0), roll); },
+        quanh(key, g, n, z, lz, fov, roll) {
+          { const r = XA * n * (tiLe() < 1 ? .56 : .87), ra = q => hypot(f.x - fx * cos(q) * r - fy * sin(q) * r, f.y - fy * cos(q) * r + fx * sin(q) * r), c = "ria" + key; if (k.r[c] === undefined) k.r[c] = ra(g) > 16.5 && ra(-g) < ra(g) - 1 ? -1 : 1; g *= k.r[c]; }      // góc này lọt ra mép sân (cổng làng, cột nhà chắn ống kính) thì quay từ phía đối xứng
+          this.vong(key, [f.x, f.y], lz, g, XA * n * (tiLe() < 1 ? .56 : .87), z, fov + (tiLe() < 1 ? 5 : 0), roll); },
         /** cận mặt người đánh lúc lấy đà */
         mat(key, g = .45, r = 2.9, z = .8, lz = .95, fov = 44) { this.vong(key, s.K(0), lz, PI - g, r - .5 * s.w1, z, fov); lay(r - .4, .8); },
         /** đặt người chơi: [x, y], độ cao, hướng, tư thế */

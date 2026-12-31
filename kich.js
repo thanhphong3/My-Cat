@@ -2,7 +2,7 @@
    Tệp này chỉ giữ thời gian, nút bấm và sát thương (chạy thử được bằng node); vị trí, tư thế và góc máy nằm trong dienanh.js, của Nguyệt Ảnh và hội hồ sen nằm trong dienhoi.js.
    Mỗi nhịp đi qua các giai đoạn: mo (dẫn vào) → qte (vòng tròn khép, thế giới chậm lại) → trung hoặc truot. */
 (function (root) {
-  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), VAO = 6.4, KIET = .2, MOC = [0, .68, .44];
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), VAO = 6.4, DUT = { thu: 1.0, lao: 2.0, no: 2.75, T: 4.3 }, /* cảnh dứt điểm của con giáp (dutdiem3d.js): giây thần thú hiện, lao vào, nổ, hết */ KIET = .2, MOC = [0, .68, .44];
   // don: [giây, trọng số, 0 nhẹ | 1 nặng | 2 rất nặng]; cham: [từ, đến, tốc độ]; T, truot: thời gian diễn; hut: lúc mèo dính đòn khi trượt; tru: máu bị trừ
   const nhip = (type, key, label, vao, lead, T, don, o = {}) => ({ type, key, label, vao, lead, T, don, truot: 1.7, hut: .3, tru: 12, x: 0, y: 0, ...o });
   const J = (...a) => nhip("tap", "J", ...a), K = (...a) => nhip("tap", "K", ...a), L = (label, vao, lead, T, o) => nhip("tap", "L", label, vao, lead, T, [], { tru: 17, thu: true, ...o });
@@ -133,13 +133,13 @@
     release(k) { if (this.held && (k === "*" || k === "K")) this.held = false; }
     hit(g, text) {
       const A = this.A, q = this.nh; this.held = false; this.grade = g; this.count[g]++; this.streak++; A.score += Math.round(DIEM[g][0] * (1 + .1 * Math.min(10, this.streak - 1))); A.themNo({ perfect: 13, great: 10, good: 7 }[g]); if (g === "perfect" && q.thu) A.dem.nechuan++;
-      this.tg = q.don ? q.don.reduce((s, d) => s + d[1], 0) : 0; this.sang("trung", q.T); A.emit("tuhit", { q, key: this.k, grade: g, text: text || CHU[g] }); if (this.hoi.id === "pha3") { this.thuc = true; A.emit("thuctinh"); }
+      this.tg = q.don ? q.don.reduce((s, d) => s + d[1], 0) : 0; if (this.cuoi && A.tdo) this.sang("than", DUT.T); else this.sang("trung", q.T); A.emit("tuhit", { q, key: this.k, grade: g, text: text || CHU[g] }); if (this.hoi.id === "pha3") { this.thuc = true; A.emit("thuctinh"); }
     }
     miss(why) { const q = this.nh; this.held = false; this.count.miss++; this.streak = 0; this.sang("truot", q.truot); this.A.emit("tumiss", { q, why }); }
     /** một cú đánh trúng boss */
     danh([, w, nang]) {
       const A = this.A, b = A.b, h = this.hoi, q = this.nh, san = b.max * (b.pha < 3 ? MOC[b.pha] - .03 : KIET);      // không cho máu tụt quá một giai đoạn
-      if (h.id === "ket") { const S = h.nhip.reduce((x, n) => x + NANG(n), 0), da = h.nhip.slice(0, this.j).reduce((x, n) => x + NANG(n), 0) + q.don.reduce((x, d) => x + (d[0] <= this.t ? d[1] : 0), 0); b.hp = this.cuoi && this.t >= q.don[q.don.length - 1][0] ? 0 : b.max * KIET * Math.max(.08, 1 - da / S); }
+      if (h.id === "ket") { const S = h.nhip.reduce((x, n) => x + NANG(n), 0), da = h.nhip.slice(0, this.j).reduce((x, n) => x + NANG(n), 0) + q.don.reduce((x, d) => x + (d[0] <= this.t ? d[1] : 0), 0); b.hp = this.cuoi && this.t >= q.don[q.don.length - 1][0] ? 0 : (A.tdo ? 0 : b.max * KIET) * Math.max(.08, 1 - da / S); }
       else { const S = h.nhip.reduce((s, n) => s + n.don.reduce((x, d) => x + d[1], 0), 0), dm = Math.round(A.mauGoc * h.mau * w / S * DIEM[this.grade][1] * (1 + (q.key === "K" ? .1 * A.nc.chuong : .06 * A.nc.vuot)) * (this.thuc ? 1.06 : 1)); b.hp = Math.max(san, b.hp - dm); this.tong += dm; A.score += dm * 4; }
       A.chuoi++; A.chuoiT = 9; A.best = Math.max(A.best, A.chuoi); A.dem.don++; this.dung = [0, .07, .12][nang]; A.emit("don", { nang, n: A.chuoi, tong: this.tong });
     }
@@ -159,6 +159,7 @@
         else if (!this.push) { this.pos -= .55 * dt; if (this.age > .5) { this.push = true; this.pos = .24 + Math.min(.16, this.taps0 * .012); this.A.emit("danger"); } }
         else { this.pos -= this.L.drain * dt; if (this.pos >= .98) this.hit("perfect", "BỨT PHÁ!"); else if (this.pos <= .03) this.miss("BỊ ĐẨY LÙI!"); } return;
       }
+      if (this.gd === "than") { this.t += dt; if (this.t >= this.T) this.sang("trung", q.T); return; }
       this.t += d; if (this.gd === "trung") { for (const x of q.don || []) if (t0 < x[0] && this.t >= x[0]) this.danh(x); } else if (t0 < q.hut && this.t >= q.hut) { this.dau(); if (this.A.mode !== "danh") return; }
       if (this.t >= this.T) this.het();
     }
@@ -175,5 +176,5 @@
   /* ---- boss các chương con giáp: mỗi tệp kichban/<chương>.js gọi them() cho từng đối thủ của mình. Cách viết: kichban/README.md */
   const KB = {}, do_ = { J, K, L, mua, nhip, NE, NHAY, BAT, LACH, LIEN, HAT, TRA, GAT, CHUONG, XOAY, DAM, GIU, CHEM, LAO, NEN, CK, TICH, DON, CHAM };
   function them(quai, c) { KB[quai] = c; HOI[quai] = c.hoi; KETHOI[quai] = { id: "ket", nhip: c.ket }; if (c.en) Object.assign((typeof module !== "undefined" ? require("./chu.js") : root.HChu).EN, c.en); }
-  const api = { Kich, HOI, PHA, KETHOI, ketCua, VAO, KB, them, ...do_ }; if (typeof module !== "undefined") { module.exports = api; const fs = require("fs"), path = require("path"), D = path.join(__dirname, "kichban"); if (fs.existsSync(D)) for (const f of fs.readdirSync(D)) if (f.endsWith(".js")) require(path.join(D, f)); } else root.HKich = api;
+  Kich.DUT = DUT; const api = { Kich, DUT, HOI, PHA, KETHOI, ketCua, VAO, KB, them, ...do_ }; if (typeof module !== "undefined") { module.exports = api; const fs = require("fs"), path = require("path"), D = path.join(__dirname, "kichban"); if (fs.existsSync(D)) for (const f of fs.readdirSync(D)) if (f.endsWith(".js")) require(path.join(D, f)); } else root.HKich = api;
 })(typeof self !== "undefined" ? self : this);

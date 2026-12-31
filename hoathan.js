@@ -96,7 +96,7 @@
 
   const KHONG = new Set(["kien", "demvt", "chua"]);      // ba chương cuối đi bằng lòng tin chứ không bằng sức: không hoá thần
   const cua = A => A.tu || KHONG.has(A.quai) ? null : VAI[A.vai] || null;
-  function them(A, v) { const m = A.m; if (A.kiet > 0) v *= 1.7; if (A.manh) v *= 2.6; /* nhặt mảnh thì đòn trúng thưa */ /* trận còn hồi kết phía sau thì đánh ngắn hơn, cho đầy nhanh hơn */ if (!cua(A) || A.tuong || A.thanXong || A.mode !== "danh" || m.tk >= SO.DAY) return; m.tk = Math.min(SO.DAY, m.tk + v); if (m.tk >= SO.DAY) A.emit("thanday"); }
+  function them(A, v) { const m = A.m; if (A.ngan) v *= 1.7; if (A.manh) v *= 2.6; /* nhặt mảnh thì đòn trúng thưa */ /* trận còn hồi kết phía sau thì đánh ngắn hơn, cho đầy nhanh hơn */ if (!cua(A) || A.tuong || A.thanXong || A.mode !== "danh" || m.tk >= SO.DAY) return; m.tk = Math.min(SO.DAY, m.tk + v); if (m.tk >= SO.DAY) A.emit("thanday"); }
   const san = A => !!cua(A) && !A.tuong && !A.thanXong && A.mode === "danh" && A.m.hp > 0 && A.m.tk >= SO.DAY;
   /** bấm F: ngừng trận, dọn đòn đang bay, giãn khoảng cách với đối thủ rồi chạy cảnh biến hình */
   function hoa(A, K) {
@@ -114,6 +114,8 @@
   function het(A) { if (!A.tuong) return; A.tuong = null; A.khungT = 0; A.emit("thanhet"); }
   function buoc(A, dt) { const k = A.tuong; if (!k || A.mode !== "danh") return; k.cd -= dt; if (k.V.buoc) k.V.buoc(A, A.m, dt); if (!A.tap || k.t > .05) k.t -= dt; if (k.t <= 0) het(A); }
 
-  const api = { EN, SO, CANH, MON, VAI, KHONG, cua, co: v => !!VAI[v], them, san, hoa, boCanh, buocCanh, het, buoc };
+  /** tên cảnh dứt điểm của từng con giáp (dutdiem3d.js); chữ hiện lúc trúng đòn */
+  const DUT = { ty: _("VẠN THỬ PHỆ THIÊN", "TEN THOUSAND TEETH"), suu: _("NGƯU VƯƠNG PHÁ SƠN", "THE BULL KING BREAKS MOUNTAINS"), dan: _("HỔ VƯƠNG ĐOẠT PHÁCH", "THE TIGER KING'S POUNCE"), mao: _("NGUYỆT LIÊN QUY TỊCH", "MOON LOTUS FAREWELL"), thin: _("LONG THẦN GIÁNG LÔI", "THUNDER OF THE DRAGON GOD"), ti: _("XÀ VƯƠNG TRIỀN THIÊN", "COILS OF THE SERPENT KING"), ngo: _("XÍCH MÃ ĐẠP NHẬT", "THE RED HORSE OUTRUNS THE SUN"), mui: _("SONG DƯƠNG KHAI HOA", "TWIN RAMS IN BLOOM"), than: _("HẦU VƯƠNG LOẠN CÔN", "STAFF STORM OF THE MONKEY KING"), dau: _("KIM KÊ THỈNH NHẬT", "THE ROOSTER CALLS THE SUN"), tuat: _("TAM KHUYỂN TRẤN MÔN", "THREE HOUNDS AT THE GATE"), hoi: _("CUỒNG TRƯ ĐẠP ĐỊA", "STAMPEDE OF THE WILD BOAR") }, CHU_DUT = _("DỨT ĐIỂM!", "FINISHER!");
+  const api = { EN, DUT, CHU_DUT, SO, CANH, MON, VAI, KHONG, cua, co: v => !!VAI[v], them, san, hoa, boCanh, buocCanh, het, buoc };
   if (typeof module !== "undefined") { module.exports = api; Object.assign(require("./chu.js").EN, EN); } else { root.HHoaThan = api; Object.assign(root.HChu.EN, EN); }
 })(typeof self !== "undefined" ? self : this);

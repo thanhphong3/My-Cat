@@ -4,6 +4,8 @@ Chế độ "Tự chạy" của Hành trình: nhân vật tự di chuyển, ngư
 
 Mỗi chương một tệp `kichban/<chương>.js`, mỗi boss một lời gọi `R.them(quai, {...})`. **`suu.js` là mẫu, đọc trước.** Tệp phải chạy được bằng node (phần dựng cảnh nằm trong hàm `canh`, chỉ gọi trên trình duyệt).
 
+Hồi kết (`ket`) dùng chung cho cả trận tự do: đánh cạn máu là vào. Ở trận tự do, trúng nhịp cuối thì cảnh dứt điểm của con giáp (`dutdiem3d.js`) chạy trước, lúc đó hàm cảnh của nhịp cuối được gọi ở dạng "đang chờ bấm" để dựng boss, rồi mới tới phần `s.trung`.
+
 ## Phần dữ liệu
 ```js
 R.them("<quai>", {

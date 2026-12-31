@@ -1,6 +1,6 @@
 // node thu_chuot.js [số trận] [manh|quan|so] : chuột giả lập đi hết ba chặng của chương Tý ở mọi độ khó, với tay nghề khác nhau, rồi thử riêng từng luật mới
 const T = require("./tudo.js"), HH = require("./hanhtrinh.js"), { VAI, GIAP } = require("./vai.js"), { LEVELS } = require("./sim.js"), CH = require("./chu.js"), HOI = require("./hoi.js"); let seed = 23; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647; let fail = 0; const ok = (c, m) => { if (!c) { fail++; console.log("  HONG:", m); } }, avg = a => a.reduce((x, y) => x + y, 0) / a.length, tong = {};
-const O = { manh: { cap: 0 }, quan: { cap: 1 }, so: { cap: 2 } }, tran = (quai, lv, emit = () => {}, o = {}) => new T.Arena(quai, lv, LEVELS[lv], emit, R, false, {}, null, { vai: "chuot", ko: true, ...O[quai], ...o });
+const O = { manh: { cap: 0 }, quan: { cap: 1 }, so: { cap: 2 } }, tran = (quai, lv, emit = () => {}, o = {}) => new T.Arena(quai, lv, LEVELS[lv], emit, R, false, {}, null, { vai: "chuot", nho: true, ...O[quai], ...o });
 /** tay nghề: skill là khả năng nhận ra và né đòn, react là phản xạ, tps là số lần bấm mỗi giây */
 const nguoi = (skill, react, tps) => (A, st, dt) => {
   const m = A.m, b = A.b, che = { x: 0, y: 0 }; if (A.mode !== "danh") return che; st.c -= dt; if (A.capNo >= 1 && R() < dt * 2 * skill) A.press("U");
@@ -14,9 +14,10 @@ const nguoi = (skill, react, tps) => (A, st, dt) => {
   const q = A.near(99); if (!q) return che; const e = Math.hypot(q.x - m.x, q.y - m.y) || 1; if (m.nap && m.giu > .62) A.release("K"); else if (st.c <= 0 && !m.nap) { if (q.d < 5) A.press("J"); else if (m.sen >= 60 && q.d < 14) A.press("K"); else if (q.d < 16 && R() < .5) { A.press("K"); A.release("K"); } st.c = 1 / tps * (.8 + .4 * R()); } return q.d > 1.2 ? { x: (q.x - m.x) / e, y: (q.y - m.y) / e } : che;
 };
 const loan = (A, st, dt) => { if ((st.c -= dt) <= 0) { st.c = .1; A.press("JJLN"[Math.floor(R() * 4)]); st.a = R() * 6.28; } return { x: Math.cos(st.a || 0), y: Math.sin(st.a || 0) }; };
+const bamKet = A => { const Q = A.tu && A.tu.Q; if (Q && (Q.type !== "tap" || A.tu.toBeat <= .03)) A.press(A.tu.k); };      // hồi kết: người chơi giả lập bấm đúng nhịp
 function choi(quai, lv, bot, { limit = 420, revive = true } = {}) {
   const ev = {}, src = {}, A = tran(quai, lv, (n, d) => { const k = n === "hoi" ? "h_" + d.k : n === "quai" ? "q_" + d : n; ev[k] = (ev[k] || 0) + 1; if (n === "dau") src[d.src] = (src[d.src] || 0) + 1; }), st = { c: 0 }, dt = 1 / 60; let t = 0, sai = 0;
-  while (t < limit && A.mode !== "win") { if (A.mode === "over") { if (!revive || A.dem.hoisinh > 25) break; A.revive(); } A.step(dt, bot(A, st, dt)); t += dt; const m = A.m, b = A.b, f = A.focus; if (![m.x, m.y, m.z, b.x, b.y, b.z, b.hp, b.a, f.x, f.y, f.z].every(Number.isFinite) || Math.hypot(m.x, m.y) > T.RA + .01 || m.z < 0 || m.hp < 0 || b.pha > 3 || A.h.length > 90 || A.p.length > 90) sai++; }
+  while (t < limit && A.mode !== "win") { if (A.mode === "over") { if (!revive || A.dem.hoisinh > 25) break; A.revive(); } if (A.tu) bamKet(A); A.step(dt, A.tu ? { x: 0, y: 0 } : bot(A, st, dt)); t += dt; const m = A.m, b = A.b, f = A.focus; if (![m.x, m.y, m.z, b.x, b.y, b.z, b.hp, b.a, f.x, f.y, f.z].every(Number.isFinite) || Math.hypot(m.x, m.y) > T.RA + .01 || m.z < 0 || m.hp < 0 || b.pha > 3 || A.h.length > 90 || A.p.length > 90) sai++; }
   for (const k in ev) tong[quai + "." + k] = (tong[quai + "." + k] || 0) + ev[k]; return { ended: A.mode, t, sai, src, dem: A.dem, rank: A.rank, hp: A.m.hp, dps: A.b.max / A.dem.tg, pd: A.dem.pdS * A.cPd / A.dem.td };
 }
 /* ---- từng luật riêng của Chuột và của ba chặng */

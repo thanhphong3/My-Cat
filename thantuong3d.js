@@ -82,7 +82,7 @@ root.HThanTuong = function (G) {
     const c = CON[i], w = 1 - ease((u - .5) / .5), ra = out(s / .22);
     if (i === "suu" || i === "tuat") { const n = R > 3 ? 7 : 3; for (let j = 0; j < n; j++) { const e = j * TAU / n + g, q = R * (n > 3 ? .62 : .28); gai(i, x + cos(e) * q, y + sin(e) * q, (R > 3 ? 1.7 : 1.5) * (.8 + .4 * sin(j * 5) ** 2), ra * w, j + g * 3); } }
     else if (i === "thin") { if (s < .20) for (let j = 0; j < 2; j++) H.set(x + rnd(1), y + rnd(1), 13, x, y, .1, .34 - .12 * j, c.sang, 1 - s * 4, floor(uT.value * 40) + j); H.cot(x, y, 0, R * .34 * (1 + .4 * u), 5.5 * vom_(u), c.sang, c.phu, .85 * w, 2); }
-    else if (i === "mao" || i === "mui") { H.hoa(x, y, .15 + .3 * u, R * (R > 3 ? .8 : 1) * ra, .3 + .75 * ra, i === "mao" ? [.30, .92, .76] : [1, .82, .92], i === "mao" ? [.05, .16, .26] : c.phu, .75 * w, g + u * .8); if (s < .3) for (let j = 0; j < 3; j++) { const e = g + j * 1.05, q = R * .8, P_ = []; for (let n = 0; n <= 10; n++) { const v = n / 10 * 2 - 1; P_.push([x + cos(e) * q * v, y + sin(e) * q * v, .9 + .6 * (1 - v * v) + .4 * j]); } H.dai(P_, .30, c.sang, c.mau, 1 - s / .3, 0, j); } }
+    else if (i === "mao" || i === "mui") { H.hoa(x, y, .15 + .3 * u, R * (R > 3 ? .45 : 1) * ra, .3 + .75 * ra, i === "mao" ? [.30, .92, .76] : [1, .82, .92], i === "mao" ? [.05, .16, .26] : c.phu, (R > 3 ? .5 : .75) * w, g + u * .8); if (s < .3) for (let j = 0; j < 3; j++) { const e = g + j * 1.05, q = R * .8, P_ = []; for (let n = 0; n <= 10; n++) { const v = n / 10 * 2 - 1; P_.push([x + cos(e) * q * v, y + sin(e) * q * v, .9 + .6 * (1 - v * v) + .4 * j]); } H.dai(P_, .30, c.sang, c.mau, 1 - s / .3, 0, j); } }
     else if (i === "than") { for (let j = 0; j < 3; j++) { const e = g + j * TAU / 3, q = R * .5; Q.ve("gay", x + cos(e) * q, y + sin(e) * q, 1.3 - 2.6 * ease((u - .6) / .4), e, [.42, .42, .36], { rx: .18, vien: c.mau, sang: .9, hien: w }); } }
     else if (i === "ty") { for (let j = 0; j < 4; j++) { const e = g + j * TAU / 4, q = R * (.2 + 1.1 * u); Q.ve("chuot", x + cos(e) * q, y + sin(e) * q, .5 * vom_(u * 2 % 1), e + PI / 2, .55, { clip: "chay", u: u * 3 + j * .3, hien: w, vien: c.mau, sang: 2 }); } }
     else if (i === "dau") { for (let j = 0; j < 7; j++) { const e = g + j * TAU / 7, q = R * 1.1 * ra; H.dai([[x + cos(e) * q * .3, y + sin(e) * q * .3, .5], [x + cos(e) * q * .7, y + sin(e) * q * .7, 1.5], [x + cos(e) * q, y + sin(e) * q, 1.1 + .8 * u]], .5, c.sang, c.phu, w, 1, j); } }
@@ -177,6 +177,6 @@ root.HThanTuong = function (G) {
   }
   /** một phân thân đứng riêng, không dính tới chuyển động của người thật; giap: 0 thì chỉ vẽ thân cho nhẹ */
   function phan(i, x, y, z, a, sc, o, giap = 1) { if (!Q.co(i + "_nguoi")) return; dat(x, y, z, a, sc, o.rx || 0); Q.veM(i + "_nguoi", O, o); if (giap) for (const k of [...MON, "choang"]) Q.veM(i + "_" + k, O, o); }
-  return { nap, co, ve, dung, thu: thuVe, net, gai, roi, phan, id, mau: i => CON[i], canh, sau, on, trongTuyet, CON, xoa() { tan = null; KEO = []; bong = []; truoc = -1; clip = ""; cu = null; } };
+  return { nap, co, ve, dung, mac(i, x, y, z, a, s, o, mon) { dat(x, y, z, a, s); mac(i, o, mon); }, thu: thuVe, net, gai, roi, phan, id, mau: i => CON[i], canh, sau, on, trongTuyet, CON, xoa() { tan = null; KEO = []; bong = []; truoc = -1; clip = ""; cu = null; } };
 };
 })(typeof self !== "undefined" ? self : this);

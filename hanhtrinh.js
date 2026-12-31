@@ -81,13 +81,13 @@
     so: { trang: "Nó sắp quạt giấy!", an: "Nó sắp đóng dấu!", muc: "Nó sắp vẩy mực!", gap: "Nó sắp gập bìa!", doi: "Nó sắp nói dối!", loctrang: "Giấy sắp cuốn thành lốc!" } },
     xao: [["Xạo!", "Lại bịa!", "Ai mà tin!", "Nói điêu!"], ["Trùng hợp thôi!", "Hên xui!", "Đoán mò!"], ["Ơ…", "Đúng thật à?", "Hay là…"]], sau: "Tao nói rồi mà!" };
   /* Các chương đã chơi được. id trùng với id trong GIAP (vai.js); xong, chon: khoá nhớ tiến độ và chặng đang chọn; cap0: cấp tuyệt chiêu lúc mới vào */
-  let DUONG = { ty: { id: "ty", so: 1, ten: "Tý", vai: "chuot", cap0: 0, chuong: TY, xong: "chuot.xong", chon: "chuot.chang", ko: true }, mao: { id: "mao", so: 4, ten: "Mặc Liên", vai: "meo", cap0: 1, chuong: CHUONG, xong: "hanh.xong", chon: "hanh.chuong", ko: false } };
-  for (const id of GIAP.co()) { const c = GIAP.CHUONG[id], so = GIAP.IDS.indexOf(id) + (id === "suu" || id === "dan" ? 2 : 3); DUONG[id] = { id, so, ten: c.ten, vai: c.vai, cap0: 0, chuong: c.chuong, xong: id + ".xong", chon: id + ".chang", ko: true }; }
+  let DUONG = { ty: { id: "ty", so: 1, ten: "Tý", vai: "chuot", cap0: 0, chuong: TY, xong: "chuot.xong", chon: "chuot.chang", ko: false }, mao: { id: "mao", so: 4, ten: "Mặc Liên", vai: "meo", cap0: 1, chuong: CHUONG, xong: "hanh.xong", chon: "hanh.chuong", ko: false } };
+  for (const id of GIAP.co()) { const c = GIAP.CHUONG[id], so = GIAP.IDS.indexOf(id) + (id === "suu" || id === "dan" ? 2 : 3); DUONG[id] = { id, so, ten: c.ten, vai: c.vai, cap0: 0, chuong: c.chuong, xong: id + ".xong", chon: id + ".chang", ko: false }; }
   DUONG = Object.fromEntries(Object.entries(DUONG).sort((a, b) => a[1].so - b[1].so)); if (KET) DUONG.ket = { id: "ket", so: "✦", ten: KET.ten, vai: "meo", cap0: 3, chuong: KET.chuong, xong: "ket.xong", chon: "ket.chang", ko: true, ket: true }; /* hồi kết, mở khi mười hai chương kia đã xong */ const N = CHUONG.length, daMo = (n, f, D) => D.chuong.slice(0, n).some(f), MEO = DUONG.mao;
   /** các chiêu chưa học được khi mới xong n chặng của một chương; không nói rõ chương nào thì là chương của mèo */
   const khoa = (n, D = MEO) => D.chuong.slice(n).filter(c => c.mo.chieu).map(c => c.mo.chieu), cap = (n, D = MEO) => Math.max(D.cap0, ...D.chuong.slice(0, n).map(c => c.mo.cap || D.cap0)), giap = (n, D = MEO) => daMo(n, c => c.mo.giap, D);
   /** tuỳ chọn cho Arena khi đánh chặng i, đã xong n chặng. Nhập vai con nào là có đủ chiêu, đủ ba cấp tuyệt chiêu ngay từ chặng đầu */
-  const tran = (i, n, D = MEO) => ({ khoa: [], cap: 3, giap: D.chuong.some(c => c.mo.giap), so: D.chuong[i].so, vai: D.vai, ko: D.ko, giai: !!D.ket || n >= D.chuong.length });
+  const tran = (i, n, D = MEO) => ({ khoa: [], cap: 3, giap: D.chuong.some(c => c.mo.giap), so: D.chuong[i].so, vai: D.vai, ko: D.ko, nho: D.vai !== "meo", giai: !!D.ket || n >= D.chuong.length });
   /* Liên chiến: ngắn là hai trận đủ cỡ, dài là cả tám boss đã bớt máu, chỉ trận cuối có hồi kết */
   const LIEN = { ngan: ["cua", "rong"], dai: ["cua", "rong", "coc", "ly", "buom", "roi", "rua", "anh"] };
   const lien = (dai, i) => dai ? { ko: i < 7, so: { mau: i < 7 ? .5 : .7, dmg: .9 } } : {}, noi = (dai, i) => dai ? [1 + .5 * i, .22] : [1.8, .4];      // noi: [hệ số xếp hạng, phần máu được hồi]
