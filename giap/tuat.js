@@ -13,7 +13,7 @@
       dau(A, m) { A.cong = { x: CX, y: CY, han: 16.5 }; Object.assign(m, { y: -10, nang: 0, hoi: 0, keoT: 0, ngam: 0, cdDay: 0 }); },
       /** càng xa cổng chân càng nặng, nặng hết cỡ thì hoá đá một lúc */
       truoc(A, m, inp, dt) {
-        m.hoi -= dt; m.cdDay -= dt; if (A.giai) { m.nang = 0; return inp; } const h = A.cong.han + (A.tre || 0) * .8, d = xa(m) - h; if (d > 0 && m.st !== "dada") m.nang = Math.min(1, m.nang + dt * (.30 + .10 * d)); else if (m.st !== "dada") m.nang = Math.max(0, m.nang - dt * 1.1);
+        m.hoi -= dt; m.cdDay -= dt; if (A.giai || A.tuong) { m.nang = 0; return inp; } const h = A.cong.han + (A.tre || 0) * .8, d = xa(m) - h; if (d > 0 && m.st !== "dada") m.nang = Math.min(1, m.nang + dt * (.30 + .10 * d)); else if (m.st !== "dada") m.nang = Math.max(0, m.nang - dt * 1.1);
         if (m.nang >= 1 && m.st === "di" && m.z <= 0) { m.nang = .55; nuiDa(A, m, 1.5, true); } const k = 1 - .55 * m.nang; return { ...inp, x: inp.x * k, y: inp.y * k };
       },
       phim(A, m, k, free) {

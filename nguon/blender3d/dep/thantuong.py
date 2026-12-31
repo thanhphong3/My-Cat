@@ -1,5 +1,5 @@
 """Thần tướng: thân người đầu thú, mỗi con giáp một bộ giáp. Khung người, xương và động tác dùng chung; đầu, màu lông và giáp là của riêng từng con.
-   python thantuong.py dan            ra data/tuyet_tuong_dan.js      (cần gói bpy; XEM=1 thì chỉ dựng ảnh xem thử vào _tam/)
+   python thantuong.py dan suu ...    ra data/tuyet_tuong_dan.js      (cần gói bpy; XEM=1 thì chỉ dựng ảnh xem thử vào _tam/)
 Giáp tách thành từng món (nguc, vai, tay, hong, chan, mu, choang) cùng một bộ xương, nên lúc biến hình mỗi món bay vào khớp riêng.
 Người cao chừng 2,2, quay mặt về -y, chân chạm z = 0. Xoay rx âm: tay chân đưa ra trước; ry âm: tay chân bên + dạng ra ngoài."""
 import sys, os
@@ -191,9 +191,34 @@ def cong_(P, **o):
     for k, a in o.items(): k = k.replace("P", "+").replace("T", "-"); P[k] = P[k] + np.array(tuple(a) + (0,) * (6 - len(a)))
     return P
 THU_ = the(xoay=.30, cui=.16, vaiP=(-.35, -.42, 0), vaiT=(-.75, -.30, 0), khP=-.95, khT=-1.25, duiP=(.30, -.16, -.25), duiT=(-.50, -.14, -.10), goP=.42, goT=.62, z=-.085, y=.02, bay=.10)      # thế thủ: chân trái trước
+def tho(P, u, k=1.):
+    """nhịp thở, dồn trọng tâm, áo choàng và đuôi đưa theo; u lặp 0..1"""
+    b = S(u) * k; c = S(u * 1 + .25) * k
+    return cong_(P, than=(0, .035 * c, .04 * c, .030 * c, 0, .016 * b), bung=(-.02 * b, -.02 * c, 0), nguc=(-.060 * b, -.02 * c, -.05 * c), dau=(.035 * b, 0, .09 * S(u + .12) * k), vaiP=(.10 * b, -.06 * b, 0), vaiT=(.09 * S(u + .1) * k, .06 * b, 0), khuyuP=(-.12 * b, 0, 0), khuyuT=(.12 * c, 0, 0), tayP=(.10 * S(u + .2) * k, 0, 0), tayT=(.10 * S(u - .1) * k, 0, 0),
+        choang1=(.05 * b, 0, .03 * c), choang2=(.11 * S(u - .15), 0, .05 * S(u - .1)), choang3=(.16 * S(u - .3), 0, .08 * S(u - .2)), duoi1=(.05 * c, 0, .24 * S(u)), duoi2=(0, .1 * b, .38 * S(u - .15)), duoi3=(0, 0, .50 * S(u - .3)), kho=(.06 * S(u - .1), 0, .03 * c), goiP=(-.035 * b + .03 * c, 0, 0), goiT=(-.035 * b - .03 * c, 0, 0))
 def d_dung():
     @lap
-    def f(u): b = S(u); return cong_(dict(THU_), than=(0, 0, 0, 0, 0, .010 * b), nguc=(-.035 * b, 0, .02 * S(u + .2)), dau=(.02 * b, 0, .05 * S(u + .1)), vaiP=(.05 * b, -.03 * b, 0), vaiT=(.05 * S(u + .1), .03 * b, 0), khuyuP=(-.06 * b, 0, 0), khuyuT=(.06 * b, 0, 0), choang1=(.03 * b, 0, .02 * b), choang2=(.06 * S(u - .15), 0, .03 * S(u - .1)), choang3=(.09 * S(u - .3), 0, .05 * S(u - .2)), duoi1=(0, 0, .18 * b), duoi2=(0, .1 * b, .30 * S(u - .15)), duoi3=(0, 0, .40 * S(u - .3)), kho=(.04 * S(u - .1), 0, 0), goiP=(-.02 * b, 0, 0), goiT=(-.02 * b, 0, 0))
+    def f(u): return tho(dict(THU_), u)
+    return f
+# ba động tác nghỉ, đứng yên lâu thì chen vào: bắt đầu và kết thúc đúng ở thế đứng
+NGa = the(xoay=.62, cui=.02, dau=(-.12, 0, .62), vaiP=(-.10, -.40, 0), vaiT=(-.45, -.34, 0), khP=-.55, khT=-1.15, duiP=(.20, -.18, -.28), duiT=(-.34, -.16, -.10), goP=.28, goT=.42, z=-.045, x=.05, bay=.18)
+NGb = the(xoay=-.55, cui=.02, dau=(-.12, 0, -.66), vaiP=(-.45, -.34, 0), vaiT=(-.10, -.44, 0), khP=-1.15, khT=-.55, duiP=(.30, -.20, -.28), duiT=(-.42, -.16, -.10), goP=.44, goT=.44, z=-.055, x=-.05, bay=.18)
+NBa = the(xoay=-.35, cui=-.06, dau=(.22, 0, .10), vaiP=(-1.45, .02, .25), vaiT=(-.20, -.62, 0), khP=-1.35, khT=-1.05, tayP=(-.35, 0, 0), duiP=(.16, -.24, -.30), duiT=(-.30, -.22, -.10), goP=.16, goT=.34, z=-.030, bay=.15)
+NBb = the(xoay=.45, cui=.04, dau=(.05, 0, -.10), vaiP=(-1.70, -.62, 0), vaiT=(-.25, -.60, 0), khP=-.18, khT=-1.05, tayP=(-.85, 0, 0), duiP=(.20, -.24, -.30), duiT=(-.42, -.22, -.10), goP=.20, goT=.50, z=-.055, bay=.45, ham=.12)
+NCa = the(cui=-.16, dau=(-.10, 0, 0), vaiP=(-1.15, -.22, .55), vaiT=(-1.15, -.22, .55), khP=-1.70, khT=-1.70, duiP=(.12, -.30, -.32), duiT=(-.16, -.30, -.20), goP=.16, goT=.24, z=-.030, bay=.12)
+NCb = the(cui=.16, dau=(.12, 0, 0), vaiP=(-.98, .20, .60), vaiT=(-.98, .20, .60), khP=-2.05, khT=-2.05, duiP=(.10, -.30, -.32), duiT=(-.22, -.30, -.20), goP=.30, goT=.38, z=-.070, bay=.25)
+NCc = the(cui=-.30, dau=(-.55, 0, 0), vaiP=(-.35, -1.15, 0), vaiT=(-.35, -1.15, 0), khP=-.75, khT=-.75, duiP=(.12, -.32, -.32), duiT=(-.24, -.32, -.20), goP=.22, goT=.36, z=-.050, bay=.55, ham=.75)
+def d_nghi0():      # ngó trái, ngó phải, dò xét quanh mình
+    @mot
+    def f(u): return tho(chuoi(u, (0, THU_), (.22, NGa), (.42, NGa), (.62, NGb), (.80, NGb), (1, THU_)), u * 2)
+    return f
+def d_nghi1():      # giơ binh khí lên ngắm rồi vung chĩa tới trước
+    @mot
+    def f(u): return tho(chuoi(u, (0, THU_), (.24, NBa), (.52, NBa), (.62, NBb, "r"), (.80, NBb), (1, THU_)), u * 2, .7)
+    return f
+def d_nghi2():      # đấm ngực hai lần, ngửa đầu gầm
+    @mot
+    def f(u): return tho(chuoi(u, (0, THU_), (.16, NCa), (.24, NCb, "v"), (.33, NCa), (.41, NCb, "v"), (.56, NCc, "r"), (.80, NCc), (1, THU_)), u * 2, .5)
     return f
 def d_chay():
     @lap
@@ -251,7 +276,7 @@ def d_oai():
     @lap
     def f(u): b = S(u); return cong_(dict(OAI), nguc=(-.03 * b, 0, 0), dau=(.02 * b, 0, 0), choang1=(.05 * b, 0, 0), choang2=(.14 * S(u - .1), 0, .05 * S(u)), choang3=(.24 * S(u - .25), 0, .09 * S(u - .1)), duoi1=(0, 0, .2 * b), duoi2=(0, 0, .3 * S(u - .1)), duoi3=(0, 0, .4 * S(u - .2)))
     return f
-CLIPN = lambda: dict(dung=(d_dung(), 32), chay=(d_chay(), 24), nhay=(d_nhay(), 14), ne=(d_ne(), 16), cao0=(d_cao(C1a, C1b), 22), cao1=(d_cao(C2a, C2b, C1b), 22), cao2=(d_cao(C3a, C3b, C2b), 24), gam=(d_gam(), 40), vo=(d_vo(), 22), ban=(d_ban(), 20), nap=(d_nap(), 16), bien=(d_bien(), 44), mac=(d_mac(), 48), dap=(d_dap(), 34), oai=(d_oai(), 32))
+CLIPN = lambda: dict(dung=(d_dung(), 40), nghi0=(d_nghi0(), 64), nghi1=(d_nghi1(), 60), nghi2=(d_nghi2(), 60), chay=(d_chay(), 24), nhay=(d_nhay(), 14), ne=(d_ne(), 16), cao0=(d_cao(C1a, C1b), 22), cao1=(d_cao(C2a, C2b, C1b), 22), cao2=(d_cao(C3a, C3b, C2b), 24), gam=(d_gam(), 40), vo=(d_vo(), 22), ban=(d_ban(), 20), nap=(d_nap(), 16), bien=(d_bien(), 44), mac=(d_mac(), 48), dap=(d_dap(), 34), oai=(d_oai(), 32))
 
 def xem(ten, G, tu=None):
     """dựng ảnh xem thử bằng Cycles; tu: [(tên động tác, u)]"""
@@ -267,16 +292,22 @@ def xem(ten, G, tu=None):
     cd = bpy.data.cameras.new("c"); cd.type = "ORTHO"; cd.ortho_scale = max(x, 2.9); cam = bpy.data.objects.new("c", cd); cam.location = ((x - 1.75) / 2, -8, 1.65); cam.rotation_euler = (pi / 2 - .07, 0, 0); sc.collection.objects.link(cam); sc.camera = cam
     sc.render.engine = "CYCLES"; sc.cycles.samples = 12; sc.cycles.use_denoising = False; W_ = int(os.environ.get("RONGA", 1500)); sc.render.resolution_x = W_; sc.render.resolution_y = int(W_ * 2.75 / cd.ortho_scale); sc.view_settings.view_transform = "Standard"; sc.render.filepath = ten; bpy.ops.render.render(write_still=True)
 
-THUONG_ = {"dan": dan}
+def ghi_dong_tac():
+    """bộ động tác dùng chung: python thantuong.py dongtac  ra data/tuyet_tuong.js"""
+    D = {}; h = 0; B = []
+    for k, (f, n) in CLIPN().items(): D[k] = [h, n, int(f.lap)]; h += n; B.append(nuong(XN, f, n))
+    B = np.concatenate(B).astype("<f4"); T_ = Tep("tuong"); T_.X["tuong"] = dict(x=len(XN), n=h, clip=D, buf=base64.b64encode(B.tobytes()).decode()); T_.ghi()
+
+THUONG_ = {"dan": dan}      # các con còn lại ở thantuong_bo.py
 if __name__ == "__main__":
+    sys.modules["thantuong"] = sys.modules["__main__"]; import thantuong_bo; THUONG_.update(thantuong_bo.CON_)
     import pickle, time
+    if "dongtac" in sys.argv: ghi_dong_tac()
     for a in [x for x in sys.argv[1:] if x in THUONG_]:
         luu = os.environ.get("LUU"); t = time.time(); p = luu and os.path.join(luu, a + ".pkl"); G = pickle.load(open(p, "rb")) if p and os.path.exists(p) and os.environ.get("CU") else THUONG_[a]()
         if p: pickle.dump(G, open(p, "wb"))
         print({k: len(m["i"]) for k, m in G.items()}, round(time.time() - t, 1), "s", flush=True)
         if os.environ.get("XEM"): tu = os.environ.get("TU"); xem(os.environ["XEM"], G, [(c.split(":")[0], float(c.split(":")[1])) for c in tu.split(",")] if tu else None); continue
-        T_ = Tep("tuong_" + a); K_ = CLIPN()
-        for k, m in G.items():      # các món giáp chạy chung động tác với người
-            if k == "nguoi": T_.them(a + "_nguoi", m, XN, K_)
-            else: T_.L[a + "_" + k] = T_.K.them(m, [x[0] for x in XN]); T_.X[a + "_" + k] = dict(chung=a + "_nguoi")
+        T_ = Tep("tuong_" + a)
+        for k, m in G.items(): T_.L[a + "_" + k] = T_.K.them(m, [x[0] for x in XN]); T_.X[a + "_" + k] = dict(chung="tuong")      # người và giáp của cả mười hai con chạy chung một bộ động tác (tuyet_tuong.js)
         T_.ghi()

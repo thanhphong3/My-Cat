@@ -13,7 +13,7 @@
     V: { ten: "Heo", con: "Hợi", v: 9.7, nhay: [11, 9.8], ne: { v: 21, d: .44, iv: .36, cho: .66 }, gam: 0,
       cao: [{ d: .27, h: .11, dmg: 14, the: 2.6 }, { d: .27, h: .11, dmg: 14, the: 2.6 }, { d: .40, h: .14, dmg: 26, the: 6, nang: true }, { d: .46, h: .14, dmg: 62, the: 14, nang: true }, { d: .38, h: .12, dmg: 30, the: 7, nang: true }],
       dau(A, m) { A.hinhN = []; A.gach = []; Object.assign(m, { buon: 0, diu: 7, mT: 0, tinh: 0, lanT: 0 }); },
-      truoc(A, m, inp, dt) { m.tinh -= dt; if (A.giai) { m.buon = m.mT = 0; return inp; } if (A.mode === "danh" && !A.tap) m.buon = Math.min(1, m.buon + dt * .013); const k = 1 - .22 * m.buon; return { ...inp, x: inp.x * k, y: inp.y * k }; },
+      truoc(A, m, inp, dt) { m.tinh -= dt; if (A.giai || A.tuong) { m.buon = m.mT = 0; return inp; } if (A.mode === "danh" && !A.tap) m.buon = Math.min(1, m.buon + dt * .013); const k = 1 - .22 * m.buon; return { ...inp, x: inp.x * k, y: inp.y * k }; },
       phim(A, m, k, free) {
         if (m.mT > MO && m.st !== "vap") tinh(A, m);
         if (k === "K" && free && m.cdBan <= 0) { H.theNem(A, false); H.nem(A, { kieu: "dat", dmg: 10, the: 2.4, v: 23 }); const b = A.b; if (A.quai === "lonung" && b.st === "tho") { const l = hyp(b.x - m.x, b.y - m.y) || 1, d = Math.min(2.4, l * .5); A.gach.push({ x: m.x + (b.x - m.x) / l * d, y: m.y + (b.y - m.y) / l * d, a: m.a, t: 0 }); if (A.gach.length > 3) A.gach.shift(); A.dem.gach = (A.dem.gach || 0) + 1; K_.ke(A, "nung", { x: m.x, y: m.y }); } return true; }

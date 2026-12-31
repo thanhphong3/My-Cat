@@ -9,7 +9,7 @@ const DA = `attribute vec4 iA;attribute vec3 aX;uniform sampler2D tX;
 mat4 da(){vec3 i=floor(aX),w=fract(aX)*1.0625;mat4 A=w.x*xuong(i.x,iA.x)+w.y*xuong(i.y,iA.x)+w.z*xuong(i.z,iA.x),B=w.x*xuong(i.x,iA.y)+w.y*xuong(i.y,iA.y)+w.z*xuong(i.z,iA.y);return A*(1.-iA.z)+B*iA.z;}`;
 root.HThanThu = function (G) {
   const { THREE, goc, setG, mat, uTX } = G, { clamp, lerp } = root.HTudo, { sin, cos, PI, hypot, random, min, max, floor, abs } = Math, TAU = PI * 2;
-  const MAXC = { trau: 20, heo: 48, cho: 14, chuot: 3, vong: 40, gay: 26, ran: 10, rantim: 10, ho0: 9, ho1: 12, ho2: 12, ho3: 12, ho4: 12 }, KHO = {}, NAP = new Map(); let hangCuoi = 0;
+  const MAXC = { trau: 20, heo: 48, cho: 14, chuot: 26, ngua: 10, de: 12, meothan: 12, vong: 40, gay: 26, ran: 10, rantim: 10, ho0: 9, ho1: 12, ho2: 12, ho3: 12, ho4: 12 }, KHO = {}, NAP = new Map(); let hangCuoi = 0;
   const buf = new Float32Array(RONG * CAO * 4), tex = new THREE.DataTexture(buf, RONG, CAO, THREE.RGBAFormat, THREE.FloatType); tex.minFilter = tex.magFilter = THREE.NearestFilter; tex.generateMipmaps = false; tex.needsUpdate = true; uTX.value = tex;
 
   /** vật liệu của game thêm: xương, viền thần quang (iB) và hiện dần như tàn lửa (iA.w) */
@@ -20,10 +20,16 @@ root.HThanThu = function (G) {
     return m;
   }
   function taoKho(ten, g, xuong) {
-    const n = MAXC[ten] || 6, e = new THREE.InstancedMesh(g, vatLieu(xuong), n), iA = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4), iB = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4);
+    const n = MAXC[ten] || (/_(nguoi|nguc|vai|tay|hong|chan|mu|choang)$/.test(ten) ? 9 : 6), e = new THREE.InstancedMesh(g, vatLieu(xuong), n), iA = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4), iB = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4);
     for (const a of [iA, iB, e.instanceMatrix]) a.setUsage(THREE.DynamicDrawUsage); g.setAttribute("iA", iA); g.setAttribute("iB", iB); e.frustumCulled = false; e.visible = false; e.count = 0; goc.add(e); return { e, iA, iB, n: 0, max: n, clip: null };
   }
+  /** chép động tác vào texture xương, trả về { tên: [hàng đầu, số khung, có lặp] } */
+  function napXuong(X) {
+    const b = atob(X.buf), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); const F = new Float32Array(u.buffer), clip = {}; for (const c in X.clip) clip[c] = [X.clip[c][0] + hangCuoi, X.clip[c][1], X.clip[c][2]];
+    for (let h = 0; h < X.n; h++) buf.set(F.subarray(h * X.x * 12, (h + 1) * X.x * 12), (hangCuoi + h) * RONG * 4); hangCuoi += X.n; tex.needsUpdate = true; return clip;
+  }
   function lapRap(D) {
+    for (const ten in D.X) if (!D.L[ten]) KHO[ten] = { clip: napXuong(D.X[ten]), n: 0, max: 0, e: { count: 0, visible: false } };      // bộ động tác dùng chung, không có lưới
     for (const ten in D.L) {
       const r = D.L[ten], g = root.HLuoi.giai(THREE, setG, D, r, true), X = D.X[ten]; let clip = null;
       if (X) {
@@ -31,8 +37,7 @@ root.HThanThu = function (G) {
         for (let i = 0; i < n; i++) { let w = 0; for (let j = 0; j < 3; j++) w += s.charCodeAt(d + i * 8 + 4 + j); for (let j = 0; j < 3; j++) aX[i * 3 + j] = s.charCodeAt(d + i * 8 + j) + s.charCodeAt(d + i * 8 + 4 + j) / w / 1.0625; }      // ba xương nặng nhất: phần nguyên là số xương, phần lẻ là sức kéo
         g.setAttribute("aX", new THREE.BufferAttribute(aX, 3));
         if (X.chung) clip = KHO[X.chung].clip; else {      // giáp chạy chung động tác với người mặc
-        const b = atob(X.buf), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); const F = new Float32Array(u.buffer); clip = {}; for (const c in X.clip) clip[c] = [X.clip[c][0] + hangCuoi, X.clip[c][1], X.clip[c][2]];
-        for (let h = 0; h < X.n; h++) buf.set(F.subarray(h * X.x * 12, (h + 1) * X.x * 12), (hangCuoi + h) * RONG * 4); hangCuoi += X.n; tex.needsUpdate = true; }
+        clip = napXuong(X); }
       }
       KHO[ten] = taoKho(ten, g, !!X); KHO[ten].clip = clip;
     }
@@ -40,7 +45,7 @@ root.HThanThu = function (G) {
   /** nạp bộ của một chương; chưa về tới thì ve() bỏ qua, trận vẫn chạy */
   function nap(id) {
     if (NAP.has(id)) return NAP.get(id); if (id !== "chung") nap("chung");
-    const p = new Promise(ok => { const s = document.createElement("script"); s.src = `data/tuyet_${id}.js`; s.onload = () => { const D = (root.HS_TUYET || {})[id]; if (D) { lapRap(D); delete root.HS_TUYET[id]; } ok(!!D); }; s.onerror = () => { NAP.delete(id); ok(false); }; document.head.append(s); }); NAP.set(id, p); return p;
+    const p = Promise.resolve(id.startsWith("tuong_") ? nap("tuong") : 0).then(() => new Promise(ok => { const s = document.createElement("script"); s.src = `data/tuyet_${id}.js`; s.onload = () => { const D = (root.HS_TUYET || {})[id]; if (D) { lapRap(D); delete root.HS_TUYET[id]; } ok(!!D); }; s.onerror = () => { NAP.delete(id); ok(false); }; document.head.append(s); })); NAP.set(id, p); return p;
   }
 
   const O = new THREE.Object3D(); O.rotation.order = "ZYX"; const co = t => !!KHO[t], TRONG = {};
@@ -87,7 +92,7 @@ root.HThanThu = function (G) {
   }
 
   /* ------------------------------------------------------------ đá vỡ văng lên, nảy rồi lún mất */
-  const DAV = Array.from({ length: 64 }, () => ({ l: 0 })); let dI = 0; MAXC.da0 = MAXC.da1 = MAXC.da2 = 26;
+  const DAV = Array.from({ length: 64 }, () => ({ l: 0 })); let dI = 0; MAXC.da0 = MAXC.da1 = MAXC.da2 = 40;
   function da(x, y, z, n, { v = 7, s = .4, len = 1, ban = .5, l = 1.6, vien = null } = {}) { for (let i = 0; i < n; i++) { const e = DAV[dI++ % 64], a = random() * TAU, k = v * (.4 + .6 * random()); Object.assign(e, { x: x + cos(a) * ban, y: y + sin(a) * ban, z: z + .1, vx: cos(a) * k * .7, vy: sin(a) * k * .7, vz: k * len * (.7 + .6 * random()), s: s * (.35 + random() ** 2 * 1.1), a: random() * 6, b: random() * 6, wa: (random() - .5) * 12, wb: (random() - .5) * 12, l: l * (.7 + .6 * random()), vien }); } }
   function dauKhung(dt) {
     for (const t in KHO) { const k = KHO[t]; k.n = 0; k.e.count = 0; k.e.visible = false; } for (const t in ONG) { ONG[t].n = 0; for (const o of ONG[t].L) o.e.visible = false; }

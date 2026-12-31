@@ -381,8 +381,9 @@
         if (u < .85) s.mat("ch3a", .45, 3.0); else if (u < 1.9) s.quanh("ch3b", .5 + .2 * u, 1.65, 1.2, 2.6, 64); else if (u < s.h0 + .05) s.quanh("ch3c", .28 + .06 * u, 1.8, 1.4, 6.4, 72); else if (u < 3.95) s.quanh("ch3d", 1.0 + .2 * (u - 2.8), 1.75, 3.4, 4, 66); else if (s.after < 0) s.quanh("ch3e", .7, 1.75, 1.0, lerp(7.4, 2.6, vao(bo)), 74, .05); else s.quanh("ch3f", .85 + .13 * s.after, 1.7, 4.2 + 1.8 * s.w3, 2, 62); },
     ];
 
-    const ctx = { ...G, slash, ease, out, vao, rnd, vom, khuc, h2, daiLuon, Q, H, LUA, CAM, VANG, TRANG, BUI };      // cho các cảnh của thần tướng (tuyet_than.js)
-    const chay = (id, dt, A, cut, o) => { const mau = MAU_[id], s = dung(dt, A, cut, o, mau); A.tc.mau = mau; ((A.tc.than && root.HTuyetThan && root.HTuyetThan(ctx)[id]) || CANH[id])[A.tc.cap - 1](s); KK.toiD = max(KK.toiD, (.26 + .06 * A.tc.cap) * ease(s.u * 3) * (1 - .75 * khuc(s.after, 0, .5)) * s.tan); };      // trời đất tối lại một chút để thần thú và ánh sáng nổi lên
+    const ctx = { ...G, slash, ease, out, vao, rnd, vom, khuc, h2, daiLuon, Q, H, LUA, CAM, VANG, TRANG, BUI, DAT, KHOI };      // cho các cảnh của thần tướng (tuyet_than.js)
+    const chay = (id, dt, A, cut, o = {}) => { const TH = A.tc.than && root.HTuyetThan && KK.tuong && root.HTuyetThan(ctx)[KK.tuong.id(A)]; if (TH) { const c = KK.tuong.mau(KK.tuong.id(A)), s = dung(dt, A, cut, o, A.tc.mau = [c.mau, c.phu]); TH[A.tc.cap - 1](s); KK.toiD = max(KK.toiD, (.30 + .06 * A.tc.cap) * ease(s.u * 3) * (1 - .75 * khuc(s.after, 0, .5)) * s.tan); return; }
+      const mau = MAU_[id], s = dung(dt, A, cut, o, mau); A.tc.mau = mau; (CANH[id])[A.tc.cap - 1](s); KK.toiD = max(KK.toiD, (.26 + .06 * A.tc.cap) * ease(s.u * 3) * (1 - .75 * khuc(s.after, 0, .5)) * s.tan); };      // trời đất tối lại một chút để thần thú và ánh sáng nổi lên
     /** nạp trước thần thú của vai đang chơi */
     chay.nap = id => { if (!CANH[id]) return; Q.nap("chung"); if (FILE[id]) Q.nap(FILE[id] === 1 ? id : FILE[id]); };
     return chay;

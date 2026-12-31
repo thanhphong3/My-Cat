@@ -11,7 +11,7 @@
       dau(A, m) { m.lai = m.a; m.dung = 0; },
       truoc(A, m, inp, dt) {      // lời nguyền: chân chạy hoài, cần chỉ để bẻ lái. m.dung: đang ghìm chân trước mặt cỗ xe (chỉ dùng ở trận cuối)
         const il = hyp(inp.x, inp.y), ghim = A.quai === "coxe" && A.b.st === "duoi" && A.b.fired && il < .15 && m.st === "di" && nhin(A, m); m.dung = ghim ? Math.min(1, (m.dung || 0) + dt * 1.9) : Math.max(0, (m.dung || 0) - dt * 3);
-        if (A.giai) return inp; const { dir, ang, turn, RA } = G.K; if (m.st !== "di" && m.st !== "ban") { m.lai = m.a; return inp; }
+        if (A.giai || A.tuong) return inp; const { dir, ang, turn, RA } = G.K; if (m.st !== "di" && m.st !== "ban") { m.lai = m.a; return inp; }
         if (il > .15) m.lai = turn(m.lai, ang(inp.x, inp.y), 7.5 * dt); let [x, y] = dir(m.lai); const r = hyp(m.x, m.y); if (r > RA - 3 && x * m.x + y * m.y > 0) { const s = x * -m.y + y * m.x > 0 ? 1 : -1; m.lai = turn(m.lai, ang(-m.y * s - m.x * .4, m.x * s - m.y * .4), 9 * dt); [x, y] = dir(m.lai); }
         const v = ghim ? Math.max(0, .55 - m.dung) : Math.max(.62, il); return { x: x * v, y: y * v };
       },

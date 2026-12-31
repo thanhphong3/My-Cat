@@ -10,7 +10,7 @@
       cao: [{ d: .36, h: .14, dmg: 17, the: 3.2 }, { d: .36, h: .14, dmg: 17, the: 3.2 }, { d: .54, h: .22, dmg: 36, the: 8, nang: true }, { d: .50, h: .16, dmg: 72, the: 17, nang: true }, { d: .44, h: .14, dmg: 34, the: 8, nang: true }],
       dau(A, m) { m.vongT = 0; },
       truoc(A, m, inp, dt) {      // lời nguyền: hướng đi lệch dần thành vòng; đứng yên một lúc thì chân tự bước
-        if (A.giai) return inp; const il = hyp(inp.x, inp.y); if (il > .15) { m.vongT = Math.min(1, (m.vongT || 0) + dt * 1.4); return H.xoay(inp, .42 * m.vongT); }
+        if (A.giai || A.tuong) return inp; const il = hyp(inp.x, inp.y); if (il > .15) { m.vongT = Math.min(1, (m.vongT || 0) + dt * 1.4); return H.xoay(inp, .42 * m.vongT); }
         m.vongT = Math.max(-1.2, (m.vongT > 0 ? 0 : m.vongT || 0) - dt); if (m.vongT > -.6 || m.nap || m.st !== "di") return inp; const [x, y] = G.K.dir(m.a + 1.35 * dt); return { x: x * .34, y: y * .34 };
       },
       phim(A, m, k, free) {
