@@ -6,7 +6,7 @@
   const MUCM = [["de", _("Dễ", "Easy")], ["thuong", _("Thường", "Normal")], ["kho", _("Khó", "Hard")]];
   for (const [vi, en] of [["Đối kháng", "Versus"], ["Chọn đấu sĩ của bạn", "Pick your fighter"], ["Chọn đối thủ", "Pick your opponent"], ["Chọn sân đấu", "Pick a stage"], ["Con giáp", "Zodiac"], ["Boss đã hạ", "Beaten bosses"], ["BẠN", "YOU"], ["MÁY", "BOT"], ["Tiếp", "Next"], ["Đấu!", "Fight!"], ["Ngẫu nhiên", "Random"], ["Máy đánh", "Bot level"], ["Chưa mở: qua chương này trong Hành trình", "Locked: reach this chapter in Journey"], ["Chưa mở: hạ boss này trong Hành trình", "Locked: beat this boss in Journey"], ["Hạ boss trong Hành trình thì điều khiển được boss đó ở đây.", "Beat a boss in Journey to play as it here."],
     ["HIỆP CUỐI", "FINAL ROUND"], ["GIAO CHIẾN!", "FIGHT!"], ["HẠ GỤC!", "K.O.!"], ["TOÀN THẮNG!", "PERFECT!"], ["HẾT GIỜ!", "TIME UP!"], ["BẤT PHÂN THẮNG BẠI!", "DRAW!"], ["NỔI GIẬN!", "ENRAGED!"], ["LƯỚT CHUẨN!", "PERFECT DASH!"], ["CHOÁNG! DỒN ĐÒN!", "STUNNED! GO!"], ["BỊ CHOÁNG! BẤM LIÊN TỤC!", "DIZZY! MASH!"], ["THẦN KHÍ ĐẦY! BẤM F ĐỂ NỔI GIẬN", "SPIRIT FULL! PRESS F TO RAGE"], ["THẦN KHÍ ĐẦY! CHẠM NÚT ✦ ĐỂ NỔI GIẬN", "SPIRIT FULL! TAP ✦ TO RAGE"], ["ĐỦ NỘ! BẤM U TUNG TUYỆT KỸ", "RAGE READY! PRESS U"], ["ĐỦ NỘ! CHẠM ★ TUNG TUYỆT KỸ", "RAGE READY! TAP ★"],
-    ["Lướt", "Dash"], ["Nổi giận", "Rage"], ["giữ", "hold"], ["Đấu lại", "Rematch"], ["Đổi đấu sĩ", "Change fighters"], ["Bạn thắng", "You win"], ["Máy thắng", "The bot wins"], ["Hoà", "Draw"], ["Quay lại", "Back"], ["Bỏ một vạch nộ, đòn mạnh hơn", "Costs one rage bar"], ["Nhảy", "Jump"], ["Hoá thần", "God form"], ["Cách", "Space"], ["Hai đấu sĩ, hai hiệp thắng", "Two fighters, first to two rounds"]]) if (!CH.EN[vi]) CH.EN[vi] = en;
+    ["Góc nhìn", "Camera"], ["Sau lưng", "Behind"], ["Ngang", "Side"], ["Lướt", "Dash"], ["Nổi giận", "Rage"], ["giữ", "hold"], ["Đấu lại", "Rematch"], ["Đổi đấu sĩ", "Change fighters"], ["Bạn thắng", "You win"], ["Máy thắng", "The bot wins"], ["Hoà", "Draw"], ["Quay lại", "Back"], ["Bỏ một vạch nộ, đòn mạnh hơn", "Costs one rage bar"], ["Nhảy", "Jump"], ["Hoá thần", "God form"], ["Cách", "Space"], ["Hai đấu sĩ, hai hiệp thắng", "Two fighters, first to two rounds"]]) if (!CH.EN[vi]) CH.EN[vi] = en;
   const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, smooth = u => { u = clamp(u); return u * u * (3 - 2 * u); }, TAU = Math.PI * 2;
 
   root.HChoiVS = G => {
@@ -19,9 +19,14 @@
 
     /* ================================================================ bảng chọn */
     const doc = k => { try { return JSON.parse(store.get("vs." + k)); } catch { return null; } }, coF = f => !!f && !!kho[f.loai] && kho[f.loai].includes(f.id);
+    /** góc nhìn: đổi được ở bảng chọn (nút data-g) và ngay trong trận (nút #mgoc, phím V, nút Select của tay cầm), nhớ cho lần sau */
+    const nutGoc = G.$("mgoc"), laSau = () => store.get("vs.goc") !== "ngang", tenGoc = () => T("Góc nhìn") + ": " + T(laSau() ? "Sau lưng" : "Ngang");
+    function apGoc() { if (G.view) G.view.vsSau = laSau(); nutGoc.classList.toggle("ngang", !laSau()); nutGoc.setAttribute("aria-label", tenGoc()); nutGoc.title = tenGoc() + " (V)"; for (const b of hop.querySelectorAll("[data-g]")) b.textContent = tenGoc(); }
+    function doiGoc() { store.set("vs.goc", laSau() ? "ngang" : "sau"); G.play("chon"); apGoc(); G.tatGiu(); }
+    nutGoc.onclick = e => { e.currentTarget.blur(); if (X && G.screen === "choi") doiGoc(); };
     function mo() {
       kho = DK.kho(HT, G.soXong, G.moChuong); if (!kho.thu.length) kho.thu = ["ty"]; if (!kho.san.length) kho.san = ["ty"]; X = null; het = false; const a = doc("a"), b = doc("b"), s = store.get("vs.san"); C = { a: coF(a) ? a : { loai: "thu", id: kho.thu.includes("mao") ? "mao" : kho.thu[0] }, b: coF(b) ? b : kho.boss.length ? { loai: "boss", id: kho.boss[0] } : { loai: "thu", id: kho.thu[kho.thu.length > 1 ? 1 : 0] }, san: kho.san.includes(s) ? s : kho.san[kho.san.length > 1 ? Math.min(3, kho.san.length - 1) : 0], muc: MUCM.some(m => m[0] === store.get("vs.muc")) ? store.get("vs.muc") : "thuong" };
-      buoc = 0; G.go("vschon"); if (G.view) G.view.sanVs(); dung(); xemMoi(0);
+      buoc = 0; G.go("vschon"); if (G.view) G.view.sanVs(); apGoc(); dung(); xemMoi(0);
     }
     /** dựng lại hai đấu sĩ xem trước, đợi người chơi ngừng lướt một nhịp cho đỡ nặng */
     function xemMoi(cho = 160) { clearTimeout(hen); hen = setTimeout(() => { if (G.screen !== "vschon" || !C) return; xem = new DK.Tran([C.a, C.b], C.san, "de", () => {}, Math.random, { may0: true }); if (G.view) G.view.reset(); }, cho); }
@@ -43,6 +48,7 @@
       } else { const g = el("div", null, "vsg vss"); for (const id of Object.keys(SAN)) { if (id === "trang" && !kho.san.includes(id)) continue; const m = kho.san.includes(id), b = el("button", null, "xien vsan"), i = el("i"); i.style.setProperty("--hinh", root.HConGiap.anh(hinhThu(id === "trang" ? "ket" : id))); i.style.setProperty("--mau", G.ZI_MAU[id] || "#ffd98a"); b.append(i, el("span", SAN[id])); b.disabled = !m; them(g, b, () => id); } L.append(g); }
       const h = el("div", null, "hang vsn"), nx = el("button", buoc < 2 ? "Tiếp" : "Đấu!", "xien chinh"), bk = el("button", "Quay lại", "xien nhe"); nx.onclick = toi; bk.onclick = lui; h.append(nx, bk);
       if (buoc > 0) { const m = el("div", null, "vsm"); m.append(el("span", "Máy đánh", "nhan")); for (const [id, t] of MUCM) { const b = el("button", t, "xien nho"); b.dataset.m = id; b.onclick = () => { G.play("chon"); dat("muc", id); }; m.append(b); } h.append(m); }
+      { const b = el("button", tenGoc(), "xien nho vsgoc"); b.dataset.g = 1; b.onclick = doiGoc; h.append(b); }
       for (const [i, f] of [[0, "a"], [1, "b"]]) { const s = el("button", null, "vsf " + f + (buoc === i ? " dang" : "")); s.dataset.f = f; s.onclick = () => { G.play("chon"); buoc = i; dung(); }; dau.append(s); if (!i) dau.append(el("h2", ["Chọn đấu sĩ của bạn", "Chọn đối thủ", "Chọn sân đấu"][buoc])); }
       hop.replaceChildren(dau, L, h); capNhat(); setTimeout(() => { if (G.screen !== "vschon") return; const c = O.find(([b, g]) => !b.dataset.q && !b.disabled && (buoc === 2 ? g() === C.san : cung(g(), C[k]))); if (c) c[0].focus({ preventScroll: false }); }, 60);
     }
@@ -55,7 +61,7 @@
 
     /* ================================================================ vào trận */
     function bat() { G.play("vaocham"); clearTimeout(hen); xem = null; for (const k of ["a", "b"]) store.set("vs." + k, JSON.stringify(C[k])); lai(); }
-    function lai() { X = null; het = false; lag = [1, 1]; G.vao(() => { G.view.sanVs(); X = new DK.Tran([C.a, C.b], C.san, C.muc, nghe); G.datAr(X.F[0].A); }); pad(true); G.nhac(bai()); for (const f of [C.a, C.b]) { layAnh(f); if (f.loai === "boss") G.nhac(f.id); } }
+    function lai() { X = null; het = false; lag = [1, 1]; G.vao(() => { G.view.sanVs(); apGoc(); X = new DK.Tran([C.a, C.b], C.san, C.muc, nghe); G.datAr(X.F[0].A); }); pad(true); G.nhac(bai()); for (const f of [C.a, C.b]) { layAnh(f); if (f.loai === "boss") G.nhac(f.id); } }
     function bo() { X = null; xem = null; clearTimeout(hen); pad(false); }
     const bai = () => C.b.loai === "boss" ? C.b.id : C.a.loai === "boss" ? C.a.id : (HT.DUONG[C.san === "trang" ? "ket" : C.san].chuong[X && X.hiep > 2 ? 2 : 1] || {}).quai || "cua";
     /** tên đòn nằm ngay trên nút của màn chạm */
@@ -129,6 +135,6 @@
       G.box([f], [h], [["Đấu lại", lai], ["Đổi đấu sĩ", mo], ["Về màn hình chính", G.home]]);
     }
     const dungLai = () => [["Đấu lại", lai], ["Đổi đấu sĩ", mo]];
-    return { mo, lui, nen, bat, lai, bo, bam, tha, hud, duNo, duThan, phimChon, dungLai, get X() { return X; }, get co() { return !!X; }, get C() { return C; }, set C(v) { C = v; }, get buoc() { return buoc; }, laBoss, bai, get kich() { if (!X) return 0; const m = Math.min(...X.F.map(f => f.mau)); return X.gd === "chao" ? 0 : X.thangH[0] + X.thangH[1] > 1 || m < .3 ? 2 : m < .65 ? 1 : 0; }, step(dt, i) { if (X) X.step(dt, i); } };
+    return { doiGoc, mo, lui, nen, bat, lai, bo, bam, tha, hud, duNo, duThan, phimChon, dungLai, get X() { return X; }, get co() { return !!X; }, get C() { return C; }, set C(v) { C = v; }, get buoc() { return buoc; }, laBoss, bai, get kich() { if (!X) return 0; const m = Math.min(...X.F.map(f => f.mau)); return X.gd === "chao" ? 0 : X.thangH[0] + X.thangH[1] > 1 || m < .3 ? 2 : m < .65 ? 1 : 0; }, step(dt, i) { if (X) X.step(dt, i); } };
   };
 })(window);

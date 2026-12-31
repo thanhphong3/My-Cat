@@ -164,6 +164,7 @@
     }
     sauKO() {
       if (this.kieu === "hoa") { if (this.hoaN = (this.hoaN || 0) + 1, this.hoaN > 2) { this.xong(-1); return; } this.hiepMoi(); return; } const j = this.nga, g = this.F[1 - j], f = this.F[j]; this.gd = "ket"; this.t = 0; this.cat = ""; if (f.loai === "thu") f.A.mode = "over"; if (this.cuoi && this.kieu === "ko" && !this.boCanh) this.moCanh(g, f);
+      if (!/^(than|nhip|tuyet)$/.test(this.cat)) this.quayLung(g, f);
       this.nghe(1 - j, "vsket", { cat: this.cat, cuoi: this.cuoi }, this.S[0]);
     }
     /* ---- dứt điểm ở hiệp chốt. Thần tướng: cảnh dứt điểm của con giáp đó. Dạng thú: gặp đúng đối thủ trong truyện thì hồi kết theo nhịp bấm, còn lại là tuyệt chiêu cấp ba. Boss thắng: máy quay boss gầm */
