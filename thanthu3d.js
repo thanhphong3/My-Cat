@@ -9,7 +9,7 @@ const DA = `attribute vec4 iA;attribute vec3 aX;uniform sampler2D tX;
 mat4 da(){vec3 i=floor(aX),w=fract(aX)*1.0625;mat4 A=w.x*xuong(i.x,iA.x)+w.y*xuong(i.y,iA.x)+w.z*xuong(i.z,iA.x),B=w.x*xuong(i.x,iA.y)+w.y*xuong(i.y,iA.y)+w.z*xuong(i.z,iA.y);return A*(1.-iA.z)+B*iA.z;}`;
 root.HThanThu = function (G) {
   const { THREE, goc, setG, mat, uTX } = G, { clamp, lerp } = root.HTudo, { sin, cos, PI, hypot, random, min, max, floor, abs } = Math, TAU = PI * 2;
-  const MAXC = { trau: 20, heo: 48, cho: 14, chuot: 3, vong: 40, gay: 26, ran: 10, rantim: 10 }, KHO = {}, NAP = new Map(); let hangCuoi = 0;
+  const MAXC = { trau: 20, heo: 48, cho: 14, chuot: 3, vong: 40, gay: 26, ran: 10, rantim: 10, ho0: 9, ho1: 12, ho2: 12, ho3: 12, ho4: 12 }, KHO = {}, NAP = new Map(); let hangCuoi = 0;
   const buf = new Float32Array(RONG * CAO * 4), tex = new THREE.DataTexture(buf, RONG, CAO, THREE.RGBAFormat, THREE.FloatType); tex.minFilter = tex.magFilter = THREE.NearestFilter; tex.generateMipmaps = false; tex.needsUpdate = true; uTX.value = tex;
 
   /** vật liệu của game thêm: xương, viền thần quang (iB) và hiện dần như tàn lửa (iA.w) */

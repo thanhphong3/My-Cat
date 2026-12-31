@@ -176,7 +176,8 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 - `game.js`: menu, HUD, sound, input
 - `congiap.js`: SVG art for the chapter wheel (the twelve animals, the lotus and the drum face)
 - `hoathan.js`: divine form rules (spirit gauge, F key, 12 seconds, damage and defence bonuses, each animal's own power), no DOM; called from `tudo.js`
-- `thantuong3d.js`: draws the armoured beast-headed warrior in fights and stages the transformation; the model comes from `nguon/blender3d/dep/thantuong.py` (`data/tuyet_tuong_<id>.js`). Only Dần has one so far
+- `thantuong3d.js`: draws the armoured beast-headed warrior in fights and stages the transformation; the model comes from `nguon/blender3d/dep/thantuong.py` (`data/tuyet_tuong_<id>.js`). Only Dần has one so far. It also draws the empowered claw, roar, pounce, sidestep and jump
+- `tuyet_than.js`: the three ultimates used only in divine form; level 3 ends the form
 - `sim.js`, `tudo.js`, `nangcap.js`, `thanhtich.js`: fight, upgrade and achievement rules, no DOM
 - `vai.js`: the animals you can play: speed, bites or claws, dodge, and what each one calls its moves, no DOM
 - `hanhtrinh.js`: Journey chapters and stages, story, film captions and unlocks, and the Boss Rush line-ups, no DOM
