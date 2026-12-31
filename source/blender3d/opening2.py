@@ -4,7 +4,7 @@
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from epic import *
-import epic
+import epic as su_thi
 from epic import _M, _suong
 
 FPS = 24

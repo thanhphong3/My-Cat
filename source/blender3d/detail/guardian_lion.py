@@ -5,7 +5,7 @@ Output is web/data/dep_<chapter>.js; web/mesh3d.js loads it and swaps the conten
 import sys, os, time, zlib
 H_ = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H_, os.path.join(H_, "..")]
 from extras import *
-import extras, nan as _nan
+import extras, sculpt as _nan
 GOC = os.path.join(H_, "..", "..", "_tam", "dep"); WEB = os.path.join(H_, "..", "..", "web", "data")
 # materials, matching the numbers in the shader (web/scene3d.js)
 LONG_, VAI_, GO_, KIM, DA_, LA_, THIT, MEN, MAT_, DAT_, VAY, MA, ROM, CO_, GIAY, NCO, NDAT, NLAT, NCAT, DOI = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 20, 21, 22, 23, 24

@@ -1,5 +1,5 @@
 """Original battle: Ink Lotus versus Abyss Shell (the giant stone turtle). Creates battle.blend.
-Reuses the utility functions, lotus pond and post-processing of build_star_seed.py; the cat comes from spirit_beast_ink_lotus.py."""
+Reuses the utility functions, lotus pond and post-processing of build_star_seed.py; the cat comes from linh_thu_mac_lien.py."""
 import ast, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = open(os.path.join(HERE, "build_star_seed.py"), encoding="utf-8").read()
@@ -16,7 +16,7 @@ C_LOT = collection("SenNo")
 
 # ================================================================= Ink Lotus
 LAND_AT = POP + 24
-exec(compile(open(os.path.join(HERE, "spirit_beast_ink_lotus.py"), encoding="utf-8").read(), "mac_lien", "exec"))
+exec(compile(open(os.path.join(HERE, "linh_thu_mac_lien.py"), encoding="utf-8").read(), "mac_lien", "exec"))
 for o in C_PET.objects:
     o.animation_data_clear()
     o.hide_render = False
