@@ -1,4 +1,4 @@
-/* own test for the Ngọ (Horse) chapter, called by thu_giap.js */
+/* own test for the Ngọ (Horse) chapter, called by test_zodiac.js */
 const hyp = Math.hypot;
 module.exports = {
   bot(A, st, dt, skill, R) { const m = A.m, b = A.b; if (st.boS !== b.st) { st.boS = b.st; st.biet = R() < skill; st.boT = 0; }

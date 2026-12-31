@@ -1,8 +1,8 @@
 /* Chapter 2, Ox: "The long way round". The buffalo keeps plowing one circle, thinking its slowness made dawn late.
    Character: heavy, slow, doesn't dodge but braces to take hits then rams back. Curse: the legs keep pulling into circles; let go and it walks in circles by itself. After the chapter it can walk straight.
-   This file is the template for later chapters: see giap.js for what each entry does. */
+   This file is the template for later chapters: see zodiac.js for what each entry does. */
 (function (root) {
-  const G = typeof module !== "undefined" ? require("../giap.js") : root.HGiap, hyp = Math.hypot, { H } = G;
+  const G = typeof module !== "undefined" ? require("../zodiac.js") : root.HGiap, hyp = Math.hypot, { H } = G;
   G.them({
     id: "suu", vai: "trau", ten: "Sửu", mau: "#8fc7a4",
     /* ---- the player character */

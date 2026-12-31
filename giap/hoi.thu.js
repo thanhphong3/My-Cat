@@ -1,4 +1,4 @@
-/* Pig chapter's own tests, called by thu_giap.js */
+/* Pig chapter's own tests, called by test_zodiac.js */
 module.exports = {
   bot(A, st, dt, skill, R) { const m = A.m, b = A.b; st.k = (st.k || 0) - dt;
     if (m.mT > .75 && st.k < 0) { st.k = .4; if (R() < skill) A.press("L"); }

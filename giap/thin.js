@@ -2,7 +2,7 @@
    Role: hovers, never touches water. Enters battle whole. Stage 1 adds rocks around the lake; stand near one and J throws it (A.da); body segments knocked off by the fan must be retrieved (A.khuc).
    A.than: segments currently held, decides whip power. After the chapter it is always whole; dropped segments fly back. Every line also has an English version via the _ function. */
 (function (root) {
-  const G = typeof module !== "undefined" ? require("../giap.js") : root.HGiap, hyp = Math.hypot, { H } = G, E = {}, _ = (vi, en) => (E[vi] = en, vi), H0 = .28;
+  const G = typeof module !== "undefined" ? require("../zodiac.js") : root.HGiap, hyp = Math.hypot, { H } = G, E = {}, _ = (vi, en) => (E[vi] = en, vi), H0 = .28;
   /** segments on entering battle: all eight from the first stage */
   const du = () => 8;
   const kt = A => { if (A.than !== undefined) return; A.than = du(A); A.khuc = []; A.che = 0; A.moc = 0; A.duT = 0; A.da = A.quai !== "thuongluong" ? [] : [0, 1, 2, 3, 4, 5].map(i => { const a = i * 1.047 + .4, r = i % 2 ? 7.5 : 12; return { i, x: Math.cos(a) * r, y: Math.sin(a) * r, cho: 0, t: i }; }); };

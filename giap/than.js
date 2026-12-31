@@ -2,7 +2,7 @@
    Role: no moves of its own. Whatever attack the opponent just used, the monkey can mimic: close attacks go to J (third hit), ranged to K, movement to L.
    Curse: forgets everything after each fight, only others' moves. At chapter's end it remembers the learned moves, and holding K is its own voice. */
 (function (root) {
-  const G = typeof module !== "undefined" ? require("../giap.js") : root.HGiap, hyp = Math.hypot, { H } = G;
+  const G = typeof module !== "undefined" ? require("../zodiac.js") : root.HGiap, hyp = Math.hypot, { H } = G;
   /** what each opponent attack teaches the monkey: [button, move] */
   const BAI = { mua: [["J", "quat"]], quat: [["K", "dan"]], trong: [["K", "song"]], bien: [["L", "bien"]], canh: [["J", "quat"]], la: [["K", "dan"]], re: [["K", "mua"]], dap: [["J", "dam"], ["L", "nhay"]], lao: [["L", "luot"]], vut: [["L", "bien"]], cao: [["J", "quat"]], het: [["K", "dan"]], dam: [["J", "dam"]] };
   const trung = (A, dmg, the, o) => { const p = A.parts()[0], f = A.focus; if (p) A.hurtBoss(dmg * p.m, the, f.x, f.y, f.z, o); };

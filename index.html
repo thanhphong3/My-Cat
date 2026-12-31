@@ -7,13 +7,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Play the zodiac animals sent down from Heaven, starting with Ty the rat and Ink Lotus the cat. A 3D action game that runs in the browser.">
 <meta name="theme-color" content="#0b0e1c">
-<link rel="icon" href="img/bieutuong.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="img/bieutuong.png">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Star Seed · Hạt Sao">
 <meta property="og:description" content="Zodiac animals sent down from Heaven, each with one mistake to set right. Play as the rat or the black cat, in your browser.">
 <meta property="og:url" content="https://thanhphong3.github.io/My-Cat/">
-<meta property="og:image" content="https://thanhphong3.github.io/My-Cat/img/chiase.jpg">
+<meta property="og:image" content="https://thanhphong3.github.io/My-Cat/img/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,7 +24,7 @@
 [hidden]{display:none!important}
 html,body{height:100%;margin:0;background:var(--muc);color:var(--kem);font:600 16px/1.5 var(--chu);overflow:hidden;overscroll-behavior:none;touch-action:none}
 body{display:flex;flex-direction:column;align-items:center;justify-content:center;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-#san{position:relative;width:min(100vw,177.78vh);width:min(100vw,177.78dvh);aspect-ratio:16/9;overflow:hidden;background:var(--ho) url(img/nen.webp) 64% 50%/cover;touch-action:none;flex:none}
+#san{position:relative;width:min(100vw,177.78vh);width:min(100vw,177.78dvh);aspect-ratio:16/9;overflow:hidden;background:var(--ho) url(img/background.webp) 64% 50%/cover;touch-action:none;flex:none}
 #san canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #phim{object-fit:cover}
 body.td #san,body.nen3 #san{width:100vw;height:100vh;height:100dvh;aspect-ratio:auto}
@@ -201,10 +201,10 @@ body.cham.td.choi.du #pad .pU{display:block}body.motk #can,body.motk:not(.chok) 
 #duong.vong .co::after{content:"✓";position:absolute;z-index:3;right:-1cqw;top:-1cqw;width:5.4cqw;height:5.4cqw;min-width:12px;min-height:12px;display:grid;place-items:center;border-radius:50%;background:#ffd98a;color:#3a2400;font:900 clamp(9px,3.6cqw,15px)/1 sans-serif;box-shadow:0 0 0 2px #0b0e1c}
 #duong.vong button:focus-visible{outline:2px solid #fff1d6;outline-offset:5px}
 @media(prefers-reduced-motion:reduce){#duong.vong::after,#duong.vong button{transition:none}}
-/* first visit: tap-to-start screen, opening film (modau.js), then the first chapter's intro card */
+/* first visit: tap-to-start screen, opening film (opening.js), then the first chapter's intro card */
 #modau{position:fixed;inset:0;z-index:9;background:#05071a;overflow:hidden;transition:opacity .6s}#modau.tan{opacity:0;pointer-events:none}
 #modau video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}@media(max-aspect-ratio:3/2){#modau video{object-fit:contain}}
-#modau .md-nen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#05071ad9 0,#05071a00 30%)}#modau.kho,#modau:not(.chieu){background:#05071a url(img/nen.webp) 64% 50%/cover}#modau:not(.chieu) video{visibility:hidden}#modau.chieu:not(.kho){background:#000}#modau.chieu:not(.kho) .md-nen{background:linear-gradient(0deg,#000b 0,#0000 30%)}
+#modau .md-nen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#05071ad9 0,#05071a00 30%)}#modau.kho,#modau:not(.chieu){background:#05071a url(img/background.webp) 64% 50%/cover}#modau:not(.chieu) video{visibility:hidden}#modau.chieu:not(.kho){background:#000}#modau.chieu:not(.kho) .md-nen{background:linear-gradient(0deg,#000b 0,#0000 30%)}
 .md-loi{position:absolute;left:6%;right:6%;bottom:max(6%,env(safe-area-inset-bottom));margin:0 auto;max-width:30em;text-align:center;font-weight:800;font-size:clamp(17px,3.4vmin,30px);line-height:1.4;text-shadow:0 2px 3px #000,0 0 14px #000;opacity:0;transition:opacity .45s}.md-loi.co{opacity:1}
 .md-tua{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:400 clamp(56px,19vmin,220px)/1 var(--to);color:#fff1d6;text-shadow:0 0 40px #ffb84d,0 6px 0 #0b0e1c;opacity:0;transform:scale(1.18);transition:opacity .35s,transform 2.6s cubic-bezier(.1,.7,.2,1);pointer-events:none}.md-tua.co{opacity:1;transform:none}
 .md-cho{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:clamp(14px,3vmin,30px);padding:24px 24px max(9vh,env(safe-area-inset-bottom));text-align:center;background:linear-gradient(0deg,#05071af2 0,#05071a55 60%,#05071a99)}
@@ -268,9 +268,9 @@ body.cham.td.choi.du #pad .pU{display:block}body.motk #can,body.motk:not(.chok) 
 <button class="xien nhe" id="boqua" data-i="Bỏ qua" hidden>Skip</button>
 <div id="can" data-ia="Cần di chuyển" aria-label="Movement stick"><i></i></div>
 <div id="pad"></div>
-<script src="chu.js"></script>
-<script src="vai.js"></script>
-<script src="giap.js"></script>
+<script src="i18n.js"></script>
+<script src="characters.js"></script>
+<script src="zodiac.js"></script>
 <script src="giap/suu.js"></script>
 <script src="giap/dan.js"></script>
 <script src="giap/thin.js"></script>
@@ -281,12 +281,12 @@ body.cham.td.choi.du #pad .pU{display:block}body.motk #can,body.motk:not(.chok) 
 <script src="giap/dau.js"></script>
 <script src="giap/tuat.js"></script>
 <script src="giap/hoi.js"></script>
-<script src="ket.js"></script>
-<script src="phimke.js"></script>
-<script src="chieu.js"></script>
-<script src="nhac.js"></script>
+<script src="finale.js"></script>
+<script src="story_films.js"></script>
+<script src="moves.js"></script>
+<script src="music.js"></script>
 <script src="sim.js"></script>
-<script src="kich.js"></script>
+<script src="autorun.js"></script>
 <script src="kichban/ty.js"></script>
 <script src="kichban/suu.js"></script>
 <script src="kichban/dan.js"></script>
@@ -298,27 +298,27 @@ body.cham.td.choi.du #pad .pU{display:block}body.motk #can,body.motk:not(.chok) 
 <script src="kichban/dau.js"></script>
 <script src="kichban/tuat.js"></script>
 <script src="kichban/hoi.js"></script>
-<script src="anh.js"></script>
-<script src="chuot.js"></script>
-<script src="hoi.js"></script>
+<script src="moonshade.js"></script>
+<script src="rat.js"></script>
+<script src="spirits.js"></script>
 
-<script src="tudo.js"></script>
-<script src="phuc.js"></script>
-<script src="phukien.js"></script>
-<script src="nangcap.js"></script>
-<script src="bua.js"></script>
-<script src="hanhtrinh.js"></script>
-<script src="daychieu.js"></script>
-<script src="thanhtich.js"></script>
-<script src="hau3d.js"></script>
-<script src="canhvat.js"></script>
-<script src="dienanh.js"></script>
-<script src="phep3d.js"></script>
-<script src="anh3d.js"></script>
-<script src="chuot3d.js"></script>
-<script src="hoichuot3d.js"></script>
-<script src="tuyet_rieng.js"></script>
-<script src="giap3d.js"></script>
+<script src="free_roam.js"></script>
+<script src="endless_night.js"></script>
+<script src="accessories.js"></script>
+<script src="upgrades.js"></script>
+<script src="talismans.js"></script>
+<script src="journey.js"></script>
+<script src="move_lessons.js"></script>
+<script src="achievements.js"></script>
+<script src="postfx3d.js"></script>
+<script src="scenery.js"></script>
+<script src="cinematics.js"></script>
+<script src="blessings3d.js"></script>
+<script src="moonshade3d.js"></script>
+<script src="rat3d.js"></script>
+<script src="rat_finale3d.js"></script>
+<script src="chapter_ultimates.js"></script>
+<script src="zodiac3d.js"></script>
 <script src="giap/suu3d.js"></script>
 <script src="giap/dan3d.js"></script>
 <script src="giap/thin3d.js"></script>
@@ -329,22 +329,22 @@ body.cham.td.choi.du #pad .pU{display:block}body.motk #can,body.motk:not(.chok) 
 <script src="giap/dau3d.js"></script>
 <script src="giap/tuat3d.js"></script>
 <script src="giap/hoi3d.js"></script>
-<script src="ket3d.js"></script>
-<script src="phimke3d.js"></script>
-<script src="hoi3d.js"></script>
-<script src="dienket.js"></script>
-<script src="dienhoi.js"></script>
-<script src="dienhau.js"></script>
-<script src="dienmo.js"></script>
-<script src="tuyet3d.js"></script>
-<script src="data/chuyendong.js"></script>
-<script src="luoi3d.js"></script>
-<script src="khopmeo.js"></script>
-<script src="khopboss.js"></script>
-<script src="canh3d.js"></script>
+<script src="finale3d.js"></script>
+<script src="story_films3d.js"></script>
+<script src="spirits3d.js"></script>
+<script src="finishers.js"></script>
+<script src="spirit_cinematics.js"></script>
+<script src="boss_endings.js"></script>
+<script src="boss_intros.js"></script>
+<script src="ultimates3d.js"></script>
+<script src="data/animations.js"></script>
+<script src="mesh3d.js"></script>
+<script src="cat_rig.js"></script>
+<script src="boss_rig.js"></script>
+<script src="scene3d.js"></script>
 <script src="data/timeline.js"></script>
-<script src="congiap.js"></script>
-<script src="modau.js"></script>
+<script src="zodiac_art.js"></script>
+<script src="opening.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

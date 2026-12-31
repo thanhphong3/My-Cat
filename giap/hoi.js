@@ -2,7 +2,7 @@
    Curse: your eyelids droop periodically (m.mT runs to 1.5 seconds); press a key when nearly shut to wake, miss and you stumble. The longer the fight, the clumsier (m.buon).
    Stand-in effigy at A.hinhN, fired earthen bricks at A.gach. After the chapter the eyelids stop drooping. */
 (function (root) {
-  const G = typeof module !== "undefined" ? require("../giap.js") : root.HGiap, hyp = Math.hypot, { H } = G, K_ = { ke() {} }, MO = .62, HET = 1.5;
+  const G = typeof module !== "undefined" ? require("../zodiac.js") : root.HGiap, hyp = Math.hypot, { H } = G, K_ = { ke() {} }, MO = .62, HET = 1.5;
   const DONH = ["daohang", "huc", "dapdat", "keomay", "phundoc", "luixe", "chancau", "neomat", "vungcanh", "sua", "ngay"], moc = (b, i) => b.max * (i >= 10 ? 0 : 1 - (i + 1) * .084);
   const tinh = (A, m) => { m.mT = 0; m.diu = 9.5 - 2.5 * m.buon; m.buon = Math.max(0, m.buon - .4); m.tinh = 4; m.sen = Math.min(100, m.sen + 12); A.dem.tinh = (A.dem.tinh || 0) + 1; K_.ke(A, "tinh", { x: m.x, y: m.y }); };
   const datNhan = (A, x, y) => { const l = Math.max(1, hyp(x, y) / (K_.RA - 1)); A.hinhN.push({ x: x / l, y: y / l, a: A.m.a, t: 0 }); if (A.hinhN.length > 2) A.hinhN.shift(); };

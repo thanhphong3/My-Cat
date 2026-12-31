@@ -1,6 +1,6 @@
 /* Cinematic script for the Ox chapter (playing the Ox). How to write: kichban/README.md. This file is the template for other chapters. */
 (function (root) {
-  const R = typeof module !== "undefined" ? require("../kich.js") : root.HKich;
+  const R = typeof module !== "undefined" ? require("../autorun.js") : root.HKich;
   const { J, K, NE, NHAY, BAT, LACH, LIEN, HAT, TRA, GAT, GIU, DAM, CHUONG, LAO, NEN, CK, TICH, DON, mua } = R;
 
   /* ============================================================ The Kite Boy

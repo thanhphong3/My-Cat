@@ -1,4 +1,4 @@
-/* Monkey chapter's own tests, called by thu_giap.js */
+/* Monkey chapter's own tests, called by test_zodiac.js */
 const hyp = Math.hypot;
 module.exports = {
   bot(A, st, dt, skill, R) { const m = A.m, b = A.b; if (st.boS !== b.st) { st.boS = b.st; st.biet = R() < skill; st.cau = null; st.cho = 0; }

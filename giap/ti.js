@@ -3,7 +3,7 @@
    Health bar in four layers (A.lop 0..3): emptying a layer sheds a skin, each skin throws one item borrowed from someone; layer 3 is the real snake, weakest and fastest. Hold K to leave a skin as bait (A.moi); the opponent's next melee hit bites it by mistake.
    Stage 1: A.lo is how much tail shows; when full the market panics. Stage 2: Chằn Tinh knows every move and only loses track (b.lac) when the snake sheds. Stage 3: while wearing a skin, hitting it is hitting yourself; shed them all and stand in the middle of the market. Every line also has an English version via the _ function. */
 (function (root) {
-  const G = typeof module !== "undefined" ? require("../giap.js") : root.HGiap, hyp = Math.hypot, { H } = G, E = {}, _ = (vi, en) => (E[vi] = en, vi), QUA = /^(quet|vuot|lao|bua2|matna|giay)$/;
+  const G = typeof module !== "undefined" ? require("../zodiac.js") : root.HGiap, hyp = Math.hypot, { H } = G, E = {}, _ = (vi, en) => (E[vi] = en, vi), QUA = /^(quet|vuot|lao|bua2|matna|giay)$/;
   const kt = A => { if (A.lop !== undefined) return; A.lop = A.giai ? 3 : 0; A.q = 4; A.lo = 0; A.moi = null; A.nhao = 0; A.daBo = 0; A.tamT = 0; A.tamK = 0; A.lac = 0; };
   const moi = (A, L = 6) => { const m = A.m; A.moi = { x: m.x, y: m.y, a: m.a, t: 0, L, lop: A.lop }; };
   G.them({

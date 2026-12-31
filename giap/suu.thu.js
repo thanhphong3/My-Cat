@@ -1,4 +1,4 @@
-/* own test for the Sửu (Ox) chapter, called by thu_giap.js */
+/* own test for the Sửu (Ox) chapter, called by test_zodiac.js */
 module.exports = {
   bot(A, st, dt, skill, R) { const m = A.m, b = A.b;
     if (A.quai === "dieu" && b.st === "gio" && b.fired) { if (st.gioK !== Math.floor(b.t / .5)) { st.gioK = Math.floor(b.t / .5); if (R() < skill) A.press("L"); } return { x: 0, y: 0 }; }

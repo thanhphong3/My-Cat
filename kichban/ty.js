@@ -1,7 +1,7 @@
 /* Cinematic script for the Rat chapter (playing the Rat). How to write: kichban/README.md.
-   The three foes are drawn in hoichuot3d.js (outside the giap frame), so bo() doesn't take `b:`; custom fields (go, toc…) are set straight on S.b after bo(). */
+   The three foes are drawn in rat_finale3d.js (outside the giap frame), so bo() doesn't take `b:`; custom fields (go, toc…) are set straight on S.b after bo(). */
 (function (root) {
-  const R = typeof module !== "undefined" ? require("../kich.js") : root.HKich;
+  const R = typeof module !== "undefined" ? require("../autorun.js") : root.HKich;
   const { J, K, L, NE, NHAY, BAT, LACH, LIEN, HAT, TRA, GAT, CHUONG, GIU, XOAY, DAM, LAO, mua, CK, TICH, DON, CHAM } = R;
   const tra = (vao, label) => ({ ...TRA(vao), label });
 

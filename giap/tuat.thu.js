@@ -1,4 +1,4 @@
-/* the Dog (Tuất) chapter's own test, called by thu_giap.js */
+/* the Dog (Tuất) chapter's own test, called by test_zodiac.js */
 const CY = -18.6, xa = m => Math.hypot(m.x, m.y - CY);
 module.exports = {
   bot(A, st, dt, skill, R) { const m = A.m, b = A.b;

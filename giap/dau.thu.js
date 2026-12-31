@@ -1,4 +1,4 @@
-/* the Rooster (Dậu) chapter's own test, called by thu_giap.js */
+/* the Rooster (Dậu) chapter's own test, called by test_zodiac.js */
 module.exports = {
   bot(A, st, dt, skill, R) { const b = A.b; if (A.quai === "dongho" && b.st === "diem" && b.cua && st.gayN !== b.hut + "." + A.dem.gay) { st.gayN = b.hut + "." + A.dem.gay; if (R() < skill) A.press("U"); } return null; },
   thu({ ok, vao, chay, che, dt }) {

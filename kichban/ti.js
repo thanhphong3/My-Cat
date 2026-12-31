@@ -1,6 +1,6 @@
 /* Cinematic script for the Snake (Tỵ) chapter (as the Snake: slithers along the ground, no jumping, dodges by flattening and shedding). How to write: kichban/README.md. */
 (function (root) {
-  const R = typeof module !== "undefined" ? require("../kich.js") : root.HKich;
+  const R = typeof module !== "undefined" ? require("../autorun.js") : root.HKich;
   const { J, K, L, GIU, mua, CK, TICH, DON } = R;
   const NE_ = (label, vao, lead = 1.0, T = 1.3) => L(label, vao, lead, T, { cham: [[.05, .55, .4]], hut: .06 });
   /** one snap that blocks something flying in */

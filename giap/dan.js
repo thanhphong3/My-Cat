@@ -2,7 +2,7 @@
    Role: few but heavy moves, very long jumps. J pounce, K roar to push back, hold K to stalk then pounce, L sidestep. Curse: everyone who sees it flees, even fireflies; only standing still with claws sheathed brings them close. Fear ends with the chapter.
    Villagers (A.lang) are in all three fights: attacking right next to them scares them. Every line comes with its English version via the _ function. */
 (function (root) {
-  const G = typeof module !== "undefined" ? require("../giap.js") : root.HGiap, hyp = Math.hypot, { H } = G, E = {}, _ = (vi, en) => (E[vi] = en, vi);
+  const G = typeof module !== "undefined" ? require("../zodiac.js") : root.HGiap, hyp = Math.hypot, { H } = G, E = {}, _ = (vi, en) => (E[vi] = en, vi);
   /** being gentle: no attacks, no running, held for at least s seconds */
   const hien = (A, s = .3) => (A.hienT || 0) > s, buoc = (o, x, y, v, dt) => { const dx = x - o.x, dy = y - o.y, d = hyp(dx, dy) || 1; if (d < .15) return true; const l = Math.min(d, v * dt); o.x += dx / d * l; o.y += dy / d * l; o.a = G.K.turn(o.a || 0, G.K.ang(dx, dy), 12 * dt); o.di = 1; return d < v * dt * 1.5; };
   /** villagers panic: run away from the tiger */

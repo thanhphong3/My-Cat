@@ -1,4 +1,4 @@
-/* own test for the Thìn (Dragon) chapter, called by thu_giap.js */
+/* own test for the Thìn (Dragon) chapter, called by test_zodiac.js */
 const den = (m, x, y, g = .4) => { const d = Math.hypot(x - m.x, y - m.y); return d > g ? { x: (x - m.x) / d, y: (y - m.y) / d } : { x: 0, y: 0 }; };
 module.exports = {
   bot(A, st, dt, skill, R) {

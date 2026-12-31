@@ -1,6 +1,6 @@
 /* Cinematic script for the Rooster (Dậu) chapter (as the Rooster: fights to the street's beat, spreads wings to block, pecks, shoots feathers, and a held-in crow). How to write: kichban/README.md */
 (function (root) {
-  const R = typeof module !== "undefined" ? require("../kich.js") : root.HKich;
+  const R = typeof module !== "undefined" ? require("../autorun.js") : root.HKich;
   const { J, K, L, NE, NHAY, LIEN, TRA, CHUONG, NEN, CK, TICH, DON } = R;
   const ne_ = (label, vao, T = 1.3) => L(label, vao, 1.0, T, { hut: .08 });
 

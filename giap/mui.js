@@ -2,7 +2,7 @@
    Character: control one, the other stands opposite through the bridge center and always does the reverse: one advances, the other retreats. K calls the other to ram; ramming in tight rhythm hits half again as hard.
    Curse: the two can't stand on the same side. After the chapter they merge; the other only runs out when called. */
 (function (root) {
-  const G = typeof module !== "undefined" ? require("../giap.js") : root.HGiap, hyp = Math.hypot, { H } = G;
+  const G = typeof module !== "undefined" ? require("../zodiac.js") : root.HGiap, hyp = Math.hypot, { H } = G;
   /** m.dg: the other goat { x, y, z, a, st: theo | huc | ve, t }. In the last fight it's the opponent, so there's none */
   const coDoi = A => A.quai !== "dedoi", kep = (A, m) => { if (A.t - (m.kepB ?? -9) > 5) { m.kepB = A.t; G.K.ke(A, "kep", { x: A.b.x, y: A.b.y }); } A.dem.kep = (A.dem.kep || 0) + 1; };
   const trung = (A, dmg, the, o) => { const P = A.parts(), p = P[0], f = A.focus; if (!p) return false; A.stop = .05; A.hurtBoss(dmg * p.m, the, f.x, f.y, f.z, { nang: true, k: "goi", loai: "sen", sen: 3, ...o }); return true; };

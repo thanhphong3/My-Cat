@@ -1,0 +1,4 @@
+// node web_server.mjs : serves the game at http://localhost:8123
+import http from "http"; import fs from "fs"; import path from "path"; import { fileURLToPath } from "url";
+const R = path.join(path.dirname(fileURLToPath(import.meta.url)), "web"), M = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mp4": "video/mp4" };
+http.createServer((q, s) => { let p = path.normalize(path.join(R, decodeURIComponent(q.url.split("?")[0]))); if (!p.startsWith(R)) { s.writeHead(403); return s.end(); } if (p.endsWith(path.sep)) p += "index.html"; fs.readFile(p, (e, d) => { s.writeHead(e ? 404 : 200, { "content-type": M[path.extname(p)] || "application/octet-stream", "cache-control": "no-cache" }); s.end(e ? "404" : d); }); }).listen(8123, "127.0.0.1", () => console.log("http://localhost:8123"));

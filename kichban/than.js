@@ -1,6 +1,6 @@
 /* Cinematic script for the Monkey (Thân) chapter (playing the Monkey): whatever the foe does, the monkey mimics that very move. How to write: kichban/README.md */
 (function (root) {
-  const R = typeof module !== "undefined" ? require("../kich.js") : root.HKich;
+  const R = typeof module !== "undefined" ? require("../autorun.js") : root.HKich;
   const { J, K, L, NE, NHAY, LIEN, TRA, GIU, CHUONG, NEN, CK, TICH } = R;
   const ne_ = (label, vao, T = 1.3) => L(label, vao, 1.0, T, { hut: .08 });
 

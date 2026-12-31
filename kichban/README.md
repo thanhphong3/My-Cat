@@ -15,7 +15,7 @@ R.them("<quai>", {
   canh: S => ({ ra(w), hoi: { "<id>": [one fn per beat] }, ket: [one fn per beat] }),
 });
 ```
-Beats come from `R` (see the top of `kich.js`): `NE(vao,label) NHAY(vao) BAT(vao) LACH(vao) LIEN(label) HAT TRA(vao) GAT(vao) CHUONG(label) XOAY DAM GIU(vao) CHEM LAO NEN`, and for the finisher `CK(key,label,vao,lead,T,don,o) TICH(vao,T,don) DON(key,label,vao,T,don)` (CK is one press, TICH is holding K, DON is repeated presses). `don: [[seconds, weight, 0 light|1 heavy|2 very heavy]]`; `cham: [[from, to, speed]]` slows time down.
+Beats come from `R` (see the top of `autorun.js`): `NE(vao,label) NHAY(vao) BAT(vao) LACH(vao) LIEN(label) HAT TRA(vao) GAT(vao) CHUONG(label) XOAY DAM GIU(vao) CHEM LAO NEN`, and for the finisher `CK(key,label,vao,lead,T,don,o) TICH(vao,T,don) DON(key,label,vao,T,don)` (CK is one press, TICH is holding K, DON is repeated presses). `don: [[seconds, weight, 0 light|1 heavy|2 very heavy]]`; `cham: [[from, to, speed]]` slows time down.
 Keys: J attack, K strong move, L dodge/block. Button labels should speak as the chapter's animal does (the ox "HÚC" (butt), the tiger "VỒ" (pounce), and so on).
 
 ## Scene building: the `S` toolkit
@@ -37,5 +37,5 @@ Ready-made setups (usable for a few beats; remember to pass the boss's own pose)
 - The finisher is written entirely by hand and follows the story (`truoc`, `sau`, `mo`, `hau` in `<chapter>.js`): the trick that wins the fight, the deciding blow, what happens to the boss, then its own reconciliation scene. Do not depict daylight.
 
 ## Testing
-- `node thu_kich.js 3 quai1,quai2` must print `DAT HET`.
-- Scenes run in the browser: `thu_kich_web.js` provides `THU_KICH([...])` (runs every beat and catches errors) and `XEM(quai, exchangeId, beat, seconds)` (freezes a frame for a screenshot).
+- `node tests/test_autorun.js 3 quai1,quai2` must print `DAT HET`.
+- Scenes run in the browser: `tests/test_autorun_web.js` provides `THU_KICH([...])` (runs every beat and catches errors) and `XEM(quai, exchangeId, beat, seconds)` (freezes a frame for a screenshot).

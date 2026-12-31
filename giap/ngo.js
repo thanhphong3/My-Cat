@@ -1,7 +1,7 @@
 /* Chapter 7, the Horse: "Just a little way". The horse pulled the sun cart backward at a friend's request, backed it too far, and has been unable to stop running since.
    Role: fastest of the twelve, can only steer, not stand still. All three fights are chases. Curse: let go and the horse keeps running. At chapter's end it can stop. */
 (function (root) {
-  const G = typeof module !== "undefined" ? require("../giap.js") : root.HGiap, hyp = Math.hypot, { H } = G;
+  const G = typeof module !== "undefined" ? require("../zodiac.js") : root.HGiap, hyp = Math.hypot, { H } = G;
   /** is the horse facing the opponent */
   const nhin = (A, m) => Math.abs(G.K.wrap(G.K.ang(A.b.x - m.x, A.b.y - m.y) - m.a)) < .85;
   G.them({

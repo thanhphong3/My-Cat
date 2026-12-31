@@ -1,6 +1,6 @@
 /* Cinematic script for the Horse chapter (playing the Horse). How to write: kichban/README.md. All three fights are chases, so in every beat the horse is running or trying to stop. */
 (function (root) {
-  const R = typeof module !== "undefined" ? require("../kich.js") : root.HKich;
+  const R = typeof module !== "undefined" ? require("../autorun.js") : root.HKich;
   const { J, K, L, NE, NHAY, BAT, LIEN, HAT, TRA, GIU, CHUONG, LAO, NEN, CK, TICH, DON, mua } = R;
 
   /* ============================================================ The Iron Horse

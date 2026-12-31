@@ -1,7 +1,7 @@
 /* Cinematic script for the Mùi (Goat) chapter, where you play the goat. How to write: kichban/README.md.
    The player leads one goat; the other is at S.m.dg (mui3d.js draws it): in the script, place it with ban(); st "huc" means charging, "dung" means standing. */
 (function (root) {
-  const R = typeof module !== "undefined" ? require("../kich.js") : root.HKich;
+  const R = typeof module !== "undefined" ? require("../autorun.js") : root.HKich;
   const { J, K, L, NE, NHAY, BAT, LIEN, HAT, TRA, GAT, GIU, CHUONG, LAO, NEN, CK, TICH, DON, mua } = R;
 
   /* ============================================================ Lady Bân's Loom

@@ -1,6 +1,6 @@
 /* Cinematic script for the Tuất chapter (playing the Gate Dog). How to write: kichban/README.md */
 (function (root) {
-  const R = typeof module !== "undefined" ? require("../kich.js") : root.HKich;
+  const R = typeof module !== "undefined" ? require("../autorun.js") : root.HKich;
   const { J, K, L, mua, NHAY, LIEN, TRA, GIU, CHUONG, LAO, CK, TICH, DON } = R;
   const HOA = vao => L("HOÁ ĐÁ!", vao, 1.0, 1.4, { cham: [[.05, .5, .4]], hut: .06 });
 

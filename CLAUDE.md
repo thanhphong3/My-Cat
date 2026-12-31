@@ -7,7 +7,7 @@ This file gives guidance to Claude Code when working in this repository.
 Star Seed (Hạt Sao) is a 3D browser action game in plain JavaScript. There is no `package.json`, no dependency install and no build step. Live at https://thanhphong3.github.io/My-Cat/
 
 - `README.md`: full gameplay description.
-- `COT-TRUYEN.md`: story bible with spoilers. Do not link to it from the game or from `README.md`.
+- `STORY.md`: story bible with spoilers. Do not link to it from the game or from `README.md`.
 
 ## Running locally
 
@@ -20,21 +20,21 @@ Tests run in Node without a browser. A passing run prints `DAT HET`; failures pr
 
 | Command | Covers |
 | --- | --- |
-| `node thu_tudo.js 2 rong` | Free roam, Ink Lotus |
-| `node thu_tuchay.js 2 coc` | Auto-run, Ink Lotus |
-| `node thu_chuot.js 2 quan` | Rat chapter (Ty) |
-| `node thu_giap.js 2 dan` | The ten zodiac chapters built on `giap.js` |
-| `node thu_kich.js 1 dieu` | Chapter cinematic scripts |
-| `node thu_hanh.js` | Journey, talismans, Boss Rush |
-| `node thu_ket.js` | Finale |
-| `node thu_chieu.js` | Practice Room, move list |
-| `node thu_day.js` | Move lessons, chapter unlocking |
-| `node thu_phukien.js` | Accessories |
-| `node thu_nhac.js` | Music |
-| `node thu_dem.js` | Endless Night |
-| `node thu_luat.js` | Choreographed duel rules (`sim.js`) |
+| `node tests/test_free_roam.js 2 rong` | Free roam, Ink Lotus |
+| `node tests/test_autorun_cat.js 2 coc` | Auto-run, Ink Lotus |
+| `node tests/test_rat.js 2 quan` | Rat chapter (Ty) |
+| `node tests/test_zodiac.js 2 dan` | The ten zodiac chapters built on `zodiac.js` |
+| `node tests/test_autorun.js 1 dieu` | Chapter cinematic scripts |
+| `node tests/test_journey.js` | Journey, talismans, Boss Rush |
+| `node tests/test_finale.js` | Finale |
+| `node tests/test_moves.js` | Practice Room, move list |
+| `node tests/test_lessons.js` | Move lessons, chapter unlocking |
+| `node tests/test_accessories.js` | Accessories |
+| `node tests/test_music.js` | Music |
+| `node tests/test_endless_night.js` | Endless Night |
+| `node tests/test_duel.js` | Choreographed duel rules (`sim.js`) |
 
-`thu_kich_web.js` runs in the web page: load it with a script tag, then call `THU_KICH([...])`.
+`tests/test_autorun_web.js` runs in the web page: load it with a script tag, then call `THU_KICH([...])`.
 
 ## Architecture
 
@@ -43,23 +43,23 @@ Code files are loaded by `<script>` tags in `index.html`, and **their order matt
 | Area | Files |
 | --- | --- |
 | Menu, HUD, sound, input | `game.js`, `index.html` (CSS is inline) |
-| Core combat, Ink Lotus | `tudo.js` (free roam), `kich.js` (auto-run), `sim.js`, `anh.js`, `hoi.js` |
-| Journey, characters, progression | `hanhtrinh.js`, `vai.js`, `daychieu.js`, `nangcap.js`, `bua.js`, `thanhtich.js`, `phuc.js`, `phukien.js`, `chieu.js` |
-| Rat chapter | `chuot.js`, `chuot3d.js`, `hoichuot3d.js` |
-| Ten zodiac chapters | `giap.js`, `giap3d.js`, `giap/<id>.js` (rules, story), `giap/<id>3d.js` (visuals), `giap/<id>.thu.js` (test bot) |
+| Core combat, Ink Lotus | `free_roam.js` (free roam), `autorun.js` (auto-run), `sim.js`, `moonshade.js`, `spirits.js` |
+| Journey, characters, progression | `journey.js`, `characters.js`, `move_lessons.js`, `upgrades.js`, `talismans.js`, `achievements.js`, `endless_night.js`, `accessories.js`, `moves.js` |
+| Rat chapter | `rat.js`, `rat3d.js`, `rat_finale3d.js` |
+| Ten zodiac chapters | `zodiac.js`, `zodiac3d.js`, `giap/<id>.js` (rules, story), `giap/<id>3d.js` (visuals), `giap/<id>.thu.js` (test bot) |
 | Chapter auto-run scripts | `kichban/<id>.js`, authoring guide in `kichban/README.md` |
-| Finale, long films, opening | `ket.js`, `ket3d.js`, `phimke.js`, `phimke3d.js`, `modau.js` |
-| 3D scene and effects | `canh3d.js`, `canhvat.js`, `hau3d.js`, `luoi3d.js`, `khopmeo.js`, `khopboss.js`, `phep3d.js`, `anh3d.js`, `hoi3d.js`, `tuyet3d.js`, `tuyet_rieng.js`, `dien*.js` |
-| Text, music | `chu.js`, `nhac.js` |
+| Finale, long films, opening | `finale.js`, `finale3d.js`, `story_films.js`, `story_films3d.js`, `opening.js` |
+| 3D scene and effects | `scene3d.js`, `scenery.js`, `postfx3d.js`, `mesh3d.js`, `cat_rig.js`, `boss_rig.js`, `blessings3d.js`, `moonshade3d.js`, `spirits3d.js`, `ultimates3d.js`, `chapter_ultimates.js`, `dien*.js` |
+| Text, music | `i18n.js`, `music.js` |
 | Data and images | `data/`, `img/` |
-| Blender, audio and video sources | `nguon/` (large, not loaded by the game; skip unless needed) |
+| Blender, audio and video sources | `source/` (large, not loaded by the game; skip unless needed) |
 
 Chapter `<id>` values: `suu dan thin ti ngo mui than dau tuat hoi`. Here `ti` is the snake (Tỵ); the rat (Tý) chapter lives in `chuot*.js`.
 
 ## Conventions
 
-- UI text: the source string is Vietnamese; add the English version in `chu.js`. Zodiac chapters use the `_(vi, en)` helper in `giap/<id>.js`.
+- UI text: the source string is Vietnamese; add the English version in `i18n.js`. Zodiac chapters use the `_(vi, en)` helper in `giap/<id>.js`.
 - Identifiers and file names are unaccented Vietnamese; comments are in English.
 - Rule files export for both Node (`require`) and the browser (globals). Keep that pattern.
-- `data/mohinh.js`, `data/chuyendong.js` and `data/dep_*.js` are exported from Blender. Do not edit them by hand.
+- `data/models.js`, `data/animations.js` and `data/dep_*.js` are exported from Blender. Do not edit them by hand.
 - Progress is saved in `localStorage` under keys prefixed `hatsao.`.

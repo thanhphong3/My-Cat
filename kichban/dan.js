@@ -1,7 +1,7 @@
 /* Cinematic script for the Dần chapter (playing the Tiger). How to write: kichban/README.md.
    Villagers (A.lang) aren't cleared between frames, so every boss placement also resets the villager list. */
 (function (root) {
-  const R = typeof module !== "undefined" ? require("../kich.js") : root.HKich;
+  const R = typeof module !== "undefined" ? require("../autorun.js") : root.HKich;
   const { J, K, NE, NHAY, BAT, LACH, LIEN, HAT, TRA, GAT, GIU, DAM, CHUONG, XOAY, LAO, NEN, CK, TICH, DON } = R;
 
   /* ============================================================ Tiger Trap

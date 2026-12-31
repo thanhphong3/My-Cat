@@ -1,4 +1,4 @@
-/* Visuals for chapter 12, the Pig: the sleepy pig, the pottery village firing at night, the Kiln, the Three Hearth Uncles, the Clay Trial and seven film segments. Rules and lines in hoi.js. */
+/* Visuals for chapter 12, the Pig: the sleepy pig, the pottery village firing at night, the Kiln, the Three Hearth Uncles, the Clay Trial and seven film segments. Rules and lines in spirits.js. */
 (function (root) {
 root.HGiap.ve.hoi = K => {
   const { THREE, C, nan, cau, tru, hop, vanh, ong, tam, nut, luoi, nen, chat, mat, kho, ve, loft, bi, non, loang, nguoi, taoVai, matTron, gan, canh, tr, n2, h2, sin, cos, PI, TAU, abs, max, min, hypot, floor, random, rnd, clamp, lerp, ease, ang, dir, uT, glow, hat, quad, burst, ripple, KK, catPose, goc, loe, tung, SON, VANG, MUC, KEM, X } = K;

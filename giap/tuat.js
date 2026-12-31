@@ -2,7 +2,7 @@
    Role: every fight is guarding the gate. Curse: going too far from the gate makes the legs heavier then turns you to stone. After the chapter you can run anywhere.
    The gate is at A.cong { x, y, han }; m.nang: how heavy the legs are (0..1); m.hoi: sniffing; m.keoT: being dragged off. */
 (function (root) {
-  const G = typeof module !== "undefined" ? require("../giap.js") : root.HGiap, hyp = Math.hypot, { H } = G, CX = 0, CY = -18.6, K_ = { ke() {} };
+  const G = typeof module !== "undefined" ? require("../zodiac.js") : root.HGiap, hyp = Math.hypot, { H } = G, CX = 0, CY = -18.6, K_ = { ke() {} };
   const keo = (A, t) => { A.b.keoT = t; }, xa = m => hyp(m.x - CX, m.y - CY), nuiDa = (A, m, t, s) => { H.vao(A, "dada", t, { sau: s }); A.emit("vaichieu", s ? "hoada" : "da"); };
   /** the opponent also targets the gate, so it doesn't stay beyond the lime line forever */
   const vaoCong = (A, dt) => { const b = A.b, l = xa(b); if (l > 13 && /^(nghi|met|loang)$/.test(b.st) && A.mode === "danh") { const v = Math.min(6, (l - 13) * 2.4) * dt; b.x += (CX - b.x) / l * v; b.y += (CY - b.y) / l * v; } };

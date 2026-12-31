@@ -2,7 +2,7 @@
    Role: fight to the street's rhythm, pressing on the beat hits twice as hard. Curse: on the ultimate the rooster stretches its neck but no sound comes out. It can crow once the chapter ends.
    Rhythm: m.nhipT runs from 0 to A.nhipP and wraps; m.dungJ says whether the last press was on beat; m.khop counts consecutive on-beat presses. */
 (function (root) {
-  const G = typeof module !== "undefined" ? require("../giap.js") : root.HGiap, hyp = Math.hypot, { H } = G;
+  const G = typeof module !== "undefined" ? require("../zodiac.js") : root.HGiap, hyp = Math.hypot, { H } = G;
   const lech = (A, m) => Math.min(m.nhipT || 0, (A.nhipP || .62) - (m.nhipT || 0)), rong = A => ({ de: .17, kho: .115 })[A.levelId] || .14;
   G.them({
     id: "dau", vai: "ga", ten: "Dậu", mau: "#ff8f5c",

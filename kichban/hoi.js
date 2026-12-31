@@ -1,6 +1,6 @@
-/* Cinematic script for the Pig (Hợi) chapter (playing the sleepy Piglet). How to write: kichban/README.md. Unrelated to web/hoi.js. */
+/* Cinematic script for the Pig (Hợi) chapter (playing the sleepy Piglet). How to write: kichban/README.md. Unrelated to web/spirits.js. */
 (function (root) {
-  const R = typeof module !== "undefined" ? require("../kich.js") : root.HKich;
+  const R = typeof module !== "undefined" ? require("../autorun.js") : root.HKich;
   const { J, K, L, mua, NE, NHAY, BAT, LIEN, HAT, TRA, GIU, CHUONG, LAO, NEN, CK, TICH, DON } = R;
   const LAN = vao => L("LĂN!", vao, 1.0, 1.3, { cham: [[.05, .55, .4]], hut: .06 }), TINH = (label, vao) => J(label, vao, 1.0, 1.1, [[.2, 1, 0]], { hut: .2 });
 
