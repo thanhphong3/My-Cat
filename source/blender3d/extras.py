@@ -102,7 +102,7 @@ BAI = {
     "buom": {2: dict(tam=4200, mn=92, gai=long_), 3: dict(tam=3200, mn=100, gai=lambda P: .4 * long_(P))},
     "manh": {4: dict(tam=3000, mn=80, gai=van_go), 5: dict(tam=6000, mn=110, gai=van_go), "*": dict(tam=1300, mn=60, gai=lambda P: .6 * van_go(P))},
     "quan": {0: dict(tam=9600, mn=132, gai=lambda P: .35 * van_go(P)), 3: dict(tam=4600, mn=92, gai=nhe), "*": dict(tam=640, mn=56)},
-    "ty": {0: dict(tam=5600, mn=108, gai=long_chuot), 1: dict(tam=1300, mn=64)},
+    "rat": {0: dict(tam=5600, mn=108, gai=long_chuot), 1: dict(tam=1300, mn=64)},
 }
 def xuat(ten):
     S = {o["k"]: o for o in json.load(open(os.path.join(T_, "nan.json"))) if o["k"].split(".")[0] == ten}; K = Kho(); L = {}; ra = {}; t = time.time(); nho = {}

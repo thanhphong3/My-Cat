@@ -16,15 +16,15 @@ Star Seed (Hạt Sao) is a 3D browser action game in plain JavaScript. There is 
 
 ## Testing
 
-Tests run in Node without a browser. A passing run prints `DAT HET`; failures print `HONG`. Use a small match count for quick runs.
+Tests run in Node without a browser. A passing run prints `ALL PASS`; failures print `FAIL:` lines and usually end with `FAILURES: <n>`. Not every test sets the exit code, so read the output. Use a small match count for quick runs.
 
 | Command | Covers |
 | --- | --- |
-| `node tests/test_free_roam.js 2 rong` | Free roam, Ink Lotus |
-| `node tests/test_autorun_cat.js 2 coc` | Auto-run, Ink Lotus |
-| `node tests/test_rat.js 2 quan` | Rat chapter (Ty) |
-| `node tests/test_zodiac.js 2 dan` | The ten zodiac chapters built on `zodiac.js` |
-| `node tests/test_autorun.js 1 dieu` | Chapter cinematic scripts |
+| `node tests/test_free_roam.js 2 lanternDragon` | Free roam, Ink Lotus |
+| `node tests/test_autorun_cat.js 2 toad` | Auto-run, Ink Lotus |
+| `node tests/test_rat.js 2 pants` | Rat chapter (Ty) |
+| `node tests/test_zodiac.js 2 tiger` | The ten zodiac chapters built on `zodiac.js` |
+| `node tests/test_autorun.js 1 kite` | Chapter cinematic scripts |
 | `node tests/test_journey.js` | Journey, talismans, Boss Rush |
 | `node tests/test_finale.js` | Finale |
 | `node tests/test_moves.js` | Practice Room, move list |
@@ -34,11 +34,13 @@ Tests run in Node without a browser. A passing run prints `DAT HET`; failures pr
 | `node tests/test_endless_night.js` | Endless Night |
 | `node tests/test_duel.js` | Choreographed duel rules (`sim.js`) |
 
-`tests/test_autorun_web.js` runs in the web page: load it with a script tag, then call `THU_KICH([...])`.
+Opponent arguments are the ids used in the code; `test_autorun.js` still prints `ALL PASS` for an unknown id, so check that its count line is not `0`.
+
+`tests/test_autorun_web.js` runs in the web page: load it with a script tag, then call `CHECK_SCRIPTS([...])`.
 
 ## Architecture
 
-Code files are loaded by `<script>` tags in `index.html`, and **their order matters**. Rule files do not touch the DOM and also run in Node. The `*3d.js` and `dien*.js` files handle visuals.
+Code files are loaded by `<script>` tags in `index.html`, and **their order matters**. Rule files do not touch the DOM and also run in Node. The `*3d.js`, `*cinematics.js`, `finishers.js` and `boss_*.js` files handle visuals.
 
 | Area | Files |
 | --- | --- |
@@ -46,20 +48,21 @@ Code files are loaded by `<script>` tags in `index.html`, and **their order matt
 | Core combat, Ink Lotus | `free_roam.js` (free roam), `autorun.js` (auto-run), `sim.js`, `moonshade.js`, `spirits.js` |
 | Journey, characters, progression | `journey.js`, `characters.js`, `move_lessons.js`, `upgrades.js`, `talismans.js`, `achievements.js`, `endless_night.js`, `accessories.js`, `moves.js` |
 | Rat chapter | `rat.js`, `rat3d.js`, `rat_finale3d.js` |
-| Ten zodiac chapters | `zodiac.js`, `zodiac3d.js`, `giap/<id>.js` (rules, story), `giap/<id>3d.js` (visuals), `giap/<id>.thu.js` (test bot) |
-| Chapter auto-run scripts | `kichban/<id>.js`, authoring guide in `kichban/README.md` |
+| Ten zodiac chapters | `zodiac.js`, `zodiac3d.js`, `zodiac/<id>.js` (rules, story), `zodiac/<id>3d.js` (visuals), `zodiac/<id>.bot.js` (test bot) |
+| Chapter auto-run scripts | `autorun_scripts/<id>.js`, authoring guide in `autorun_scripts/README.md` |
 | Finale, long films, opening | `finale.js`, `finale3d.js`, `story_films.js`, `story_films3d.js`, `opening.js` |
-| 3D scene and effects | `scene3d.js`, `scenery.js`, `postfx3d.js`, `mesh3d.js`, `cat_rig.js`, `boss_rig.js`, `blessings3d.js`, `moonshade3d.js`, `spirits3d.js`, `ultimates3d.js`, `chapter_ultimates.js`, `dien*.js` |
+| 3D scene and effects | `scene3d.js`, `scenery.js`, `postfx3d.js`, `mesh3d.js`, `cat_rig.js`, `boss_rig.js`, `blessings3d.js`, `moonshade3d.js`, `spirits3d.js`, `ultimates3d.js`, `chapter_ultimates.js`, `cinematics.js`, `spirit_cinematics.js`, `finishers.js`, `boss_intros.js`, `boss_endings.js` |
 | Text, music | `i18n.js`, `music.js` |
 | Data and images | `data/`, `img/` |
 | Blender, audio and video sources | `source/` (large, not loaded by the game; skip unless needed) |
 
-Chapter `<id>` values: `suu dan thin ti ngo mui than dau tuat hoi`. Here `ti` is the snake (Tỵ); the rat (Tý) chapter lives in `chuot*.js`.
+Chapter `<id>` values: `ox tiger dragon snake horse goat monkey rooster dog pig`. Here `snake` is Tỵ; the rat (Tý) chapter lives in `rat*.js`.
 
 ## Conventions
 
-- UI text: the source string is Vietnamese; add the English version in `i18n.js`. Zodiac chapters use the `_(vi, en)` helper in `giap/<id>.js`.
-- Identifiers and file names are unaccented Vietnamese; comments are in English.
+- UI text: the source string is Vietnamese; add the English version in `i18n.js`. Zodiac chapters keep their own English in `zodiac/<id>.js`: the `_(vi, en)` helper in `tiger`, `dragon` and `snake`, the `en` map in the others.
+- Identifiers, file names and comments are in English. UI source strings are still Vietnamese.
 - Rule files export for both Node (`require`) and the browser (globals). Keep that pattern.
-- `data/models.js`, `data/animations.js` and `data/dep_*.js` are exported from Blender. Do not edit them by hand.
-- Progress is saved in `localStorage` under keys prefixed `hatsao.`.
+- `data/models.js`, `data/animations.js` and `data/detail_*.js` are exported from Blender. Do not edit them by hand.
+- The Python/Blender scripts in `source/` still use Vietnamese variable and mesh-block names internally (only some were renamed). Re-exporting from them would not match the renamed block names the game uses (for example `source/blender3d/bundle.py` still writes `meo`, `cua`, `rong`, while `data/models.js` has `cat2`, `crab`, `lanternDragon`). Rename those scripts before re-exporting any `data/*.js`.
+- Progress is saved in `localStorage` under keys prefixed `starSeed.` (see `store` in `game.js`).

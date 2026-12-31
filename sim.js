@@ -12,14 +12,14 @@
   };
   // slow: film speed while waiting for input; early: how many seconds early a press may be; grace: how late it may be; drain: how hard the monster pushes
   const LEVELS = {
-    de:     { ten: "Dễ",     slow: .72, early: 9,   perfect: .16, great: .34, grace: .50, dmg: 12, tap: .056, drain: .060, holdTime: 9 },
-    thuong: { ten: "Thường", slow: 1,   early: .62, perfect: .12, great: .26, grace: .34, dmg: 20, tap: .046, drain: .110, holdTime: 6.5 },
-    kho:    { ten: "Khó",    slow: 1.3, early: .40, perfect: .09, great: .19, grace: .22, dmg: 34, tap: .042, drain: .150, holdTime: 4.5, shuffle: true }
+    goat2:     { name_: "Dễ",     slow: .72, early: 9,   perfect: .16, great: .34, grace: .50, dmg: 12, tap: .056, drain: .060, holdTime: 9 },
+    regular: { name_: "Thường", slow: 1,   early: .62, perfect: .12, great: .26, grace: .34, dmg: 20, tap: .046, drain: .110, holdTime: 6.5 },
+    hard:    { name_: "Khó",    slow: 1.3, early: .40, perfect: .09, great: .19, grace: .22, dmg: 34, tap: .042, drain: .150, holdTime: 4.5, shuffle: true }
   };
   const GRADE = { perfect: ["HOÀN HẢO!", 1000, 1.25], great: ["TUYỆT!", 700, 1], good: ["ĐƯỢC!", 400, .8] };
 
   class Sim {
-    constructor(data, level = "thuong", emit = () => {}, rnd = Math.random) {
+    constructor(data, level = "regular", emit = () => {}, rnd = Math.random) {
       this.D = data; this.emit = emit; this.rnd = rnd; this.setLevel(level); this.reset();
     }
     setLevel(l) { this.levelId = l; this.L = LEVELS[l]; }

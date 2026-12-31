@@ -1,34 +1,34 @@
 /* The cat's move list and each opponent's attack list. Used by the move board, Practice room and Journey. Doesn't touch the screen so it runs in node. */
 (function (root) {
   // phim: the buttons pressed in order; "K_" is holding K. goi: short Practice room prompt, ev: the free_roam.js event name reporting that move was just done
-  const CHIEU = [
-    { id: "cao", ten: "Cào liên hoàn", phim: ["J", "J", "J"], goi: "J ba lần liền tay", ta: "Ba nhát liền tay, nhát thứ ba đau nhất." },
-    { id: "ne", ten: "Né chuẩn|chiêu", phim: ["L"], goi: "L khi vùng đỏ vừa đầy", ta: "Né đúng lúc đòn chạm tới. Thời gian chậm lại, được thêm sen và nộ." },
-    { id: "phandon", ten: "Phản đòn|chiêu", phim: ["J"], goi: "J đúng lúc đòn giáng xuống", ta: "Vung nhát cào đầu tiên đúng lúc đòn cận chiến giáng tới. Không mất máu, boss mau choáng." },
-    { id: "chuong", ten: "Tung chưởng", phim: ["K_"], goi: "giữ K nửa giây rồi thả", ta: "Giữ rồi thả, tốn một phần thanh sen. Phá được nhiều chiêu riêng của boss." },
-    { id: "luot", ten: "Lướt cào", phim: ["L", "J"], goi: "L rồi J ngay khi còn đang lướt", ta: "Né rồi cào khi còn đang lướt. Áp sát rất nhanh." },
-    { id: "bo", ten: "Bổ nhào", phim: ["N", "J", "J", "J", "J"], goi: "nhảy, J ba lần, rồi J lần nữa", ta: "Nhảy, cào ba nhát trên không, cào lần nữa để lao xuống." },
-    { id: "tram", ten: "Trảm nguyệt", phim: ["L", "J"], goi: "né chuẩn xong thì J ngay", ta: "Né chuẩn rồi cào ngay. Nhát cào đau nhất của mèo." },
-    { id: "tuyet", ten: "Tuyệt chiêu", phim: ["U"], goi: "bấm nút tuyệt chiêu khi vạch nộ đầy", ta: "Đầy một vạch nộ là dùng được. Để dành hai, ba vạch thì mạnh hơn nhiều." },
+  const MOVES2 = [
+    { id: "high_", name_: "Cào liên hoàn", movie: ["J", "J", "J"], toward: "J ba lần liền tay", desc: "Ba nhát liền tay, nhát thứ ba đau nhất." },
+    { id: "dodge", name_: "Né chuẩn|chiêu", movie: ["L"], toward: "L khi vùng đỏ vừa đầy", desc: "Né đúng lúc đòn chạm tới. Thời gian chậm lại, được thêm sen và nộ." },
+    { id: "counterHit2", name_: "Phản đòn|chiêu", movie: ["J"], toward: "J đúng lúc đòn giáng xuống", desc: "Vung nhát cào đầu tiên đúng lúc đòn cận chiến giáng tới. Không mất máu, boss mau choáng." },
+    { id: "bell", name_: "Tung chưởng", movie: ["K_"], toward: "giữ K nửa giây rồi thả", desc: "Giữ rồi thả, tốn một phần thanh sen. Phá được nhiều chiêu riêng của boss." },
+    { id: "dash2", name_: "Lướt cào", movie: ["L", "J"], toward: "L rồi J ngay khi còn đang lướt", desc: "Né rồi cào khi còn đang lướt. Áp sát rất nhanh." },
+    { id: "slam", name_: "Bổ nhào", movie: ["N", "J", "J", "J", "J"], toward: "nhảy, J ba lần, rồi J lần nữa", desc: "Nhảy, cào ba nhát trên không, cào lần nữa để lao xuống." },
+    { id: "dive", name_: "Trảm nguyệt", movie: ["L", "J"], toward: "né chuẩn xong thì J ngay", desc: "Né chuẩn rồi cào ngay. Nhát cào đau nhất của mèo." },
+    { id: "snow", name_: "Tuyệt chiêu", movie: ["U"], toward: "bấm nút tuyệt chiêu khi vạch nộ đầy", desc: "Đầy một vạch nộ là dùng được. Để dành hai, ba vạch thì mạnh hơn nhiều." },
   ];
   // [state name in the rules, display name, 1 if it can be countered]
-  const DON = {
-    cua: [["dam", "Đập càng", 1], ["quet", "Quét càng", 1], ["tia", "Tia sáng"], ["gai", "Gai trồi"], ["nhay", "Nhảy đè"], ["xoay", "Tia xoay"], ["mua", "Mưa đá sao"]],
-    rong: [["lao", "Lao tới", 1], ["duoi", "Quật đuôi", 1], ["troi", "Lặn rồi trồi"], ["den", "Thả đèn lửa"], ["lua", "Phun lửa"], ["vong", "Cuộn vòng"], ["loc", "Lốc lửa"], ["mua", "Mưa đèn trời"]],
-    anh: [["vo", "Chuỗi cào", 1], ["dao", "Lưỡi trăng"], ["nhao", "Nhào xuống"], ["thu", "Thế thủ", 1], ["phanthan", "Phân thân", 1], ["nguyet", "Trăng máu"]],
-    coc: [["luoi", "Thè lưỡi", 1], ["nhay", "Nhảy dồn", 1], ["bong", "Bong bóng"], ["hut", "Hút gió"], ["mua", "Gọi sét"]],
-    ly: [["phong", "Vọt lên", 1], ["luot", "Lướt nước", 1], ["vay", "Phóng vảy"], ["quay", "Quẫy đuôi"], ["mon", "Vượt vũ môn"]],
-    roi: [["gay", "Vung gậy", 1], ["quatb", "Ném quạt"], ["xoay", "Xoay tít"], ["phao", "Dây pháo"], ["nhin", "Ngoảnh lại"], ["trong", "Trống cái"]],
-    rua: [["chem", "Chém gươm", 1], ["quet", "Quét gươm", 1], ["giam", "Giậm chân", 1], ["lan", "Lăn mai", 1], ["mua", "Mưa gươm"], ["tran", "Trận gươm"]],
-    buom: [["lao", "Sà xuống", 1], ["rac", "Rắc phấn"], ["gio", "Quạt gió"], ["ao", "Hoá bốn con", 1], ["xoan", "Xoáy đèn"]],
+  const ATTACKS = {
+    crab: [["bash", "Đập càng", 1], ["sweep", "Quét càng", 1], ["beamFx", "Tia sáng"], ["thorn", "Gai trồi"], ["jump", "Nhảy đè"], ["rotate_", "Tia xoay"], ["rain", "Mưa đá sao"]],
+    lanternDragon: [["charge", "Lao tới", 1], ["tail2", "Quật đuôi", 1], ["bind_", "Lặn rồi trồi"], ["lamp", "Thả đèn lửa"], ["fire2", "Phun lửa"], ["hoop", "Cuộn vòng"], ["whirl", "Lốc lửa"], ["rain", "Mưa đèn trời"]],
+    moonshade: [["shatter", "Chuỗi cào", 1], ["knife", "Lưỡi trăng"], ["tumble2", "Nhào xuống"], ["test_", "Thế thủ", 1], ["clone_", "Phân thân", 1], ["moon2", "Trăng máu"]],
+    toad: [["mesh", "Thè lưỡi", 1], ["jump", "Nhảy dồn", 1], ["shadow_", "Bong bóng"], ["missCost", "Hút gió"], ["rain", "Gọi sét"]],
+    ly: [["room", "Vọt lên", 1], ["dash2", "Lướt nước", 1], ["dress", "Phóng vảy"], ["spin2", "Quẫy đuôi"], ["dragonGate", "Vượt vũ môn"]],
+    puppet: [["snap2", "Vung gậy", 1], ["fanThrow", "Ném quạt"], ["rotate_", "Xoay tít"], ["firework", "Dây pháo"], ["gaze", "Ngoảnh lại"], ["indoors", "Trống cái"]],
+    turtle: [["slashHit", "Chém gươm", 1], ["sweep", "Quét gươm", 1], ["reduceMotion", "Giậm chân", 1], ["tumble", "Lăn mai", 1], ["rain", "Mưa gươm"], ["fight2", "Trận gươm"]],
+    moth: [["charge", "Sà xuống", 1], ["sprinkle", "Rắc phấn"], ["wind", "Quạt gió"], ["mirage", "Hoá bốn con", 1], ["twist_", "Xoáy đèn"]],
     // the three stages of the Rat chapter: in practice the player is also the rat
-    manh: [["dap", "Đập tay", 1], ["vet", "Vét ngang", 1], ["denroi", "Rung đèn"], ["chup", "Chụp liền", 1]],
-    quan: [["tat", "Tát", 1], ["vo", "Vồ", 1], ["kieu", "Kiệu húc", 1], ["trong", "Gõ bụng"], ["an", "Mở bụng ăn lễ"], ["phao", "Pháo cưới"]],
-    so: [["trang", "Quạt trang giấy"], ["an", "Đóng dấu", 1], ["muc", "Vẩy mực"], ["gap", "Gập bìa", 1], ["doi", "Lời dối"], ["loctrang", "Lốc giấy"]],
+    shard: [["stomp", "Đập tay", 1], ["streak2", "Vét ngang", 1], ["lanternFall", "Rung đèn"], ["swoop", "Chụp liền", 1]],
+    pants: [["hideAll2", "Tát", 1], ["shatter", "Vồ", 1], ["style_", "Kiệu húc", 1], ["indoors", "Gõ bụng"], ["hide", "Mở bụng ăn lễ"], ["firework", "Pháo cưới"]],
+    ledger: [["moonPin", "Quạt trang giấy"], ["hide", "Đóng dấu", 1], ["difficulty", "Vẩy mực"], ["gap", "Gập bìa", 1], ["dual2", "Lời dối"], ["pageWhirl", "Lốc giấy"]],
   };
-  { const G = typeof module !== "undefined" ? require("./zodiac.js") : root.HGiap; for (const q in G.QUAI) if (!G.QUAI[q].ket) DON[q] = G.QUAI[q].don; }
-  const TOC = [["cham", "Chậm một nửa", .5], ["vua", "Hơi chậm", .75], ["that", "Như thật", 1]];
+  { const G = typeof module !== "undefined" ? require("./zodiac.js") : root.HZodiac2; for (const q in G.FOES) if (!G.FOES[q].finale) ATTACKS[q] = G.FOES[q].attack_; }
+  const SPEEDS = [["contact", "Chậm một nửa", .5], ["medium", "Hơi chậm", .75], ["tangled", "Như thật", 1]];
   /** which moves work while practising this attack */
-  const lamDuoc = (id, quai, don) => id !== "ne" && id !== "tram" && id !== "phandon" ? true : don === "yen" ? false : id !== "phandon" || !don || DON[quai].some(d => d[0] === don && d[2]);
-  const api = { CHIEU, DON, TOC, lamDuoc, theo: id => CHIEU.find(c => c.id === id) }; if (typeof module !== "undefined") module.exports = api; else root.HChieu = api;
+  const canDo = (id, foe, attack_) => id !== "dodge" && id !== "dive" && id !== "counterHit2" ? true : attack_ === "still" ? false : id !== "counterHit2" || !attack_ || ATTACKS[foe].some(d => d[0] === attack_ && d[2]);
+  const api = { MOVES2, ATTACKS, SPEEDS, canDo, byId: id => MOVES2.find(c => c.id === id) }; if (typeof module !== "undefined") module.exports = api; else root.HMoves = api;
 })(typeof self !== "undefined" ? self : this);

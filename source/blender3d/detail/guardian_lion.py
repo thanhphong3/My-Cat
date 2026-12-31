@@ -1,5 +1,5 @@
-"""Toolkit for the high-quality meshes of the zodiac chapters. One file per chapter (ngo.py, dan.py...), run:
-   blender -b --factory-startup --python source/blender3d/detail/ngo.py
+"""Toolkit for the high-quality meshes of the zodiac chapters. One file per chapter (horse.py, tiger.py...), run:
+   blender -b --factory-startup --python source/blender3d/detail/horse.py
 Base meshes are extracted from the game by _tam/dep/ghi.js (goc_<chapter>.json). Meshes defined in the chapter file are remodelled from scratch; the rest are auto-blended into smooth skin, with added bumps, materials and ambient occlusion.
 Output is web/data/dep_<chapter>.js; web/mesh3d.js loads it and swaps the contents of exactly the mesh "name.number#vertexcount"."""
 import sys, os, time, zlib

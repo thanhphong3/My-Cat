@@ -2,18 +2,18 @@
    The effects live in free_roam.js (this.bua). Doesn't touch the screen, so it can be tested in node. */
 (function (root) {
   const DS = [
-    { id: "gio", ten: "Chuông Gió", gia: 180, duoc: "Lướt cào dùng liên tục được và đau thêm 35%", mat: "Cào thường yếu đi 15%" },
-    { id: "guong", ten: "Gương Đồng", gia: 220, duoc: "Phản đòn đau gấp đôi và dễ trúng hơn", mat: "Né chuẩn không làm chậm thời gian" },
-    { id: "trang", ten: "Răng Trăng", gia: 220, duoc: "Mỗi lần né chuẩn được hai nhát trảm nguyệt", mat: "Né ngắn hơn một chút" },
-    { id: "sen", ten: "Nụ Sen Sắt", gia: 200, duoc: "Chưởng đau thêm 70% và mau làm boss choáng", mat: "Phải giữ K lâu hơn" },
-    { id: "lienchau", ten: "Chuỗi Hạt Sen", gia: 200, duoc: "Mỗi lần bấm K ném ba bông sen", mat: "Không tung được chưởng, mỗi lượt ném tốn sen" },
-    { id: "chuon", ten: "Cánh Chuồn", gia: 220, duoc: "Nhảy được ba lần, đòn trên không đau thêm 25%", mat: "Cào dưới mặt nước yếu đi 15%" },
-    { id: "chi", ten: "Chỉ Đỏ", gia: 240, duoc: "Cào trọn chuỗi ba nhát thì hồi máu", mat: "Bớt 20 máu tối đa, sen hồi máu không nở" },
-    { id: "nen", ten: "Nến Đỏ", gia: 260, duoc: "Đánh đau gấp rưỡi", mat: "Bị đánh cũng đau gấp rưỡi" }];
-  const TOI = 2, theo = id => DS.find(x => x.id === id), loc = r => Array.isArray(r) ? DS.filter(x => r.includes(x.id)).map(x => x.id) : [];
+    { id: "wind", name_: "Chuông Gió", price: 180, gain_: "Lướt cào dùng liên tục được và đau thêm 35%", mat: "Cào thường yếu đi 15%" },
+    { id: "mirror", name_: "Gương Đồng", price: 220, gain_: "Phản đòn đau gấp đôi và dễ trúng hơn", mat: "Né chuẩn không làm chậm thời gian" },
+    { id: "moonPin", name_: "Răng Trăng", price: 220, gain_: "Mỗi lần né chuẩn được hai nhát trảm nguyệt", mat: "Né ngắn hơn một chút" },
+    { id: "lotusPower", name_: "Nụ Sen Sắt", price: 200, gain_: "Chưởng đau thêm 70% và mau làm boss choáng", mat: "Phải giữ K lâu hơn" },
+    { id: "chainShot", name_: "Chuỗi Hạt Sen", price: 200, gain_: "Mỗi lần bấm K ném ba bông sen", mat: "Không tung được chưởng, mỗi lượt ném tốn sen" },
+    { id: "dragonfly", name_: "Cánh Chuồn", price: 220, gain_: "Nhảy được ba lần, đòn trên không đau thêm 25%", mat: "Cào dưới mặt nước yếu đi 15%" },
+    { id: "branch", name_: "Chỉ Đỏ", price: 240, gain_: "Cào trọn chuỗi ba nhát thì hồi máu", mat: "Bớt 20 máu tối đa, sen hồi máu không nở" },
+    { id: "backdrop", name_: "Nến Đỏ", price: 260, gain_: "Đánh đau gấp rưỡi", mat: "Bị đánh cũng đau gấp rưỡi" }];
+  const DARK = 2, byId = id => DS.find(x => x.id === id), whirl = r => Array.isArray(r) ? DS.filter(x => r.includes(x.id)).map(x => x.id) : [];
   /** equipped charms: must be owned, at most two, kept in equip order */
-  const deo = (co, r) => (Array.isArray(r) ? r : []).filter((x, i, a) => loc(co).includes(x) && a.indexOf(x) === i).slice(-TOI);
+  const wear = (co, r) => (Array.isArray(r) ? r : []).filter((x, i, a) => whirl(co).includes(x) && a.indexOf(x) === i).slice(-DARK);
   /** clicking an owned charm: unequip if equipped, else equip; beyond two, drop the longest-equipped one */
-  const doi = (co, r, id) => { const d = deo(co, r); return d.includes(id) ? d.filter(x => x !== id) : deo(co, [...d, id]); };
-  const api = { DS, TOI, theo, loc, deo, doi }; if (typeof module !== "undefined") module.exports = api; else root.HBua = api;
+  const dual2 = (co, r, id) => { const d = wear(co, r); return d.includes(id) ? d.filter(x => x !== id) : wear(co, [...d, id]); };
+  const api = { DS, DARK, byId, whirl, wear, dual2 }; if (typeof module !== "undefined") module.exports = api; else root.HTalisman = api;
 })(typeof self !== "undefined" ? self : this);

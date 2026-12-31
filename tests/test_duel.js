@@ -15,20 +15,20 @@ const human = (sd, react, tps, err = 0) => ({ revive: true, plan: () => ({ e: N(
   const q = s.Q; if (q.type === "mash") { if ((c.next -= dt) <= 0) { s.press(s.key); c.next = 1 / tps * (.8 + .4 * R()); } } else if (q.type === "hold") { if (s.age > react && !s.held) s.press(s.key); }
   else if (s.age >= react && s.toBeat <= c.e) s.press(c.wrong ? "JKL".replace(s.key, "")[0] : s.key); } });
 const none = { plan: () => ({}), act() {} }, spam = { revive: true, plan: () => ({ n: 0 }), act(s) { s.press("JKL"[Math.floor(R() * 3)]); } };
-let fail = 0; const ok = (c, m) => { if (!c) { fail++; console.log("  HONG:", m); } };
+let fail = 0; const ok = (c, m) => { if (!c) { fail++; console.log("  FAIL:", m); } };
 const avg = a => a.reduce((x, y) => x + y, 0) / a.length;
-for (const lv of Object.keys(LEVELS)) for (const [ten, b] of [["gioi", human(.05, .25, 7.5)], ["vua", human(.11, .32, 6)], ["moi choi", human(.20, .45, 4.5, .06)]]) {
+for (const lv of Object.keys(LEVELS)) for (const [name_, b] of [["gioi", human(.05, .25, 7.5)], ["medium", human(.11, .32, 6)], ["fresh playing", human(.20, .45, 4.5, .06)]]) {
   const r = Array.from({ length: 200 }, () => play(lv, b)); const rk = {}; r.forEach(x => rk[x.rank] = (rk[x.rank] || 0) + 1);
-  console.log(lv.padEnd(7), ten.padEnd(9), "thang", r.filter(x => x.mode === "win").length + "/200", "giay", avg(r.map(x => x.t)).toFixed(0), "truot", avg(r.map(x => x.miss)).toFixed(1), "nhan", avg(r.map(x => x.taps)).toFixed(0), JSON.stringify(rk));
-  ok(r.every(x => !x.bad), "g/pos sai " + lv); if (!(lv === "kho" && ten === "moi choi")) ok(r.filter(x => x.mode === "win").length >= 190, "kho thang qua: " + lv + " " + ten);
+  console.log(lv.padEnd(7), name_.padEnd(9), "win2", r.filter(x => x.mode === "win").length + "/200", "paper", avg(r.map(x => x.t)).toFixed(0), "missed", avg(r.map(x => x.miss)).toFixed(1), "accept_", avg(r.map(x => x.taps)).toFixed(0), JSON.stringify(rk));
+  ok(r.every(x => !x.bad), "g/pos sai " + lv); if (!(lv === "hard" && name_ === "fresh playing")) ok(r.filter(x => x.mode === "win").length >= 190, "kho thang qua: " + lv + " " + name_);
 }
-const p = play("thuong", human(0, .1, 8)); ok(p.rank === "S" && p.miss === 0, "choi hoan hao phai duoc S: " + JSON.stringify(p));
-const n = play("thuong", none, { intro: false }); ok(n.mode === "over" && n.miss === 5, "khong bam phai thua sau 5 lan: " + n.mode + n.miss);
-const n2 = play("thuong", none); ok(n2.mode === "play" || n2.at === 0, "phan mo dau khong duoc tru mau"); ok(n2.hp === 100, "hp mo dau");
-const sp = Array.from({ length: 50 }, () => play("thuong", spam)); console.log("bam loan xa: truot trung binh", avg(sp.map(x => x.miss)).toFixed(1), "hang S", sp.filter(x => x.rank === "S").length); ok(!sp.some(x => x.rank === "S"), "bam loan khong duoc S");
-{ const s = new Sim(D, "thuong"); s.reset(false); ok(s.next === 3, "bo qua mo dau"); }
+const p = play("regular", human(0, .1, 8)); ok(p.rank === "S" && p.miss === 0, "choi hoan hao phai duoc S: " + JSON.stringify(p));
+const n = play("regular", none, { intro: false }); ok(n.mode === "over" && n.miss === 5, "khong bam phai thua sau 5 lan: " + n.mode + n.miss);
+const n2 = play("regular", none); ok(n2.mode === "play" || n2.at === 0, "reflect_ intro2 rooster2 airTime gain_ cyl color_"); ok(n2.hp === 100, "hp mo dau");
+const sp = Array.from({ length: 50 }, () => play("regular", spam)); console.log("bam loan xa: truot trung binh", avg(sp.map(x => x.miss)).toFixed(1), "hang S", sp.filter(x => x.rank === "S").length); ok(!sp.some(x => x.rank === "S"), "bam loan khong duoc S");
+{ const s = new Sim(D, "regular"); s.reset(false); ok(s.next === 3, "slam past intro2 rooster2"); }
 { // hold button: letting go falls behind
-  const s = new Sim(D, "thuong"); s.next = D.qte.findIndex(q => q.type === "hold"); s.g = D.qte[s.next].a - 1; while (s.mode !== "qte") s.step(.016); s.press("K"); for (let i = 0; i < 60; i++) s.step(.016); const u = s.u; s.release("K"); for (let i = 0; i < 30; i++) s.step(.016); ok(s.u < u && u > .4, "giu/tha"); }
+  const s = new Sim(D, "regular"); s.next = D.qte.findIndex(q => q.type === "hold"); s.g = D.qte[s.next].a - 1; while (s.mode !== "qte") s.step(.016); s.press("K"); for (let i = 0; i < 60; i++) s.step(.016); const u = s.u; s.release("K"); for (let i = 0; i < 30; i++) s.step(.016); ok(s.u < u && u > .4, "hold2/letGo"); }
 { // palm strike: press to advance, release to fall back
-  const s = new Sim(D, "thuong"); s.next = D.qte.findIndex(q => q.type === "mash"); s.g = D.qte[s.next].a - 1; while (!s.push) s.step(.016); for (let i = 0; i < 15; i++) { s.press("J"); s.step(.05); } const a = s.pos, g = s.g; for (let i = 0; i < 90; i++) s.step(.016); ok(s.pos < a && s.g < g, "chuong lui " + a + ">" + s.pos + " " + g + ">" + s.g); }
-console.log(fail ? "CO " + fail + " LOI" : "DAT HET"); process.exit(fail ? 1 : 0);
+  const s = new Sim(D, "regular"); s.next = D.qte.findIndex(q => q.type === "mash"); s.g = D.qte[s.next].a - 1; while (!s.push) s.step(.016); for (let i = 0; i < 15; i++) { s.press("J"); s.step(.05); } const a = s.pos, g = s.g; for (let i = 0; i < 90; i++) s.step(.016); ok(s.pos < a && s.g < g, "bell pullBack " + a + ">" + s.pos + " " + g + ">" + s.g); }
+console.log(fail ? "FAILURES: " + fail : "ALL PASS"); process.exit(fail ? 1 : 0);

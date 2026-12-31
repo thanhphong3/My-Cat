@@ -1,28 +1,28 @@
 /* Post-processing for the 3D scene: anti-aliased HDR frame, multi-level bloom, moon rays, depth of field, shockwave, color grading.
    The main frame's alpha channel holds distance to the camera (meters), used for depth of field. */
 (function (root) {
-root.HHau = function (THREE, R) {
-  const { max, min, round } = Math, TANG = 5, V2 = (x = 0, y = 0) => new THREE.Vector2(x, y), V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), V4 = () => new THREE.Vector4();
-  const HDR = R.capabilities.isWebGL2 && (R.extensions.has("EXT_color_buffer_float") || R.extensions.has("EXT_color_buffer_half_float")), KIEU = HDR ? THREE.HalfFloatType : THREE.UnsignedByteType;
-  const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), sc = new THREE.Scene(), tam = new THREE.BufferGeometry(); tam.setAttribute("position", new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3));
-  const tri = new THREE.Mesh(tam, null); tri.frustumCulled = false; sc.add(tri);
-  const mk = (uniforms, fragmentShader, o = {}) => new THREE.ShaderMaterial({ uniforms, depthTest: false, depthWrite: false, vertexShader: "varying vec2 vU;void main(){vU=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}", fragmentShader: "varying vec2 vU;" + fragmentShader, ...o });
-  const rt = (w, h, o = {}) => { const t = new THREE.WebGLRenderTarget(max(1, round(w)), max(1, round(h)), { type: KIEU, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false, generateMipmaps: false, ...o }); return t; };
-  function ve(m, t) { tri.material = m; R.setRenderTarget(t); R.render(sc, cam); }
+root.HPostFx = function (THREE, R) {
+  const { max, min, round } = Math, BOULDER3 = 5, V2 = (x = 0, y = 0) => new THREE.Vector2(x, y), V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), V4 = () => new THREE.Vector4();
+  const HDR = R.capabilities.isWebGL2 && (R.extensions.has("EXT_color_buffer_float") || R.extensions.has("EXT_color_buffer_half_float")), PALANQUIN = HDR ? THREE.HalfFloatType : THREE.UnsignedByteType;
+  const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), sc = new THREE.Scene(), plane_ = new THREE.BufferGeometry(); plane_.setAttribute("position", new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3));
+  const tri = new THREE.Mesh(plane_, null); tri.frustumCulled = false; sc.add(tri);
+  const make = (uniforms, fragmentShader, o = {}) => new THREE.ShaderMaterial({ uniforms, depthTest: false, depthWrite: false, vertexShader: "varying vec2 vU;void main(){vU=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}", fragmentShader: "varying vec2 vU;" + fragmentShader, ...o });
+  const rt = (w, h, o = {}) => { const t = new THREE.WebGLRenderTarget(max(1, round(w)), max(1, round(h)), { type: PALANQUIN, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false, generateMipmaps: false, ...o }); return t; };
+  function drawCmd(m, t) { tri.material = m; R.setRenderTarget(t); R.render(sc, cam); }
 
   /* ---- bloom: downsample progressively with 13 taps, then accumulate back up */
-  const xuong = mk({ t: { value: null }, uP: { value: V2() }, uD: { value: 0 } }, `uniform sampler2D t;uniform vec2 uP;uniform float uD;
+  const bones_ = make({ t: { value: null }, uP: { value: V2() }, uD: { value: 0 } }, `uniform sampler2D t;uniform vec2 uP;uniform float uD;
     vec3 L(vec2 o){vec3 c=min(texture2D(t,vU+o*uP).rgb,vec3(12.));return c;} vec3 K(vec3 a,vec3 b,vec3 c,vec3 d){vec3 s=(a+b+c+d)*.25;return uD>.5?s/(1.+max(s.r,max(s.g,s.b))*.35):s;}
     void main(){ vec3 a=L(vec2(-2.,2.)),b=L(vec2(0.,2.)),c=L(vec2(2.,2.)),d=L(vec2(-2.,0.)),e=L(vec2(0.)),f=L(vec2(2.,0.)),g=L(vec2(-2.,-2.)),h=L(vec2(0.,-2.)),i=L(vec2(2.,-2.)),j=L(vec2(-1.,1.)),k=L(vec2(1.,1.)),l=L(vec2(-1.,-1.)),m=L(vec2(1.,-1.));
       vec3 r=K(j,k,l,m)*.5+(K(a,b,d,e)+K(b,c,e,f)+K(d,e,g,h)+K(e,f,h,i))*.125;
       if(uD>.5){float q=max(r.r,max(r.g,r.b)),s=clamp(q-.62,0.,.5);s=s*s*1.0;r*=max(s,q-.87)/max(q,1e-4);} gl_FragColor=vec4(max(r,0.),1.); }`);
-  const len = mk({ t: { value: null }, uP: { value: V2() }, uK: { value: 1 } }, `uniform sampler2D t;uniform vec2 uP;uniform float uK;void main(){vec3 c=texture2D(t,vU).rgb*4.;for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){if(i==0&&j==0)continue;float w=(i==0||j==0)?2.:1.;c+=texture2D(t,vU+vec2(float(i),float(j))*uP).rgb*w;}gl_FragColor=vec4(c/16.*uK,1.);}`, { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation, transparent: true });
+  const len = make({ t: { value: null }, uP: { value: V2() }, uK: { value: 1 } }, `uniform sampler2D t;uniform vec2 uP;uniform float uK;void main(){vec3 c=texture2D(t,vU).rgb*4.;for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){if(i==0&&j==0)continue;float w=(i==0||j==0)?2.:1.;c+=texture2D(t,vU+vec2(float(i),float(j))*uP).rgb*w;}gl_FragColor=vec4(c/16.*uK,1.);}`, { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation, transparent: true });
   /* ---- light rays from the moon, occluded by objects */
-  const tia = mk({ t: { value: null }, uM: { value: V3() } }, `uniform sampler2D t;uniform vec3 uM;void main(){vec2 d=(uM.xy-vU)*.055,p=vU+d*fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);vec3 c=vec3(0.);float w=1.;for(int i=0;i<16;i++){vec3 s=texture2D(t,p).rgb;c+=min(s,vec3(1.5))*w*smoothstep(.55,.0,distance(p,uM.xy));p+=d;w*=.93;}gl_FragColor=vec4(c*.075*uM.z,1.);}`);
+  const beamFx = make({ t: { value: null }, uM: { value: V3() } }, `uniform sampler2D t;uniform vec3 uM;void main(){vec2 d=(uM.xy-vU)*.055,p=vU+d*fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);vec3 c=vec3(0.);float w=1.;for(int i=0;i<16;i++){vec3 s=texture2D(t,p).rgb;c+=min(s,vec3(1.5))*w*smoothstep(.55,.0,distance(p,uM.xy));p+=d;w*=.93;}gl_FragColor=vec4(c*.075*uM.z,1.);}`);
 
   /* ---- final composite */
-  const U = { tS: { value: null }, tB: { value: null }, tT: { value: null }, uPx: { value: V2() }, uAs: { value: 1.78 }, uT: { value: 0 }, uBl: { value: .9 }, uXoa: { value: 0 }, uTr: { value: 10 }, uQua: { value: 0 }, uSac: { value: 0 }, uToi: { value: 0 }, uDau: { value: 0 }, uHat: { value: .022 }, uVi: { value: .34 }, uBao: { value: 1.08 }, uTp: { value: 1.06 }, uBt: { value: V3(1, 1, 1) }, uBs: { value: V3(1, 1, 1) }, uSo: { value: [V4(), V4(), V4(), V4()] }, uNen: { value: 0 }, uVach: { value: V2() }, uMan: { value: 0 }, uVien: { value: 0 }, uV0: { value: new THREE.Matrix4() }, uIV: { value: new THREE.Matrix4() }, uCam: { value: V3(0, 0, 0) }, uMo: { value: 0 } };
-  const cuoi = mk(U, `uniform sampler2D tS,tB,tT;uniform vec2 uPx;uniform float uAs,uT,uBl,uXoa,uTr,uQua,uSac,uToi,uDau,uHat,uVi,uBao,uTp,uNen,uMan,uVien;uniform vec2 uVach;uniform vec3 uBt,uBs,uCam;uniform vec4 uSo[4];uniform mat4 uV0,uIV;uniform float uMo;
+  const U = { tS: { value: null }, tB: { value: null }, tT: { value: null }, uPx: { value: V2() }, uAs: { value: 1.78 }, uT: { value: 0 }, uBl: { value: .9 }, uXoa: { value: 0 }, uTr: { value: 10 }, uOverexp: { value: 0 }, uFringe: { value: 0 }, uDark: { value: 0 }, uPain: { value: 0 }, uGrain: { value: .022 }, uVi: { value: .34 }, uBao: { value: 1.08 }, uTp: { value: 1.06 }, uBt: { value: V3(1, 1, 1) }, uBs: { value: V3(1, 1, 1) }, uSo: { value: [V4(), V4(), V4(), V4()] }, uBackdrop: { value: 0 }, uVach: { value: V2() }, uVignetteBlur: { value: 0 }, uVignette: { value: 0 }, uV0: { value: new THREE.Matrix4() }, uIV: { value: new THREE.Matrix4() }, uCam: { value: V3(0, 0, 0) }, uMo: { value: 0 } };
+  const isEnding = make(U, `uniform sampler2D tS,tB,tT;uniform vec2 uPx;uniform float uAs,uT,uBl,uXoa,uTr,uQua,uSac,uToi,uDau,uHat,uVi,uBao,uTp,uNen,uMan,uVien;uniform vec2 uVach;uniform vec3 uBt,uBs,uCam;uniform vec4 uSo[4];uniform mat4 uV0,uIV;uniform float uMo;
     float hs(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
     void main(){ vec2 uv=vU; for(int i=0;i<4;i++){vec4 s=uSo[i];if(s.w>.001&&uMan<.5){vec2 d=(uv-s.xy)*vec2(uAs,1.);float l=length(d)+1e-4,b=.05+s.z*.16,w=smoothstep(b,0.,abs(l-s.z));uv-=d/l*w*s.w/vec2(uAs,1.);}}
       vec2 c=uv-.5; float r2=dot(c,c); vec4 s0=texture2D(tS,uv); vec3 col=s0.rgb,dm=vec3(1.); float mo=0.;      // dm: phần đã làm tối, mo: độ mờ; tách màu ở rìa phải theo đúng hai thứ này
@@ -47,8 +47,8 @@ root.HHau = function (THREE, R) {
   /* ---- painting styles for long films: redraw the composited frame as woodcut, ceramic mosaic, embroidery, wood carving... Compiled only when the first film plays.
      uK: style (1 Đông Hồ, 2 water puppets, 3 Hàng Trống, 5 ceramic mosaic, 7 lacquer, 8 brocade, 9 masks, 10 revolving lantern, 11 wood carving, 12 terracotta, 13 India ink); uK2, uLot: peel into another style;
      uMuc: ink flood; uCham: eight light dots; uTrang: white paper; uVang: golden strokes on black; uXaK: beyond this distance is background; uSo: even brightening for night scenes */
-  const PK_ = { t: U.tS, tA: { value: null }, uPx: U.uPx, uAs: U.uAs, uT: U.uT, uK: { value: 0 }, uK2: { value: 0 }, uLot: { value: 0 }, uMuc: { value: 0 }, uCham: { value: 0 }, uTrang: { value: 0 }, uVang: { value: 0 }, uXaK: { value: 14 }, uSo: { value: 1 } };
-  const kieuM = mk(PK_, `uniform sampler2D t,tA;uniform vec2 uPx;uniform float uAs,uT,uLot,uMuc,uCham,uTrang,uVang,uXaK,uSo;uniform int uK,uK2;
+  const PK_ = { t: U.tS, tA: { value: null }, uPx: U.uPx, uAs: U.uAs, uT: U.uT, uK: { value: 0 }, uK2: { value: 0 }, uLot: { value: 0 }, uMuc: { value: 0 }, uCham: { value: 0 }, uMoon: { value: 0 }, uGold: { value: 0 }, uXaK: { value: 14 }, uSo: { value: 1 } };
+  const styleM = make(PK_, `uniform sampler2D t,tA;uniform vec2 uPx;uniform float uAs,uT,uLot,uMuc,uCham,uTrang,uVang,uXaK,uSo;uniform int uK,uK2;
     float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
     float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1.,0.)),f.x),mix(hs(i+vec2(0.,1.)),hs(i+vec2(1.,1.)),f.x),f.y);}
     float fb(vec2 p){return ns(p)*.55+ns(p*2.1+7.)*.28+ns(p*4.3+3.)*.17;}
@@ -82,24 +82,24 @@ root.HHau = function (THREE, R) {
       if(uCham>.001){ vec2 q=(uv-.5)*vec2(min(uAs,1.6),1.)*vec2(min(1.,uAs)>.99?1.:1.6,1.); q=(uv-.5)*vec2(uAs,1.)/max(min(uAs,1.6)/1.6,.45); for(int i=0;i<8;i++){vec2 o=q-ch(i);float r=length(o),b=.85+.15*sin(uT*1.1+float(i)*2.1);c+=(vec3(1.,.86,.52)*.0011/(r*r+.0009)*.55+vec3(1.,.97,.86)*smoothstep(.013,.006,r))*b*uCham;} }
       if(uVang>.001){ float h=abs(uv.y-.46+.0015*sin(uv.x*30.)),w=smoothstep(.5*uVang+.02,.5*uVang-.05,abs(uv.x-.5)); c=mix(c,vec3(0.),0.)+w*(vec3(1.,.72,.26)*smoothstep(.0042,.0018,h)+vec3(1.,.55,.16)*.10*exp(-h*42.)); }
       gl_FragColor=vec4(c+(hs(gl_FragCoord.xy+fract(uT)*9.)-.5)/200.,1.); }`); let rk = null;
-  const den = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); den.needsUpdate = true;
+  const lamp = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); lamp.needsUpdate = true;
 
-  let chinh = null, mip = [], tt = null, W = 0, H = 0, Q = null;
-  const bo = () => { for (const t of [chinh, tt, rk, ...mip]) if (t) t.dispose(); chinh = tt = rk = null; mip = []; };
+  let primary = null, mip = [], tt = null, W = 0, H = 0, Q = null;
+  const slam = () => { for (const t of [primary, tt, rk, ...mip]) if (t) t.dispose(); primary = tt = rk = null; mip = []; };
   /** w, h: real pixels; q: quality level { hau, aa, tia } */
   function size(w, h, q) {
-    w = max(1, round(w)); h = max(1, round(h)); if (w === W && h === H && q === Q) return; W = w; H = h; Q = q; bo(); if (!q.hau) return;
-    chinh = rt(w, h, { depthBuffer: true, samples: q.aa }); let a = w / 2, b = h / 2; for (let i = 0; i < TANG && min(a, b) >= 4; i++) { mip.push(rt(a, b)); a /= 2; b /= 2; } if (q.tia) tt = rt(w / 4, h / 4);
+    w = max(1, round(w)); h = max(1, round(h)); if (w === W && h === H && q === Q) return; W = w; H = h; Q = q; slam(); if (!q.outro) return;
+    primary = rt(w, h, { depthBuffer: true, samples: q.aa }); let a = w / 2, b = h / 2; for (let i = 0; i < BOULDER3 && min(a, b) >= 4; i++) { mip.push(rt(a, b)); a /= 2; b /= 2; } if (q.beamFx) tt = rt(w / 4, h / 4);
     U.uPx.value.set(1 / w, 1 / h); U.uAs.value = w / h;
   }
   /** moon: moon position on screen (0..1) and ray strength */
-  function xong(moon) {
-    let s = chinh; mip.forEach((t, i) => { xuong.uniforms.t.value = s.texture; xuong.uniforms.uP.value.set(1 / s.width, 1 / s.height); xuong.uniforms.uD.value = i ? 0 : 1; ve(xuong, t); s = t; });
-    const t0 = tt && moon.z > .01; if (t0) { tia.uniforms.t.value = mip[min(1, mip.length - 1)].texture; tia.uniforms.uM.value.copy(moon); ve(tia, tt); }
-    for (let i = mip.length - 1; i > 0; i--) { len.uniforms.t.value = mip[i].texture; len.uniforms.uP.value.set(1 / mip[i].width, 1 / mip[i].height); len.uniforms.uK.value = .92; ve(len, mip[i - 1]); }
-    U.tS.value = chinh.texture; U.tB.value = mip[0].texture; U.tT.value = t0 ? tt.texture : den; const co = PK_.uK.value || PK_.uMuc.value || PK_.uTrang.value || PK_.uLot.value || PK_.uCham.value || PK_.uVang.value; if (!co) { ve(cuoi, null); return; } if (!rk) rk = rt(W, H, { type: THREE.UnsignedByteType }); ve(cuoi, rk); PK_.tA.value = rk.texture; ve(kieuM, null);
+  function rush(moon) {
+    let s = primary; mip.forEach((t, i) => { bones_.uniforms.t.value = s.texture; bones_.uniforms.uP.value.set(1 / s.width, 1 / s.height); bones_.uniforms.uD.value = i ? 0 : 1; drawCmd(bones_, t); s = t; });
+    const t0 = tt && moon.z > .01; if (t0) { beamFx.uniforms.t.value = mip[min(1, mip.length - 1)].texture; beamFx.uniforms.uM.value.copy(moon); drawCmd(beamFx, tt); }
+    for (let i = mip.length - 1; i > 0; i--) { len.uniforms.t.value = mip[i].texture; len.uniforms.uP.value.set(1 / mip[i].width, 1 / mip[i].height); len.uniforms.uK.value = .92; drawCmd(len, mip[i - 1]); }
+    U.tS.value = primary.texture; U.tB.value = mip[0].texture; U.tT.value = t0 ? tt.texture : lamp; const co = PK_.uK.value || PK_.uMuc.value || PK_.uMoon.value || PK_.uLot.value || PK_.uCham.value || PK_.uGold.value; if (!co) { drawCmd(isEnding, null); return; } if (!rk) rk = rt(W, H, { type: THREE.UnsignedByteType }); drawCmd(isEnding, rk); PK_.tA.value = rk.texture; drawCmd(styleM, null);
   }
-  /** set the painting style for this frame; without a call the next frame is back to normal 3D */ const kieu = o => { for (const [k, v] of Object.entries({ uK: 0, uK2: 0, uLot: 0, uMuc: 0, uCham: 0, uTrang: 0, uVang: 0, uXaK: 14, uSo: 1, ...o })) PK_[k].value = v; };
-  return { U, size, xong, kieu, get chinh() { return chinh; }, HDR, KIEU, rt };
+  /** set the painting style for this frame; without a call the next frame is back to normal 3D */ const style_ = o => { for (const [k, v] of Object.entries({ uK: 0, uK2: 0, uLot: 0, uMuc: 0, uCham: 0, uMoon: 0, uGold: 0, uXaK: 14, uSo: 1, ...o })) PK_[k].value = v; };
+  return { U, size, rush, style_, get primary() { return primary; }, HDR, PALANQUIN, rt };
 };
 })(typeof self !== "undefined" ? self : this);

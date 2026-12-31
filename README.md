@@ -185,13 +185,13 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 - `finale.js`, `finale3d.js`: the four stages of the ending: rules (no DOM), then models, lands and films
 - `story_films.js`, `story_films3d.js`: the fourteen long films: captions, shot times and the second the bell rings (no DOM), then the staging of every shot
 - `move_lessons.js`: the move lesson on the first stage of each chapter, no DOM
-- `opening.js`, `data/opening.mp4`: first launch: tap to begin, then the opening film (rendered by `blender3d/opening2.py` with `epic.py`, graded by `opening2_post.py`, sound by `opening_audio2.py`, all outside this folder)
+- `opening.js`, `data/opening.mp4`: first launch: tap to begin, then the opening film (rendered by `source/blender3d/opening2.py` with `epic.py`, graded by `opening2_post.py`, sound by `source/opening_audio2.py`)
 - `rat.js`: rules of the rat chapter's three fights, no DOM
 - `rat3d.js`: the rat, its mice and the city under the banyan tree
 - `rat_finale3d.js`: the wooden hand, Lord Cat, Heaven's Ledger and the chapter's closing film
 - `zodiac.js`: the shared frame for the other ten chapters: a library of boss attacks and helpers for the player's moves, no DOM
-- `giap/<id>.js`: one file per chapter: the animal's moves and curse, its three opponents, story, captions and English text, no DOM
-- `zodiac3d.js`, `giap/<id>3d.js`: the models, land, effects and films of those chapters, shared parts first
+- `zodiac/<id>.js`: one file per chapter: the animal's moves and curse, its three opponents, story, captions and English text, no DOM
+- `zodiac3d.js`, `zodiac/<id>3d.js`: the models, land, effects and films of those chapters, shared parts first
 - `talismans.js`: the talisman list; their effects are in `free_roam.js`, no DOM
 - `endless_night.js`: Endless Night rules: blessings, curses, floor difficulty, daily seed, coats, no DOM
 - `accessories.js`: the accessories: list and wearing rules (no DOM), and the 3D pieces, built from code
@@ -199,15 +199,15 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 - `spirits.js`: rules of the five lake spirits, no DOM
 - `autorun.js`: auto-run script: exchanges, beats, timing and damage, no DOM
 - `cinematics.js`: auto-run staging: poses, camera and effects for every beat, also used by the free roam finale
-- `kichban/<chapter>.js`: the auto-run scripts of the zodiac chapter bosses, one file per chapter; see `kichban/README.md`
+- `autorun_scripts/<chapter>.js`: the auto-run scripts of the zodiac chapter bosses, one file per chapter; see `autorun_scripts/README.md`
 - `spirit_cinematics.js`: the same staging for Moonshade and the five lake spirits
-- `boss_intros.js`: the story intro before each boss (4 shots each; captions and shot times live in the `MO` table of `journey.js`)
-- `boss_endings.js`: the story ending after each boss is beaten (3 or 4 shots each; captions in the `HAU` table). Heaven's Ledger has the chapter film instead
+- `boss_intros.js`: the story intro before each boss (4 shots each; captions and shot times live in the `INTRO` table of `journey.js`)
+- `boss_endings.js`: the story ending after each boss is beaten (3 or 4 shots each; captions in the `OUTRO` table). Heaven's Ledger has the chapter film instead
 - `finishers.js`: a separate finale for every boss except Abyss Shell, whose finale is in `cinematics.js`
 - `scene3d.js`: real-time 3D scene, bosses, effects and camera
 - `mesh3d.js`: decodes the Blender meshes, skins the cat and rat bodies, and samples the Blender animation clips
 - `data/models.js`, `data/animations.js`: meshes and animation clips exported from Blender (generated, do not edit by hand)
-- `data/dep_<chapter>.js`: detailed meshes for the zodiac animals, bosses and arenas, sculpted in Blender by `source/blender3d/detail/<chapter>.py` (outside this folder; generated, do not edit by hand). `mesh3d.js` loads `dep_mao.js` at start and the others when their chapter is first used; a block without a match keeps the shape built in code
+- `data/detail_<name>.js`: detailed meshes for the zodiac animals, bosses and arenas, sculpted in Blender by the scripts in `source/blender3d/detail/` (generated, do not edit by hand). Most scripts share the file's name; `detail_feline.js`, `detail_finale.js`, `detail_moonPin.js` and `detail_temple.js` come from `mao.py`, `ket.py`, `trang.py` and `chua.py`. `mesh3d.js` loads `detail_feline.js` at start and the others when their chapter is first used; a block without a match keeps the shape built in code
 - `cat_rig.js`: the cat's rig: pose table, springs, planted paws, tail and ear follow-through
 - `boss_rig.js`: Abyss Shell's rig: planted legs, claws and shell sway
 - `blessings3d.js`: blessing effects, style aura, knockout scene and blessing screen in 3D
@@ -220,4 +220,4 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 - `music.js`: boss themes and roars, synthesised in a worker, no DOM
 - `i18n.js`: English and Vietnamese text
 - `data/`: film frames, models and sound
-- `thu_*.js`: rule tests, for example `node tests/test_free_roam.js 8`, `node tests/test_free_roam.js 8 rong` for one boss, `node tests/test_autorun_cat.js 12 coc` for one auto-run boss, `node tests/test_endless_night.js` for Endless Night, `node tests/test_moves.js` for the Practice Room, `node tests/test_autorun.js` for the chapter auto-run scripts, `node tests/test_journey.js` for Journey, talismans and the long Boss Rush, `node tests/test_rat.js 8 quan` for the rat chapter, `node tests/test_zodiac.js 4 dan` for one of the other ten chapters, `node tests/test_accessories.js` for the accessories, `node tests/test_lessons.js` for the move lessons and chapter unlocking, or `node tests/test_music.js` for the music
+- `tests/test_*.js`: rule tests, for example `node tests/test_free_roam.js 8`, `node tests/test_free_roam.js 8 lanternDragon` for one boss, `node tests/test_autorun_cat.js 12 toad` for one auto-run boss, `node tests/test_endless_night.js` for Endless Night, `node tests/test_moves.js` for the Practice Room, `node tests/test_autorun.js` for the chapter auto-run scripts, `node tests/test_journey.js` for Journey, talismans and the long Boss Rush, `node tests/test_rat.js 8 pants` for one rat-chapter fight, `node tests/test_zodiac.js 4 tiger` for one of the other ten chapters, `node tests/test_accessories.js` for the accessories, `node tests/test_lessons.js` for the move lessons and chapter unlocking, or `node tests/test_music.js` for the music
