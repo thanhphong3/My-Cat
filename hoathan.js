@@ -46,7 +46,7 @@
     buoc(A, m, dt) { const k = A.tuong; if (!k.hen) this.dau(A); k.doiT -= dt;
       if (k.neM && m.st === "ne") { k.neM = false; m.vx *= 1.3; m.vy *= 1.3; m.iv += .06; }
       if (m.st !== k.st) { const cu = k.st; k.st = m.st; if (this.thu && this.thu.test(cu) && !this.thu.test(m.st)) no(A, m.x, m.y, this.dap, "dap"); if (/^(jdam|jquat)$/.test(m.st)) this.hen(A, this.J3.map(o => ({ ...o, t: o.t + .2 }))); else if (/^(ksong|nhai|het)$/.test(m.st)) this.nhe(A); else if (m.st === "ep") no(A, m.x, m.y, this.dap, "dap"); }
-      if (m.st === "cao" && m.daCao) { if (!k.daC) { k.daC = true; if (m.combo === 2 && m.z <= .3 + this.san) this.hen(A, this.J3); else if (this.J && A.near(5)) this.hen(A, this.J); } } else k.daC = false;
+      if (m.st === "cao" && m.daCao) { if (!k.daC) { k.daC = true; if (m.combo === 2 && m.z <= 1.6 + this.san) this.hen(A, this.J3); else if (this.J && A.near(5)) this.hen(A, this.J); } } else k.daC = false;
       if (m.z > this.san) k.cao = Math.max(k.cao, m.z); else { if (k.cao > 1.3 && m.st !== "cao") no(A, m.x, m.y, this.dap, "dap"); k.cao = 0; }
       for (const e of k.hen) { if (e.bam) { const f = A.focus; e.x = f.x; e.y = f.y; e.z = f.z; } if ((e.t -= dt) <= 0) no(A, e.x, e.y, e, e.k || "giang"); } k.hen = k.hen.filter(e => e.t > 0);
       for (const b of k.bong) if ((b.t -= dt) <= 0) { no(A, b.x, b.y, this.bong, "bong"); if (--b.n > 0) b.t = .4; } k.bong = k.bong.filter(b => b.t > 0);
@@ -62,7 +62,7 @@
     trau: them_({ id: "suu", ten: _("NGƯU MA ĐẠI LỰC", "THE IRON BULL LORD"), phu: _("Đất đá nghe lệnh, đỡ đòn là dội lại, tặng một vạch nộ", "Stone obeys you, blocks strike back, plus one free rage bar"), tuyet: [_("KHAI SƠN PHÁ THẠCH", "MOUNTAIN SPLITTER"), _("NGƯU VƯƠNG XUẤT TRẬN", "THE BULL LORD RIDES"), _("BÀN SƠN TRẤN THẾ", "WEIGHT OF THE MOUNTAIN")],
       J3: [{ t: 0, xa: 1.4, r: 3.6, dmg: 16, the: 6, k: "dam" }, { t: .13, xa: 3.8, r: 2.4, dmg: 9, the: 3 }, { t: .26, xa: 6.2, r: 2.6, dmg: 9, the: 3 }], khung: .55, cho: 2.4, K: [{ t: .34, bam: 1, r: 2.6, dmg: 10, the: 4 }], vet: /^phi$/, lua: { r: 2, dmg: 6, the: 1.2, nhip: .4, L: 2.6 }, thu: /^ghi$/, doi: { r: 5, dmg: 26, the: 9 }, dap: { r: 4.2, dmg: 15, the: 6 } }),
     /* Mão: mỗi chiêu nở một đoá sen mực, L để lại bóng mực nở thành sen */
-    meo: them_({ id: "mao", ten: _("MẶC LIÊN KIẾM TÔN", "INK LOTUS SWORDSAINT"), phu: _("Mỗi nhát kiếm nở một đóa sen mực, tặng một vạch nộ", "Every cut blooms an ink lotus, plus one free rage bar"), tuyet: [_("NHẤT KIẾM ĐOẠN NGUYỆT", "ONE CUT, HALF A MOON"), _("MẶC ẢNH THẬP TAM", "THIRTEEN INK SHADOWS"), _("LIÊN HOA TỊCH DIỆT", "LOTUS OF SILENCE")],
+    meo: them_({ id: "mao", ten: _("MẶC LIÊN KIẾM TÔN", "INK LOTUS SWORDSAINT"), phu: _("Mỗi nhát kiếm nở một đóa sen mực, tặng một vạch nộ", "Every cut blooms an ink lotus, plus one free rage bar"), tuyet: [_("NHẤT KIẾM ĐOẠN NGUYỆT", "ONE CUT, HALF A MOON"), _("MẶC ẢNH THẤT SÁT", "SEVEN INK SHADOWS"), _("LIÊN HOA TỊCH DIỆT", "LOTUS OF SILENCE")],
       J3: [{ t: 0, xa: 1.4, r: 4.2, dmg: 18, the: 5, k: "dam" }], cho: 1.8, K: [{ t: .42, bam: 1, r: 2.8, dmg: 14, the: 4 }], KG: day(5, .34, .13, { bam: 1, dmg: 8, the: 1.6 }), bong: { r: 3.8, dmg: 18, the: 4, sau: .45 } }),
     /* Thìn: sét đánh theo nhát thứ ba và K, giữ K gọi năm tia sét, lách để lại xoáy nước nổ hai lần */
     rongcon: them_({ id: "thin", ten: _("THANH LONG HÀNG VŨ", "AZURE DRAGON OF THE RAINS"), phu: _("Sét và nước đánh theo mọi chiêu, tặng một vạch nộ", "Lightning and water follow every move, plus one free rage bar"), tuyet: [_("LONG THƯƠNG XUYÊN HẢI", "SPEAR THROUGH THE SEA"), _("CƯỠI RỒNG VƯỢT SÓNG", "RIDING THE WAVE DRAGON"), _("CỬU THIÊN LÔI VŨ", "STORM OF NINE HEAVENS")],
@@ -96,7 +96,7 @@
 
   const KHONG = new Set(["kien", "demvt", "chua"]);      // ba chương cuối đi bằng lòng tin chứ không bằng sức: không hoá thần
   const cua = A => A.tu || KHONG.has(A.quai) ? null : VAI[A.vai] || null;
-  function them(A, v) { const m = A.m; if (A.kiet > 0) v *= 1.7; /* trận còn hồi kết phía sau thì đánh ngắn hơn, cho đầy nhanh hơn */ if (!cua(A) || A.tuong || A.thanXong || A.mode !== "danh" || m.tk >= SO.DAY) return; m.tk = Math.min(SO.DAY, m.tk + v); if (m.tk >= SO.DAY) A.emit("thanday"); }
+  function them(A, v) { const m = A.m; if (A.kiet > 0) v *= 1.7; if (A.manh) v *= 2.6; /* nhặt mảnh thì đòn trúng thưa */ /* trận còn hồi kết phía sau thì đánh ngắn hơn, cho đầy nhanh hơn */ if (!cua(A) || A.tuong || A.thanXong || A.mode !== "danh" || m.tk >= SO.DAY) return; m.tk = Math.min(SO.DAY, m.tk + v); if (m.tk >= SO.DAY) A.emit("thanday"); }
   const san = A => !!cua(A) && !A.tuong && !A.thanXong && A.mode === "danh" && A.m.hp > 0 && A.m.tk >= SO.DAY;
   /** bấm F: ngừng trận, dọn đòn đang bay, giãn khoảng cách với đối thủ rồi chạy cảnh biến hình */
   function hoa(A, K) {

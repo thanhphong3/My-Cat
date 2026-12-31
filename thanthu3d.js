@@ -16,7 +16,7 @@ root.HThanThu = function (G) {
   function vatLieu(xuong, ong) {
     const m = mat({ defines: { CHE: "0." } }), kieu = ong ? "uniform" : "attribute"; m.uniforms.tX = uTX; if (ong) { m.uniforms.iA = { value: new THREE.Vector4(0, 0, 0, 1) }; m.uniforms.iB = { value: new THREE.Vector4() }; }
     m.vertexShader = (xuong ? DA : kieu + " vec4 iA;") + kieu + " vec4 iB;varying vec4 vVi;varying float vHi;" + m.vertexShader.replace("vec3 po=position;", xuong ? "mat4 mx=da();vec3 po=(mx*vec4(position,1.)).xyz;vVi=iB;vHi=iA.w;" : "vec3 po=position;vVi=iB;vHi=iA.w;").replace("vec3 no=normal;", xuong ? "vec3 no=mat3(mx)*normal;" : "vec3 no=normal;");
-    m.fragmentShader = m.fragmentShader.replace("void main(){", "varying vec4 vVi;varying float vHi;void main(){ float tan=1.;if(vHi<.999){float q=n3(vO*4.2)*.75+n3(vO*13.)*.25;tan=vHi*1.12-.06-q;if(tan<0.)discard;}").replace("vec3 em=eP*8.*(lp==9?1.:uE);", "vec3 em=eP*8.*(lp==9?1.:uE);if(uMir<.5)em+=vVi.rgb*(pow(1.-nv,2.2)*vVi.w+smoothstep(.10,0.,tan)*2.2);");
+    m.fragmentShader = m.fragmentShader.replace("void main(){", "varying vec4 vVi;varying float vHi;void main(){ float tan=1.;if(vHi<.999){float q=n3(vO*4.2)*.75+n3(vO*13.)*.25;tan=vHi*1.12-.06-q;if(tan<0.)discard;}").replace("vec3 em=eP*8.*(lp==9?1.:uE);", "float sg0=max(c.r,max(c.g,c.b));if(lp!=9)c*=1./(1.+max(sg0-.28,0.)*1.5);"/* màn ban ngày nắng gắt: ghìm chỗ quá sáng để lông và giáp còn nét */+"vec3 em=eP*8.*(lp==9?1.:uE);if(uMir<.5)em+=vVi.rgb*(1.-.55*clamp(sg0*1.2,0.,1.))*(pow(1.-nv,2.2)*vVi.w+smoothstep(.10,0.,tan)*2.2);");
     return m;
   }
   function taoKho(ten, g, xuong) {
