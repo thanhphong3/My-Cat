@@ -1,6 +1,6 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nghe import *
-for t_ in ('canh.py', 'chung.py'): exec(open(os.path.join(H_, t_), encoding='utf8').read())
+from guardian_lion import *
+for t_ in ('arena.py', 'common.py'): exec(open(os.path.join(H_, t_), encoding='utf8').read())
 c = Chuong("chua"); VANG, VG2, SON, KEM = (1, .80, .34), (.78, .50, .18), (.86, .20, .15), (.98, .93, .84)
 kv = dict(mau=lambda P, N: tron(V3(*VG2), V3(*VANG), np.clip(.55 + .5 * N[:, 2], 0, 1)), bong=1, lop=KIM); vg = lambda P, N, *a_: tron(V3(*VG2), V3(*VANG), np.clip(.5 + .5 * N[:, 2], 0, 1))
 def nguoc(m): m["n"] = -m["n"]; m["i"] = m["i"][:, ::-1]; return m

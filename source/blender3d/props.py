@@ -2,7 +2,7 @@
 blender -b --factory-startup --python props.py  ->  _tam/3d2/phu_daocu.json, then python bundle.py. Puppet faces toward -y, z up."""
 import sys, os, json, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nan import *
+from sculpt import *
 T_ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_tam")
 VANG, SON, DEN, KEM = (.94, .66, .24), (.78, .14, .10), (.06, .06, .10), (.96, .90, .78)
 

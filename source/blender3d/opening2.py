@@ -3,9 +3,9 @@
    Outputs EXR frames plus <shot name>.json (light source positions, flash intensity...) for blender3d/opening2_post.py to grade. Timestamps match the subtitles in web/opening.js."""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from su_thi import *
-import su_thi
-from su_thi import _M, _suong
+from epic import *
+import epic
+from epic import _M, _suong
 
 FPS = 24
 #        name    from    to

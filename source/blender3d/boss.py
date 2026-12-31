@@ -1,6 +1,6 @@
 """Giáp Uyên and Đăng Long remodelled: stone blocks, the dragon head takes its shape from the head model set (_tam/mohinh_truoc.js), blended and carved with detail; crab legs, claw fingers and lantern segments modelled anew."""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from phu import *; import phu
+from extras import *; import extras
 DA, DAT, TIM = (.31, .35, .45), (.21, .24, .32), (.56, .26, .65)
 def goi_khoi(m):
     """old mesh -> base-block format like nan.json, each connected piece is one block"""

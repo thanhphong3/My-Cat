@@ -1,7 +1,7 @@
 """The Iron Horse re-sculpted: solid body of iron plates (Voronoi cells), fire glowing in every seam, bigger legs.
 Source blocks come from the game via _tam/ghi_ngua.js (_tam/nan_ngua.json).  blender -b --factory-startup --python blender3d/horse.py  outputs _tam/3d2/phu_nguasat.json; bundle.py merges it."""
 import sys, os, json; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from phu import *
+from extras import *
 
 def tam_sat(M, to_, sau):
     """paint iron plates and fire seams onto the sculpted mesh; keep the gold (ropes, rings) and glowing eyes"""

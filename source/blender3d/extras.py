@@ -2,7 +2,7 @@
 Base meshes come from the game (_tam/nan.json); each solid becomes a distance field, blended for seamless skin, plus per-creature bumps, with baked ambient occlusion.
 blender -b --python extras.py -- coc ly ...   writes _tam/3d2/phu_<name>.json; bundle.py combines them."""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nan import *
+from sculpt import *
 from mathutils.bvhtree import BVHTree
 from mathutils import Vector
 import time

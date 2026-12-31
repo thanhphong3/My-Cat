@@ -1,7 +1,7 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nghe import *
-for t_ in ('canh.py', 'chung.py'): exec(open(os.path.join(H_, t_), encoding='utf8').read())
-import meo as _meo
+from guardian_lion import *
+for t_ in ('arena.py', 'common.py'): exec(open(os.path.join(H_, t_), encoding='utf8').read())
+import cat as _meo
 from math import sqrt
 c = Chuong("mao", ["chung"]); c.vt = "meo"
 VANG, VG2, TRANG_, SEN, SEN2, SON, NGOC_, TOI = (1, .80, .34), (.78, .50, .18), (1, .97, .90), (1, .50, .60), (1, .86, .84), (.90, .18, .13), (.32, .80, .64), (.10, .08, .13)

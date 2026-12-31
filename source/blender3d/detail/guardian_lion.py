@@ -4,8 +4,8 @@ Base meshes are extracted from the game by _tam/dep/ghi.js (goc_<chapter>.json).
 Output is web/data/dep_<chapter>.js; web/mesh3d.js loads it and swaps the contents of exactly the mesh "name.number#vertexcount"."""
 import sys, os, time, zlib
 H_ = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H_, os.path.join(H_, "..")]
-from phu import *
-import phu, nan as _nan
+from extras import *
+import extras, nan as _nan
 GOC = os.path.join(H_, "..", "..", "_tam", "dep"); WEB = os.path.join(H_, "..", "..", "web", "data")
 # materials, matching the numbers in the shader (web/scene3d.js)
 LONG_, VAI_, GO_, KIM, DA_, LA_, THIT, MEN, MAT_, DAT_, VAY, MA, ROM, CO_, GIAY, NCO, NDAT, NLAT, NCAT, DOI = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 20, 21, 22, 23, 24
@@ -225,7 +225,7 @@ def _van(o):
 PHAN = tuple(int(x) for x in os.environ["DEP_PHAN"].split("/")) if os.environ.get("DEP_PHAN") else None      # "i/n": only build part i of n parts, _tam/dep/dung.sh merges them
 
 # ------------------------------------------------ skin over the player's skeleton, using the cat's rig
-from meo import tu_the_goc, LT, LS, VAI, HONG, XUONG as XUONG_
+from cat import tu_the_goc, LT, LS, VAI, HONG, XUONG as XUONG_
 def goc_xuong():
     G = {}
     for t in ("tren", "duoi", "ban", "dui", "cang", "chan"):

@@ -1,6 +1,6 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nghe import *
-for t_ in ('canh.py', 'chung.py'): exec(open(os.path.join(H_, t_), encoding='utf8').read())
+from guardian_lion import *
+for t_ in ('arena.py', 'common.py'): exec(open(os.path.join(H_, t_), encoding='utf8').read())
 c = Chuong("dau")
 CO1, CO2, CO3, NAU, NAU2, XANH, XANH2, DO, MO, CHAN, VANG, SON, KEM, GO1, GO2, TIMN, TRG = (1, .80, .34), (.94, .50, .16), (1, .90, .58), (.74, .30, .13), (.44, .16, .10), (.10, .46, .46), (.06, .16, .28), (.95, .13, .12), (1, .74, .26), (.98, .66, .22), (.98, .76, .32), (.86, .16, .13), (.98, .93, .84), (.56, .34, .21), (.28, .17, .13), (.34, .26, .44), (.99, .975, .95)
 th = dict(bong=.45, vien=1, lop=LONG_); kv = dict(mau=VANG, bong=1, lop=KIM); long_ = loang_(CO2, CO1, 6.)

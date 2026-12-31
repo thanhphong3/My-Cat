@@ -1,5 +1,5 @@
 # plants, rocks and houses for backdrops: branches are SDF blocks, leaves are curved blades arranged into crowns (LA_ material in the shader), a few thousand triangles per object since they're instanced
-import nan as _nan
+import sculpt as _nan
 _r = lambda s: np.random.default_rng(s)
 def chat_(q, lop, tso=.5, ao=None):
     """keep the original block shapes, only add materials"""

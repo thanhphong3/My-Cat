@@ -1,6 +1,6 @@
 """The Ink Lotus cat (shared with Moonshade) and the Rat: one continuous skin mesh, four legs, wrapped around the skeleton driven by web/cat_rig.js."""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nan import *
+from sculpt import *
 LT, LS, VAI, HONG = .235, .245, (.118, -.185, .5), (.175, .085, .225)
 XUONG = ["than", "tren+", "duoi+", "ban+", "tren-", "duoi-", "ban-", "dui+", "cang+", "chan+", "dui-", "cang-", "chan-"]
 LONG, SOFT, TAT, ES, EL = (.078, .078, .118), (.150, .146, .205), (.165, .158, .225), (.03, .03, .045), (.03, .03, .05)

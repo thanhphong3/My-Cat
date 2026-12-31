@@ -1,6 +1,6 @@
 """quick snapshots of meshes with Workbench: xem(list of (mesh, position), image file, view angles)"""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nan import *
+from sculpt import *
 def xem(L, tep, goc=((25, 15), (-50, 10), (155, 15)), cao=None, w=560, h=560):
     for o in list(bpy.context.scene.objects): bpy.data.objects.remove(o)
     lo, hi = np.full(3, 9e9), np.full(3, -9e9)
