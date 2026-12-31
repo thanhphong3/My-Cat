@@ -1,5 +1,5 @@
-/* Cảnh dứt điểm của mười hai con giáp (trận tự do): cạn máu đối thủ, bấm trúng nhịp cuối của hồi kết thì con giáp hoá thần tướng, thần thú hiện ra sau lưng, cả hai lao vào đối thủ theo lối riêng của mình,
-   rồi mới tới đoạn kết riêng của từng đối thủ (kichban/, dienket.js). Thời lượng do luật giữ (DUT trong kich.js): chưa nạp xong mô hình thì con thú thường đóng thay, trận không bao giờ khựng. */
+/* Cảnh dứt điểm của mười hai thần tướng (trận tự do): cạn máu đối thủ lúc đang hoá thần thì thần tướng tụ lực, thần thú hiện ra sau lưng, cả hai lao vào đối thủ theo lối riêng của mình,
+   nổ xong là đối thủ gục, sang đoạn sau cú đánh trong đoạn kết riêng của từng đối thủ (kichban/, dienket.js). Thời lượng do luật giữ (DUT trong kich.js): chưa nạp xong mô hình thì con thú thường đóng thay, trận không bao giờ khựng. */
 (function (root) {
 "use strict";
 root.HDutDiem = function (G) {
@@ -46,14 +46,14 @@ root.HDutDiem = function (G) {
   /** t giây kể từ lúc bấm trúng; boss(): dựng đối thủ như lúc đang chờ bấm */
   function ve(dt, A, t, boss) {
     if (t < truoc) { r = {}; shot = ""; P = null; } truoc = t; u = t; const m = A.m, i = TG.id(A), c = TG.mau(i); if (!c) { boss(); return; } const nguoi = TG.co(A), hep = tiLe() < 1 ? 1.3 : 1;
-    const mo = t < M.lao; if (!mo) boss(); if (!P) { const f = A.focus, b = A.b, a = ang(b.x - m.x, b.y - m.y), [fx, fy] = dir(a), kb = root.HKich.KB[A.quai], R = kb ? min(3, kb.kt.R) : A.quai === "cua" ? 3.6 : A.quai === "rong" ? 2.4 : 1.6; P = { i, c, x: b.x, y: b.y, a, fx, fy, R, H: clamp(f.z, 1, 4), L: clamp(hypot(b.x - m.x, b.y - m.y), R + 5.5, 9) }; }
+    const mo = t < M.lao; if (!mo || !P) boss(); if (!P) { const f = A.focus, b = A.b, a = ang(b.x - m.x, b.y - m.y), [fx, fy] = dir(a), kb = root.HKich.KB[A.quai], R = kb ? min(3, kb.kt.R) : A.quai === "cua" ? 3.6 : A.quai === "rong" ? 2.4 : 1.6; P = { i, c, x: b.x, y: b.y, a, fx, fy, R, H: clamp(f.z, 1, 4), L: clamp(hypot(b.x - m.x, b.y - m.y), R + 5.5, 9) }; }
     const cam = (key, x, y, z, lx, ly, lz, fov, roll = 0) => { if (shot !== key) { shot = key; K.cut = true; } const R = hypot(x, y); if (R > 20.3) { x *= 20.3 / R; y *= 20.3 / R; } setCam(x, y, z, lx, ly, lz, fov, dt, 0); K.roll = roll; lay(max(1.2, hypot(x - lx, y - ly)), .3); };
-    const [hx, hy] = pt(-P.L), anh = (x, y, z, a, clip, uu, mon) => { if (nguoi) { mg.visible = false; TG.mac(i, x, y, z, a, 1.3, { clip, u: uu, vien: c.mau, sang: .55 }, mon); } else { mg.visible = true; mg.position.set(x, y, z); mg.rotation.z = a; } };
+    const [hx, hy] = pt(-P.L), anh = (x, y, z, a, clip, uu) => { if (nguoi) { mg.visible = false; TG.mac(i, x, y, z, a, 1.3, { clip, u: uu, vien: c.mau, sang: .55 }); } else { mg.visible = true; mg.position.set(x, y, z); mg.rotation.z = a; } };
     KK.toiD = max(KK.toiD, t < M.no ? .6 : .6 * (1 - khuc(t, M.no + .3, M.T)));
     if (mo) { anQuai(); H.an(hx, hy, 2 + 1.8 * ease(t / M.lao), ease(t / .5), c.mau, c.phu, .8, t < M.thu ? 2 : 3); }
 
-    if (t < M.thu) {      // 1. giáp bay về, mắt loé
-      const w = t / M.thu, mon = {}; root.HHoaThan.MON.concat("choang").forEach((k, j) => { const g = khuc(w, .10 + j * .07, .46 + j * .07); if (g > 0) mon[k] = { o: (1 - g) ** 2, hien: min(1, g * 4) }; }); anh(hx, hy, 0, P.a, w > .8 ? "oai" : "nap", w > .8 ? w - .8 : t * 1.2, mon);
+    if (t < M.thu) {      // 1. tụ lực, mắt loé
+      const w = t / M.thu; anh(hx, hy, 0, P.a, w > .8 ? "oai" : "nap", w > .8 ? w - .8 : t * 1.2);
       if (once("mo")) { tieng("tuongtia", .9, .8); tieng("hien", .9, .6); flash.c = "#fff"; flash.a = .5; quad(1, hx, hy, 1, 8, .4, .6, c.mau, .9); K.punch = .8; }
       for (let j = 0; j < 7; j++) { const e = P.a + j * .62 - 1.86 + PI / 2; H.lua(hx + cos(e) * 2.1, hy + sin(e) * 2.1, 0, .8, 1.2 + 1.8 * w, c.mau, .8 * w, j); } for (let j = 0; j < 5; j++) { const e = random() * TAU, q = 2.6; hat(hx + cos(e) * q, hy + sin(e) * q, .3 + 2.6 * random(), -cos(e) * 6, -sin(e) * 6, 0, j % 2 ? c.mau : c.sang, .16, .4, 0, 0); }
       if (w > .82 && once("mat")) { tieng("nechuan", .9, 1.2); tieng("songda", .7, .9); quad(2, hx + P.fx * .7, hy + P.fy * .7, 2.35, .3, 5, .25, C.trang, 1, false, 4); vong(hx, hy, .6, 9, 1.6, .7, c.mau); K.sh = .7; }
@@ -71,7 +71,7 @@ root.HDutDiem = function (G) {
       if (once("no")) { tieng("songda", 1, .5); tieng("trungnang", 1, .5); tieng("thaden", 1, .6); flash.c = "#fff"; flash.a = .6; if (!KK.giam) KK.man = 1; K.sh = 2; K.punch = 1.4; chop(1); chan(P.x, P.y, P.H, .10, 1, 1.5); vong(P.x, P.y, 1, 20, 3, 1.1, c.mau); vong(P.x, P.y, .5, 13, 1.8, .8, c.sang); quad(1, P.x, P.y, .15, 2, 30, .8, c.mau, 1, true); quad(2, P.x, P.y, P.H, 1, 9, .25, C.trang, .9, false, 2); burst(P.x, P.y, P.H, 80, c.mau, { v: 15, s: .26, l: 1.2 }); burst(P.x, P.y, P.H, 50, c.phu, { v: 10, s: .3, l: 1.6, g: -2 }); H.bui(P.x, P.y, .2, 18, [.42, .34, .28], { v: 11, s: 3.2, l: 1.5 }); for (let j = 0; j < 3; j++) slash(P.x, P.y, P.H, 4 + P.R, j * 1.05 + .4, j ? c.mau : c.sang, j % 2 ? 1 : -1, .7); }
       const g = 1 - khuc(s, .7, 1.25); H.nut(P.x, P.y, 8, out(s * 3), c.mau, 1.2 * g, 5); H.cot(P.x, P.y, 0, 1.4 + 2.2 * out(s * 2), 17, c.sang, c.phu, .75 * g, c.cot); for (let j = 0; j < 12; j++) { const e = j * TAU / 12, R = P.R + 1.4 + 3.4 * out(s * 2); H.lua(P.x + cos(e) * R, P.y + sin(e) * R, 0, 1.2, 2.4, j % 2 ? c.mau : c.phu, g, j); }
       const D = P.R + 4.6; if (sau) anh(...pt(D), 0, P.a, "oai", (s - .42) * .5); else anh(...pt(lerp(-P.R - 1.2, D, out(s * 3))), .6 * (1 - s * 2), P.a, "cao1", .3 + .6 * s);
-      if (sau) { const v = khuc(s, .42, M.T - M.no), [x, y] = pt(D + (5.2 - .5 * v) * hep, -1.5 + .5 * v), [lx, ly] = pt(D - 1.6, .7); cam("d4", x, y, .7 + .12 * v, lx, ly, 2.0, 56, -.05); return; }
+      if (sau) { const v = khuc(s, .42, M.T - M.no), [x, y] = pt(D + (5.2 - .5 * v) * hep, -1.5 + .5 * v), [lx, ly] = pt(D - 1.6, .7); if (t > M.T - .12) { flash.c = "#fff"; flash.a = .7; } cam("d4", x, y, .7 + .12 * v, lx, ly, 2.0, 56, -.05); return; }
     }
     const [g0, xa, z, lz, fov, lu] = MAY[i], g = P.a + PI + g0 + lu * (q + s * .6), R = xa * hep * (1 - .12 * q) * (1 + .22 * max(0, P.R - 1.8)); cam("d3", P.x + sin(g) * R, P.y - cos(g) * R, z, ...pt(-1.6 * (1 - q)), lerp(lz, P.H, q), fov, .05 * (q - .5));
   }

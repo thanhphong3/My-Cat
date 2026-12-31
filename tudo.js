@@ -149,7 +149,7 @@
       }
       if (k.cap === 2 ? k.n >= C.n && !k.xa && this.mt > C.h0 + C.buoc * C.n + .1 : k.cap === 3 && !k.xa && this.mt > C.no + .5) { k.xa = true; const R = cua ? 8.5 : 6.5, x = f.x + Math.cos(k.a) * R, y = f.y + Math.sin(k.a) * R, l = Math.max(1, hyp(x, y) / (RA - .5)); m.x = x / l; m.y = y / l; m.z = 0; m.a = ang(m.x - f.x, m.y - f.y); m.st = "di"; m.t = 0; m.spd = m.vx = m.vy = m.vz = 0; this.emit("tuyetxa"); }
       if (!k.no && this.mt >= C.no) { k.no = true; this.emit("tuyetno", f); this.hurtBoss(b.max * C.cuoi * (k.than || 1), 0, f.x, f.y, f.z + 1, { tuyet: true, nang: true, chi: true, k: "tuyet" }); }
-      if (this.mt >= C.T) { this.mode = "danh"; this.tc = null; if (k.than && k.cap === 3) THAN.het(this); m.st = "di"; m.t = 0; m.iv = 1; m.combo = -1; m.a = ang(f.x - m.x, f.y - m.y); this.set("choang", C.cho); this.emit("tuyetxong"); const c = b.st; b.st = "nghi"; this.kiemTra(); if (b.st === "nghi") b.st = c; }
+      if (this.mt >= C.T) { this.mode = "danh"; this.tc = null; m.st = "di"; m.t = 0; m.iv = 1; m.combo = -1; m.a = ang(f.x - m.x, f.y - m.y); this.set("choang", C.cho); this.emit("tuyetxong"); const c = b.st; b.st = "nghi"; this.kiemTra(); if (b.st === "nghi") b.st = c; if (k.than && k.cap === 3) THAN.het(this); }
     }
     /** cấp 2: mỗi nhát mèo hiện ra ở một phía khác quanh boss */
     chemQuanh(k, f, cua) { const m = this.m, i = k.n - 1, a = k.a + i * 2.4, R = cua ? 4.4 : 2.4, x = f.x + Math.cos(a) * R, y = f.y + Math.sin(a) * R, l = Math.max(1, hyp(x, y) / RA); m.x = x / l; m.y = y / l; m.z = Math.max(0, f.z - 1.4 + 1.1 * (i % 3)); m.a = ang(f.x - m.x, f.y - m.y); m.st = "cao"; m.t = 0; m.combo = i % 3; m.d = .3; }
@@ -157,15 +157,15 @@
     get conHoiSinh() { const n = HOISINH[this.levelId]; return n == null ? Infinity : Math.max(0, n - this.dem.hoisinh); }
     revive() { const m = this.m; m.hp = 60; m.iv = 2.5; m.st = "di"; m.t = 0; this.h = []; this.p = this.p.filter(p => p.k === "sen"); this.mode = "danh"; this.score = Math.floor(this.score / 2); this.dem.hoisinh++; this.hoa = []; this.b.ket = false; if (this.quai === "cua" || (this.D && !this.D.bay)) this.b.z = 0; this.set("nghi", 1.6); this.buf = null; if (this.tu) this.tu.dong(); }
     finish() {
-      THAN.het(this); this.h = []; this.p = []; this.hoa = []; this.b.ket = false; this.slow = 0; this.m.nap = false; this.buf = null; this.hen = []; this.b.chay = this.b.bang = 0; this.tat = !this.coKet; this.emit("kiet");
-      this.mode = "kiet"; this.mt = 0; this.set("choang", 99);
+      this.ketThan = this.coKet && !!this.tuong; /* gục lúc đang là thần tướng, kể cả bởi tuyệt chiêu chốt của thần tướng */ THAN.het(this); this.h = []; this.p = []; this.hoa = []; this.b.ket = false; this.slow = 0; this.m.nap = false; this.buf = null; this.hen = []; this.b.chay = this.b.bang = 0; this.tat = !this.coKet; this.emit("kiet");
+      this.mode = "kiet"; this.mt = this.ketThan ? 1.5 : 0; this.set("choang", 99);
     }
     /** Liên chiến: vào trận sau với máu, nộ, điểm và số liệu của trận trước; được nghỉ lấy lại một phần máu. he: chuỗi này dài bằng mấy trận thường, dùng để xếp hạng; hoi: phần máu hồi lại */
     noi(cu, he = 1.8, hoi = .4) { const m = this.m, o = cu.m; m.hp = Math.min(m.max, Math.round(Math.max(0, o.hp) + hoi * m.max)); m.no = o.no; m.tk = o.tk || 0; m.sen = Math.max(30, o.sen); this.score = cu.score; this.best = cu.best; this.t = cu.t; this.dem = { ...cu.dem, chuan: cu.dem.chuan + this.dem.chuan }; this.he = he; if (this.tu && cu.tu) this.tu.count = { ...cu.tu.count }; }
     /** Đêm Vô Tận: sang tầng sau, mang theo máu, nộ, điểm và phong độ; hoi: phần máu được hồi */
     noiDem(cu, hoi) { const m = this.m, o = cu.m; m.hp = Math.min(m.max, Math.round(Math.max(1, o.hp) + hoi * m.max)); m.no = o.no; m.tk = o.tk || 0; m.sen = Math.max(30, o.sen); this.score = cu.score; this.best = cu.best; this.t = cu.t; this.dem = { ...cu.dem }; this.pd = cu.pd * .6; this.trungN = cu.trungN; }
     /** trận tự do: boss kiệt sức thì chuyển sang hồi kết dàn sẵn (kich.js, dienanh.js), giống chế độ tự chạy */
-    hoiKet() { const m = this.m; this.tdo = true; this.tu = new Kich(this); this.mode = "danh"; this.mt = 0; Object.assign(m, { st: "di", t: 0, vx: 0, vy: 0, vz: 0, z: 0, iv: 0, tgt: null }); this.bong = []; if (this.D) HOI.xoa(this); this.tu.vao(ketCua(this.quai)); this.emit("ket"); }
+    hoiKet() { const m = this.m; this.tdo = true; this.tu = new Kich(this); this.mode = "danh"; this.mt = 0; Object.assign(m, { st: "di", t: 0, vx: 0, vy: 0, vz: 0, z: 0, iv: 0, tgt: null }); this.bong = []; if (this.D) HOI.xoa(this); if (this.ketThan) this.tu.dutDiem(ketCua(this.quai)); else this.tu.vao(ketCua(this.quai)); this.emit("ket"); }
     set(st, T = 0) { const b = this.b; b.st = st; b.t = 0; b.T = T; b.s = 1; b.n = 0; b.fired = false; if (this.D) HOI.doi(this, st); this.emit("quai", st); }
 
     /** Phòng tập: máu, sen và nộ tự đầy lại, boss giữ đúng giai đoạn và đòn đã chọn */

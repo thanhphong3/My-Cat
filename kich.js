@@ -133,7 +133,7 @@
     release(k) { if (this.held && (k === "*" || k === "K")) this.held = false; }
     hit(g, text) {
       const A = this.A, q = this.nh; this.held = false; this.grade = g; this.count[g]++; this.streak++; A.score += Math.round(DIEM[g][0] * (1 + .1 * Math.min(10, this.streak - 1))); A.themNo({ perfect: 13, great: 10, good: 7 }[g]); if (g === "perfect" && q.thu) A.dem.nechuan++;
-      this.tg = q.don ? q.don.reduce((s, d) => s + d[1], 0) : 0; if (this.cuoi && A.tdo) this.sang("than", DUT.T); else this.sang("trung", q.T); A.emit("tuhit", { q, key: this.k, grade: g, text: text || CHU[g] }); if (this.hoi.id === "pha3") { this.thuc = true; A.emit("thuctinh"); }
+      this.tg = q.don ? q.don.reduce((s, d) => s + d[1], 0) : 0; this.sang("trung", q.T); A.emit("tuhit", { q, key: this.k, grade: g, text: text || CHU[g] }); if (this.hoi.id === "pha3") { this.thuc = true; A.emit("thuctinh"); }
     }
     miss(why) { const q = this.nh; this.held = false; this.count.miss++; this.streak = 0; this.sang("truot", q.truot); this.A.emit("tumiss", { q, why }); }
     /** một cú đánh trúng boss */
@@ -159,10 +159,14 @@
         else if (!this.push) { this.pos -= .55 * dt; if (this.age > .5) { this.push = true; this.pos = .24 + Math.min(.16, this.taps0 * .012); this.A.emit("danger"); } }
         else { this.pos -= this.L.drain * dt; if (this.pos >= .98) this.hit("perfect", "BỨT PHÁ!"); else if (this.pos <= .03) this.miss("BỊ ĐẨY LÙI!"); } return;
       }
-      if (this.gd === "than") { this.t += dt; if (this.t >= this.T) this.sang("trung", q.T); return; }
+      if (this.gd === "than") { this.t += dt; if (this.t >= this.T) this.guc(); return; }
       this.t += d; if (this.gd === "trung") { for (const x of q.don || []) if (t0 < x[0] && this.t >= x[0]) this.danh(x); } else if (t0 < q.hut && this.t >= q.hut) { this.dau(); if (this.A.mode !== "danh") return; }
       if (this.t >= this.T) this.het();
     }
+    /** đối thủ gục lúc người chơi đang là thần tướng: vào thẳng cảnh dứt điểm, không phải bấm nhịp */
+    dutDiem(h) { this.hoi = h; this.j = h.nhip.length - 1; this.truoc = h.id; this.clear(); this.nhanh = 1; this.dung = 0; this.k = this.nh.key; this.grade = "perfect"; this.nhay = 0; this.A.emit("hoi", h.id); this.sang("than", DUT.T); }
+    /** nổ xong thì đối thủ gục luôn: nhảy qua cú đánh của dạng thú trong nhịp cuối (đòn nặng nhất, nếu nó tới sớm; không thì đòn đầu), tới đoạn sau cú đánh */
+    guc() { const q = this.nh, D = q.don, n = D.reduce((x, d) => d[1] > x[1] ? d : x), x = n[0] <= 2.5 ? n[0] : D[0][0] <= 1.5 ? D[0][0] : -.25; this.sang("trung", q.T); this.t = this.nhay = x + .25; }
     /** hết một nhịp: sang nhịp sau, làm lại, hoặc sang hồi khác */
     het() {
       const q = this.nh, hong = this.gd === "truot"; if (hong && q.lai) { this.clear(); this.sang("mo", Math.min(.5, q.vao)); return; }
