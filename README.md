@@ -203,12 +203,16 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 - `luoi3d.js`: decodes the Blender meshes, skins the cat and rat bodies, and samples the Blender animation clips
 - `data/mohinh.js`, `data/chuyendong.js`: meshes and animation clips exported from Blender (generated, do not edit by hand)
 - `data/dep_<chapter>.js`: detailed meshes for the zodiac animals, bosses and arenas, sculpted in Blender by `blender3d/dep/<chapter>.py` (outside this folder; generated, do not edit by hand). `luoi3d.js` loads `dep_mao.js` at start and the others when their chapter is first used; a block without a match keeps the shape built in code
+- `data/tuyet_<chapter>.js`: spirit beasts and their animation clips, built in Blender by `dep/tuyet.py` (generated, do not edit by hand). Loaded when that animal is played; `tuyet_chung.js` holds the shared rocks
 - `khopmeo.js`: the cat's rig: pose table, springs, planted paws, tail and ear follow-through
 - `khopboss.js`: Abyss Shell's rig: planted legs, claws and shell sway
 - `phep3d.js`: blessing effects, style aura, knockout scene and blessing screen in 3D
 - `anh3d.js`: Moonshade's poses, clones, effects and camera shots
 - `hoi3d.js`: the five lake spirits: models, poses, effects and camera shots
 - `tuyet3d.js`: the three ultimate cinematics
+- `tuyet_rieng.js`: the ultimates of the other eleven zodiac animals, three scenes each: choreography, camera and timing
+- `thanthu3d.js`: the spirit beasts and props those scenes use: skinned instances, tube bodies for the dragon and snakes, dissolve and rim light
+- `hieuung3d.js`: the effects those scenes use: moon and sun, flames, dust, ground cracks, drum seals, light columns, ribbons, silk lotus
 - `canhvat.js`: scenery and weather
 - `hau3d.js`: post-processing (bloom, moon rays, depth of field, colour) and the eleven picture styles of the long films
 - `chieu.js`: the move list and every boss attack, used by the move list and the Practice Room, no DOM
