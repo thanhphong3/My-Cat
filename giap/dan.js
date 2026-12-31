@@ -37,8 +37,8 @@
       },
       /** đom đóm quanh cọp: chạy tới thì chúng tản ra, đứng yên thì chúng đậu lại, cho thêm sen và nộ */
       sau(A, m, dt) {
-        const K = G.K; A.hienT = m.st === "di" && !m.nap && m.z < .1 && m.spd < 3.4 ? (A.hienT || 0) + dt : 0; if (!A.dom) A.dom = Array.from({ length: 3 }, (q, i) => ({ x: Math.cos(i * 2.1) * 9, y: Math.sin(i * 2.1) * 9, z: 1, t: i * 1.5, cho: 1 + i }));
-        for (const o of A.dom) { o.t += dt; o.z = 1 + .35 * Math.sin(o.t * 2.1); if ((o.cho -= dt) > 0) continue; const dx = m.x - o.x, dy = m.y - o.y, d = hyp(dx, dy) || 1, lai = A.giai ? d < 9 : A.hienT > .35 && d < 14; if (lai) { const v = (A.giai ? 8 : 5.5) * dt; o.x += dx / d * v; o.y += dy / d * v; } else if (d < 4.6 && !A.giai) { o.x -= dx / d * 8.5 * dt; o.y -= dy / d * 8.5 * dt; } else { o.x += Math.cos(o.t * .8) * dt; o.y += Math.sin(o.t * 1.1) * dt; } K.giu(o, K.RA - 1.5);
+        const K = G.K, giai = A.giai || !!A.tuong; A.hienT = m.st === "di" && !m.nap && m.z < .1 && m.spd < 3.4 ? (A.hienT || 0) + dt : 0; if (!A.dom) A.dom = Array.from({ length: 3 }, (q, i) => ({ x: Math.cos(i * 2.1) * 9, y: Math.sin(i * 2.1) * 9, z: 1, t: i * 1.5, cho: 1 + i }));
+        for (const o of A.dom) { o.t += dt; o.z = 1 + .35 * Math.sin(o.t * 2.1); if ((o.cho -= dt) > 0) continue; const dx = m.x - o.x, dy = m.y - o.y, d = hyp(dx, dy) || 1, lai = giai ? d < 9 : A.hienT > .35 && d < 14; if (lai) { const v = (giai ? 8 : 5.5) * dt; o.x += dx / d * v; o.y += dy / d * v; } else if (d < 4.6 && !giai) { o.x -= dx / d * 8.5 * dt; o.y -= dy / d * 8.5 * dt; } else { o.x += Math.cos(o.t * .8) * dt; o.y += Math.sin(o.t * 1.1) * dt; } K.giu(o, K.RA - 1.5);
           if (d < .8 && lai) { m.sen = Math.min(100, m.sen + 14); A.themNo(5); A.dem.dom = (A.dem.dom || 0) + 1; A.emit("vaichieu", "dom"); const a = A.rnd() * 6.283, r = 6 + A.rnd() * 9; o.x = Math.cos(a) * r; o.y = Math.sin(a) * r; o.cho = 5; } }
       },
       chu: { "Mặc Liên": "Dần", "Mặc Liên kiệt sức": _("Dần kiệt sức", "Dan is worn out"), "Cào": _("Tát vuốt", "Claw"), "Ném sen": _("Gầm", "Roar"), "Né": _("Lách", "Sidestep"), "cào": _("tát vuốt", "claw"), "né": _("lách", "sidestep"),

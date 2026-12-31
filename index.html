@@ -31,7 +31,7 @@ body.td #san,body.nen3 #san{width:100vw;height:100vh;height:100dvh;aspect-ratio:
 #can{position:fixed;z-index:2;display:none;left:max(14px,env(safe-area-inset-left));bottom:14px;width:128px;height:128px;border-radius:50%;background:#0b0e1c80;border:3px solid #fff1d666;touch-action:none;place-items:center;pointer-events:none;opacity:.45}#can.cam{bottom:auto!important;transform:translate(-50%,-50%);opacity:1;transition:none}
 #can i{width:56px;height:56px;border-radius:50%;background:var(--kem);opacity:.85;pointer-events:none}
 body.cham.td.choi.tay #can{display:grid}body.ngung #can,body.ngung #pad{visibility:hidden}#can,#pad{transition:opacity .2s}@media(orientation:landscape){body.canh #can,body.canh #pad{opacity:0}}
-#pad .pN,#pad .pU{display:none}
+#pad .pN,#pad .pU,#pad .pF{display:none}
 button{font:800 16px/1.2 var(--chu);color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
 #san canvas,#goc,#pad,#pad button{touch-action:none}html.phong,html.phong body,html.phong #san,html.phong #pad{touch-action:auto}
 button:focus-visible,label:focus-within{outline:3px solid var(--kem);outline-offset:3px}
@@ -147,8 +147,8 @@ body:not(.choi) #goc{top:12px;right:12px;bottom:auto;left:auto}body.sanh #tieng,
 #pad button:not(.goi){opacity:.62}
 @keyframes goi{to{transform:scale(1.08)}}
 body.cham.choi #pad{display:flex}
-body.cham.td.choi.tay #pad{--u:clamp(80px,25vmin,112px);display:block;position:fixed;width:0;height:0;right:calc(var(--u)*.98);bottom:calc(var(--u)*.9)}body.cham.td.choi.tay #pad button{position:absolute;width:calc(var(--u)*.74);left:calc(var(--u)*var(--x));bottom:calc(var(--u)*var(--y));transform:translate(-50%,50%)}body.cham.td.choi.tay #pad .pJ{--x:0;--y:0;width:var(--u)}#pad .pL{--x:-1.03;--y:-.18}#pad .pK{--x:-.80;--y:.67}#pad .pN{--x:.02;--y:1.04}#pad .pU{--x:-.68;--y:1.60}body.cham.td.tay #pad .pN{display:block}body.td.tay #pad button:not(.goi){opacity:.92}
-body.cham.td.choi.du #pad .pU{display:block}body.motk #can,body.motk:not(.chok) #pad,body.cham.td.choi.tay.motk #pad button:not(.pK){display:none!important}body.cham.td.choi.tay.motk #pad{right:50%}body.cham.td.choi.tay.motk #pad .pK{left:0;bottom:0;width:calc(var(--u)*1.1)}body.cham.td:not(.tay) #pad .pU{position:absolute;right:0;bottom:calc(100% + 8px)}
+body.cham.td.choi.tay #pad{--u:clamp(80px,25vmin,112px);display:block;position:fixed;width:0;height:0;right:calc(var(--u)*.98);bottom:calc(var(--u)*.9)}body.cham.td.choi.tay #pad button{position:absolute;width:calc(var(--u)*.74);left:calc(var(--u)*var(--x));bottom:calc(var(--u)*var(--y));transform:translate(-50%,50%)}body.cham.td.choi.tay #pad .pJ{--x:0;--y:0;width:var(--u)}#pad .pL{--x:-1.03;--y:-.18}#pad .pK{--x:-.80;--y:.67}#pad .pN{--x:.02;--y:1.04}#pad .pU{--x:-.68;--y:1.60}#pad .pF{--x:-1.64;--y:.44}body.cham.td.tay #pad .pN{display:block}body.td.tay #pad button:not(.goi){opacity:.92}
+body.cham.td.choi.du #pad .pU,body.cham.td.choi.than #pad .pF{display:block}body.motk #can,body.motk:not(.chok) #pad,body.cham.td.choi.tay.motk #pad button:not(.pK){display:none!important}body.cham.td.choi.tay.motk #pad{right:50%}body.cham.td.choi.tay.motk #pad .pK{left:0;bottom:0;width:calc(var(--u)*1.1)}body.cham.td:not(.tay) #pad .pF{display:none!important}body.cham.td:not(.tay) #pad .pU{position:absolute;right:0;bottom:calc(100% + 8px)}
 @media(orientation:portrait){body.choi:has(#hop.bang:not([hidden])) #goc{top:8px!important}body.cham.choi{justify-content:space-evenly}#goc{bottom:auto;top:8px;left:auto;right:8px}#hop{position:fixed;z-index:2}
  body.choi:not(.td) #san{width:min(100vw,75vh);aspect-ratio:5/4}
  body.cham.td.choi{justify-content:flex-start}body.td.choi #goc{top:var(--day,172px)}body.cham.td.choi #san{height:calc(100vh - 210px);height:calc(100dvh - 210px)}
@@ -302,6 +302,7 @@ body.cham.td.choi.du #pad .pU{display:block}body.motk #can,body.motk:not(.chok) 
 <script src="chuot.js"></script>
 <script src="hoi.js"></script>
 
+<script src="hoathan.js"></script>
 <script src="tudo.js"></script>
 <script src="phuc.js"></script>
 <script src="phukien.js"></script>
@@ -318,6 +319,7 @@ body.cham.td.choi.du #pad .pU{display:block}body.motk #can,body.motk:not(.chok) 
 <script src="chuot3d.js"></script>
 <script src="hoichuot3d.js"></script>
 <script src="thanthu3d.js"></script>
+<script src="thantuong3d.js"></script>
 <script src="hieuung3d.js"></script>
 <script src="tuyet_rieng.js"></script>
 <script src="giap3d.js"></script>

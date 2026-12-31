@@ -2,7 +2,7 @@
    Xương chạy trên card đồ hoạ: mỗi khung hình của mỗi động tác là một hàng trong texture tX, nên cả đàn mỗi con một nhịp mà vẫn chỉ một lượt vẽ.
    canh3d.js tạo một bộ dùng chung; tuyet_rieng.js gọi ve(), than(), da() mỗi khung hình. Toạ độ của game: z hướng lên, con vật quay mặt về -y. */
 (function (root) {
-const RONG = 48, CAO = 2048;      // texture xương: ba điểm ảnh một xương, mỗi hàng một khung hình
+const RONG = 96, CAO = 2048;      // texture xương: ba điểm ảnh một xương (nhiều nhất 32 xương), mỗi hàng một khung hình
 /** đoạn shader uốn da theo xương; mBong ở canh3d.js dùng chung để bóng đổ cũng cử động */
 const DA = `attribute vec4 iA;attribute vec3 aX;uniform sampler2D tX;
   mat4 xuong(float i,float h){int x=int(i+.5)*3,y=int(h+.5);vec4 a=texelFetch(tX,ivec2(x,y),0),b=texelFetch(tX,ivec2(x+1,y),0),c=texelFetch(tX,ivec2(x+2,y),0);return mat4(a.x,b.x,c.x,0.,a.y,b.y,c.y,0.,a.z,b.z,c.z,0.,a.w,b.w,c.w,1.);}
@@ -30,8 +30,9 @@ root.HThanThu = function (G) {
         const s = atob(D.buf.slice(floor(r[6] / 3) * 4, floor((r[6] + r[1] * 8) / 3) * 4 + 4)), d = r[6] % 3, n = r[1], aX = new Float32Array(n * 3);
         for (let i = 0; i < n; i++) { let w = 0; for (let j = 0; j < 3; j++) w += s.charCodeAt(d + i * 8 + 4 + j); for (let j = 0; j < 3; j++) aX[i * 3 + j] = s.charCodeAt(d + i * 8 + j) + s.charCodeAt(d + i * 8 + 4 + j) / w / 1.0625; }      // ba xương nặng nhất: phần nguyên là số xương, phần lẻ là sức kéo
         g.setAttribute("aX", new THREE.BufferAttribute(aX, 3));
+        if (X.chung) clip = KHO[X.chung].clip; else {      // giáp chạy chung động tác với người mặc
         const b = atob(X.buf), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); const F = new Float32Array(u.buffer); clip = {}; for (const c in X.clip) clip[c] = [X.clip[c][0] + hangCuoi, X.clip[c][1], X.clip[c][2]];
-        for (let h = 0; h < X.n; h++) buf.set(F.subarray(h * X.x * 12, (h + 1) * X.x * 12), (hangCuoi + h) * RONG * 4); hangCuoi += X.n; tex.needsUpdate = true;
+        for (let h = 0; h < X.n; h++) buf.set(F.subarray(h * X.x * 12, (h + 1) * X.x * 12), (hangCuoi + h) * RONG * 4); hangCuoi += X.n; tex.needsUpdate = true; }
       }
       KHO[ten] = taoKho(ten, g, !!X); KHO[ten].clip = clip;
     }
@@ -47,9 +48,11 @@ root.HThanThu = function (G) {
   function veM(ten, ma, o = TRONG) {
     const k = KHO[ten]; if (!k || k.n >= k.max || (o.hien ?? 1) < .02) return; const i = k.n++, A = k.iA.array, B = k.iB.array, c = k.clip && (k.clip[o.clip] || k.clip[Object.keys(k.clip)[0]]); let a = 0, b = 0, w = 0;
     if (c) { const [h, n, lap] = c, u = lap ? ((o.u || 0) % 1 + 1) % 1 * n : clamp(o.u || 0) * (n - 1), j = min(n - 1, floor(u)); a = h + j; b = h + (lap ? (j + 1) % n : min(n - 1, j + 1)); w = u - j; }
-    A[i * 4] = a; A[i * 4 + 1] = b; A[i * 4 + 2] = w; A[i * 4 + 3] = o.hien ?? 1; const v = o.vien; B[i * 4] = v ? v[0] : 0; B[i * 4 + 1] = v ? v[1] : 0; B[i * 4 + 2] = v ? v[2] : 0; B[i * 4 + 3] = v ? o.sang ?? .8 : 0;
+    if (o.hang >= 0 && o.tron < 1) { a = o.hang; b = w > .5 ? b : hangO(c, o); w = o.tron; } /* đang chuyển từ tư thế cũ sang động tác mới */ A[i * 4] = a; A[i * 4 + 1] = b; A[i * 4 + 2] = w; A[i * 4 + 3] = o.hien ?? 1; const v = o.vien; B[i * 4] = v ? v[0] : 0; B[i * 4 + 1] = v ? v[1] : 0; B[i * 4 + 2] = v ? v[2] : 0; B[i * 4 + 3] = v ? o.sang ?? .8 : 0;
     k.e.setMatrixAt(i, ma); k.e.count = k.n; k.e.visible = true; k.e.instanceMatrix.needsUpdate = k.iA.needsUpdate = k.iB.needsUpdate = true;
   }
+  /** hàng gần nhất trong texture của một động tác, để chuyển mềm: ghi lại vào o.hang của động tác sau */
+  const hangO = (c, o) => { const [h, n, lap] = c, u = lap ? ((o.u || 0) % 1 + 1) % 1 * n : clamp(o.u || 0) * (n - 1); return h + min(n - 1, floor(u)); }, hang = (ten, o) => { const k = KHO[ten]; return k && k.clip && k.clip[o.clip] ? hangO(k.clip[o.clip], o) : -1; };
   /** x, y, z, hướng, cỡ; o thêm: rx cúi, ry nghiêng */
   function ve(ten, x, y, z, a, s, o = TRONG) { O.position.set(x, y, z); O.rotation.set(o.rx || 0, o.ry || 0, a); Array.isArray(s) ? O.scale.set(...s) : O.scale.setScalar(s); O.updateMatrix(); veM(ten, O.matrix, o); }
 
@@ -90,7 +93,7 @@ root.HThanThu = function (G) {
     for (const t in KHO) { const k = KHO[t]; k.n = 0; k.e.count = 0; k.e.visible = false; } for (const t in ONG) { ONG[t].n = 0; for (const o of ONG[t].L) o.e.visible = false; }
     for (let i = 0; i < 64; i++) { const e = DAV[i]; if (e.l <= 0) continue; e.l -= dt; e.vz -= 20 * dt; e.x += e.vx * dt; e.y += e.vy * dt; e.z += e.vz * dt; e.a += e.wa * dt; e.b += e.wb * dt; const m = e.s * .35; if (e.z < m && e.vz < 0) { e.z = m; e.vz *= -.32; e.vx *= .55; e.vy *= .55; e.wa *= .4; e.wb *= .4; } ve("da" + i % 3, e.x, e.y, e.z - max(0, .3 - e.l) * e.s * 2, e.a, e.s * min(1, e.l * 5), { rx: e.b, vien: e.vien, sang: 1.4 * clamp(e.l) }); }
   }
-  return { nap, co, ve, veM, than, da, dau: dauKhung, xoa() { for (const e of DAV) e.l = 0; } };
+  return { nap, co, ve, veM, hang, than, da, dau: dauKhung, xoa() { for (const e of DAV) e.l = 0; } };
 };
 root.HThanThu.DA = DA;
 })(typeof self !== "undefined" ? self : this);

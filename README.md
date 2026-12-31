@@ -175,6 +175,8 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 
 - `game.js`: menu, HUD, sound, input
 - `congiap.js`: SVG art for the chapter wheel (the twelve animals, the lotus and the drum face)
+- `hoathan.js`: divine form rules (spirit gauge, F key, 12 seconds, damage and defence bonuses, each animal's own power), no DOM; called from `tudo.js`
+- `thantuong3d.js`: draws the armoured beast-headed warrior in fights and stages the transformation; the model comes from `nguon/blender3d/dep/thantuong.py` (`data/tuyet_tuong_<id>.js`). Only Dần has one so far
 - `sim.js`, `tudo.js`, `nangcap.js`, `thanhtich.js`: fight, upgrade and achievement rules, no DOM
 - `vai.js`: the animals you can play: speed, bites or claws, dodge, and what each one calls its moves, no DOM
 - `hanhtrinh.js`: Journey chapters and stages, story, film captions and unlocks, and the Boss Rush line-ups, no DOM
@@ -219,7 +221,7 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 - `nhac.js`: boss themes and roars, synthesised in a worker, no DOM
 - `chu.js`: English and Vietnamese text
 - `data/`: film frames, models and sound
-- `thu_*.js`: rule tests, for example `node thu_tudo.js 8`, `node thu_tudo.js 8 rong` for one boss, `node thu_tuchay.js 12 coc` for one auto-run boss, `node thu_dem.js` for Endless Night, `node thu_chieu.js` for the Practice Room, `node thu_hanh.js` for Journey, talismans and the long Boss Rush, `node thu_chuot.js 8 quan` for the rat chapter, `node thu_giap.js 4 dan` for one of the other ten chapters, `node thu_phukien.js` for the accessories, `node thu_day.js` for the move lessons and chapter unlocking, or `node thu_nhac.js` for the music
+- `thu_*.js`: rule tests, for example `node thu_tudo.js 8`, `node thu_tudo.js 8 rong` for one boss, `node thu_hoathan.js` for the divine form, `node thu_tuchay.js 12 coc` for one auto-run boss, `node thu_dem.js` for Endless Night, `node thu_chieu.js` for the Practice Room, `node thu_hanh.js` for Journey, talismans and the long Boss Rush, `node thu_chuot.js 8 quan` for the rat chapter, `node thu_giap.js 4 dan` for one of the other ten chapters, `node thu_phukien.js` for the accessories, `node thu_day.js` for the move lessons and chapter unlocking, or `node thu_nhac.js` for the music
 
 ---
 
