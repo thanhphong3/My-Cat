@@ -65,7 +65,7 @@ const get = async src => { for (let t = 0; ; t++) try { return await load(src); 
 const tick = () => { const p = []; if (!no3d) p.push(view ? 1 : tien3); if (canPhim()) p.push(Math.min(NEED, loaded) / NEED); $("vao").textContent = ready() ? T("Vào trận") : failed ? T("Tải lỗi, bấm để thử lại") : CH.tai(Math.round(100 * p.reduce((a, b) => a + b, 0) / p.length)); $("vao").disabled = !ready() && !failed; };
 async function taiPhim() {
   if (phimTai || !canPhim()) return; phimTai = true; const order = [3, 0, 1, 2]; for (let p = 4; p < D.packs; p++) order.push(p);
-  try { for (const p of order) { await get(`data/canh_${p}.js`); loaded++; tick(); } } catch { failed = true; tick(); }
+  try { for (const p of order) { await get(`data/frames_${p}.js`); loaded++; tick(); } } catch { failed = true; tick(); }
 }
 async function loadAll() { tick(); get("data/sounds.js").catch(() => {}); await load3d(); tick(); taiPhim(); }
 async function decode(i) {
