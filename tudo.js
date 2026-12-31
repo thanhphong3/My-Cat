@@ -157,7 +157,7 @@
     get conHoiSinh() { const n = HOISINH[this.levelId]; return n == null ? Infinity : Math.max(0, n - this.dem.hoisinh); }
     revive() { const m = this.m; m.hp = 60; m.iv = 2.5; m.st = "di"; m.t = 0; this.h = []; this.p = this.p.filter(p => p.k === "sen"); this.mode = "danh"; this.score = Math.floor(this.score / 2); this.dem.hoisinh++; this.hoa = []; this.b.ket = false; if (this.quai === "cua" || (this.D && !this.D.bay)) this.b.z = 0; this.set("nghi", 1.6); this.buf = null; if (this.tu) this.tu.dong(); }
     finish() {
-      this.ketThan = this.coKet && !!this.tuong; /* gục lúc đang là thần tướng, kể cả bởi tuyệt chiêu chốt của thần tướng */ THAN.het(this); this.h = []; this.p = []; this.hoa = []; this.b.ket = false; this.slow = 0; this.m.nap = false; this.buf = null; this.hen = []; this.b.chay = this.b.bang = 0; this.tat = !this.coKet; this.emit("kiet");
+      this.ketThan = Kich.DUT.bat && this.coKet && !!this.tuong; /* gục lúc đang là thần tướng, kể cả bởi tuyệt chiêu chốt của thần tướng */ THAN.het(this); this.h = []; this.p = []; this.hoa = []; this.b.ket = false; this.slow = 0; this.m.nap = false; this.buf = null; this.hen = []; this.b.chay = this.b.bang = 0; this.tat = !this.coKet; this.emit("kiet");
       this.mode = "kiet"; this.mt = this.ketThan ? 1.5 : 0; this.set("choang", 99);
     }
     /** Liên chiến: vào trận sau với máu, nộ, điểm và số liệu của trận trước; được nghỉ lấy lại một phần máu. he: chuỗi này dài bằng mấy trận thường, dùng để xếp hạng; hoi: phần máu hồi lại */

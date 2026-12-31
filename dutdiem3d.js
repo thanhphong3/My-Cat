@@ -1,4 +1,4 @@
-/* Cảnh dứt điểm của mười hai thần tướng (trận tự do): cạn máu đối thủ lúc đang hoá thần thì thần tướng tụ lực, thần thú hiện ra sau lưng, cả hai lao vào đối thủ theo lối riêng của mình,
+/* ĐANG CẤT, bật bằng DUT.bat trong kich.js. Cảnh dứt điểm của mười hai thần tướng (trận tự do): cạn máu đối thủ lúc đang hoá thần thì thần tướng tụ lực, thần thú hiện ra sau lưng, cả hai lao vào đối thủ theo lối riêng của mình,
    nổ xong là đối thủ gục, sang đoạn sau cú đánh trong đoạn kết riêng của từng đối thủ (kichban/, dienket.js). Thời lượng do luật giữ (DUT trong kich.js): chưa nạp xong mô hình thì con thú thường đóng thay, trận không bao giờ khựng. */
 (function (root) {
 "use strict";

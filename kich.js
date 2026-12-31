@@ -2,7 +2,7 @@
    Tệp này chỉ giữ thời gian, nút bấm và sát thương (chạy thử được bằng node); vị trí, tư thế và góc máy nằm trong dienanh.js, của Nguyệt Ảnh và hội hồ sen nằm trong dienhoi.js.
    Mỗi nhịp đi qua các giai đoạn: mo (dẫn vào) → qte (vòng tròn khép, thế giới chậm lại) → trung hoặc truot. */
 (function (root) {
-  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), VAO = 6.4, DUT = { thu: 1.0, lao: 2.0, no: 2.75, T: 4.3 }, /* cảnh dứt điểm của con giáp (dutdiem3d.js): giây thần thú hiện, lao vào, nổ, hết */ KIET = .2, MOC = [0, .68, .44];
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), VAO = 6.4, DUT = { bat: false, /* đang cất: đổi thành true thì hạ đối thủ lúc hoá thần tướng sẽ xem cảnh này thay cho các nhịp bấm */ thu: 1.0, lao: 2.0, no: 2.75, T: 4.3 }, /* cảnh dứt điểm của con giáp (dutdiem3d.js): giây thần thú hiện, lao vào, nổ, hết */ KIET = .2, MOC = [0, .68, .44];
   // don: [giây, trọng số, 0 nhẹ | 1 nặng | 2 rất nặng]; cham: [từ, đến, tốc độ]; T, truot: thời gian diễn; hut: lúc mèo dính đòn khi trượt; tru: máu bị trừ
   const nhip = (type, key, label, vao, lead, T, don, o = {}) => ({ type, key, label, vao, lead, T, don, truot: 1.7, hut: .3, tru: 12, x: 0, y: 0, ...o });
   const J = (...a) => nhip("tap", "J", ...a), K = (...a) => nhip("tap", "K", ...a), L = (label, vao, lead, T, o) => nhip("tap", "L", label, vao, lead, T, [], { tru: 17, thu: true, ...o });
