@@ -19,6 +19,9 @@ Esc, or a click on the scene, closes an open panel. If the 3D scene cannot start
 
 - **Auto-run**: a choreographed duel. The cat moves by itself; hit J, K, L as each ring closes.
 - **Free roam**: run, jump, dodge and claw anywhere on the lake.
+- **Versus**: a one-on-one fighting game mode, two rounds to win, 99 seconds each. See below.
+
+**Versus** opens from the main screen. Pick your fighter, pick the bot's fighter and level, then pick a stage. The roster is every zodiac animal you have unlocked and every boss you have beaten in Journey, on both sides; the stages are the lands you have opened. Animals keep their own moves, ultimates, divine form and finishers. Bosses are playable with the same keys: J is the close attack, K the ranged one, hold K for the big one, Space closes the distance (a leap or a charge), L a dash, U the ultimate (costs rage), F goes into a fury. Each boss uses its own Journey attacks, so its red warning shapes still tell the other side when to dodge.
 
 **Journey** (free roam) is the place to start. Each chapter puts you in the body of one zodiac animal, with its own moves, land and opponents. Choose the chapter on the wheel under **Pick a fight**.
 
@@ -184,6 +187,7 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 - `tuyet_than.js`: the three ultimates each animal has only in divine form (36 scenes; the eleven animals after Dần share eleven staging templates with their own beasts, elements and colours); level 3 ends the form
 - `sim.js`, `tudo.js`, `nangcap.js`, `thanhtich.js`: fight, upgrade and achievement rules, no DOM
 - `vai.js`: the animals you can play: speed, bites or claws, dodge, and what each one calls its moves, no DOM
+- `doikhang.js`, `choivs.js`: Versus: match rules, boss controls and bots (no DOM), then the select screen, match HUD and results
 - `hanhtrinh.js`: Journey chapters and stages, story, film captions and unlocks, and the Boss Rush line-ups, no DOM
 - `ket.js`, `ket3d.js`: the four stages of the ending: rules (no DOM), then models, lands and films
 - `phimke.js`, `phimke3d.js`: the fourteen long films: captions, shot times and the second the bell rings (no DOM), then the staging of every shot
@@ -254,6 +258,8 @@ Trận nào cũng khép lại bằng một hồi kết dàn dựng, cả mười
 - **Dạ Điệp**: khi nó hoá thành bốn con, đánh con có đèn sáng dưới bụng.
 
 **Đêm Vô Tận**: gặp đủ tám đối thủ, thắng một tầng thì chọn một phúc sen, boss mạnh dần, gục là hết đêm. Có 19 phúc để ghép thành lối đánh riêng, boss mang lời nguyền từ tầng 2, cứ năm tầng gặp một trùm. Chọn **Đêm nay** thì ai chơi cùng ngày cũng gặp cùng một đêm, nâng cấp tạm tắt cho công bằng, và chép được kết quả để khoe.
+
+**Đối kháng**: hai đấu sĩ, ai thắng hai hiệp trước thì thắng, mỗi hiệp 99 giây. Bấm **Đối kháng** ở màn hình chính, chọn đấu sĩ của mình, chọn đối thủ và mức của máy, rồi chọn sân. Cả hai bên đều chọn được mọi con giáp đã mở và mọi boss đã hạ trong Hành trình; sân là những vùng đất đã mở. Con giáp giữ nguyên chiêu, tuyệt chiêu, hoá thần và cảnh dứt điểm. Boss điều khiển bằng đúng các phím đó: J đòn gần, K đòn xa, giữ K đòn lớn, Space áp sát (nhảy vồ hoặc lao tới), L lướt, U tuyệt chiêu (tốn nộ), F nổi giận. Đòn của boss lấy từ chính Hành trình nên vùng đỏ báo trước vẫn cho đối thủ kịp né.
 
 **Hành trình**: nên chơi đầu tiên. Mỗi chương bạn nhập vai một con giáp, có chiêu, vùng đất và đối thủ riêng. Vào **Chọn trận**, chạm vào một con giáp trên vòng, chọn chặng và độ khó rồi bấm **Vào trận**. Phim nào cũng có nút Bỏ qua. Đầu trận, lúc tạm dừng và lúc gục đều có mẹo đánh và lời nguyền của chương. Bùa chỉ có tác dụng ở chương Mão và hồi kết.
 
