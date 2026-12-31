@@ -124,7 +124,7 @@ Hồ sen, ruộng bậc thang, phố đèn lồng, làng gốm. Mỗi phim dài 
 | 9–14 | Ngựa phi, người chơi cố dừng mà không được, lao xuyên qua Tốp Khiêng Kiệu | **The horse can't stop.** / Ngựa không dừng được. | Vó ngựa theo nhịp trống |
 | 14–19 | Một con dê tiến, con kia lùi dần tới mép cầu | **One goat steps up. The other steps back.** / Con này tiến, con kia lùi. | Nhạc hụt một nhịp khi dê sát mép |
 | 19–24 | Rắn đổi da ba lần, mỗi lần đánh một kiểu | **The snake wears other people's skins.** / Rắn mặc da người khác. | Mỗi lần đổi da một tiếng phách |
-| 24–28 | Khỉ bị đánh một đòn, liền nhại lại đúng đòn đó | **The monkey steals your moves.** / Khỉ nhại đòn của bạn. | Cùng một tiếng, phát hai lần |
+| 24–28 | Khỉ bị đánh một đòn, liền nhại lại đúng đòn đó | **The monkey only has your enemy's moves.** / Khỉ chỉ có đòn của đối thủ. | Cùng một tiếng, phát hai lần |
 | 28–31 | Màn hình tối dần. Thiên Lôi chĩa búa, cọp cất vuốt, đứng yên | **Sometimes, you don't fight.** / Có lúc, đừng đánh. | Im hẳn, chỉ còn tiếng gió |
 | 31–33 | Sét giáng, trắng màn hình | không chữ | Sấm, nhạc bùng lên |
 | 33–43 | Dồn dập, mỗi cảnh khoảng 1 giây: cưỡi Đăng Long, chém đôi mặt hồ với Kim Quy, Đồng Hồ Câm, Lò Nung phun lửa, Chằn Tinh, Nguyệt Ảnh dưới trăng máu | **41 bosses** / 41 boss | Nhạc cao trào, cắt đúng nhịp trống |
