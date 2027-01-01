@@ -1,5 +1,6 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nghe import *
+import boss2
 exec(open(os.path.join(H_, 'canh.py'), encoding='utf8').read())
 c = Chuong("ngo")
 H1, H2, KEM, BO, BO2, SON, VANG = (.50, .25, .14), (.80, .47, .25), (.97, .91, .80), (.95, .62, .25), (1, .90, .56), (.82, .13, .10), (.98, .76, .32)
@@ -40,18 +41,9 @@ if c.can("ngo.duoi"): c.duoi(duoi())
 def do_them(cc, g, i, m):
     if cc[0] > .8 and cc[1] > .7 and cc[2] > .6: return (0, .5)
 c.tu_dong("ngo", lop_mau((VAI_, .5)), bo=[f"ngo.{i}" for i in range(6, 15)] if not c.chi or 1 else [])
-# Ngựa Sắt: hình đã nặn lại từ trước (ngua.py) là bản nền, ở đây dựng mới
-def sat(M, to_=3.2, sau=.012):
-    V, cc, e = M["v"], M["c"], M["e"]; d, i = o_vo(V + .05 * fbm(V, 4., 2)[:, None], to_, 7); vang = (cc[:, 0] > .55) & (cc[:, 1] > .40) & (cc[:, 2] < cc[:, 0] * .62); s = (e.sum(1) < .25) & ~vang & (M["l"][:, 0] != 8); khe = ss(sau, sau * .3, d) * s; nen = tron(V3(.17, .17, .22), V3(.40, .42, .50), np.clip(.55 * i + .35 * (M["n"][:, 2] + 1) * .5 + .1, 0, 1)); M["c"] = np.where(s[:, None], tron(nen, V3(.95, .36, .08), khe), cc).astype(F); M["e"] = np.where(s[:, None], V3(.80, .24, .03) * khe[:, None] + V3(.012, .004, 0), e).astype(F); M["g"] = np.where(s[:, None], A(.90, .8), M["g"]).astype(F); M["l"] = np.where(s[:, None], A(KIM, .35), M["l"]); M["o"] = np.where(khe > .5, 0, M["o"]).astype(F); return M
-def ngua_sat():
-    f = lop_mau((KIM, .35))
-    for i in range(18):
-        k = f"nguasat.{i}"
-        if not c.can(k): continue
-        t, mn, tt, ph = (11000, 130, 3.0, .006) if i == 0 else (5000, 104, 4.4, .004) if i == 1 else (5200, 110, 4.6, .006) if i == 2 else (1900, 72, 4.6, .022) if i <= 11 else (700, 40, 5.0, .010)
-        c.dat(k, sat(tu_nan(c.lay(k), f, tam=t, mn=mn, k=.34, gai=lambda P, ph=ph: ph + .004 * (fbm(P, 7., 3) - .5) - .014 * ss(.016, .0, o_vo(P + .05 * fbm(P, 4., 2)[:, None], tt, 7)[0]), ao=False), tt, .011))
-ngua_sat()
-c.nguoi("khiengkieu", da=(.92, .66, .48), dau=dict(toc=(.09, .06, .08), kieu="ngan", mo=.1, mat=(.36, .20, .10)), chan=("tran",), nam=1.)
+# Ngựa Sắt: nặn trong boss2.py
+boss2.lam_nguasat(c)
+boss2.lam_khiengkieu(c); c.nguoi("khiengkieu", than=False, tay=False, da=(.92, .66, .48), dau=dict(toc=(.09, .06, .08), kieu="ngan", mo=.1, mat=(.36, .20, .10)), chan=None, nam=1.)
 c.tu_dong("coxe", lop_mau((GO_, .5), them=lambda k, g, i, m: (VAI_, .5) if k[0] > .7 and k[1] < .3 else None), tam=5200, mn=120)
 # cảnh
 c.dat("ngo.10", lambda: bui_tre(8, 5.6, (.86, .74, .32), (.55, .66, .24), h=1)); c.dat("ngo.11", lambda: cay_da(3)); c.dat("ngo.12", lambda: bui_cay((.34, .50, .18), (.62, .76, .30))); c.dat("ngo.9", hoa_cuc); c.dat("ngo.8", lambda: bui_co((.26, .46, .14), (.64, .82, .32), rong=.10))

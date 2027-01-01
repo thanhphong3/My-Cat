@@ -1,5 +1,6 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nghe import *
+import boss2
 for t_ in ('canh.py', 'chung.py'): exec(open(os.path.join(H_, t_), encoding='utf8').read())
 c = Chuong("ti")
 LUC, LUC2, LUC3, BUNG, TIM, TIM2, KEM, VANG, SON, TRE, TRE2, DA = (.72, .86, .30), (.30, .52, .20), (.90, .96, .52), (1, .95, .74), (.60, .28, .72), (.40, .17, .52), (.98, .93, .86), (.98, .76, .32), (.86, .16, .13), (.88, .74, .38), (.62, .48, .22), (.95, .74, .58)
@@ -197,8 +198,7 @@ def va_ao(k):
     for i in range(14):
         a = i * tau / 14; cc = P6[i % 6]; X.append(tam_(lambda u, w, a=a, i=i: np.stack([np.sin(a + (w - .5) * .34) * (.75 + .10 * u), -np.cos(a + (w - .5) * .34) * (.75 + .10 * u), -.72 - (.22 + .12 * ((i * 5) % 4) / 4) * u * (1 - .35 * np.abs(w - .5) * 2)], 1), 5, 6, lambda P, N, u, w, cc=cc: tron(cc * .85, cc, u), VAI_, .5, .018))
     return khuat(gop(X), .5, .55)
-c.dat("lopda.0", lambda: va_ao("lopda.0"))
-c.nguoi("lopda", da=(.93, .88, .70), dau=None, chan=("hai", TIM2), nam=.5, b=(2, 6), than=False)
+boss2.lam_lopda(c)
 c.dat("lopda.11", lambda: meo_con(True))
 def hinh_ld(k):
     q = c.lay(k); m = tach(q)[0]["c"]; a = np.median(m, 0); return gop([ao_(tuple(a), KEM, da=XAC, hoa=(1, .90, .70), nhe=True), mat_xac()])
@@ -206,5 +206,5 @@ for k in ("lopda.13#1328", "lopda.15#1328", "lopda.16#1328", "lopda.18#1328", "l
     if k in [q["kk"] for q in c.o]: c.dat(k, lambda k=k: hinh_ld(k))
 c.dat("lopda.14", trum); c.dat("lopda.17", non_la)
 sang_ = lambda cc, g, i, m: (THIT, .5) if (abs(cc[0] - .9) < .04 and abs(cc[1] - .66) < .05) else (GO_, .5) if cc[2] < .55 * cc[0] and cc[0] < .92 and cc[1] > .42 and cc[0] - cc[1] < .24 else None
-c.tu_dong("rantre", lop_mau((VAI_, .5), them=sang_), tam=2600, mn=72); c.tu_dong("lopda", lop_mau((VAI_, .5), them=sang_), tam=2400, mn=74); c.tu_dong("ti", lop_mau((VAI_, .5), them=sang_), tam=2200, mn=74)
+c.tu_dong("rantre", lop_mau((VAI_, .5), them=sang_), tam=2600, mn=72); c.tu_dong("lopda", lop_mau((VAI_, .5), them=sang_), tam=2400, mn=74); boss2.nguoi_cho(c); c.tu_dong("ti", lop_mau((VAI_, .5), them=sang_), tam=2200, mn=74)
 c.xong()

@@ -1,5 +1,6 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nghe import *
+import boss2
 exec(open(os.path.join(H_, 'canh.py'), encoding='utf8').read())
 c = Chuong("dan")
 CAM, CAM2, NGA, VAN, SON, VANG = (1., .66, .22), (.86, .42, .12), (1, .96, .88), (.12, .08, .10), (.84, .14, .11), (.98, .76, .32)
@@ -74,9 +75,7 @@ def mieu():
 c.dat("dan.16", mieu)
 # Bẫy Cọp
 def lop_bay(cc, g, i, m): return (KIM, .7) if g > .95 and cc[0] > .8 else (ROM, .5) if cc[2] > .45 and cc[0] < .82 and cc[1] > .55 else (VAI_, .5) if cc[0] > .7 and cc[1] < .3 else (GO_, .1) if np.ptp(m["v"], 0).argmax() == 2 else (GO_, .5) if np.ptp(m["v"], 0).argmax() == 1 else (GO_, .9)
-def mo_ho():
-    m = lambda P, N: (lambda q: tron(q, V3(*VAN), soc(P, N, P[:, 2] * 22 + np.abs(P[:, 0]) * 8, .45, 3, .5, 3.) * ss(.16, .26, np.abs(P[:, 0])) + ss(.012, .0, np.abs(P[:, 0]) - .02) * ss(.24, .30, P[:, 2])))(tron(V3(.86, .62, .26), V3(1, .86, .48), np.clip(fbm(P * A(4, 4, 1), 5.) * 1.4 - .2, 0, 1))); d = dict(mau=m, lop=ROM, bong=.2, vien=.7); L = [bau((0, 0, 0), (.50, .44, .44), **d), bau((0, -.36, -.06), (.22, .12, .14), k=.06, **d)] + soi([bau((.33, 0, .38), (.14, .07, .14), k=.03, **d), bau((.17, -.40, .12), (.115, .06, .10), k=.03, tru=True)]) + [bau((0, -.44, -.20), (.24, .10, .065), k=.03, tru=True)]; K = [dung(L, .021, 5000, lan=2, lmin=.008), luoi(soi([bau((.17, -.365, .115), (.10, .05, .085), mau=(1, .92, .62), sang=(.9, .52, .14), k=.004), ongcong([(.07, -.435, .20), (.17, -.45, .27), (.30, -.37, .29)], [.025, .038, .012], mau=VAN, lop=ROM, k=.01)]), .013, 1100), luoi([bau((0, -.485, .01), (.055, .035, .038), mau=(.80, .22, .18), k=.005), bau((0, -.38, -.20), (.21, .05, .05), mau=(.60, .10, .08), k=.01)] + soi([bau((.17, -.418, .115), (.024, .012, .060), mau=(.05, .03, .03), k=.002)] + [tum((x, -.47, z), (x, -.475, z + g * .12), .028, mau=(1, .96, .86), lop=MEN, k=.003) for x, z, g in ((.05, -.15, -1), (.13, -.15, -1.3), (.09, -.26, 1))]), .0105, 1300), luoi([ong([(0, 0, .38), (0, 0, .86)], .032, mau=(.80, .66, .40), lop=ROM, k=.01), vanh((0, 0, .44), .06, .025, mau=(.80, .66, .40), lop=ROM, k=.01)], .016, 300)]; return khuat(gop(K), .3, .7)
-c.dat("baycop.1", mo_ho)
+c.dat("baycop.1", boss2.dau_ho)
 def chieng():
     m = lambda P, N: (lambda r: tron(V3(.98, .74, .30), V3(.55, .34, .12), np.maximum(ss(.022, .010, np.abs(r - .40)), ss(.018, .006, np.abs(r - .27)) * .8) + .35 * (np.sin(r * 160) > .3) * (r > .43)))(np.hypot(P[:, 0], P[:, 2] + .68)); return gop([tienv([(0, 0), (.50, 0), (.56, .03), (.585, .09), (.55, .12), (.50, .10), (.42, .115), (.22, .115), (.19, .17), (.12, .215), (0, .225)], m, (0, .06, -.68), 40, KIM, .9, R=(pi / 2, 0, 0), bong=1, e=(.10, .06, .01)), luoi([ong([(s * .3, 0, -.24), (s * .3, 0, .05)], .022, mau=SON, lop=VAI_, k=.004) for s in (1, -1)], .012, 200)])
 c.dat("baycop.4", chieng); c.tu_dong("baycop", lop_bay, tam=6500, mn=150, giu=lambda m, i: len(m["goc"]["i"]) < 160 and False)
@@ -94,7 +93,7 @@ def than_ma():
     m = lambda P, N: tron(V3(.40, .56, .72), V3(.92, .97, .98), ss(-1.35, .1, P[:, 2] + .25 * (nhieu(P * A(3, 3, .8), 1., 2) - .5))); d = dict(mau=m, lop=MA, bong=.2, vien=1.2, sang=lambda P, N: V3(.10, .20, .26) * ss(-.3, -1.3, P[:, 2])[:, None]); L = [ong([(0, 0, .72), (0, 0, .45), (0, 0, .12)], [.17, .215, .195], dep=((0, 1, 0), 1.35), k=.08, **d), ong([(0, 0, .12), (0, .02, -.40), (0, .04, -.95)], [.20, .36, .55], k=.08, **d)]
     for i in range(13): a = i * tau / 13; X, Y = sin(a), -cos(a); l = .30 + .28 * bam(np.array([i, 4, 4.])); L.append(tum((X * .46, Y * .46 + .03, -.86), (X * .66, Y * .62 + .06, -1.0 - l), .13, k=.05, **d))
     M = [luoi(L, .026, 7000, gai=lambda P: .022 * np.sin(np.arctan2(P[:, 0], P[:, 1]) * 13 + 2 * P[:, 2]) * ss(.1, -.8, P[:, 2]))]; M.append(luoi([ongcong([(-.20, -.05, .70), (.02, -.185, .46), (.13, -.17, .22)], [.02, .03, .03], mau=(.55, .74, .86), lop=VAI_, k=.01), ongcong([(.20, -.05, .70), (-.02, -.19, .46), (-.13, -.17, .22)], [.02, .03, .03], mau=(.55, .74, .86), lop=VAI_, k=.01), vanh((0, .0, .17), .205, .035, R=(0, 0, 0), mau=(.42, .30, .52), lop=VAI_, k=.01)], .014, 1300)); return gop(M)
-c.dat("matranh.0", than_ma); c.nguoi("matranh", da=(.90, .95, .94), lop=(MA, .5), b=(2, 6), than=False, them_lop=lambda cc, g, i, m: (GO_, .5) if cc[0] > cc[2] else None)
+c.dat("matranh.0", than_ma); boss2.lam_matranh(c); c.nguoi("matranh", tay=False, da=(.90, .95, .94), lop=(MA, .5), b=(2, 6), than=False, them_lop=lambda cc, g, i, m: (GO_, .5) if cc[0] > cc[2] else None)
 c.dat("matranh.10", lambda: tu_nan(c.lay("matranh.10"), lambda *a: (THIT, .5))) if len(c.theo.get("matranh.10", [])) else 0
 # Thiên Lôi
 def lop_loi(cc, g, i, m): return (KIM, .5) if cc[2] > cc[0] * 1.1 and g > .65 and cc.mean() < .62 and cc[1] > .45 else None
@@ -108,6 +107,6 @@ def dau_loi():
     M.append(luoi(bom(R, .085, (.90, .30, .10), LUA2, **h), .0165, 3000))
     M.append(luoi(soi([ongcong([(.015, -.372, .215), (.14, -.400, .200), (.27, -.385, .215), (.36, -.30, .31)], [.022, .040, .030, .003], mau=LUA2, lop=LONG_, k=.01), ongcong([(.055, -.365, .49), (.15, -.375, .535), (.29, -.29, .60)], [.022, .040, .004], mau=LUA, lop=LONG_, sang=(.2, .05, .01), k=.01)]), .0095, 1300))
     M.append(dt(luoi([vanh((0, .005, .575), .372, .034, R=(.10, 0, 0), mau=VANG, bong=1, k=.01)] + [bau((sin(a) * .385, -cos(a) * .385, .585 + .04 * cos(a)), (.036, .036, .036), mau=VANG, bong=1, k=.01) for a in np.arange(12) * tau / 12] + [bau((0, -.375, .64), (.090, .035, .105), mau=VANG, bong=1, k=.01)], .0125, 2600), KIM, .8)); M.append(dt(luoi([bau((0, -.402, .645), (.052, .026, .065), mau=(.5, .85, 1), sang=(.25, .55, .8), bong=1, k=.004)], .008, 260), MEN)); return gop(M)
-c.nguoi("thienloi", da=XANH, dau=dict(toc=LUA, kieu="troc", mo=.7, mat=(1., .82, .25), rmat=(.080, .098), moi=0, ma_hong=.25), chan=("hai", (.20, .15, .24)), nam=1., them_lop=lop_loi, bo_dau=range(14, 50), dau_them=dau_loi, nep=.004)
-c.tu_dong("dan", lop_mau((VAI_, .5), them=lambda cc, g, i, m: (THIT, .5) if abs(cc[0] - .9) < .05 and abs(cc[1] - .66) < .05 else (LONG_, .5) if cc.max() < .2 else None), tam=2300, mn=76)
+boss2.lam_thienloi(c, dau_loi); c.tu_dong("thienloi", lop_mau((VAI_, .5), them=lop_loi), tam=2600, mn=72)
+boss2.dan_lang(c); c.tu_dong("dan", lop_mau((VAI_, .5), them=lambda cc, g, i, m: (THIT, .5) if abs(cc[0] - .9) < .05 and abs(cc[1] - .66) < .05 else (LONG_, .5) if cc.max() < .2 else None), tam=2300, mn=76)
 c.xong()

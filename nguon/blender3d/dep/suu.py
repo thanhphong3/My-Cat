@@ -1,5 +1,6 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nghe import *
+import boss2
 exec(open(os.path.join(H_, 'canh.py'), encoding='utf8').read())
 c = Chuong("suu")
 D1, D2, MOM, SUNG, SON, VANG, DAYT = (.26, .27, .36), (.50, .53, .66), (.90, .80, .80), (.94, .88, .76), (.86, .14, .12), (.98, .76, .32), (.80, .62, .36)
@@ -41,7 +42,7 @@ def trau_con(tam=2600):
     return luoi(L + soi(Q), .024, tam)
 c.dat("suu.6", trau_con)
 # Cậu Bé Diều
-c.nguoi("dieu", da=(.95, .72, .54), dau=dict(toc=(.11, .08, .09), kieu="choai", mo=.2, mat=(.34, .20, .10)), chan=("tran",), nam=1., giu_dau=20)
+boss2.lam_dieu(c); c.nguoi("dieu", than=False, tay=False, da=(.95, .72, .54), dau=dict(toc=(.11, .08, .09), kieu="choai", mo=.2, mat=(.34, .20, .10)), chan=None, nam=1., giu_dau=20)
 # Hồ Tinh: đầu cáo mới, lông trắng ở ngực và má
 CAM, CAM2, NGA, NAU = (1., .60, .24), (.82, .36, .13), (1, .95, .87), (.26, .13, .12)
 def dau_cao():

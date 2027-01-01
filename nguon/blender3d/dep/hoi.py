@@ -1,5 +1,6 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nghe import *
+import boss2
 for t_ in ('canh.py', 'chung.py'): exec(open(os.path.join(H_, t_), encoding='utf8').read())
 c = Chuong("hoi")
 H1, H2, H3, DT1, DT2, DT3, GA1, GA2, THN, LUA, GO1, GO2, VANG, SON, KEM, MUC, MEN1 = (1, .68, .68), (.90, .44, .50), (1, .86, .82), (.84, .52, .36), (.56, .31, .22), (.96, .72, .52), (.78, .40, .26), (.44, .22, .17), (.20, .17, .19), (1, .56, .18), (.60, .40, .26), (.28, .18, .14), (.98, .76, .32), (.88, .20, .16), (.98, .93, .84), (.12, .10, .15), (.30, .62, .56)
@@ -163,10 +164,7 @@ def mat_lo(s): return gop([mat9((0, 0, 0), .235, .255, .13, (1, .56, .14), 0, xo
 c.dat("lonung.3", lambda: mat_lo(1)); c.dat("lonung.5", lambda: mat_lo(-1))
 def mi_lo(): return hopv((0, 0, 0), (.30, .10, .075), lambda P, N: tron(V3(.46, .22, .17), V3(.78, .42, .30), np.clip(fbm(P, 6.) * 1.6 - .3, 0, 1)), .03, DA_, .2)
 c.dat("lonung.4", mi_lo); c.dat("lonung.6", mi_lo)
-def cua():
-    s = lambda P, N: tron(V3(.24, .22, .28), V3(.54, .50, .56), np.clip(fbm(P, 5.) * 1.4 - .2, 0, 1)); M = [tienv([(0, 0), (.60, 0), (.66, .04), (.66, .10), (.62, .15), (.54, .15), (.50, .11), (0, .11)], s, (.68, .04, 0), 40, KIM, .3, R=(pi / 2, 0, 0), bong=.7)]
-    M.append(luoi([bau((.68 + sin(a) * .58, -.115, cos(a) * .58), (.036, .03, .036), mau=(.70, .66, .72), bong=1, lop=KIM, k=.002) for a in np.arange(12) * tau / 12] + [vanh((.98, -.16, 0), .15, .036, R=(pi / 2, 0, 0), k=.004, **kv), bau((.98, -.12, .15), (.05, .06, .05), k=.01, **kv), hop((.68, -.10, .22), (.48, .02, .045), .01, mau=(.44, .40, .46), lop=KIM, bong=.8, k=.004), hop((.68, -.10, -.22), (.48, .02, .045), .01, mau=(.44, .40, .46), lop=KIM, bong=.8, k=.004), ong([(.03, .0, .30), (.03, .0, -.30)], [.055, .055], mau=(.44, .40, .46), lop=KIM, bong=.8, k=.004)], .026, 1600)); return gop(M)
-c.dat("lonung.7", cua)
+c.dat("lonung.7", lambda: boss2.cua_lo(hopv, tienv))
 def chan_lo(): return luoi([ong([(0, 0, .05), (0, 0, -.42)], [.34, .31], mau=lambda P, N: ngh(P, N, 1.), lop=DA_, tso=.15, bong=.15, k=.02), bau((0, -.12, -.44), (.38, .47, .165), mau=lambda P, N: tron(V3(.50, .26, .19), V3(.84, .48, .34), np.clip(.3 + .5 * N[:, 2] + fbm(P, 5.) * .5 - .2, 0, 1)), lop=DAT_, bong=.3, k=.05)], .036, 1100)
 c.dat("lonung.8", chan_lo); c.dat("lonung.9", chan_lo)
 # ---- Ba Ông Đầu Rau

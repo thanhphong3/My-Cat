@@ -1,5 +1,6 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nghe import *
+import boss2
 for t_ in ('canh.py', 'chung.py'): exec(open(os.path.join(H_, t_), encoding='utf8').read())
 c = Chuong("thin")
 L1, L2, L3, BUNG, BOM, BOM2, SG, SG2 = (.36, .82, .90), (.13, .46, .70), (.62, .95, .92), (1, .95, .80), (.96, .99, 1), (.50, .78, .95), (1, .76, .30), (1, .95, .72)
@@ -157,7 +158,7 @@ def duoi_tl():
 c.dat("thuongluong.14", duoi_tl)
 # ---- Ông mưa cụt đầu
 def lop_cd(cc, g, i, m): return (KIM, .7) if cc[0] > .85 and cc[2] < .5 and cc[1] > .5 else (GO_, .1) if cc[0] < .62 and cc[2] < .3 else (VAI_, .5)
-c.nguoi("cutdau", da=(.92, .78, .68), dau=None, chan=("hai", (.30, .30, .42)), nam=.9, b=(2, 6), them_lop=lop_cd, nep=.018)
+boss2.lam_cutdau(c); c.nguoi("cutdau", than=False, tay=False, da=(.92, .78, .68), dau=None, chan=None, nam=.9, b=(2, 6), them_lop=lop_cd, nep=.018)
 # ---- Màn Mây
 xam = [((.36 + .055 * i, .45 + .055 * i, .62 + .055 * i), (.76 + .055 * i, .84 + .038 * i, .94 + .015 * i)) for i in range(5)]
 def lop_may(l, j):

@@ -1,5 +1,6 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nghe import *
+import boss2
 for t_ in ('canh.py', 'chung.py'): exec(open(os.path.join(H_, t_), encoding='utf8').read())
 c = Chuong("than")
 N1, N2, N3, MAT_D, MAT2, NGOC, VANG, SON, KEM, GO1, GO2, REU = (.86, .52, .24), (.50, .26, .13), (.98, .72, .36), (1, .86, .68), (1, .76, .58), (.14, .60, .52), (.98, .76, .32), (.86, .16, .13), (.98, .93, .84), (.58, .41, .29), (.26, .18, .15), (.48, .62, .26)
@@ -88,7 +89,7 @@ def quat():
     return tam_(f, 20, n * 4, m, GIAY, .5, .012, .3, .6)
 c.dat("ganhhat.19", quat)
 tuong = lambda cc, g, i, m: (THIT, .5) if (abs(cc[0] - .96) < .03 and abs(cc[1] - .78) < .04) else (LONG_, .5) if cc.max() < .16 else (GO_, .1) if .3 < cc[0] < .75 and .5 * cc[0] < cc[1] < .8 * cc[0] and cc[2] < .66 * cc[0] else None
-c.nguoi("ganhhat", da=(.98, .82, .70), dau=dict(toc=(.10, .07, .10), kieu="ngan", mo=.4, mat=(.18, .10, .10), mieng=(.80, .16, .16), ma_hong=1.), chan=("hai", (.20, .14, .24)), nam=.8, them_lop=tuong)
+boss2.lam_ganhhat(c); c.nguoi("ganhhat", than=False, tay=False, da=(.98, .82, .70), dau=dict(toc=(.10, .07, .10), kieu="ngan", mo=.4, mat=(.18, .10, .10), mieng=(.80, .16, .16), ma_hong=1.), chan=None, nam=.8, them_lop=tuong)
 # ---- Mộc Tinh: cây cổ thụ có mặt
 vo = lambda P, N: (lambda q: tron(q, V3(*REU), np.clip(ss(.62, .84, fbm(P, 1.7, 9)) * .6 + ss(.3, .9, N[:, 2]) * .5, 0, 1)))(tron(V3(.24, .16, .13), V3(.66, .47, .32), np.clip(fbm(P * A(1, 1, .30), 3.6, 2) * 2.0 - .5, 0, 1)))
 gv = lambda a=.05, t=4.2: lambda P: a * ((1 - np.abs(2 * nhieu(P * A(1, 1, .22), t, 3) - 1)) ** 2 - .4)
@@ -118,6 +119,6 @@ def re_():
     return luoi([ongcong([(-.25, 0, .12), (.45, 0, .14), (.85, .08, -.36), (1.38, .16, -.72)], [.32, .24, .16, .05], k=.05, **go), ongcong([(.70, .03, -.18), (1.0, -.25, -.56), (1.18, -.47, -.74)], [.13, .09, .025], k=.06, **go), ongcong([(.55, .05, -.05), (.75, .30, -.48), (.92, .48, -.74)], [.12, .08, .02], k=.06, **go)], .036, 1500, gai=gv(.055))
 for i in range(7, 14): c.dat(f"moctinh.{i}", re_)
 # ---- Tiếng Vọng
-c.nguoi("tiengvong", da=MAT_D, dau=None, chan=("tran",), nam=.3, b=(2, 6), lop=(LONG_, .5))
+boss2.lam_tiengvong(c, MAT_D); c.nguoi("tiengvong", than=False, tay=False, da=MAT_D, dau=None, chan=None, nam=.3, b=(2, 6), lop=(LONG_, .5))
 c.tu_dong("than", lop_mau((VAI_, .5), them=tuong), tam=1800, mn=70); c.tu_dong("moctinh", lambda *a: (LA_, .5))
 c.xong()

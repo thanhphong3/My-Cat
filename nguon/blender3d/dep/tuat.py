@@ -1,5 +1,6 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nghe import *
+import boss2
 for t_ in ('canh.py', 'chung.py'): exec(open(os.path.join(H_, t_), encoding='utf8').read())
 c = Chuong("tuat")
 D1, D2, D3, REU, REU2, GO1, GO2, ONG, VOI, RM1, RM2, VANG, SON, KEM, MUC = (.72, .77, .82), (.46, .51, .60), (.93, .945, .93), (.50, .68, .30), (.26, .42, .20), (.60, .40, .26), (.28, .18, .14), (.80, .46, .32), (.90, .86, .76), (.92, .76, .44), (.56, .40, .22), (.98, .76, .32), (.88, .17, .14), (.98, .93, .84), (.12, .10, .15)
@@ -28,25 +29,11 @@ def vong_khoa():
     R = (.16, 0, 0); return gop([luoi([vanh((0, -.03, .625), .275, .036, R=R, mau=lambda P, N: tron(V3(.62, .08, .09), V3(.98, .26, .20), np.clip(.4 + .5 * N[:, 2], 0, 1)), bong=.7, lop=VAI_, k=.004)], .0135, 1000), luoi([bau((sin(a) * .312, -.03 - cos(a) * .312, .625 - cos(a) * .05), (.020,) * 3, k=.002, **kv) for a in np.linspace(-2.2, 2.2, 12)], .0095, 420), luoi([vanh((0, -.340, .500), .040, .0125, R=(pi / 2, 0, 0), k=.003, **kv), vanh((0, -.345, .400), .058, .0165, R=(pi / 2, 0, 0), k=.004, **kv), bau((0, -.345, .335), (.024, .020, .016), k=.004, **kv), ongcong([(0, -.345, .34), (0, -.345, .165)], .0175, k=.004, **kv), hop((.045, -.345, .190), (.040, .011, .016), .004, k=.004, **kv), hop((.040, -.345, .245), (.034, .011, .014), .004, k=.004, **kv), hop((.070, -.345, .190), (.012, .011, .028), .004, k=.004, **kv)], .0085, 1100)])
 c.dat("tuat.5", vong_khoa)
 # ---- trẻ con và người làng (một khối mỗi người)
-def nguoi_nho(ao, quan, toc, chom=False, duoc=False, non=False):
-    va = lambda q: dict(mau=lambda P, N, q=q: V3(*q) * (.86 + .22 * np.clip(N[:, 2], -1, 1) + .06 * np.sin(np.arctan2(P[:, 0], P[:, 1]) * 9))[:, None], lop=VAI_, bong=.2); D = dict(mau=(1, .80, .64), lop=THIT, bong=.35)
-    L = [bau((0, 0, .50), (.185, .155, .20), k=.02, **va(ao)), ong([(0, 0, .40), (0, 0, .30)], [.185, .205], k=.04, **va(ao)), ong([(0, 0, .66), (0, 0, .78)], [.07, .07], k=.02, **D)] + soi([ong([(.09, 0, .34), (.095, 0, .10)], [.090, .078], k=.01, **va(quan)), bau((.095, -.045, .04), (.062, .10, .048), k=.01, **D)]); T = [[(.15, 0, .67), (.30, -.08, .70), (.30, -.16, .90)] if duoc else [(.15, 0, .67), (.28, -.04, .54), (.25, -.15, .44)], [(-.15, 0, .67), (-.28, -.04, .54), (-.25, -.15, .44)]]
-    for t in T: L += [ongcong(t, [.066, .066, .074], k=.012, **va(ao)), bau(np.array(t[2]) + (0, -.01, .03 if duoc else -.02), (.052, .052, .056), k=.006, **D)]
-    M = [luoi(L, .022, 2600)]; tc = dict(mau=lambda P, N: tron(V3(*toc), V3(*toc) + .22, ss(.3, 1., N[:, 2])), lop=LONG_, bong=.8)
-    M.append(luoi([bau((0, 0, 1.01), (.262, .245, .245), k=.01, mau=lambda P, N: tron(V3(1, .80, .64), V3(1, .46, .38), np.exp(-kc(np.stack([np.abs(P[:, 0]), P[:, 1], P[:, 2]], 1), (.165, -.19, .93), .055) ** 2) * .7), lop=THIT, bong=.35), bau((0, -.248, .965), (.018, .014, .014), k=.012, **D), ongcong([(-.045, -.243, .885), (0, -.250, .872), (.045, -.243, .885)], .0085, mau=(.70, .22, .20), k=.004)] + soi([bau((.258, .0, .99), (.032, .04, .055), k=.012, **D)]), .019, 1300)); M += [mat9((s * .098, -.205, 1.015), .050, .066, .04, (.26, .15, .09), 0, xoay=s * .35, lat=1, n=14) for s in (1, -1)]
-    H = [bau((0, .045, 1.075), (.282, .262, .232), k=.01, **tc), bau((0, -.30, .92), (.34, .20, .23), k=.035, tru=True)] + soi([tum((.05, -.17, 1.27), (.13, -.245, 1.12), .055, k=.02, **tc), tum((.18, -.10, 1.24), (.255, -.14, 1.02), .05, k=.02, **tc)])
-    if chom: H += soi([bau((.21, .02, 1.27), (.085, .085, .085), k=.008, **tc), vanh((.185, .02, 1.225), .045, .016, mau=SON, lop=VAI_, k=.004)])
-    M.append(luoi(H, .0185, 1500))
-    if duoc: M += [tru_(.028, .032, .72, GO1, (.30, -.17, .78), 8), luoi([bau((.30, -.17, 1.50), (.055, .055, .07), mau=RM2, k=.004)], .02, 120), ngon((.30, -.17, 1.50), .10, .26)]
-    if non: M.append(non_(1.43, .40, .22))
-    return khuat(gop(M), .3, .4)
-def ngon(p, r, h, e=(1.3, .60, .14)):
-    f = lambda k, t: tienv([(0, 0), (r * .8 * k, h * .10), (r * k, h * .28), (r * .72 * k, h * .55), (r * .3 * k, h * .82), (0, h)], lambda P, N: tron(V3(*t), V3(1, .92, .56), ss(p[2] + h * .8, p[2], P[:, 2])), p, 12, GIAY, .5, bong=0, e=e); return gop([f(1, (1, .46, .14)), doi(f(.62, (1, .9, .5)), (p[0] * .0, -r * .18, 0))])
 def non_(z, R, h, y0=0, vanh_=8):
     f = lambda u, w: np.stack([np.cos(w * tau) * (.004 + R * u), y0 + np.sin(w * tau) * (.004 + R * u), z - h * u ** .94 + .004 * np.sin(u * vanh_ * tau)], 1); return tam_(f, 22, 40, lambda P, N, u, w: tron(V3(*RM2), V3(1, .86, .56), np.clip(.55 + .4 * np.cos(u * vanh_ * tau) + .12 * np.sin(w * tau * 60), 0, 1)), ROM_, .5, .016, .35, .5)
 try: ROM_
 except NameError: ROM_ = 13
-for k, a in {"tuat.6": ((.90, .32, .24), (.26, .24, .36), (.10, .08, .10), True), "tuat.7": ((.32, .60, .72), (.36, .28, .24), (.13, .10, .09)), "tuat.8": ((.98, .76, .32), (.24, .36, .34), (.10, .08, .10), True), "tuat.9": ((.54, .36, .26), (.20, .18, .26), (.10, .08, .09), False, True, True), "tuat.10": ((.36, .48, .40), (.20, .18, .26), (.12, .10, .10), False, True)}.items(): c.dat(k, lambda a=a: nguoi_nho(*a))
+boss2.dan_tuat(c)
 c.dat("tuat.11", lambda: chat_(c.lay("tuat.11"), 0))
 # ---- cổng làng
 def gach(P, N, gc=.30, gd=.62):
@@ -147,7 +134,7 @@ def ao_toi():
     return gop([long_ga(L, 5, 3, ROM_), luoi([vanh((0, 0, .80), .235, .035, mau=RM2, lop=ROM_, k=.01)], .03, 420)])
 rom_ = lambda cc, g, i, m: (ROM_, .5) if cc[0] > .5 and cc[2] < .60 * cc[0] and cc[1] > .66 * cc[0] else (THIT, .5) if (abs(cc[0] - .74) < .03 and abs(cc[1] - .56) < .04) else None
 c.dat("babi.0", lambda: gop([than_vai((.42, .35, .32), (.30, .25, .27)), ao_toi()]))
-c.nguoi("babi", da=(.90, .70, .54), dau=dict(toc=(.84, .82, .80), kieu="troc", mo=.45, gia=True, mat=(.22, .16, .14), rau=(.92, .90, .88)), chan=("tran",), nam=.95, them_lop=rom_, than=False, dau_them=lambda: non_(.985, .74, .42, .02, 11))
+boss2.tay_chan(c, "babi", (.42, .35, .32), (.32, .27, .28), (.90, .70, .54), gan_=(1, -1), lop_gan=rom_, chan="tran", cuon=(.66, .54, .38), nam=.95); c.nguoi("babi", than=False, tay=False, da=(.90, .70, .54), dau=dict(toc=(.84, .82, .80), kieu="troc", mo=.45, gia=True, mat=(.22, .16, .14), rau=(.92, .90, .88)), chan=None, nam=.95, them_lop=rom_, dau_them=lambda: non_(.985, .74, .42, .02, 11))
 for i in range(3): c.dat(f"babibi.{i}", lambda i=i: bi_(i, mat_mo=i == 0))
 # ---- Đuốc Trời
 giap = lambda cc, g, i, m: (KIM, .5) if cc[0] > .85 and .6 < cc[1] < .82 and cc[2] < .5 else (THIT, .5) if (abs(cc[0] - .86) < .03 and abs(cc[1] - .66) < .04) else (GO_, .1) if .35 < cc[0] < .55 and cc[1] > .5 * cc[0] and cc[2] < .7 * cc[1] else (LONG_, .5) if cc.max() < .16 else None
@@ -167,11 +154,8 @@ c.dat("duoctroi.0", than_giap)
 def mu_giap():
     m = lambda P, N: tron(V3(.86, .56, .20), V3(1, .84, .42), np.clip(.45 + .5 * N[:, 2] + (fbm(P, 6.) - .5) * .4, 0, 1)); d = dict(mau=m, bong=1, lop=KIM); L = [bau((0, .02, .42), (.445, .430, .425), k=.01, **d), bau((0, -.33, .20), (.36, .34, .30), k=.03, tru=True), vanh((0, 0, .475), .435, .034, R=(-.14, 0, 0), k=.01, mau=(.80, .18, .14), lop=KIM, bong=.9), ongcong([(0, -.40, .55), (0, -.27, .76), (0, .05, .87), (0, .34, .72)], [.02, .036, .036, .02], k=.02, **d), ongcong([(0, 0, .82), (0, 0, 1.02)], [.07, .022], k=.03, **d), bau((0, -.455, .525), (.085, .035, .085), k=.01, **d), bau((0, -.485, .525), (.045, .025, .045), mau=(.20, .80, .66), bong=1, lop=MEN, sang=(.05, .3, .22), k=.004)] + soi([ongcong([(.43, .0, .42), (.60, .04, .56), (.62, .08, .76)], [.06, .040, .008], k=.03, **d)]); M = [luoi(L, .021, 3600)]
     M.append(vay_giap(.40, lambda t: .40 + .05 * t, 1., 26, .085, hang=3, l=.15, p=(0, .06, 0))); q = M[-1]; g = (q["v"][q["i"]].mean(1)[:, 1] > .02); q["i"] = q["i"][g]; M.append(luoi(bom([((0, .0, .98), (0, .16 + .05 * i, 1.24 - .05 * i), (.04 * (i % 3 - 1), .42 + .05 * i, .98 - .13 * i)) for i in range(6)], .062, (.70, .08, .08), (1, .32, .22), k=.02), .019, 1400)); return gop(M)
-c.nguoi("duoctroi", da=(.96, .76, .60), dau=dict(toc=(.16, .12, .12), kieu="ngan", mo=.5, mat=(.34, .18, .10)), chan=("hai", (.22, .18, .24)), nam=.95, them_lop=giap, than=False, dau_them=mu_giap)
-def linh():
-    M = [doi(nguoi_nho((.60, .13, .12), (.30, .26, .36), (.14, .10, .10)), (0, 0, 0), (0, 0, 0), (1.18, 1.18, 1.24)), vay_giap(.94, lambda t: .225 + .045 * t, .84, 15, .10, hang=5, l=.17)]; m = lambda P, N: tron(V3(.86, .56, .20), V3(1, .84, .42), np.clip(.45 + .5 * N[:, 2], 0, 1)); d = dict(mau=m, bong=1, lop=KIM)
-    M.append(luoi([bau((0, .02, 1.33), (.372, .355, .335), k=.01, **d), bau((0, -.32, 1.16), (.31, .29, .235), k=.02, tru=True), vanh((0, 0, 1.37), .362, .026, k=.01, mau=(.80, .18, .14), lop=KIM, bong=.9), ongcong([(0, 0, 1.60), (0, 0, 1.74)], [.05, .018], k=.03, **d), ongcong([(0, 0, 1.70), (0, .05, 1.82), (0, .16, 1.74)], [.03, .05, .01], mau=SON, k=.01)] + soi([bau((.27, 0, .92), (.12, .13, .085), k=.01, **d)]), .024, 1700)); M.append(tru_(.026, .026, .95, go, (-.31, -.21, .55), 8)); return khuat(gop(M), .4, .4)
-c.dat("duoctroi.11", linh)
+boss2.tay_chan(c, "duoctroi", (.78, .18, .15), (.34, .20, .30), (.96, .76, .60), k=1.06, gan_=(1, -1), lop_gan=giap, bao=(.72, .16, .13), chan="ung", giay=(.26, .16, .18)); c.nguoi("duoctroi", than=False, tay=False, da=(.96, .76, .60), dau=dict(toc=(.16, .12, .12), kieu="ngan", mo=.5, mat=(.34, .18, .10)), chan=None, nam=.95, them_lop=giap, dau_them=mu_giap)
+c.dat("duoctroi.11", lambda: boss2.linh_duoc(vay_giap))
 def thung(): 
     f = lambda u, w: np.stack([np.cos(w * tau) * (.038 + .010 * np.abs(np.sin(u * 60 + w * pi * 2))), np.sin(w * tau) * (.038 + .010 * np.abs(np.sin(u * 60 + w * pi * 2))), u], 1); return tam_(f, 70, 10, lambda P, N, u, w: tron(V3(*RM2), V3(1, .84, .52), np.clip(.5 + .6 * np.sin(u * 120 + w * tau), 0, 1)), ROM_, .5, 0, .3, .5, (.10, .07, .02))
 def thung0(): return thung()

@@ -1,5 +1,6 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nghe import *
+import boss2
 for t_ in ('canh.py', 'chung.py'): exec(open(os.path.join(H_, t_), encoding='utf8').read())
 c = Chuong("mui")
 W1, W2, HONG_, SG, SG2, VANG, SON, CHAM, KEM, D1, D2 = (1, .985, .95), (.86, .80, .75), (.95, .56, .50), (.72, .56, .40), (.36, .27, .24), (.98, .76, .32), (.86, .20, .16), (.20, .30, .62), (.98, .93, .84), (.66, .49, .42), (.38, .29, .32)
@@ -87,7 +88,7 @@ c.dat("dekia.30", lambda: MY([((x, .5 * sin(x * 3), z), (r * 1.12, r, r * .8)) f
 for i in (31, 32, 33): c.dat(f"dekia.{i}", lambda i=i: chat_(c.lay(f"dekia.{i}"), 0))
 # ---- Nàng Khung Cửi, Sứ Giả
 go_ = lambda cc, g, i, m: (THIT, .5) if (abs(cc[0] - .97) < .03 and abs(cc[1] - .80) < .03) else (LONG_, .5) if cc.max() < .2 else (GO_, (.9, .5, .1)[int(np.ptp(m["v"], 0).argmax())]) if cc[0] > .3 and cc[2] < .62 * cc[0] and cc[1] < .72 * cc[0] and cc[1] > .42 * cc[0] else None
-c.nguoi("khungcui", da=(1, .83, .72), dau=dict(toc=(.12, .08, .12), kieu="ngan", mo=.2, mat=(.24, .30, .56), mieng=(.86, .30, .32), ma_hong=.9), chan=("hai", (.86, .24, .22)), nam=.6, them_lop=go_, bo_dau=(17, 18))
+boss2.tay_chan(c, "khungcui", (.40, .60, .88), (.92, .90, .86), (1, .83, .72), k=.90, gan_=(1, -1), lop_gan=go_, nam=.6, chan="hai", giay=(.86, .24, .22)); c.nguoi("khungcui", tay=False, da=(1, .83, .72), dau=dict(toc=(.12, .08, .12), kieu="ngan", mo=.2, mat=(.24, .30, .56), mieng=(.86, .30, .32), ma_hong=.9), chan=None, nam=.6, them_lop=go_, bo_dau=(17, 18))
 def tam_vai(i):
     def f(u, w): X = (w - .5) * (2.2 - .04 * i); return np.stack([X, .02 * np.sin(w * 20 + u), -.245 * u], 1)
     def m(P, N, u, w):
@@ -96,6 +97,6 @@ def tam_vai(i):
         q = tron(q, V3(*VANG), ss(.44, .42, d)); q = tron(q, V3(*(SON if i % 2 else CHAM)), ss(.34, .32, d)); q = tron(q, V3(*KEM), ss(.18, .16, d)); q = tron(q, V3(*SON), ss(.08, .06, d)); return tron(q, V3(*VANG), ss(.08, .06, np.minimum(u, 1 - u)))
     return tam_(f, 14, 190, m, VAI_, .5, .012, .2, .6)
 for i in range(6): c.dat(f"khungcui.{16 + i}", lambda i=i: tam_vai(i))
-c.nguoi("sugia", da=(.95, .76, .62), dau=dict(toc=(.16, .13, .16), kieu="ngan", mo=.7, gia=True, mat=(.20, .14, .12), rau=(.95, .94, .92)), chan=("hai", (.16, .13, .18)), nam=.9, them_lop=go_, bo_dau=range(20, 25))
+boss2.lam_sugia(c); c.nguoi("sugia", than=False, tay=False, da=(.95, .76, .62), dau=dict(toc=(.16, .13, .16), kieu="ngan", mo=.7, gia=True, mat=(.20, .14, .12), rau=(.95, .94, .92)), chan=None, nam=.9, them_lop=go_, bo_dau=range(20, 25))
 c.tu_dong("mui", lop_mau((VAI_, .5), them=go_), tam=2000, mn=70)
 c.xong()

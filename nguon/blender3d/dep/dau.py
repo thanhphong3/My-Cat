@@ -1,5 +1,6 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nghe import *
+import boss2
 for t_ in ('canh.py', 'chung.py'): exec(open(os.path.join(H_, t_), encoding='utf8').read())
 c = Chuong("dau")
 CO1, CO2, CO3, NAU, NAU2, XANH, XANH2, DO, MO, CHAN, VANG, SON, KEM, GO1, GO2, TIMN, TRG = (1, .80, .34), (.94, .50, .16), (1, .90, .58), (.74, .30, .13), (.44, .16, .10), (.10, .46, .46), (.06, .16, .28), (.95, .13, .12), (1, .74, .26), (.98, .66, .22), (.98, .76, .32), (.86, .16, .13), (.98, .93, .84), (.56, .34, .21), (.28, .17, .13), (.34, .26, .44), (.99, .975, .95)
@@ -157,10 +158,9 @@ def hop_chan0(): return hop_chan()
 c.dat("dongho.5", hop_chan0); c.dat("dongho.9", hop_chan0)
 def lo_xo(): return gop([tru_(.055, .055, .46, (.70, .48, .24), (0, 0, -.40), 12, lop=KIM, bong=1)] + [tienv([(.05, 0), (.125, .015), (.14, .045), (.125, .075), (.05, .09)], VANG, (0, 0, -.42 + i * .105), 20, KIM, .5, nap=False, bong=1) for i in range(4)])
 def dui_dh(): return gop([tienv([(0, 0), (.12, 0), (.135, .05), (.115, .14), (.115, .36), (.135, .46), (0, .50)], gd, (0, 0, -.44), 20, GO_, .1, bong=.7), luoi([vanh((0, 0, z), .125, .020, k=.002, **kv) for z in (-.08, -.36)], .026, 500)])
-def tay_dh(): return gop([tienv([(0, 0), (.09, 0), (.11, .05), (.09, .12), (.09, .26), (.11, .34), (0, .42)], gd, (0, 0, -.36), 18, GO_, .1, bong=.7), luoi([vanh((0, 0, z), .10, .018, k=.002, **kv) for z in (-.04, -.30)], .025, 420)])
-c.dat("dongho.2", tay_dh); c.dat("dongho.6", tay_dh); c.dat("dongho.4", dui_dh); c.dat("dongho.8", dui_dh)
+tay_dh = lambda: boss2.tay_dongho(0, gd, tienv); c.dat("dongho.2", tay_dh); c.dat("dongho.6", tay_dh); c.dat("dongho.4", dui_dh); c.dat("dongho.8", dui_dh)
 def cang_dh(kim):
-    M = [ban_tay(1, VANG, .9, KIM), tienv([(0, 0), (.075, 0), (.10, .06), (.10, .20), (.13, .30), (.13, .36), (0, .40)], VANG, (0, 0, -.34), 20, KIM, .5, bong=1)]
+    M = [boss2.tay_dongho(1, gd, tienv)]
     if kim:
         def f(u, w): r = .15 * np.where(u < .2, .35 + u * 3.2, (1 - u) * 1.22) ; a = (w - .5) * 2; return np.stack([a * r, -.20 - 1.57 * u, -.36 + .030 * (1 - np.abs(a))], 1)
         M += [tam_(f, 30, 8, lambda P, N, u, w: tron(V3(.22, .22, .34), V3(.62, .66, .80), ss(.25, .02, np.abs(w - .5)) * .8 + ss(.40, .49, np.abs(w - .5)) * .6), KIM, .8, .045, 1., .8, (.03, .03, .05)), tru_(.03, .03, .38, GO2, (0, .06, -.36), 10, R=(pi / 2, 0, 0)), luoi([vanh((0, -.62, -.36), .105, .026, k=.004, **kv), bau((0, -.21, -.36), (.075, .035, .035), k=.004, **kv)], .017, 420)]
@@ -173,6 +173,6 @@ def kim_(l, r, m, e=(0, 0, 0)):
 c.dat("donghox.1", lambda: kim_(.20, .022, (.18, .12, .18))); c.dat("donghox.2", lambda: gop([kim_(.29, .017, SON, (.2, .02, .01)), luoi([bau((0, 0, 0), (.035, .02, .035), k=.002, **kv)], .010, 160)]))
 # ---- Ông Đèn và lặt vặt
 og = lambda cc, g, i, m: (THIT, .5) if (abs(cc[0] - .84) < .03 and abs(cc[1] - .62) < .04) else (LONG_, .5) if cc.min() > .82 else None
-c.nguoi("ongden", da=(.94, .72, .56), dau=dict(toc=(.92, .91, .89), kieu="troc", mo=.35, gia=True, mat=(.26, .18, .14), rau=(.95, .94, .92)), chan=("tran",), nam=.95, them_lop=og)
+boss2.tay_chan(c, "ongden", (.40, .46, .40), (.26, .23, .28), (.94, .72, .56), gan_=(1, -1), lop_gan=og, chan="tran", cuon=(.72, .64, .50)); c.nguoi("ongden", tay=False, da=(.94, .72, .56), dau=dict(toc=(.92, .91, .89), kieu="troc", mo=.35, gia=True, mat=(.26, .18, .14), rau=(.95, .94, .92)), chan=None, nam=.95, them_lop=og)
 c.tu_dong("ongden", lop_mau((VAI_, .5), them=og), tam=900, mn=70); c.tu_dong("dau", lop_mau((GO_, .5)), tam=1500, mn=70)
 c.xong()
