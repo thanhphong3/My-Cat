@@ -37,7 +37,7 @@ root.HGiap.ve.mui = K => {
   /** vẽ con dê kia. o: thêm vào b giả (st, k, loai, nam, cuiDau, long) */
   const veKia = (dt, x, y, z, a, o = {}) => {
     KIA.long(o.long ?? 1); KIA.g.visible = true; KIA.g.position.set(x, y, z); KIA.g.rotation.set(0, 0, a); KIA.g.scale.setScalar(1); const S = kS; if (S.x !== undefined && dt > 1e-5 && hypot(x - S.x, y - S.y) < 3) { const k = 1 - exp(-dt * 14); S.vx = lerp(S.vx || 0, (x - S.x) / dt, k); S.vy = lerp(S.vy || 0, (y - S.y) / dt, k); } else S.vx = S.vy = 0; Object.assign(S, { x, y, z, gam: 0 });
-    const m = (n, v, k = 12) => S["_" + n] = S["_" + n] === undefined ? v : lerp(S["_" + n], v, 1 - exp(-k * dt)); m.s = (n, v, w = 14, zt = .55) => { const c = "_" + n; if (S[c] === undefined) { S[c] = v; kV[c] = 0; } else K.loXo(S, kV, c, v, w, dt, zt); return S[c]; }; m.k = () => {}; KIA.dang(dt, { mode: "truyen", D: {}, ao: [], b: { x, y, z, a, ha: a, st: "yen", k: 0, n: 0, s: 1, pha: 1, t: 0, ...o } }, S, m);
+    const m = (n, v, k = 12) => S["_" + n] = S["_" + n] === undefined ? v : lerp(S["_" + n], v, 1 - exp(-k * dt)); m.s = (n, v, w = 14, zt = .55) => { const c = "_" + n; if (S[c] === undefined) { S[c] = v; kV[c] = 0; } else K.loXo(S, kV, c, v, w, dt, zt); return S[c]; }; m.p = (n, v) => { const c = "_p" + n; return S[c] = (S[c] ?? uT.value) + v * dt; }; m.k = () => {}; KIA.dang(dt, { mode: "truyen", D: {}, ao: [], b: { x, y, z, a, ha: a, st: "yen", k: 0, n: 0, s: 1, pha: 1, t: 0, ...o } }, S, m);
   };
   const SOI = kho(nan().them(cau(8), { s: [.26, .22, .20], c: loang(DA1, DA2, 5), g: .3 }).them(cau(6), { s: .14, p: [.14, .08, .06], c: DA2 }).xong(), 50);
   const vai = { da: R, mau: [1, .93, .80],

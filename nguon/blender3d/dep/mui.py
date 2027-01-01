@@ -17,7 +17,9 @@ def dau():
     r = np.random.default_rng(3); B = []      # lông xoăn trên đỉnh đầu
     for i in range(16): a = i * 2.4; q = .19 * sqrt_(i / 16); B.append(bau((cos(a) * q * 1.05, -.05 + sin(a) * q * .95 - .06, .575 - 1.3 * q * q + .02 * r.random()), (.078, .074, .066), mau=long_, k=.016, **th))
     for x, y, z in ((.0, -.265, .535), (.085, -.255, .525), (-.085, -.255, .525), (.045, -.300, .480), (-.045, -.300, .480)): B.append(bau((x, y, z), (.056, .050, .050), mau=long_, k=.016, **th))
-    M.append(luoi(B, .0145, 3000, gai=lambda P: may_(P, 13., .014)))
+    for i in range(46):      # len xoăn phủ sau đầu và gáy
+        g = np.arcsin(.86 - 1.20 * (i + .5) / 46); a = pi + 1.38 * np.sin(i * 2.4) + .12 * r.random(); u = A(sin(a) * cos(g), -cos(a) * cos(g), sin(g)); B.append(bau(tuple(A(0, .04, .235) + u * A(.392, .368, .333)), (.086, .084, .080), mau=long_, k=.018, **th))
+    M.append(luoi(B, .0145, 5200, gai=lambda P: may_(P, 13., .014)))
     B = [((x, y, -.075), (x * 1.35, y - .035, -.24), (x * .55, y - .02, -.40 + 1.3 * abs(x))) for x, y in ((0, -.46), (.05, -.44), (-.05, -.44), (.095, -.40), (-.095, -.40), (.03, -.38), (-.03, -.38))]; M.append(luoi(bom(B, .046, W2, W1, k=.02, bong=.4), .0115, 1300)); return khuat(gop(M), .3, .55)
 c.dat("mui.0", dau); E = mat_con((.98, .72, .24), 2, .120, .144)
 def mat(): return E(1)

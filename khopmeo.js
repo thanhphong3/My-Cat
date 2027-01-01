@@ -38,6 +38,8 @@ root.HKhopMeo = function (THREE, { setG }) {
     }
     /** đưa điểm p (toạ độ trong khung có vị trí gốc go và hướng Q) lên khỏi mặt nước; trả độ bám 0..1 */
     const bam = (p, Q, Qn_, go, nuoc, r) => { W.copy(p).applyQuaternion(Q).add(go); const h = W.z - nuoc; if (h < r) { W.z = nuoc + r; p.copy(W).sub(go).applyQuaternion(Qn_); } return 1 - ease((h - r) / .10); };
+    /** độ bám đổi dần theo thời gian: chân rời hay chạm đất thì bàn chân xoay qua vài khung hình, không bẻ gập trong một khung */
+    const BAM = {}, diuBam = (k, b) => { const c = BAM[k]; return BAM[k] = c === undefined || D_.ngay ? b : c + clamp(b - c, -D_.eb, D_.eb); };
     const goX = V(), goN = V(), X_ = V(), QLAT = Qn().setFromAxisAngle(V(0, 0, 1), PI);
     /** áp tư thế p. d: { chop: mắt nhắm, tai: tai ngả theo gió, dn, dd: mảng lệch ngang và dọc của từng đốt đuôi, song: pha sóng đuôi } */
     function dat(p, d) {
@@ -47,12 +49,12 @@ root.HKhopMeo = function (THREE, { setG }) {
       for (const [s, phi, psi, q, h, r, gr] of [[1, p.f1, p.p1, p.q1, p.h1, p.r1, p.g1], [-1, p.f2, p.p2, p.q2, p.h2, p.r2, p.g2]]) {
         const c = C[s], ban = J["BanChan" + s], E = p.e, d_ = s > 0 ? "+" : "-";
         // chân trước, tính trong khung ngực
-        e.set(phi, s * psi, s * q, "ZYX"); S.set(s * VAI[0], VAI[1], VAI[2] * sq); D.set(0, 0, -1).applyEuler(e); P0.copy(S).addScaledVector(D, .455 * r); Qi.copy(Qp).invert(); let b = bam(P0, Qp, Qi, goN, nuoc, .060); X_.set(s * .22, 1, 0).applyEuler(e); haiKhuc(c.t, c.d, S, P0, LT, LT, X_); ban.position.copy(P0); huong(Qa, H, K); ban.quaternion.copy(Qa).slerp(Qi, b);
+        e.set(phi, s * psi, s * q, "ZYX"); S.set(s * VAI[0], VAI[1], VAI[2] * sq); D.set(0, 0, -1).applyEuler(e); P0.copy(S).addScaledVector(D, .455 * r); Qi.copy(Qp).invert(); let b = bam(P0, Qp, Qi, goN, nuoc, .060); X_.set(s * .22, 1, 0).applyEuler(e); haiKhuc(c.t, c.d, S, P0, LT, LT, X_); ban.position.copy(P0); huong(Qa, H, K); b = diuBam(s, b); ban.quaternion.copy(Qa).slerp(Qi, b);
         datX("tren" + d_, c.t.position, c.t.quaternion, c.t.scale.z, true); datX("duoi" + d_, c.d.position, c.d.quaternion, c.d.scale.z, true); datX("ban" + d_, P0, ban.quaternion, 1, true);
         c.m.visible = p.vuot > .04; if (c.m.visible) { c.m.position.copy(P0); c.m.quaternion.copy(ban.quaternion); c.m.scale.setScalar(max(.01, min(1.35, p.vuot * 1.35) * (1 - .75 * b))); }
         // chân sau, tính trong khung thân: ngồi thì gối gập lên, bàn chân đặt trước; đứng hoặc bay thì duỗi theo góc h
         S.set(s * HONG[0], HONG[1], HONG[2] * sq); P0.set(s * lerp(.275, .20, E), lerp(-.195, .08 + sin(h) * .45 * gr, E), lerp(.055, .24 * sq - cos(h) * .45 * gr, E)); Qi.copy(Qx).invert(); b = bam(P0, Qx, Qi, goX, nuoc, .056); e.set(h * E, 0, 0, "ZYX"); X_.set(s * .30, -1, .05).applyEuler(e); haiKhuc(c.u, c.c, S, P0, LS, LS, X_);
-        huong(Qa, H, K).multiply(QLAT).multiply(Qb.setFromAxisAngle(Z.set(1, 0, 0), p.co ? p.co : .55)); Qa.slerp(Qi, max(b, 1 - E)); datX("dui" + d_, c.u.position, c.u.quaternion, c.u.scale.z); datX("cang" + d_, c.c.position, c.c.quaternion, c.c.scale.z); datX("chan" + d_, P0, Qa); J["ChanSau" + s].position.copy(P0); J["ChanSau" + s].quaternion.copy(Qa);
+        huong(Qa, H, K).multiply(QLAT).multiply(Qb.setFromAxisAngle(Z.set(1, 0, 0), p.co ? p.co : .55)); Qa.slerp(Qi, max(diuBam(s * 2, b), 1 - E)); datX("dui" + d_, c.u.position, c.u.quaternion, c.u.scale.z); datX("cang" + d_, c.c.position, c.c.quaternion, c.c.scale.z); datX("chan" + d_, P0, Qa); J["ChanSau" + s].position.copy(P0); J["ChanSau" + s].quaternion.copy(Qa);
         J["Tai" + s].rotation.set(-.06 - .95 * p.ear + (d.tai || 0), s * (.36 + .42 * p.ear) + (d.taiN || 0) * .5, 0); const ey = max(.07, p.eye * d.chop); J["Mat" + s].scale.set(1 + .06 * (p.eye - 1), .55, 1.08 * ey); const l = max(.001, p.brow); J["MiMat" + s].scale.set(.94 * l, .56 * l, .46 * l);
       }
       HL.boc(DA, MX); DA.g.attributes.position.needsUpdate = DA.g.attributes.normal.needsUpdate = true;
@@ -68,10 +70,10 @@ root.HKhopMeo = function (THREE, { setG }) {
       g.attributes.position.needsUpdate = g.attributes.normal.needsUpdate = true;
     }
     // quán tính của đuôi, tai và cột sống
-    const D_ = { chop: 1, tai: 0, taiN: 0, dn: new Float32Array(N_DUOI), dd: new Float32Array(N_DUOI), song: 0, tho: 0 }, V_ = { a: 0, pi: 0, z: 0, x: 0, y: 0, n: 0, vn: 0, d: 0, vd: 0, t: 0, vt: 0, co: false };
+    const D_ = { chop: 1, tai: 0, taiN: 0, dn: new Float32Array(N_DUOI), dd: new Float32Array(N_DUOI), song: 0, tho: 0, eb: 1, ngay: true }, V_ = { a: 0, pi: 0, z: 0, x: 0, y: 0, n: 0, vn: 0, d: 0, vd: 0, t: 0, vt: 0, co: false };
     /** o: { a: hướng, z, song: tốc độ sóng đuôi, chop } trả về dữ liệu cho dat() */
     function buoc(dt, p, o) {
-      D_.song += dt * (o.song || 3); D_.chop = o.chop; D_.tho = .022 * sin(o.t * 2.4); if (dt < 1e-5) { V_.co = false; return D_; } const x = mg.position.x, y = mg.position.y, z = mg.position.z, pi = p.pitch + .6 * p.bx; if (!V_.co || hypot(x - V_.x, y - V_.y, z - V_.z) > 3) { Object.assign(V_, { a: o.a, pi, x, y, z, vz: 0, co: true }); return D_; }
+      D_.song += dt * (o.song || 3); D_.chop = o.chop; D_.tho = .022 * sin(o.t * 2.4); D_.eb = dt * 12; D_.ngay = dt < 1e-5 || !V_.co; if (dt < 1e-5) { V_.co = false; return D_; } const x = mg.position.x, y = mg.position.y, z = mg.position.z, pi = p.pitch + .6 * p.bx; if (!V_.co || hypot(x - V_.x, y - V_.y, z - V_.z) > 3) { D_.ngay = true; Object.assign(V_, { a: o.a, pi, x, y, z, vz: 0, co: true }); return D_; }
       let da = (o.a + p.yaw - V_.a) % (PI * 2); if (da > PI) da -= PI * 2; if (da < -PI) da += PI * 2; const wa = clamp(da / dt, -16, 16), wp = clamp((pi - V_.pi) / dt, -16, 16), vz = clamp((z - V_.z) / dt, -22, 22); Object.assign(V_, { a: o.a + p.yaw, pi, x, y, z });
       const lx = (k, v, dich, w, zt) => { const O = { q: V_[k] }, U = { q: V_[v] }; loXo(O, U, "q", dich, w, dt, zt); V_[k] = O.q; V_[v] = U.q; }; lx("n", "vn", clamp(wa * .045, -.34, .34), 15, .42); lx("d", "vd", clamp(wp * .03 - vz * .020, -.26, .26), 14, .42); lx("t", "vt", clamp(vz * .035 - wp * .05, -.5, .45), 20, .38);
       D_.dn[0] = -V_.n; D_.dd[0] = V_.d; const e = 1 - exp(-dt * 30); for (let i = N_DUOI - 1; i > 0; i--) { D_.dn[i] += (D_.dn[i - 1] - D_.dn[i]) * e; D_.dd[i] += (D_.dd[i - 1] - D_.dd[i]) * e; } D_.tai = V_.t; D_.taiN = V_.n; return D_;
