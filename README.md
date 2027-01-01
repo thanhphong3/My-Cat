@@ -19,9 +19,9 @@ Esc, or a click on the scene, closes an open panel. If the 3D scene cannot start
 
 - **Auto-run**: a choreographed duel. The cat moves by itself; hit J, K, L as each ring closes.
 - **Free roam**: run, jump, dodge and claw anywhere on the lake.
-- **Versus**: a one-on-one fighting game mode, two rounds to win, 99 seconds each. See below.
+- **Versus**: a fighting game mode, one on one or in teams of two or three. See below.
 
-**Versus** opens from the main screen. Pick your fighter, pick the bot's fighter and level, then pick a stage. It unlocks with your first finished Journey chapter. The roster is the animal and the bosses of every chapter you have finished, on both sides; the stages are the lands of those chapters. Animals keep their own moves, ultimates, divine form and finishers. Bosses are playable with the same keys: J is the close attack, K the ranged one, hold K for the big one, Space closes the distance (a leap or a charge), L a dash, U the ultimate (costs rage), F goes into a fury. Each boss uses its own Journey attacks, so its red warning shapes still tell the other side when to dodge. The camera sits behind your fighter, as in Journey; switch to a side view on the select screen, with the camera button during a match, or with V (Select on a gamepad).
+**Versus** opens from the main screen. Four steps, one screen each: format (1v1, 2v2, 3v3), fighters (your team in fighting order, then the bot's), stage, and match rules (rounds to beat a fighter, round time or no limit, what health the winner keeps, bot level, camera). In a team match a beaten fighter leaves and the next one steps in; the side that runs out of fighters loses. It unlocks with your first finished Journey chapter. The roster is the animal and the bosses of every chapter you have finished, on both sides; the stages are the lands of those chapters. Animals keep their own moves, ultimates, divine form and finishers. Bosses are playable with the same keys: J is the close attack, K the ranged one, hold K for the big one, Space closes the distance (a leap or a charge), L a dash, U the ultimate (costs rage), F goes into a fury. Each boss uses its own Journey attacks, so its red warning shapes still tell the other side when to dodge. The camera sits behind your fighter, as in Journey; switch to a side view in the match rules, with the camera button during a match, or with V (Select on a gamepad).
 
 **Journey** (free roam) is the place to start. Each chapter puts you in the body of one zodiac animal, with its own moves, land and opponents. Choose the chapter on the wheel under **Pick a fight**.
 
@@ -187,6 +187,7 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 - `tuyet_than.js`: the three ultimates each animal has only in divine form (36 scenes; the eleven animals after Dần share eleven staging templates with their own beasts, elements and colours); level 3 ends the form
 - `sim.js`, `tudo.js`, `nangcap.js`, `thanhtich.js`: fight, upgrade and achievement rules, no DOM
 - `vai.js`: the animals you can play: speed, bites or claws, dodge, and what each one calls its moves, no DOM
+- `img/thu_*.webp`, `img/san_*.webp`: Versus icons for the animals and stages, captured from the game's own 3D models and scenes
 - `doikhang.js`, `choivs.js`: Versus: match rules, boss controls and bots (no DOM), then the select screen, match HUD and results
 - `hanhtrinh.js`: Journey chapters and stages, story, film captions and unlocks, and the Boss Rush line-ups, no DOM
 - `ket.js`, `ket3d.js`: the four stages of the ending: rules (no DOM), then models, lands and films
