@@ -99,9 +99,14 @@
       dieu: { moc: [0, 4.6, 9, 13.8], loi: [[.5, 4.2, "Dây diều đứt. Con diều bay luôn, cậu bé ngồi bệt xuống bùn."], [5, 8.4, "Trâu có giận tui hông?", 1], [9.6, 13.3, "Sửu nằm xuống, chìa cái lưng ra cho cậu trèo lên."]] },
       hotinh: { moc: [0, 4.6, 9, 13.8], loi: [[.5, 4.2, "Chín cái đuôi cụp lại, chín cái giọng im bặt."], [5, 8.5, "Thôi, nửa hồ của ta, nửa kia ngươi nằm.", 1], [9.6, 13.2, "Đêm ấy có hạt sao đi qua đây. Tới tay trâu thì nó đi lâu lắm.", 1]] },
     },
-    phim: { traubun: { moc: [0, 4.6, 9.4, 14.8, 20, 25.2, 30], loi: [
-      [.5, 4.2, "Trâu Bùn tan ra. Cái vòng cày đứt một chỗ."], [5, 8.8, "Tui đâu có đi lạc. Tui biết đường mà.", 1], [9.8, 12, "Vậy sao trâu đi vòng?", 1], [12.6, 14.6, "Tại có người rủ.", 1],
-      [15.2, 17.6, "Một bàn tay nhỏ cầm dây mũi trâu."], [17.8, 19.8, "Mình đi vòng cho mát nha.", 1], [20.5, 24.8, "Cánh sen thứ hai nở. Còn mười cánh nữa."], [25.6, 27.6, "Sửu đi một đường thẳng về nhà."], [27.8, 29.6, "Mát rồi. Về thôi.", 1]] } },
+    phim: { traubun: { moc: [0, 4.6, 9.4, 14.8, 20, 24.8], loi: [
+      [0.5, 4.2, "Trâu Bùn tan ra. Cái vòng cày đứt một chỗ."],
+      [5, 8.8, "Tui đâu có đi lạc. Tui biết đường mà.", 1],
+      [9.8, 12, "Vậy sao trâu đi vòng?", 1],
+      [12.6, 14.6, "Tại có người rủ.", 1],
+      [15.3, 19.6, "Cánh sen thứ hai nở. Còn mười cánh nữa."],
+      [20.4, 22.4, "Sửu đi một đường thẳng về nhà."],
+      [22.6, 24.4, "Mát rồi. Về thôi.", 1]] } },
     ketq: { dieu: "Dây diều đứt rồi", hotinh: "Chín cái giọng im bặt", traubun: "Vòng cày đứt một chỗ" },
     thanhtich: [{ id: "suu", ten: "Đi thẳng một đường", ta: "Đi hết chương Sửu trong Hành trình", sao: 200, dat: r => r.thang && r.quai === "traubun" }],
     /* mặt ở góc màn hình (game.js, veMat) và tiếng, chữ báo riêng (game.js, tiengGiap) */

@@ -95,9 +95,14 @@
       lonung: { moc: [0, 4.6, 9.2, 13.8], loi: [[.5, 4.2, "Lò ợ một cục khói tròn, rồi cháy hiu hiu."], [5.1, 8.8, "Gốm chín rồi. Đi ngủ đi, heo con.", 1], [9.8, 13.4, "Dạ. Mà nhắm mắt lại là em thấy cái cổng.", 1]] },
       daurau: { moc: [0, 4.6, 9, 14], loi: [[.5, 4.2, "Ba cây bút rơi. Ba quyển sổ úp xuống đất."], [5, 8.6, "Ngủ ngon mà sao mắt thâm quầng vậy?", 1], [9.6, 13.4, "Dạ... tại lò sáng quá.", 1]] },
     },
-    phim: { phienxu: { moc: [0, 4.8, 10, 14.4, 19.4, 24, 28, 32.4], loi: [
-      [.5, 2.4, "Đêm đó ngươi thấy gì?", 1], [2.8, 4.6, "Dạ... em ngủ.", 1], [5.3, 7.2, "Còn chỗ thứ tư là của ai?", 1], [7.8, 9.6, "Chỗ đó của tôi.", 1], [10.5, 14, "Em đâu có ngủ. Em thấy hai người đi qua cổng.", 1],
-      [14.9, 19, "Một bạn mắt sưng húp. Một người trùm khăn, đi không ra tiếng.", 1], [19.9, 23.6, "Nói xong nó ngủ. Ngáy to tới mức lò cũng tắt."], [24.5, 27.6, "Cánh sen thứ mười hai nở. Còn một cánh nữa."], [28.5, 32, "Trên bàn có con chuột nó vừa nặn, còn ướt."]] } },
+    phim: { phienxu: { moc: [0, 5.2, 9.6, 14.6, 19.2, 23.2, 27.6], loi: [
+      [0.5, 2.4, "Còn chỗ thứ tư là của ai?", 1],
+      [3, 4.8, "Chỗ đó của tôi.", 1],
+      [5.7, 9.2, "Em đâu có ngủ. Em thấy hai người đi qua cổng.", 1],
+      [10.1, 14.2, "Một bạn mắt sưng húp. Một người trùm khăn, đi không ra tiếng.", 1],
+      [15.1, 18.8, "Nói xong nó ngủ. Ngáy to tới mức lò cũng tắt."],
+      [19.7, 22.8, "Cánh sen thứ mười hai nở. Còn một cánh nữa."],
+      [23.7, 27.2, "Trên bàn có con chuột nó vừa nặn, còn ướt."]] } },
     ketq: { lonung: "Gốm chín đều rồi", daurau: "Ba cây bút rơi", phienxu: "Nói xong là ngủ" },
     thanhtich: [{ id: "hoi", ten: "Ngủ ngon", ta: "Đi hết chương Hợi trong Hành trình", sao: 200, dat: r => r.thang && r.quai === "phienxu" }],
     hinh: [["p", [[-6, 12], [-17, 20], [-17, 6]], "#e07f8c", 1], ["d", 0, 0, 16, "#f6b3b8"], ["d", 0, -5, 7, "#e98a96"], ["d", 2.6, -5, 1.6, "#8a3f4c", 1], ["m", 7.5, 4, 2.6, "#1c1520", 1], ["p", [[-9, 13], [9, 13], [6, 16], [-6, 16]], "#b5623f"]],

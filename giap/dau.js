@@ -80,7 +80,7 @@
         sau: ["Ngư Tinh cởi bộ lông trắng ra, thở phì phò. Nó hỏi Dậu có giọng thật mà sao để không.", "Dậu nói có đứa dặn nó khoan gáy. Khoan tới chừng nào thì đứa kia không nói."] },
       { quai: "dongho", mo: { sen: 10 }, so: { mau: 1, dmg: 1 },
         truoc: ["Mấy cái đồng hồ hỏng trên sạp chồng lên nhau rồi đứng dậy. Không cái nào kêu tích tắc.", "Cả phố im theo nó. Dậu tự đếm nhịp trong đầu. Kim nào rồi cũng có lúc chỉ tới giờ Mão."],
-        sau: ["Dậu gáy một tiếng nhỏ xíu. Trời chưa sáng, nhưng ngọn đèn trên chùa giữa hồ lay một cái.", "Rồi nó khóc. Gáy là bà ấy đi mất. Nó giữ câu đó trong cổ họng từ đêm ấy tới giờ."] }],
+        sau: ["Dậu gáy một tiếng nhỏ xíu. Trời chưa sáng, nhưng ngọn đèn trên chùa giữa hồ lay một cái.", "Rồi nó khóc. Gáy là bà Sen đi mất. Nó giữ câu đó trong cổ họng từ đêm ấy tới giờ."] }],
     mo: {
       denkeo: { moc: [0, 4.6, 8.8, 13, 17], loi: [[.5, 4.2, "Phố đèn lồng lúc chạng vạng. Chợ đêm sắp mở, mãi vẫn sắp mở."], [5, 8.4, "Đồng hồ đây. Cái nào cũng hỏng.", 1], [9.2, 12.6, "Đầu phố, đèn kéo quân quay càng lúc càng nhanh."], [13.4, 16.6, "Từ từ. Đi theo nhịp tôi nè.", 1]] },
       ngutinh: { moc: [0, 4.4, 8.6, 12.8, 17], loi: [[.5, 4, "Trên nóc chợ có con gà trắng, đuôi ướt nhẹp."], [4.9, 8.2, "Ò ó o! Hay không? Hay chưa?", 1], [9.1, 12.4, "Mỗi tiếng gáy, một dãy đèn tắt phụt."], [13.4, 16.6, "Gáy vậy là sai giờ rồi.", 1]] },
@@ -90,9 +90,14 @@
       denkeo: { moc: [0, 4.6, 9, 13.8], loi: [[.5, 4.2, "Đèn quay chậm lại. Mấy cái bóng thong thả đi qua."], [5, 8.6, "Gáy một tiếng cho phố vui đi, Dậu!", 1], [9.6, 13.4, "Dậu vươn cổ, hít một hơi dài, rồi ngậm miệng lại."]] },
       ngutinh: { moc: [0, 4.6, 9, 14], loi: [[.5, 4.2, "Bộ lông trắng rơi ra. Bên trong là con cá mập ú."], [5, 8.6, "Có giọng thật mà sao để không vậy?", 1], [9.6, 11.6, "Có đứa dặn tôi khoan gáy.", 1], [12, 13.7, "Khoan tới chừng nào?", 1]] },
     },
-    phim: { dongho: { moc: [0, 4.8, 9.6, 15.4, 20.2, 25, 30], loi: [
-      [.5, 2.8, "Kim chỉ giờ Mão. Cả phố nín thở."], [3.2, 4.6, "Ò... o.", 1], [5.3, 9, "Tôi đâu có ngủ quên. Tôi nín.", 1], [10, 12.6, "Một cái bóng tai nhọn in trên giấy đèn."], [12.9, 15, "Mai khoan gáy nha.", 1],
-      [16, 19.6, "Gáy là bà ấy đi mất.", 1], [20.7, 24.6, "Cánh sen thứ mười nở. Còn ba cánh nữa."], [25.5, 27.7, "Trên chùa giữa hồ, ngọn đèn lay một cái."], [28, 29.6, "Tôi gáy nhỏ thôi mà.", 1]] } },
+    phim: { dongho: { moc: [0, 4.8, 9.6, 14.4, 19.2, 24.2], loi: [
+      [0.5, 2.8, "Kim chỉ giờ Mão. Cả phố nín thở."],
+      [3.2, 4.6, "Ò... o.", 1],
+      [5.3, 9, "Tôi đâu có ngủ quên. Tôi nín.", 1],
+      [10.2, 13.8, "Gáy là bà Sen đi mất.", 1],
+      [14.9, 18.8, "Cánh sen thứ mười nở. Còn ba cánh nữa."],
+      [19.7, 21.9, "Trên chùa giữa hồ, ngọn đèn lay một cái."],
+      [22.2, 23.8, "Tôi gáy nhỏ thôi mà.", 1]] } },
     ketq: { denkeo: "Phố đi chậm lại", ngutinh: "Tiếng gáy giả tắt rồi", dongho: "Gáy được một tiếng nhỏ" },
     thanhtich: [{ id: "dau", ten: "Một tiếng nhỏ thôi", ta: "Đi hết chương Dậu trong Hành trình", sao: 200, dat: r => r.thang && r.quai === "dongho" }],
     hinh: [["p", [[-8, 8], [-10, 19], [-4, 15], [0, 23], [4, 15], [10, 19], [8, 8]], "#e23a30"], ["p", [[-13, 0], [13, 0], [18, -20], [0, -15], [-18, -20]], "#e08a34"], ["d", 0, 0, 14, "#f6c452"], ["d", -2.6, -11, 3.4, "#e23a30"], ["d", 2.6, -11, 3.4, "#e23a30"], ["p", [[-5.5, 0], [5.5, 0], [0, -9]], "#c96a1e"], ["m", 7, 4, 3.2, "#1c1520", 1]],
@@ -132,14 +137,14 @@
       "Mấy cái đồng hồ hỏng trên sạp chồng lên nhau rồi đứng dậy. Không cái nào kêu tích tắc.": "The broken clocks on the stall pile up and get to their feet. Not one of them ticks.",
       "Cả phố im theo nó. Dậu tự đếm nhịp trong đầu. Kim nào rồi cũng có lúc chỉ tới giờ Mão.": "The whole street goes quiet with it. Dau counts the beat in its head. Every hand comes round to the Dawn hour in time.",
       "Dậu gáy một tiếng nhỏ xíu. Trời chưa sáng, nhưng ngọn đèn trên chùa giữa hồ lay một cái.": "Dau lets out one tiny crow. The sky stays dark, but the lamp in the temple on the lake gives a sway.",
-      "Rồi nó khóc. Gáy là bà ấy đi mất. Nó giữ câu đó trong cổ họng từ đêm ấy tới giờ.": "Then it cries. If I crow, she's gone. It has kept those words in its throat since that night.",
+      "Rồi nó khóc. Gáy là bà Sen đi mất. Nó giữ câu đó trong cổ họng từ đêm ấy tới giờ.": "Then it cries. If I crow, she's gone. It has kept those words in its throat since that night.",
       "Phố đèn lồng lúc chạng vạng. Chợ đêm sắp mở, mãi vẫn sắp mở.": "Lantern Street at dusk. The night market is about to open, and always will be.", "Đồng hồ đây. Cái nào cũng hỏng.": "Clocks for sale. All of them broken.", "Đầu phố, đèn kéo quân quay càng lúc càng nhanh.": "Up the street, a lantern spins faster and faster.", "Từ từ. Đi theo nhịp tôi nè.": "Easy. Follow my beat.",
       "Trên nóc chợ có con gà trắng, đuôi ướt nhẹp.": "A white rooster on the market roof, its tail dripping wet.", "Ò ó o! Hay không? Hay chưa?": "Cock-a-doodle! Good, huh?", "Mỗi tiếng gáy, một dãy đèn tắt phụt.": "With each crow, a row of lanterns goes out.", "Gáy vậy là sai giờ rồi.": "That's the wrong hour for it.",
       "Trên sạp hàng, mấy cái đồng hồ hỏng nhúc nhích.": "On the stall, the broken clocks stir.", "Chúng chồng lên nhau, đứng dậy, không một tiếng tích tắc.": "They pile up and stand, without a single tick.", "Phố im phăng phắc. Dậu tự đếm nhịp trong đầu.": "The street falls silent. Dau counts in its head.", "Một. Hai. Ba.": "One. Two. Three.",
       "Đèn quay chậm lại. Mấy cái bóng thong thả đi qua.": "The lantern slows. The shadows stroll by.", "Gáy một tiếng cho phố vui đi, Dậu!": "Give us a crow, Dau! Cheer up the street!", "Dậu vươn cổ, hít một hơi dài, rồi ngậm miệng lại.": "Dau stretches up, takes a long breath, and shuts its beak.",
       "Bộ lông trắng rơi ra. Bên trong là con cá mập ú.": "The white feathers fall off. Inside is one very round fish.", "Có giọng thật mà sao để không vậy?": "You've got a real voice. Why waste it?", "Có đứa dặn tôi khoan gáy.": "Someone asked me to hold off.", "Khoan tới chừng nào?": "Hold off until when?",
       "Kim chỉ giờ Mão. Cả phố nín thở.": "The hand points to dawn. The street holds its breath.", "Ò... o.": "Cock... a-doo.", "Tôi đâu có ngủ quên. Tôi nín.": "I didn't oversleep. I held it in.", "Một cái bóng tai nhọn in trên giấy đèn.": "A shadow with pointed ears on the lantern paper.", "Mai khoan gáy nha.": "Don't crow tomorrow. Please.",
-      "Gáy là bà ấy đi mất.": "If I crow, she's gone.", "Cánh sen thứ mười nở. Còn ba cánh nữa.": "The tenth lotus petal opens. Three more to go.", "Trên chùa giữa hồ, ngọn đèn lay một cái.": "In the temple on the lake, a lamp gives a sway.", "Tôi gáy nhỏ thôi mà.": "It was only a little crow.",
+      "Gáy là bà Sen đi mất.": "If I crow, she's gone.", "Cánh sen thứ mười nở. Còn ba cánh nữa.": "The tenth lotus petal opens. Three more to go.", "Trên chùa giữa hồ, ngọn đèn lay một cái.": "In the temple on the lake, a lamp gives a sway.", "Tôi gáy nhỏ thôi mà.": "It was only a little crow.",
       "Phố đi chậm lại": "The street slows down", "Tiếng gáy giả tắt rồi": "The fake crow is silenced", "Gáy được một tiếng nhỏ": "One small crow", "Một tiếng nhỏ thôi": "Just a Little One", "Đi hết chương Dậu trong Hành trình": "Finish Dau's chapter in Journey" },
   });
 })(typeof self !== "undefined" ? self : this);

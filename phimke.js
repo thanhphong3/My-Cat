@@ -5,7 +5,7 @@ const en = {}, _ = (a, b, vi, e, n) => { en[vi] = e; return n ? [a, b, vi, 1] : 
 const KE = {
   ty: { moc: [0, 5.5, 11, 17, 23, 27.5, 31], chuong: 23.8, loi: [
     _(.6, 4.8, "Nửa đêm, thư viện của Trời. Chuột đọc sổ như đọc truyện tranh.", "Midnight in Heaven's library. The mouse reads the ledger like a comic."),
-    _(6.0, 10.4, "Tao nói mày nghe cái này. Mày phải bình tĩnh.", "I have to tell you something. You need to stay calm.", 1),
+    _(6.0, 10.4, "Tao đọc trong sổ thấy cái này. Mày phải bình tĩnh.", "I read something in the ledger. You need to stay calm.", 1),
     _(11.6, 14.0, "... giữ trời lại.", "... held back the sky.", 1), _(14.3, 16.8, "Nó cắn. Giấy đắng, mực đen cả mồm.", "It bites. Bitter paper, a mouth full of ink."),
     _(17.3, 19.4, "Ngươi có biết ai báo Trời không?", "Do you know who told Heaven?", 1), _(19.9, 22.8, "Nó nhận rồi kìa! Không, dấu nặng! Dấu nặng ấy!", "He confessed! No, the other Ty! The OTHER Ty!", 1),
     _(24.7, 27.2, "Cạch! Tưởng bẫy sập, nó co rúm người.", "Clack! It hears a trap snap shut and curls up."), _(27.9, 30.6, "Trong mồm vẫn ngậm mẩu giấy có tên bạn.", "The scrap with a friend's name is still in its mouth.")] },
@@ -57,21 +57,22 @@ const KE = {
     _(23.2, 26.7, "Nó nghe chính tiếng gáy mình đã nuốt.", "It hears the very crow it swallowed.")] },
   tuat: { moc: [0, 5, 10.5, 16.5, 22, 28, 32], chuong: 22.8, loi: [
     _(.5, 4.6, "Đầu đêm. Chó gác cổng Trời, vẫy đuôi với tất cả mọi người.", "Early night. The dog guards Heaven's gate and wags at everyone."),
-    _(5.5, 7.6, "Tớ về thăm bà một lát.", "I'm off to see Granny for a bit.", 1), _(8, 10.2, "Về mau nha. Tớ đợi.", "Hurry back. I'll wait.", 1),
+    _(5.5, 7.6, "Tớ về thăm bà Sen một lát.", "I'm off to see Granny Lotus for a bit.", 1), _(8, 10.2, "Về mau nha. Tớ đợi.", "Hurry back. I'll wait.", 1),
     _(11.1, 16, "Nó ngồi. Nó ngồi thẳng. Nó gật gù, rồi lại ngồi thẳng.", "It sits. It sits up straight. It nods off, then sits up straight again."), _(18.2, 21, "Bạn tôi chưa về.", "My friend isn't back yet.", 1),
     _(23.7, 27.5, "Bạn về rồi! Nó nhìn ra đường. Không có ai.", "You're back! It looks down the road. No one is there.")] },
   hoi: { moc: [0, 5, 10, 16, 23, 29, 33], chuong: 23.8, loi: [
     _(.5, 4.6, "Khuya. Heo gác cổng ca hai: gối, chăn, khoai nướng.", "Late. The pig has second watch: pillow, blanket, baked yams."), _(5.4, 9.6, "Mèo đi qua, mắt sưng. Heo định hỏi, rồi thôi, nhắm mắt lại.", "The cat passes, eyes swollen. The pig almost asks, then shuts its eyes."),
     _(10.8, 15.4, "Một người trùm khăn đi qua, đặt ngón tay lên môi.", "Someone in a scarf goes by and puts a finger to their lips."),
     _(16.8, 19, "Đêm đó ngươi thấy gì?", "What did you see that night?", 1), _(19.6, 22, "Dạ... em ngủ.", "I... was asleep.", 1), _(24.7, 28.6, "Nghe như gõ máng gọi ăn. Lần đầu trong đời nó không thấy đói.", "It hears the feeding trough. For the first time ever, it isn't hungry.")] },
-  ket1: { moc: [0, 6.5, 13, 21, 27, 33, 39.5, 47], chuong: 33.8, loi: [
+  ket1: { moc: [0, 6.5, 13, 21, 29, 35, 41, 47.5, 55], chuong: 41.8, loi: [
     _(3.4, 5.8, "Thành hoa rồi này.", "Look, you made flowers.", 1), _(7.2, 11.6, "Mỗi chiều bà đánh chuông một tiếng, mèo chạy về.", "Every evening Granny rings once, and the cat runs home."),
-    _(14, 16.6, "Thêm một chút nữa thôi.", "Just a little longer.", 1), _(17, 20.4, "Mười một người, lần nào cũng câu đó.", "Eleven friends, the same words every time."), _(23, 25.6, "Để mai con ăn.", "I'll eat it tomorrow.", 1),
-    _(27.8, 32.2, "Hạt sao nóng rực trong tay. Bên dưới, cả thế giới đợi.", "The star seed burns in its paws. Below, the whole world waits."),
-    _(34.6, 37.2, "Mặc Liên ơi, về thôi con.", "Ink Lotus, time to come home.", 1), _(37.5, 39.3, "Hai tay mở ra.", "Two paws open.")] },
+    _(13.6, 16.8, "Sổ Trời ghi rồi. Mặt trời mọc là bà Sen đi.", "It's in Heaven's Ledger. At sunrise, Granny Lotus dies.", 1), _(17.3, 20.6, "Vậy thì đừng cho trời sáng nữa.", "Then don't let the morning come.", 1),
+    _(22, 24.6, "Thêm một chút nữa thôi.", "Just a little longer.", 1), _(25, 28.4, "Gặp ai nó cũng xin câu đó, rồi dặn đừng kể.", "It asked every friend the same thing, and begged them not to tell."), _(31, 33.6, "Để mai con ăn.", "I'll eat it tomorrow.", 1),
+    _(35.8, 40.2, "Hạt sao nóng rực trong tay. Bên dưới, cả thế giới đợi.", "The star seed burns in its paws. Below, the whole world waits."),
+    _(42.6, 45.2, "Mặc Liên ơi, về thôi con.", "Ink Lotus, time to come home.", 1), _(45.5, 47.3, "Hai tay mở ra.", "Two paws open.")] },
   ket2: { moc: [0, 7.5, 15.5, 22, 28, 40], chuong: 22.9, loi: [
     _(1.6, 3.8, "Con là bạn nó à?", "Are you its friend?", 1), _(4.2, 7.2, "Dì Sáu nói hết. Bà ngồi im.", "Auntie Six tells her everything. Granny sits still."),
-    _(8, 11.6, "Ngoài kia bao nhiêu người đợi trời sáng. Con đi báo giùm bà.", "So many are waiting for morning. Go and tell them for me.", 1), _(12, 15.2, "Còn con mèo để bà gọi nó về. Đừng kể nó nghe.", "I'll call the cat home myself. Don't tell it.", 1),
+    _(8, 11.6, "Ngoài kia bao nhiêu người đợi trời sáng. Con đi báo Trời giùm bà.", "So many are waiting for morning. Go and tell Heaven for me.", 1), _(12, 15.2, "Còn con mèo để bà gọi nó về. Đừng kể nó nghe.", "I'll call the cat home myself. Don't tell it.", 1),
     _(16.2, 20.4, "Hai tay bà run. Dì đỡ cái dùi.", "Her hands shake. Auntie Six steadies the mallet."), _(24, 27.7, "Đất rung nhẹ như một nhịp tim.", "The ground trembles, like one heartbeat."),
     _(30.6, 34.6, "Bà dặn dì đừng nói. Dì giữ được tới giờ, dì mỏi rồi.", "She asked me not to tell. I've kept it this long. I'm tired.", 1), _(35.4, 39.2, "Trong gói giấy là miếng bánh thứ tám.", "Inside the paper is the eighth slice of cake.")] },
 };

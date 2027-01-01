@@ -13,7 +13,7 @@
       sau: ["Kim Lý bơi một vòng quanh chân mèo. Muốn hoá rồng thì phải tự mình nhảy thôi.", "Nó chỉ cho Mặc Liên cách lướt trên mặt nước, rồi hỏi sao trên trán mèo lại có năm chấm sáng. Mặc Liên cũng không biết."] },
     { quai: "buom", mo: { chieu: "tram" }, so: { mau: .78, dmg: .85 },
       truoc: ["Đèn quanh hồ tắt từng ngọn một, chỉ còn ô cửa trên chùa là vẫn sáng.", "Dạ Điệp mang mảnh thứ ba. Nó thức chờ trời sáng để đi ngủ, chờ lâu quá hoá đói, càng nuốt đèn lại càng đói."],
-      sau: ["Đèn sáng lại. Dạ Điệp đậu lên tai mèo, nhẹ như không.", "Nó bảo: né xong mới là lúc vuốt sắc nhất. Còn ngọn đèn trên chùa thì nó không nỡ nuốt."] },
+      sau: ["Đèn sáng lại. Dạ Điệp đậu lên tai mèo, nhẹ như không.", "Nó bảo: né xong mới là lúc vuốt sắc nhất. Còn ngọn đèn của bà Sen trên chùa thì nó không nỡ nuốt."] },
     { quai: "roi", mo: { chieu: "phandon" }, so: { mau: .84, dmg: .9 },
       truoc: ["Tiếng trống nổi lên giữa hồ mà chẳng có ai ngồi xem.", "Chú Tễu giấu mảnh thứ tư trong bụng gỗ, diễn mãi vở mười hai người bạn mà không chịu hạ màn."],
       sau: ["Chú Tễu cúi chào rồi trao mảnh sao. Vở có mười hai vai, chú chỉ xướng tên mười một.", "Chú dạy mèo nghe trống: đúng nhịp thì đòn nào cũng trả lại được."] },
@@ -22,13 +22,13 @@
       sau: ["Kim Quy thả gươm xuống đáy hồ, thôi không canh nữa. Nó dặn: bao giờ cần lên trời thì xuống đây mà lấy.", "Nó chỉ cho Mặc Liên cách nén nộ tới vạch thứ hai."] },
     { quai: "rong", mo: { cap: 3 }, so: { mau: .95, dmg: 1 },
       truoc: ["Những chiếc đèn rước trăng đêm ấy bị bỏ quên, kết lại thành một con rồng.", "Mảnh thứ sáu là chút lửa đầu tiên sưởi ấm nó sau bao nhiêu mùa trăng."],
-      sau: ["Mặc Liên thắp lại từng chiếc đèn. Có một chiếc ai đó vẽ chú mèo mực, cổ đeo vòng cánh sen.", "Đăng Long trả lại mảnh sao, còn chia cho mèo một đốm lửa, đủ để nén nộ tới vạch thứ ba."] },
+      sau: ["Mặc Liên thắp lại từng chiếc đèn. Có một chiếc vẽ chú mèo mực đeo vòng cánh sen, dưới góc đề tên bà Sen.", "Mèo không nhớ bà Sen là ai, mà cứ nhìn hoài. Đăng Long chia cho nó một đốm lửa, đủ để nén nộ tới vạch thứ ba."] },
     { quai: "cua", mo: { giap: 1 }, so: { mau: 1, dmg: 1 },
       truoc: ["Mảnh thứ bảy chìm xuống tận đáy và rơi trúng Giáp Uyên.", "Cụ nằm đè lên một chỗ dưới đáy hồ, mấy trăm năm nay chưa ai dám gọi cụ dậy."],
       sau: ["Giáp Uyên ngáp một cái, hỏi trời sáng chưa, rồi nằm lại đúng chỗ cũ.", "Cụ cho mèo một mẩu mai cứng như đá. Đêm ấy cụ chỉ nghe chuông chùa đánh một tiếng, rồi có gì êm lắm rơi trúng lưng."] },
     { quai: "anh", mo: { long: "sao" }, so: { mau: 1.2, dmg: 1.1 },
       truoc: ["Mặt nước không còn soi thấy Mặc Liên nữa. Cái bóng đã bước ra ngoài, tay cầm mảnh cuối cùng.", "Nó mấp máy miệng mà không ra tiếng. Nó chỉ muốn một lần được đứng ở chỗ sáng."],
-      sau: ["Mặc Liên không giằng lấy mảnh sao. Mèo ngồi xuống cạnh cái bóng, cả hai cùng nhìn nó sáng.", "Giữa hồ mọc lên một nụ sen mười hai cánh, trong nhuỵ có tám chấm sáng. Trời vẫn chưa sáng, mà xa xa đã có tiếng vó ngựa."] }];
+      sau: ["Mặc Liên không giằng lấy mảnh sao. Mèo ngồi xuống cạnh cái bóng, cả hai cùng nhìn nó sáng.", "Tám mảnh rơi vào nụ sen giữa hồ, mà cánh thứ tư vẫn khép. Trời chưa sáng. Xa xa có tiếng sấm, chờ hoài không thấy mưa."] }];
   /* Chương Tý: con chuột gặm mất một dòng trong sổ Trời. Án của nó là nói thật mà không ai tin */
   const TY = [
     { quai: "manh", mo: { cap: 1 }, so: { mau: 1, dmg: .8 },
@@ -65,9 +65,9 @@
     buom: { moc: [0, 4.6, 8.8, 13.6], loi: [[0.5, 4.2, "Dạ Điệp trả lại từng ngọn đèn một."], [6.4, 8.6, "Nó đậu lên đầu mèo, nhẹ như không."], [9.8, 12.4, "Bao giờ trời sáng thì gọi ta nhé.", 1]] },
     roi: { moc: [0, 4.8, 9, 14], loi: [[0.5, 4.4, "Vở diễn xong. Lần này có người ngồi xem đến hết."], [5.8, 8.6, "Cảm ơn khách đã ngồi lại.", 1], [9.6, 13.4, "Chú Tễu hạ màn, tắt đèn. Tiếng trống còn vọng một lúc lâu."]] },
     rua: { moc: [0, 4.8, 9.2, 14], loi: [[0.5, 4.4, "Kim Quy thả gươm xuống đáy hồ, thôi không canh nữa."], [5, 8.8, "Bao giờ cần lên trời thì xuống đây mà lấy.", 1], [10, 13.6, "Đêm ấy có tiếng bước chân đi qua. Nó vẫn ngủ ngon."]] },
-    rong: { moc: [0, 4.6, 9, 13.8], loi: [[0.5, 4.1, "Đăng Long cúi đầu, trả lại mảnh sao."], [5.2, 8.6, "Mặc Liên thắp lại từng chiếc đèn một."], [9.6, 13.3, "Có một chiếc vẽ chú mèo mực. Mặc Liên ngồi xuống cạnh nó."]] },
+    rong: { moc: [0, 4.6, 9, 13.8], loi: [[0.5, 4.1, "Đăng Long cúi đầu, trả lại mảnh sao."], [5.2, 8.6, "Mặc Liên thắp lại từng chiếc đèn một."], [9.6, 13.3, "Có một chiếc bà Sen vẽ chú mèo mực. Mặc Liên ngồi xuống cạnh nó."]] },
     cua: { moc: [0, 4.4, 8.8, 13.4], loi: [[1.9, 4, "Trời sáng chưa?", 1], [4.8, 8.4, "Mặc Liên lắc đầu. Cụ bẻ cho mèo một mẩu mai."], [9.4, 12.8, "Rồi cụ nằm lại đúng chỗ cũ, ngủ tiếp."]] },
-    anh: { moc: [0, 4.8, 9.6, 14.8, 20.6], loi: [[0.6, 4.4, "Mặc Liên không giằng lấy mảnh sao. Mèo ngồi xuống bên cạnh."], [5.4, 9, "Lần đầu tiên, cái bóng được ngồi ở chỗ sáng."], [10.2, 14.4, "Tám mảnh gom về một chỗ. Giữa hồ mọc lên một nụ sen mười hai cánh."], [15.6, 19.8, "Trời vẫn chưa sáng, mà xa xa đã có tiếng vó ngựa."]] },
+    anh: { moc: [0, 4.8, 9.6, 14.8, 20.6], loi: [[0.6, 4.4, "Mặc Liên không giằng lấy mảnh sao. Mèo ngồi xuống bên cạnh."], [5.4, 9, "Lần đầu tiên, cái bóng được ngồi ở chỗ sáng."], [10.2, 14.4, "Tám mảnh gom về nụ sen giữa hồ. Cánh thứ tư vẫn khép."], [15.6, 19.8, "Trời vẫn chưa sáng. Xa xa có tiếng sấm, mà không thấy mưa."]] },
     manh: { moc: [0, 4.4, 9, 14.2], loi: [[0.5, 4, "Bàn tay gỗ rụt lên, bỏ lại đủ mười hai mảnh."], [5, 8.7, "Ghép xong vẫn thủng một lỗ, vừa khít hai cái răng của Tý."], [9.3, 10.9, "Nó gặp may thôi!", 1], [11.3, 13.9, "Chỉ có lũ chuột con là lẽo đẽo theo sau."]] },
     quan: { moc: [0, 4.6, 9, 14.2], loi: [[0.5, 4.2, "Quan Mèo đổ kềnh. Lễ vật của bao nhiêu đám cưới lăn ra khắp phố."], [5, 8.6, "Đám cưới đi qua, khỏi phải dâng gì cho ai."], [9.3, 10.4, "Ai làm đổ quan thế?", 1], [10.5, 11.2, "Tao!", 1], [11.6, 13, "Chắc tại gió.", 1]] } };
   for (const id of GIAP.co()) { const c = GIAP.CHUONG[id]; Object.assign(MO, c.mo); Object.assign(HAU, c.hau, c.phim); }

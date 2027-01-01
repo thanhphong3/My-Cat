@@ -44,8 +44,8 @@ root.HThanThu = function (G) {
   }
   /** nạp bộ của một chương; chưa về tới thì ve() bỏ qua, trận vẫn chạy */
   function nap(id) {
-    if (NAP.has(id)) return NAP.get(id); if (id !== "chung") nap("chung");
-    const p = Promise.resolve(id.startsWith("tuong_") ? nap("tuong") : 0).then(() => new Promise(ok => { const s = document.createElement("script"); s.src = `data/tuyet_${id}.js`; s.onload = () => { const D = (root.HS_TUYET || {})[id]; if (D) { lapRap(D); delete root.HS_TUYET[id]; } ok(!!D); }; s.onerror = () => { NAP.delete(id); ok(false); }; document.head.append(s); })); NAP.set(id, p); return p;
+    if (NAP.has(id)) return NAP.get(id);      // bộ của chương mượn động tác trong bộ "chung", nên phải đợi bộ đó về trước
+    const p = Promise.resolve(id === "chung" ? 0 : nap(id.startsWith("tuong_") ? "tuong" : "chung")).then(() => new Promise(ok => { const s = document.createElement("script"); s.src = `data/tuyet_${id}.js`; s.onload = () => { const D = (root.HS_TUYET || {})[id]; if (D) { lapRap(D); delete root.HS_TUYET[id]; } ok(!!D); }; s.onerror = () => { NAP.delete(id); ok(false); }; document.head.append(s); })); NAP.set(id, p); return p;
   }
 
   const O = new THREE.Object3D(); O.rotation.order = "ZYX"; const co = t => !!KHO[t], TRONG = {};

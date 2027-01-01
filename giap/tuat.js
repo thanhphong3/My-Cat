@@ -98,7 +98,7 @@
         sau: ["Thừng đứt hết. Đội trưởng ngồi bệt giữa đường, hỏi sao nó không chịu đi cho xong.", "Tuất nói bạn mình chưa về. Mình đi rồi thì ai mở cổng cho bạn. Ông đội trưởng cắm lại cho nó một bó đuốc."] },
       { quai: "canhcong", mo: { sen: 11 }, so: { mau: 1, dmg: 1 },
         truoc: ["Đường vắng hết người. Chỉ còn cánh cổng Tuất khép hờ đêm đó, bị gió đẩy vào từng chút.", "Để nó đóng lại thì khỏi phải đợi nữa, khỏi mệt nữa. Tuất kê vai vào, đẩy cho nó mở ra."],
-        sau: ["Từ ngoài đường có người đi qua cổng vào làng. Đá trên lưng Tuất nứt ra, nó chồm tới mừng.", "Bữa đó bạn ôm một hộp bánh, nói về thăm bà một lát thôi. Tuất hứa đợi. Nó đợi thiệt."] }],
+        sau: ["Từ ngoài đường có người đi qua cổng vào làng. Đá trên lưng Tuất nứt ra, nó chồm tới mừng.", "Bữa đó bạn ôm một hộp bánh, nói về thăm bà Sen một lát thôi. Tuất hứa đợi. Nó đợi thiệt."] }],
     mo: {
       babi: { moc: [0, 4.6, 8.8, 13, 17], loi: [[.5, 4.2, "Trời vừa sập tối. Con chó đá vẫn ngồi trước cổng làng."], [5, 8.4, "Rêu trên lưng nó khẽ động. Có người tới."], [9.3, 12.6, "Đứa nào đi lạc thì vô bị ta ngủ.", 1], [13.5, 16.6, "Làng này không ai lạc hết. Về đi ông.", 1]] },
       duoctroi: { moc: [0, 4.4, 8.6, 12.8, 17], loi: [[.5, 4, "Đuốc sáng rực cả con đường, từng hàng, từng hàng."], [4.9, 8.2, "Đi theo chúng ta. Lên Trời mà khai.", 1], [9.1, 12.4, "Họ không rút gươm. Họ tháo thừng ra."], [13.4, 16.6, "Không được. Mình đang đợi bạn.", 1]] },
@@ -108,9 +108,10 @@
       babi: { moc: [0, 4.6, 9.2, 13.8], loi: [[.5, 4.2, "Ba cái bị xẹp lép. Tụi nhỏ xúm lại quanh cổng."], [5.1, 8.8, "Đêm đó ta thấy một đứa ra cổng. Nó đâu có lạc.", 1], [9.7, 13.4, "Dạ. Bạn mình đó. Bạn đi chút rồi về.", 1]] },
       duoctroi: { moc: [0, 4.6, 9, 14], loi: [[.5, 4.2, "Ba sợi thừng đứt. Cả đội quân ngồi bệt xuống đường."], [5, 8.6, "Khai một câu rồi nghỉ. Sao cứng đầu vậy?", 1], [9.6, 13.4, "Mình đi rồi thì ai mở cổng cho bạn?", 1]] },
     },
-    phim: { canhcong: { moc: [0, 5.2, 10, 15, 20.2, 25.2, 30], loi: [
-      [.5, 2.6, "Tớ về thăm bà một lát.", 1], [2.9, 5, "Về mau nha. Tớ đợi.", 1], [5.7, 7.4, "Ai mở cổng?", 1], [7.7, 9.6, "Bạn tôi chưa về.", 1], [10.5, 14.4, "Cái đuôi vẫy chậm dần, rồi thôi. Rêu mọc lên."],
-      [15.6, 19.6, "Rồi có người từ ngoài đường đi vào, qua cánh cổng mở."], [20.8, 24, "Sao cậu về trễ vậy?", 1], [25.7, 29.4, "Cánh sen thứ mười một nở. Còn hai cánh nữa."]] } },
+    phim: { canhcong: { moc: [0, 5.2, 10.2, 15], loi: [
+      [0.6, 4.6, "Rồi có người từ ngoài đường đi vào, qua cánh cổng mở."],
+      [5.8, 9, "Sao cậu về trễ vậy?", 1],
+      [10.7, 14.4, "Cánh sen thứ mười một nở. Còn hai cánh nữa."]] } },
     ketq: { babi: "Ba cái bị trống không", duoctroi: "Thừng đứt hết rồi", canhcong: "Cổng vẫn mở" },
     thanhtich: [{ id: "tuat", ten: "Đợi tới cùng", ta: "Đi hết chương Tuất trong Hành trình", sao: 200, dat: r => r.thang && r.quai === "canhcong" }],
     hinh: [["p", [[-7, 9], [-17, 21], [-18, 2], [-13, -2]], "#6f8791", 1], ["d", 0, 1, 14.5, "#b9c9cc"], ["p", [[-14, 5], [14, 5], [10, 15], [0, 17], [-10, 15]], "#7fa35c"], ["p", [[-8, -2], [8, -2], [7, -14], [-7, -14]], "#e2eae8"], ["d", 0, -4, 3.6, "#1c1520"], ["m", 7, 3, 3.1, "#1c1520", 1]],
@@ -150,13 +151,13 @@
       "Đường vắng hết người. Chỉ còn cánh cổng Tuất khép hờ đêm đó, bị gió đẩy vào từng chút.": "The road is empty now. There is only the gate Tuat left ajar that night, and the wind nudging it shut.",
       "Để nó đóng lại thì khỏi phải đợi nữa, khỏi mệt nữa. Tuất kê vai vào, đẩy cho nó mở ra.": "Let it close, and there is no more waiting, no more being tired. Tuat puts a shoulder to it and pushes it open.",
       "Từ ngoài đường có người đi qua cổng vào làng. Đá trên lưng Tuất nứt ra, nó chồm tới mừng.": "Someone walks in from the road, through the gate. The stone on Tuat's back cracks, and it leaps up to say hello.",
-      "Bữa đó bạn ôm một hộp bánh, nói về thăm bà một lát thôi. Tuất hứa đợi. Nó đợi thiệt.": "That night its friend had a box of cakes, off to see Granny for just a little while. Tuat promised to wait. So it did.",
+      "Bữa đó bạn ôm một hộp bánh, nói về thăm bà Sen một lát thôi. Tuất hứa đợi. Nó đợi thiệt.": "That night its friend had a box of cakes, off to see Granny for just a little while. Tuat promised to wait. So it did.",
       "Trời vừa sập tối. Con chó đá vẫn ngồi trước cổng làng.": "Night has just fallen. The stone dog still sits by the village gate.", "Rêu trên lưng nó khẽ động. Có người tới.": "The moss on its back stirs. Someone's coming.", "Đứa nào đi lạc thì vô bị ta ngủ.": "Lost little ones can sleep in my sack.", "Làng này không ai lạc hết. Về đi ông.": "No one's lost here. Go home, sir.",
       "Đuốc sáng rực cả con đường, từng hàng, từng hàng.": "Torches light up the whole road, row after row.", "Đi theo chúng ta. Lên Trời mà khai.": "Come with us. Tell it to Heaven.", "Họ không rút gươm. Họ tháo thừng ra.": "They don't draw swords. They uncoil ropes.", "Không được. Mình đang đợi bạn.": "I can't. I'm waiting for a friend.",
       "Không còn ai trên đường. Chỉ có gió.": "No one left on the road. Only the wind.", "Cánh cổng khép hờ nhích vào, kêu một tiếng cót két.": "The gate left ajar inches inward with a creak.", "Đóng lại thì khỏi đợi nữa. Ngủ được rồi.": "Let it close and the waiting's over. Time to sleep.", "Chưa đâu. Còn một người nữa.": "Not yet. There's one more.",
       "Ba cái bị xẹp lép. Tụi nhỏ xúm lại quanh cổng.": "Three flat sacks. The kids crowd around the gate.", "Đêm đó ta thấy một đứa ra cổng. Nó đâu có lạc.": "I saw one leave that night. That one wasn't lost.", "Dạ. Bạn mình đó. Bạn đi chút rồi về.": "No, sir. That's my friend. Back in a bit.",
       "Ba sợi thừng đứt. Cả đội quân ngồi bệt xuống đường.": "Three ropes snap. The whole squad sits down hard.", "Khai một câu rồi nghỉ. Sao cứng đầu vậy?": "Say one word and rest. Why so stubborn?", "Mình đi rồi thì ai mở cổng cho bạn?": "If I go, who opens the gate for my friend?",
-      "Tớ về thăm bà một lát.": "I'm off to see Granny. Won't be long.", "Về mau nha. Tớ đợi.": "Hurry back. I'll wait.", "Ai mở cổng?": "Who opened the gate?", "Bạn tôi chưa về.": "My friend's not back yet.", "Cái đuôi vẫy chậm dần, rồi thôi. Rêu mọc lên.": "The tail wags slower, then stops. Moss grows.",
+      "Tớ về thăm bà Sen một lát.": "I'm off to see Granny. Won't be long.", "Về mau nha. Tớ đợi.": "Hurry back. I'll wait.", "Ai mở cổng?": "Who opened the gate?", "Bạn tôi chưa về.": "My friend's not back yet.", "Cái đuôi vẫy chậm dần, rồi thôi. Rêu mọc lên.": "The tail wags slower, then stops. Moss grows.",
       "Rồi có người từ ngoài đường đi vào, qua cánh cổng mở.": "Then someone walks in from the road, through the open gate.", "Sao cậu về trễ vậy?": "What took you so long?", "Cánh sen thứ mười một nở. Còn hai cánh nữa.": "The eleventh lotus petal opens. Two more to go.",
       "Ba cái bị trống không": "Three empty sacks", "Thừng đứt hết rồi": "Every rope is cut", "Cổng vẫn mở": "The gate is still open", "Đợi tới cùng": "Waited It Out", "Đi hết chương Tuất trong Hành trình": "Finish Tuat's chapter in Journey" },
   });

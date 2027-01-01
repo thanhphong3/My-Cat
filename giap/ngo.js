@@ -102,9 +102,13 @@
       nguasat: { moc: [0, 4.6, 9, 13.8], loi: [[.5, 4.2, "Ngựa Sắt nguội hẳn, khói thôi bay."], [5, 8.6, "Không phải ông ấy. Thôi, tôi đợi tiếp.", 1], [9.6, 13.3, "Ngọ chạy quanh nó thêm một vòng, cho nó đỡ buồn."]] },
       khiengkieu: { moc: [0, 4.6, 9, 13.8], loi: [[.5, 4.2, "Bốn anh té chồng lên nhau, cười lăn trên cỏ."], [5, 8.4, "Tới đâu rồi mấy anh?", 1], [9.6, 13.3, "Không ai dám thưa là mới đi được có mấy bước."]] },
     },
-    phim: { coxe: { moc: [0, 4.6, 9.4, 14.8, 20, 25.2, 30], loi: [
-      [.5, 4.2, "Ngọ đứng lại. Cỗ xe dừng cách mũi nó một gang tay."], [5, 8.8, "Tôi có hoảng đâu. Tôi lùi xe mà.", 1], [9.8, 12, "Một quãng thôi à? Dễ ợt.", 1], [12.4, 14.4, "Rồi không ai bảo thôi."],
-      [15.3, 19.4, "Bên kia sáng lắm. Tôi thấy rồi.", 1], [20.5, 24.8, "Cánh sen thứ bảy nở. Còn sáu cánh nữa."], [25.5, 27.6, "Giữa trưa, bóng ai nằm yên dưới chân nấy."], [27.8, 29.6, "Vậy mà có một cái chạy đi."]] } },
+    phim: { coxe: { moc: [0, 4.6, 9.4, 14.6, 19.8, 24.6], loi: [
+      [0.5, 4.2, "Ngọ đứng lại. Cỗ xe dừng cách mũi nó một gang tay."],
+      [5, 8.8, "Tôi có hoảng đâu. Tôi lùi xe mà.", 1],
+      [9.9, 14, "Bên kia sáng lắm. Tôi thấy rồi.", 1],
+      [15.1, 19.4, "Cánh sen thứ bảy nở. Còn sáu cánh nữa."],
+      [20.1, 22.2, "Giữa trưa, bóng ai nằm yên dưới chân nấy."],
+      [22.4, 24.2, "Vậy mà có một cái chạy đi."]] } },
     ketq: { nguasat: "Ngựa Sắt nguội rồi", khiengkieu: "Kiệu đổ, cười lăn", coxe: "Đứng lại được rồi" },
     thanhtich: [{ id: "ngo", ten: "Đứng yên một lúc", ta: "Đi hết chương Ngọ trong Hành trình", sao: 200, dat: r => r.thang && r.quai === "coxe" }],
     hinh: [["p", [[-8, 15], [-15, 27], [-3, 19]], "#9c5230", 1], ["p", [[-6, 22], [6, 22], [13, 10], [5, 12], [0, 6], [-5, 12], [-13, 10]], "#ffd98a"], ["d", 0, 4, 13, "#b4663c"], ["d", 0, -9, 9, "#c98a5c"], ["d", 0, -15, 6.5, "#e9cfae"], ["p", [[-2.5, 12], [2.5, 12], [1.5, -8], [-1.5, -8]], "#fff1d6"], ["d", 3, -15, 1.5, "#3a2420", 1], ["m", 8, 3, 3.6, "#2a1814", 1]],

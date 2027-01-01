@@ -73,7 +73,7 @@ Mèo xin rồng trước tiên. Rồng gật liền. Rồi nó xin rắn, kể h
 
 Rồi chuông chùa đánh **một tiếng**. Đó là tiếng chuông bà Sen vẫn dùng để gọi mèo về ăn cơm. Mèo ngoảnh đầu lại. Hạt sao tuột khỏi tay, rơi xuống hồ, vỡ làm tám. Mèo rơi theo, trúng lưng Giáp Uyên, quên sạch mọi chuyện. Phần trí nhớ rơi ra ngoài thành Nguyệt Ảnh.
 
-**Vì sao có tiếng chuông.** Tối đó rắn xuống gặp bà Sen và nói thật. Bà nghe xong im một lúc, rồi bảo: "Ngoài kia còn bao nhiêu người đợi trời sáng. Con đi báo giùm bà. Còn con mèo để bà gọi nó về." Bà đánh chuông cho mèo buông tay. Bà không ngờ nó buông tay theo kiểu đó. Bà xin rắn đừng kể cho mèo nghe, và rắn giữ lời tới cuối truyện.
+**Vì sao có tiếng chuông.** Tối đó rắn xuống gặp bà Sen và nói thật. Bà nghe xong im một lúc, rồi bảo: "Ngoài kia còn bao nhiêu người đợi trời sáng. Con đi báo Trời giùm bà. Còn con mèo để bà gọi nó về." Bà đánh chuông cho mèo buông tay. Bà không ngờ nó buông tay theo kiểu đó. Bà xin rắn đừng kể cho mèo nghe, và rắn giữ lời tới cuối truyện.
 
 **Phiên xử.** Ai cũng tưởng một mình mình gây ra chuyện, nên ai cũng nhận lỗi, và nhận cái lỗi nghe tầm thường nhất: ngủ quên, đi lạc, làm oai. Không ai nhắc tới mèo. Trời hỏi ghế thứ tư của ai. Cả sân im lặng. Thỏ Ngọc trên trăng bước xuống: "Chỗ đó của tôi." Trời nhìn con thỏ một lúc lâu rồi cho qua.
 
@@ -88,7 +88,7 @@ Chương nào cũng đi theo cùng một khung. Người chơi quen khung thì s
 - **Mỗi con chơi một kiểu.** Bốn nút giữ nguyên ý nghĩa để đổi vai không phải học lại từ đầu: J đánh gần, K đánh xa và giữ K thì mạnh hơn, L tránh đòn, U tuyệt chiêu.
 - **Con nào cũng nói một câu "tại mình".** Người chơi nghe đủ mười một câu đó thì tự hiểu.
 - **Một cái bóng mèo lướt qua, đúng một lần.** Đó là Nguyệt Ảnh, trí nhớ của Mặc Liên, đi thăm lại từng người bạn. Nó không có tiếng nói nên không ai nghe được lời xin lỗi. Con giáp nào cũng nhận ra nó, và không con nào nói cho người chơi biết.
-- **Sửa được lỗi thì có một phim ngắn, và một cánh sen nở.** Đêm đó thật sự ra sao thì nằm trong các phim dài ở [Kịch bản phim](#7-kịch-bản-phim).
+- **Sửa được lỗi thì có một phim ngắn, và một cánh sen nở.** Phim ngắn chỉ kể con vật đó sửa lỗi ra sao, không chiếu lại đêm đó và không dùng lại lời của phim dài. Đêm đó thật sự ra sao thì nằm trong các phim dài ở [Kịch bản phim](#7-kịch-bản-phim).
 
 | Chương | Vai | Vùng đất, giờ | Án phạt trong tay người chơi | Câu "tại mình" |
 | --- | --- | --- | --- | --- |
@@ -173,6 +173,8 @@ Con đường núi dẫn lên cổng Trời, giờ tối nhất trong đêm. Dư
 - **Án phạt trong tay người chơi:** mèo quên hết nên vào chương với bộ chiêu trống trơn. Người chơi tưởng đang học chiêu mới. Thật ra nó đang nhớ lại.
 - **Không có phim.** Thắng chặng cuối, cái bóng thử chiếu ký ức lên mặt hồ, và mặt hồ chỉ hiện một màu mực đen với tám chấm sáng. Ai cũng tưởng phim bị lỗi.
 - **Cánh sen thứ tư không nở.** Giữa hồ có nụ sen mười hai cánh. Mười một cánh kia nở dần theo từng chương, riêng cánh này khép mãi tới cuối truyện. Mèo chưa sửa lỗi, vì mèo chưa biết mình có lỗi.
+- **Bà Sen được nhắc tên từ đây.** Chặng Đăng Long có chiếc đèn bà vẽ mèo mực, chặng Dạ Điệp có ngọn đèn của bà trên chùa. Mèo không nhớ bà là ai, mà cứ nhìn hoài.
+- **Câu cuối chương:** trời chưa sáng, xa xa có tiếng sấm mà không thấy mưa. Đó là đầu mối sang chương Rồng.
 
 ### Chương 5. Thìn: "Mây đẹp ghê"
 
@@ -361,7 +363,7 @@ Mười một cánh sen đã nở. Cánh thứ tư vẫn khép.
 Mỗi chương có hai loại phim:
 
 - **Phim kết trong game, khoảng 30 giây.** Dựng ngay bằng cảnh 3D của game: con giáp nhận lỗi, cánh sen nở, cái bóng đi ngang. Chương 1 đã có.
-- **Phim kể lại đêm đó, 2 đến 4 phút.** Đây là loại phim cuối chương như bên Black Myth: Wukong. Kịch bản ở dưới. Cả mười bốn phim đã dựng trong game bằng cảnh 3D phủ lên một lớp kiểu tranh, chạy ngay sau phim kết của chương, mỗi phim chừng 30 giây (phim 4 mười giây, hai phim kết 40 tới 47 giây). Lời và mốc cảnh ở `phimke.js`, hình ở `phimke3d.js`, kiểu tranh ở `hau3d.js`.
+- **Phim kể lại đêm đó, 2 đến 4 phút.** Đây là loại phim cuối chương như bên Black Myth: Wukong. Kịch bản ở dưới. Cả mười bốn phim đã dựng trong game bằng cảnh 3D phủ lên một lớp kiểu tranh, chạy ngay sau phim kết của chương, mỗi phim chừng 30 giây (phim 4 mười giây, hai phim kết 40 tới 55 giây). Lời và mốc cảnh ở `phimke.js`, hình ở `phimke3d.js`, kiểu tranh ở `hau3d.js`.
 
 Luật chung của phim kể lại:
 
@@ -392,7 +394,7 @@ Luật chung của phim kể lại:
 ### Phim 1. Chuột: "Tao nói rồi mà"
 
 1. Nửa đêm. Nét khắc đậm, màu điệp, chữ chạy cạnh hình như tranh Tết. Thư viện của Trời. Chuột đọc sổ như đọc truyện tranh.
-2. Nhớ lại buổi sáng: nó thấy một dòng, tái mặt, chạy bổ đi tìm ai đó. "Tao nói mày nghe cái này. Mày phải bình tĩnh." Ngoài khung hình, một hộp mứt rơi xuống đất.
+2. Nhớ lại buổi sáng: nó thấy một dòng, tái mặt, chạy bổ đi tìm ai đó. "Tao đọc trong sổ thấy cái này. Mày phải bình tĩnh." Ngoài khung hình, một hộp mứt rơi xuống đất.
 3. Bây giờ. Dòng chữ mới tự hiện ra trên giấy: "... giữ trời lại." Chân chuột đè lên cái tên. Nó nhìn quanh. Nó cắn. Giấy đắng, mực đen cả mồm.
 4. Phiên xử. "Ngươi có biết ai báo Trời không?" Nó đáp đúng một tiếng. Cả sân ồ lên: "Nó nhận rồi kìa." "Không, dấu nặng! Dấu nặng ấy!" Chữ khắc cạnh mặt nó mất dần cái dấu.
 5. Quay lại rạng sáng: **chuông.** Tiếng bẫy sập. Nó co người lại, trong mồm vẫn ngậm mẩu giấy có tên bạn.
@@ -497,16 +499,17 @@ Bóng đã nhập lại với mèo, nên người chơi đứng ngay trong phim.
 
 1. Giấy trắng. Một giọt mực. Mèo con ướt sũng giẫm vào nghiên, đi khắp bức tranh. Bà Sen không la, bà ngắm: "Thành hoa rồi này."
 2. Những bữa cơm. Mỗi chiều bà đánh chuông một tiếng, mèo chạy về. Tóc bà bạc dần theo từng tiếng chuông.
-3. Mười một khuôn mặt bạn bè đi qua, mỗi người một câu đã nghe trong phim trước. Giờ ta nghe được nửa còn lại, giọng mèo, lần nào cũng câu đó: "Thêm một chút nữa thôi."
-4. Tối cuối cùng. Bánh trung thu cắt tám. Mèo nuốt không nổi miếng nào. "Để mai con ăn." Nó gục đầu lên gối bà.
-5. Rạng sáng, trên cao. Hạt sao nóng rực trong tay, bên dưới cả thế giới đợi. Mèo ôm chặt hơn.
-6. **Chuông.** Lần này không ai nghe thành thứ gì khác. Tiếng bà gọi: "Mặc Liên ơi, về thôi con." Nó ngoảnh đầu lại, mừng rỡ như mọi chiều. Hai tay mở ra.
-7. Mực đổ tràn khung hình. Trong màn đen có tám chấm sáng. Đúng khung hình của phim 4.
+3. Nửa sau của câu chuột nói dở ở phim 1. "Sổ Trời ghi rồi. Mặt trời mọc là bà Sen đi." Mèo đáp: "Vậy thì đừng cho trời sáng nữa." Đây là chỗ duy nhất trong game nói thẳng vì sao mèo giữ hạt sao.
+4. Mười một khuôn mặt bạn bè đi qua, mỗi người một câu đã nghe trong phim trước. Giờ ta nghe được nửa còn lại, giọng mèo, lần nào cũng câu đó: "Thêm một chút nữa thôi."
+5. Tối cuối cùng. Bánh trung thu cắt tám. Mèo nuốt không nổi miếng nào. "Để mai con ăn." Nó gục đầu lên gối bà.
+6. Rạng sáng, trên cao. Hạt sao nóng rực trong tay, bên dưới cả thế giới đợi. Mèo ôm chặt hơn.
+7. **Chuông.** Lần này không ai nghe thành thứ gì khác. Tiếng bà gọi: "Mặc Liên ơi, về thôi con." Nó ngoảnh đầu lại, mừng rỡ như mọi chiều. Hai tay mở ra.
+8. Mực đổ tràn khung hình. Trong màn đen có tám chấm sáng. Đúng khung hình của phim 4.
 
 ### Phim kết 2. Rắn, đoạn bị cắt
 
 1. Ánh đèn hắt ra từ khe cửa. Bà Sen nhìn khách, rót hai chén trà. "Con là bạn nó à?" Rắn nói hết. Bà im. Gió lật bức tranh có dấu chân mèo.
-2. "Ngoài kia còn bao nhiêu người đợi trời sáng. Con đi báo giùm bà. Còn con mèo để bà gọi nó về." Rồi: "Đừng kể nó nghe. Nó sẽ buồn vì bà biết." Bà gói cho khách một miếng bánh.
+2. "Ngoài kia còn bao nhiêu người đợi trời sáng. Con đi báo Trời giùm bà. Còn con mèo để bà gọi nó về." Rồi: "Đừng kể nó nghe. Nó sẽ buồn vì bà biết." Bà gói cho khách một miếng bánh.
 3. Bà Sen đi lên gác chuông. Hai tay bà run. Rắn đỡ cái dùi.
 4. **Chuông.** Rắn không nghe bằng tai. Nó áp người xuống đất, thấy đất rung nhẹ như một nhịp tim. Chỉ có nó biết đó là lời chào.
 5. Lớp da cuối cùng tuột ra: không còn kiểu hình nào nữa, chỉ còn 3D của game, buổi sáng, bến hồ, dì Sáu ngồi cạnh Mặc Liên. Dì mở gói giấy.
@@ -585,6 +588,10 @@ Những dòng ghi "Mèo" là lời kể tám chặng của chương 4, đã có 
 | Hai người qua cổng | Chương 12 | Phim kết 2 |
 | Bài hát ru giấu trong nhạc từng chương | Từ chương 2 | Kết truyện |
 | Bánh cắt tám, đĩa còn bảy, "có khách ghé" | Kết truyện | Phim kết 2, miếng thứ tám |
+
+### Trang Manh mối trong game
+
+Nằm trong Hành trang. Trang gom các manh mối chính theo sáu câu hỏi: ai giữ trời lại, ai báo Trời, vì sao hạt sao không được thả ra, chỗ thứ tư là của ai, ai đánh tiếng chuông, người trùm khăn đi đâu. Câu hỏi chỉ hiện ra khi đã có manh mối đầu tiên, và câu trả lời chỉ hiện ra sau đúng chặng mà truyện nói ra, nên trang không kể trước điều gì. Nội dung nằm ở `manhmoi.js`; đổi lời của chặng nào thì xem lại manh mối của chặng đó, rồi chạy `node thu_manhmoi.js`.
 
 ## 10. Lịch ra mắt mười năm
 
