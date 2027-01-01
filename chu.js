@@ -124,7 +124,7 @@
     "Ai làm đổ quan thế?": "Who knocked him over?",
     "Tao!": "Me!",
     "Chắc tại gió.": "Must be the wind.",
-    "Phim câu chuyện boss": "Boss story films", "Xem phim kết": "Watch ending",
+    "Phim câu chuyện boss": "Boss story films", "Xem phim kết": "Watch ending", "Xem lại phim": "Rewatch films",
     "Phim mở trận": "Boss story intros", "Lần đầu gặp": "First time", "Luôn chiếu": "Always", "Xem phim mở trận": "Watch intro",
     "Cảnh hạt sao nở trước trận Giáp Uyên": "Star seed intro before Abyss Shell", "Bật": "On", "Thành tích": "Achievements", "Đã đạt": "Done",
     "Đáy hồ yên giấc": "Let It Sleep", "Thắng Giáp Uyên": "Beat Abyss Shell", "Thắp lại đèn lồng": "Lanterns Relit", "Thắng Đăng Long": "Beat Lantern Dragon", "Vai chính đêm nay": "Leading Role", "Thắng một trận Tự chạy": "Win an Auto-run fight", "Một đêm hai trận": "Double Bill", "Thắng Liên chiến": "Win Boss Rush", "Gan mèo": "Nerves of Cat", "Thắng ở độ khó Khó": "Win on Hard", "Hoa nở trọn": "Full Bloom", "Đạt hạng S": "Earn an S rank",
