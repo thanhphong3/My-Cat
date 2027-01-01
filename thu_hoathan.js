@@ -2,7 +2,7 @@
 const T = require("./tudo.js"), HO = require("./hoathan.js"), H = require("./hanhtrinh.js"), G = require("./giap.js"), CH = require("./chu.js");
 let seed = 7, loi = 0; const R = () => (seed = seed * 16807 % 2147483647) / 2147483647, ok = (c, m) => { if (!c) { loi++; console.log("  HONG:", m); } }, dt = 1 / 60, che = { x: 0, y: 0 }, NN = +process.argv[2] || 12, { SO, CANH } = HO;
 const DUONG = Object.values(H.DUONG).filter(D => HO.co(D.vai)).map(D => ({ ...D, goc: D })), LAM = D => D.chuong.map((c, i) => i).filter(i => !HO.KHONG.has(D.chuong[i].quai));      // LAM: các chương được hoá thần
-const { LEVELS } = require("./sim.js"), tran = (D, i, n = () => {}, lv = "thuong") => new T.Arena(D.chuong[i].quai, lv, LEVELS[lv], n, R, false, {}, null, H.tran(i, i, D.goc));
+const { LEVELS } = require("./sim.js"), tran = (D, i, n = () => {}, lv = "thuong") => new T.Arena(D.chuong[i].quai, lv, LEVELS[lv], n, R, false, {}, null, { ...H.tran(i, i, D.goc), than: true });      // thử luật hoá thần ở mọi chặng; lúc nào mèo được hoá thì thu_hanh.js thử
 const vao = (D, i, lv) => { const ev = {}, A = tran(D, i, (n, d) => { ev[n] = (ev[n] || 0) + 1; }, lv); for (let k = 0; k < 1200 && A.mode === "vao"; k++) A.step(dt, che); A.ev = ev; ok(A.mode === "danh", "khong vao duoc tran " + D.vai); return A; };
 const toi = (A, f, max = 20) => { let t = 0; while (!f() && t < max) { A.m.hp = A.m.max; A.step(dt, che); t += dt; } return t; };
 ok(DUONG.length > 0, "chua co vai nao hoa duoc");

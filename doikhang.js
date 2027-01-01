@@ -209,9 +209,9 @@
     mayBoss(f, dt) { const M = this.M, s = f.may, L = f.L, R = this.rnd, b = f.e; if (L.tk >= 100 && !L.xong && b.st === "nghi" && R() < dt * 1.5) this.noi(f); if (L.no >= 100 && b.st === "nghi" && this.khoang() < 13 && R() < dt * (.5 + M.gioi)) L.bam = { k: "U", t: .3 }; const n = this.nguy(f, s, dt); if (n && n.ne && b.st === "nghi") this.luot(f, n.x, n.y); return { x: 0, y: 0 }; }
   }
 
-  /* ---- ai chọn được: con giáp của chương đã mở, boss đã hạ trong Hành trình, sân của chương đã đặt chân tới. HT: hanhtrinh.js, soXong(D), moChuong(D) đọc tiến độ */
-  function kho(HT, soXong, moChuong) {
-    const thu = [], boss = [], san = []; for (const D of Object.values(HT.DUONG)) { const n = soXong(D), mo = moChuong(D); if (D.ket) { if (n > 1 && NUT.tho) boss.push("tho"); if (mo && n > 0) san.push("trang"); continue; } if (mo) { thu.push(D.id); san.push(D.id); } D.chuong.forEach((c, i) => { if (i < n && NUT[c.quai]) boss.push(c.quai); }); } return { thu, boss, san };
+  /* ---- ai chọn được: con giáp và boss của những chương đã xong hết trong Hành trình (để không ai dùng trước chiêu hay phép hoá thần chưa học), sân cũng vậy. HT: hanhtrinh.js, soXong(D) đọc tiến độ */
+  function kho(HT, soXong) {
+    const thu = [], boss = [], san = []; for (const D of Object.values(HT.DUONG)) { if (soXong(D) < D.chuong.length) continue; if (D.ket) { if (NUT.tho) boss.push("tho"); san.push("trang"); continue; } thu.push(D.id); san.push(D.id); for (const c of D.chuong) if (NUT[c.quai]) boss.push(c.quai); } return { thu, boss, san };
   }
   { HOI.DS.thu = D_THU; Object.defineProperty(HOI.DS, "thu", { enumerable: false }); T.themQuai("thu", D_THU); const KI = nd ? require("./kich.js") : root.HKich; for (const q of ["thu", ...BOSS]) { KI.KETHOI[q] = KI.KETHOI[q] || KI.KETHOI.coc; KI.HOI[q] = KI.HOI[q] || []; } }
   const api = { Tran, THU, NUT, BOSS, SO, GIO, MAY, TENDON, kho, EN };

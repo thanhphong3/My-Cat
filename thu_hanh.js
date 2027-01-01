@@ -1,6 +1,6 @@
 /* Kiểm tra Hành trình, bùa và Liên chiến tám boss: node thu_hanh.js
    Chiêu chưa học thì không ra được, học rồi thì ra được; lá bùa nào cũng đúng cái được và cái mất ghi trên thẻ; chuỗi tám trận nối đúng máu, điểm và nộ. */
-const T = require("./tudo.js"), H = require("./hanhtrinh.js"), B = require("./bua.js"), C = require("./chieu.js"), P = require("./phuc.js"), CH = require("./chu.js"), { LEVELS } = require("./sim.js"); let hong = 0; const ok = (c, s) => { if (!c) { hong++; console.log("  HONG: " + s); } };
+const T = require("./tudo.js"), TH = require("./hoathan.js"), H = require("./hanhtrinh.js"), B = require("./bua.js"), C = require("./chieu.js"), P = require("./phuc.js"), CH = require("./chu.js"), { LEVELS } = require("./sim.js"); let hong = 0; const ok = (c, s) => { if (!c) { hong++; console.log("  HONG: " + s); } };
 const R = () => .5, dt = 1 / 60;      // sát thương có phần ngẫu nhiên nên giữ cố định để so sánh
 const vao = (quai, o = {}, tu = false) => { const ev = {}, A = new T.Arena(quai, "thuong", LEVELS.thuong, (n, d) => { ev[n] = (ev[n] || 0) + 1; }, R, tu, {}, null, o); for (let i = 0; i < 900 && A.mode === "vao"; i++) A.step(dt); A.ev = ev; return A; };
 const chay = (A, t, i) => { for (let k = 0; k < t / dt; k++) A.step(dt, i); }, dat = A => { A.b.x = 0; A.b.y = 3.4; A.m.x = 0; A.m.y = 0; A.b.a = 0; A.h = []; A.set("nghi", 60); }, mat = (A, f) => { const hp = A.b.hp; f(); return hp - A.b.hp; };
@@ -8,6 +8,9 @@ const chay = (A, t, i) => { for (let k = 0; k < t / dt; k++) A.step(dt, i); }, d
 ok(H.N === 8 && new Set(H.CHUONG.map(c => c.quai)).size === 8 && H.CHUONG.every(c => T.QUAI[c.quai] && c.truoc.length && c.sau.length), "tam chuong, moi doi thu mot lan");
 for (const k of ["ngan", "dai"]) ok(H.LIEN[k].every(q => T.QUAI[q]), "lien " + k); ok(new Set(H.LIEN.dai).size === 8, "lien dai phai du tam boss");
 for (let n = 0; n <= 8; n++) { ok(H.khoa(n).every(x => C.theo(x)), "chieu la"); ok(n === 0 || H.khoa(n).length <= H.khoa(n - 1).length && H.cap(n) >= H.cap(n - 1), "cang di cang mo them " + n); } ok(H.khoa(0).length === 4 && H.cap(0) === 1 && !H.giap(0) && !H.khoa(8).length && H.cap(8) === 3 && H.giap(8), "dau thi khoa, cuoi thi mo het"); ok(P.long(H.CHUONG[7].mo.long).hanh === 8, "bo long cua Hanh trinh");
+for (let n = 0; n <= 8; n++) { const o = H.tran(0, n); ok(o.khoa.join() === H.khoa(n).join() && o.cap === H.cap(n) && o.giap === n >= 7 && o.than === n >= 7, "tran cua meo phai theo tien do " + n); }
+for (const D of Object.values(H.DUONG)) if (D.id !== "mao") D.chuong.forEach((c, i) => { const o = H.tran(i, i, D); ok(!o.khoa.length && o.cap === 3 && o.giap === !!D.ket && o.than, "chi meo phai hoc chieu, vo da theo toi hoi ket " + D.id + i); });
+for (const n of [0, 6, 7]) { const A = vao("coc", H.tran(0, n)); A.m.tk = 0; TH.them(A, 500); ok(n < 7 ? !A.m.tk && !A.ev.thanday && !TH.cua(A) : A.m.tk === 100, "than khi " + n); A.m.tk = 100; A.press("F"); ok((A.mode === "bien") === n >= 7, "hoa than phai doi thang Giap Uyen " + n); }
 /* ---- khoá chiêu */
 const thuBo = A => { dat(A); A.press("N"); chay(A, .1); for (let i = 0; i < 4; i++) { A.press("J"); chay(A, .28); } chay(A, 1); return A.ev.bo || 0; }, thuLuot = A => { dat(A); A.press("L"); chay(A, .1, { x: 1, y: 0 }); A.press("J"); chay(A, .5); return A.ev.luot || 0; };
 const thuNe = A => { dat(A); A.press("L"); chay(A, .05); A.hurtCat(10, 0, 0, "tia"); return A.ev.nechuan || 0; }, thuTram = A => { const n = thuNe(A); chay(A, .55); A.press("J"); chay(A, .5); return n && (A.ev.tram || 0); };

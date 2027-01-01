@@ -95,7 +95,8 @@
   function no(A, x, y, o, k) { A.emit("thanchieu", { k, x, y, r: o.r }); trung(A, x, y, o); }
 
   const KHONG = new Set(["kien", "demvt", "chua"]);      // ba chương cuối đi bằng lòng tin chứ không bằng sức: không hoá thần
-  const cua = A => A.tu || KHONG.has(A.quai) ? null : VAI[A.vai] || null;
+  /** bản thần tướng của vai đang chơi, null là trận này không hoá được (o.than === false: chương mèo, chưa thắng Giáp Uyên) */
+  const cua = A => A.tu || A.o && A.o.than === false || KHONG.has(A.quai) ? null : VAI[A.vai] || null;
   function them(A, v) { const m = A.m; if (A.ngan) v *= 1.7; if (A.manh) v *= 2.6; /* nhặt mảnh thì đòn trúng thưa */ /* trận còn hồi kết phía sau thì đánh ngắn hơn, cho đầy nhanh hơn */ if (!cua(A) || A.tuong || A.thanXong || A.mode !== "danh" || m.tk >= SO.DAY) return; m.tk = Math.min(SO.DAY, m.tk + v); if (m.tk >= SO.DAY) A.emit("thanday"); }
   const san = A => !!cua(A) && !A.tuong && !A.thanXong && A.mode === "danh" && A.m.hp > 0 && A.m.tk >= SO.DAY;
   /** bấm F: ngừng trận, dọn đòn đang bay, giãn khoảng cách với đối thủ rồi chạy cảnh biến hình */
