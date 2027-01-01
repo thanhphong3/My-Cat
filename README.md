@@ -170,7 +170,7 @@ Winning, or clearing floors in Endless Night, earns star shards. Spend them on:
 
 **Achievements**: 44 goals, such as winning untouched or landing a 50-hit combo. Each one pays star shards once.
 
-**Music**: all eight opponents have their own theme in Vietnamese folk colours (zither, monochord, bamboo flute, fiddle, drums and gongs). The Lantern Dragon gets a lion-dance drum line, Abyss Shell a limping march in seven. Each has three layers that join in as the boss gets angrier. The themes and five of the roars are calculated on your device when the fight starts, so they add nothing to the download.
+**Music**: all eight opponents have their own theme in Vietnamese folk colours (zither, monochord, bamboo flute, fiddle, drums and gongs). The Lantern Dragon gets a lion-dance drum line, Abyss Shell a limping march in seven. Each has three layers that join in as the boss gets angrier. The writing is sparse on purpose: a phrase, an answer, then room for the fight. Sound effects are built from wood, drum skin, plucked string, water and cloth, with little energy above 5 kHz so long sessions stay comfortable. The themes and five of the roars are calculated on your device when the fight starts, so they add nothing to the download.
 
 **Settings** (the sliders button) has the language, sound on or off, music, sound effects, graphics quality, full screen, screen shake, the boss story films, played before a fight and after a win (off, first time or always) and an optional star seed intro. Graphics are on Auto and drop by themselves on slower devices.
 
@@ -231,6 +231,7 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 - `nhac.js`: boss themes and roars, synthesised in a worker, no DOM
 - `chu.js`: English and Vietnamese text
 - `data/`: film frames, models and sound
+- `nguon/web_am_thanh.py`, `nguon/web_goi_am.mjs`: build the sound pack (`data/tieng.js`) from code; `am_muc.json` holds the reference loudness of each sound
 - `thu_*.js`: rule tests, for example `node thu_tudo.js 8`, `node thu_tudo.js 8 rong` for one boss, `node thu_hoathan.js` for the divine form, `node thu_tuchay.js 12 coc` for one auto-run boss, `node thu_dem.js` for Endless Night, `node thu_chieu.js` for the Practice Room, `node thu_hanh.js` for Journey, talismans and the long Boss Rush, `node thu_chuot.js 8 quan` for the rat chapter, `node thu_giap.js 4 dan` for one of the other ten chapters, `node thu_phukien.js` for the accessories, `node thu_day.js` for the move lessons and chapter unlocking, or `node thu_nhac.js` for the music
 
 ---
