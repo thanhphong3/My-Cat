@@ -97,8 +97,69 @@ def canh_cua(s):
     M.append(luoi([vanh(X(1.10, 1.55, y), .042, .010, R=(pi / 2, 0, 0), k=.002, **kv) for y in (-.075, .075)] + [bau(X(1.10, 1.60, y), (.022, .022, .022), k=.004, **kv) for y in (-.060, .060)], .0085, 520)); return khuat(gop(M), .15, .4)
 c.dat("phongchua.2", lambda: canh_cua(1)); c.dat("phongchua.3", lambda: canh_cua(-1))
 # ==================== bà Sen
-def bui_toc():
-    m = lambda P, N: tron(V3(.42, .42, .48), V3(.82, .82, .86), np.clip(.5 + .5 * np.sin(np.arctan2(P[:, 0], P[:, 2] - .44) * 16 + P[:, 1] * 30), 0, 1)); q = dict(mau=m, lop=LONG_, bong=.6, vien=.9); M = [luoi([bau((0, .39, .46), (.185, .160, .175), k=.02, **q), vanh((0, .42, .46), .115, .048, R=(pi / 2, 0, 0), k=.03, **q)], .0135, 1000), luoi([ongcong([(-.24, .43, .55), (0, .46, .48), (.24, .43, .41)], .013, k=.004, mau=SON, lop=MEN, bong=1), bau((-.25, .43, .555), (.034,) * 3, k=.004, mau=(.40, .86, .66), lop=MEN, bong=1)], .0085, 420), luoi([ongcong([(-.085, -.318, .188), (0, -.342, .160), (.085, -.318, .188)], [.004, .010, .004], mau=(.66, .24, .22), k=.003, bong=.5)], .0045, 200)]; return gop(M)
-c.nguoi("basen", da=(.97, .78, .65), dau=dict(toc=(.56, .56, .61), kieu="ngan", mo=.55, gia=True, mat=(.22, .14, .11), ma_hong=.8, moi=0.), chan=("hai", (.36, .22, .20)), nam=.5, dau_them=bui_toc, tam=1100, mn=70)
+exec(open(os.path.join(H_, 'nguoi2.py'), encoding='utf8').read())
+NAU, NAU2, SEN, DAB = (.50, .31, .23), (.30, .18, .15), (.95, .60, .66), (.98, .79, .66); vn = vai2(NAU, 3, .66); nep_ = lambda P: .005 * np.sin(np.arctan2(P[:, 0], -P[:, 1]) * 9 + P[:, 2] * 12 + 5 * nhieu(P, 3.5, 2)) * ss(.62, .30, P[:, 2])
+def khan_(P, N, u, w, n=10): x, y = np.abs((u * 3) % 1 - .5), np.abs((w * n) % 1 - .5); q = tron(V3(*SEN), V3(1, .93, .86), np.maximum(ss(.16, .13, x), ss(.16, .13, y)) * .62); return q * (.86 + .16 * np.clip(.5 + .5 * N[:, 2] - .3 * N[:, 1], 0, 1))[:, None]
+def sen_hoa(p, r, R=(0, 0, 0), **o):
+    """bông sen nhỏ: hai lớp cánh nhọn quanh gương vàng, mở về +z"""
+    K = []
+    for n, g, l, a0 in ((7, .95, 1., 0), (6, .45, .82, .5)):
+        for i in range(n): a = (i + a0) * tau / n; d = A(cos(a) * sin(g), sin(a) * sin(g), cos(g)); K.append(ongcong([tuple(d * r * .12), tuple(d * r * .55 * l + A(0, 0, -r * .05)), tuple(d * r * l + A(0, 0, r * .18))], [r * .10, r * .25, r * .02], n=4, dep=(tuple(np.cross(d, A(-sin(a), cos(a), 0))), 2.4), k=.002, mau=lambda P, N, r=r: tron(V3(1, .90, .86), V3(.96, .42, .56), np.clip(np.linalg.norm(P, axis=1) / r, 0, 1) ** 1.3), lop=THIT, bong=.6, vien=.8))
+    K.append(bau((0, 0, r * .20), (r * .20, r * .20, r * .16), mau=(1, .80, .32), bong=.7, k=.002)); return doi(luoi(K, r * .075, 1500), p, R)
+def ba_than():
+    d = dict(mau=vn, lop=VAI_, bong=.25, vien=.7); T = than_khoi(.98, vn, co=.115, eo=1.05) + [bau((0, -.055, .16), (.205, .165, .19), k=.08, **d), bau((0, .075, .56), (.21, .125, .18), k=.08, **d)] + soi([bau((.262, .0, .628), (.118, .108, .100), R=(0, .45, 0), k=.07, **d)])
+    M = [dung(T, .0135, 5200, gai=nep_, lan=1, lmin=.010), co_cheo(T, NAU2, (.97, .91, .80), .80, .12, .030), that_lung(T, .135, .075, vai2(NAU2, 2, .7), .008)]
+    # khăn quàng: một vòng quanh cổ, hai đầu thả trước ngực, có tua
+    M.append(dung([vanh((0, -.005, .795), .158, .056, R=(.16, 0, 0), k=.02, mau=lambda P, N: khan_(P, N, np.arctan2(P[:, 2] - .795, np.hypot(P[:, 0], P[:, 1]) - .158) / tau * 1.3, np.arctan2(P[:, 0], P[:, 1]) / tau + .5, 14), lop=VAI_, bong=.25, vien=.7)], .0120, 2200, gai=lambda P: .008 * np.sin(np.arctan2(P[:, 2] - .795, np.hypot(P[:, 0], P[:, 1]) - .158) * 5 + np.arctan2(P[:, 0], P[:, 1]) * 3), lan=1, lmin=.009))
+    for D, o in (([(.16, .755), (.34, .60), (.38, .44), (.36, .30)], .026), ([(-.05, .755), (-.14, .62), (-.20, .50), (-.20, .40)], .030)):
+        M.append(dai_(T, D, .125, lambda P, N, u, w: khan_(P, N, u, w, 6), o, .016, n=60, phong=.014, bong=.25)); a, z = D[-1]
+        M.append(luoi([ongcong([cham_(T, a + x, z + .01, o + .006), cham_(T, a + x * 1.05, z - .028, o + .010), cham_(T, a + x * 1.1, z - .060, o + .004)], [.008, .0085, .005], n=3, mau=SEN, lop=VAI_, k=.002) for x in np.linspace(-.20, .20, 7)], .0072, 620))
+    return khuat(gop(M), .3, .6)
+def ba_vat():
+    """vạt áo lúc đứng, viền gấu thêu cánh sen"""
+    def m(P, N, u, w): a = (w - .5) * tau; q = vn(P, N); k = np.abs(((a * 11 / tau) % 1) - .5) * 2; h = .855 - .075 * (1 - k ** 1.6); q = tron(q, V3(*NAU2), ss(.765, .775, u)); q = tron(q, V3(.95, .66, .66), ss(h - .004, h + .004, u) * ss(.935, .925, u)); return tron(q, V3(.97, .88, .70), np.maximum(ss(.008, .004, np.abs(u - .77)), ss(.008, .004, np.abs(u - .945))))
+    return khuat(vay2(.09, -.50, .268, .385, m, nep=10, bien=.014, dep=.86, day=.016, nu=46, nw=150), .25, .5)
+def ba_ngoi():
+    """hai gối xếp bằng dưới vạt áo, trên bồ đoàn"""
+    d = dict(lop=VAI_, bong=.25, vien=.7); ma = lambda P, N: tron(vn(P, N), V3(*NAU2), ss(-.165, -.172, P[:, 2] + .012 * np.sin(P[:, 0] * 30)))
+    # một tấm vải phủ liền: hông, hai đùi đưa ra gối rồi vắt chéo cẳng phía trước, nếp căng từ hông toả ra
+    L = [bau((0, .0, -.01), (.300, .250, .160), k=.10, mau=ma, **d), bau((0, -.20, -.110), (.36, .24, .095), k=.10, mau=ma, **d)] + soi([ong([(.14, .0, -.05), (.30, -.13, -.080), (.415, -.235, -.110)], [.165, .150, .122], k=.10, mau=ma, **d), ong([(.40, -.27, -.125), (.20, -.37, -.125), (.02, -.40, -.130)], [.098, .100, .096], k=.10, mau=ma, **d)])
+    g = lambda P: .0075 * np.sin(np.arctan2(P[:, 0], -(P[:, 1] - .10)) * 13 + 3.2 * nhieu(P, 2.6, 1)) * ss(.09, .0, P[:, 2]) * ss(.20, .32, np.hypot(P[:, 0], P[:, 1]))
+    M = [dung(L, .0155, 5200, gai=g, lan=1, lmin=.012), luoi(soi([bau((.115, -.505, -.150), (.088, .052, .040), R=(0, 0, .5), k=.02, mau=vai2((.96, .92, .84), 1, .78), **d)]), .0125, 620)]
+    mau = lambda P, N: tron(tron(V3(.42, .10, .10), V3(.74, .22, .17), np.clip(.55 + .4 * N[:, 2], 0, 1)), V3(.98, .76, .38), ss(.10, .06, np.abs(np.sin(np.arctan2(P[:, 0], P[:, 1] + .09) * 8))) * ss(-.14, -.155, P[:, 2]) * .8)
+    M.append(dung([bau((0, -.09, -.195), (.600, .575, .060), k=.01, mau=mau, **d)], .0150, 2600, lan=1, lmin=.012)); M.append(luoi([ongcong([(sin(a) * .598, -.09 - cos(a) * .573, -.192) for a in np.linspace(0, tau, 33)], .012, n=2, **kv)], .0100, 1500)); return khuat(gop(M), .25, .55)
+TOCB = (.70, .70, .75)
+def ba_dau():
+    da = np.array(DAB, F); X = lambda P: np.stack([np.abs(P[:, 0]), P[:, 1], P[:, 2]], 1)
+    def ms(P, N): q = tron(da * A(.90, .80, .78), da * A(1.02, 1.01, 1.), np.clip(.66 + .36 * N[:, 2] - .22 * N[:, 1], 0, 1)); return tron(tron(q, da * A(1.01, .70, .68), np.exp(-(kc(X(P), (.235, -.27, .235), .080)) ** 2) * .75), da * A(1.02, .80, .74), np.exp(-(kc(P, (0, -.385, .285), .036)) ** 2) * .5)
+    d = dict(mau=ms, bong=.38, vien=.7, lop=THIT); L = [bau((0, .015, .395), (.368, .350, .340), k=.03, **d), bau((0, -.050, .225), (.322, .285, .200), k=.09, **d), bau((0, -.205, .095), (.150, .115, .070), k=.08, **d), ong([(0, .02, .08), (0, .02, -.06)], [.125, .125], k=.05, **d), bau((0, -.350, .288), (.036, .044, .030), k=.024, **d)]
+    L += soi([bau((.190, -.225, .205), (.110, .085, .085), k=.05, **d), bau((.022, -.352, .278), (.020, .024, .018), k=.014, **d), bau((.368, .02, .290), (.046, .070, .098), R=(0, .12, .35), k=.02, **d), bau((.398, -.012, .292), (.022, .040, .062), k=.012, tru=True)]); M = [dung(L, .0120, 5600, lan=1, lmin=.012)]
+    nh = tuple(da * A(.80, .62, .58)); Q = lambda D, r, c=nh, **o: quan_(L, D, r, .0, mau=c, k=.002, **{**dict(lop=THIT, bong=.35), **o}); K = []
+    for s in (1, -1):
+        rx, rz, dy, xo, p = .070, .086, .060, s * .42, A(s * .146, -.287, .352); M.append(mat9(tuple(p), rx, rz, dy, (.42, .24, .12), 0, xoay=xo, lat=1))
+        # mí trên cụp nhẹ, mép mí viền nâu
+        o = dict(mau=lambda P, N: ms(P, N) * A(.97, .88, .86), lop=THIT, bong=.35, vien=.4); M.append(luoi([bau(tuple(p), (rx * 1.13, dy * 1.16, rz * 1.11), R=(0, 0, xo), k=.004, **o), bau(tuple(p - A(s * .020, 0, .098)), (.122, .30, .152), k=.004, tru=True)], .0058, 520))
+        D = []
+        for x in np.linspace(-.068, .074, 9): z = -.098 + .152 * sqrt_(max(0, 1 - ((x + .020) / .122) ** 2)) - .003; y = -dy * 1.17 * sqrt_(max(.03, 1 - (x / (rx * 1.14)) ** 2 - (z / (rz * 1.12)) ** 2)); u = x * s; D.append((p[0] + u * cos(xo) - y * sin(xo), p[1] + u * sin(xo) + y * cos(xo), p[2] + z))
+        M.append(dt(luoi([ongcong(D, [.0035, .0085, .0105, .0105, .0085, .003], n=3, mau=(.24, .13, .12), k=.002)], .0050, 320), 0))
+        M.append(luoi([Q([(s * .17, .516), (s * .36, .528), (s * .56, .506), (s * .74, .452)], [.008, .0165, .015, .005], (.84, .84, .87), lop=LONG_)], .0062, 300))
+        K += [Q([(s * .83, .375 + .030 * j), (s * .93, .372 + .048 * j)], [.0038, .0015]) for j in (-1, 0, 1)] + [Q([(s * .17, .262), (s * .31, .225), (s * .36, .175)], [.0015, .0048, .0015]), Q([(s * .26, .258), (s * .42, .246), (s * .58, .262)], [.0015, .0034, .0015])]
+        M.append(luoi([bau((s * .408, -.018, .188), (.026, .024, .030), mau=(.34, .78, .58), bong=1, lop=MEN, k=.002), bau((s * .404, -.014, .220), (.012,) * 3, k=.002, **kv)], .0075, 260))
+    K += [Q([(-.24, z), (-.08, z + .008), (.08, z + .008), (.24, z)], [.0012, .0030, .0030, .0012]) for z in (.556,)]; M.append(luoi(K, .0046, 1500))
+    M.append(luoi([Q([(-.27, .222), (-.15, .200), (0, .191), (.15, .200), (.27, .222)], [.0040, .0085, .0105, .0085, .0040], (.80, .36, .35), bong=.6)], .0052, 360))
+    # tóc bạc chải ngược lên búi tó trên đỉnh
+    t = np.array(TOCB, F); az = lambda P: np.arctan2(P[:, 0], -(P[:, 1] - .17)); soi_ = lambda P: np.sin(az(P) * 30 + 1.6 * nhieu(P, 3., 4)); mt = lambda P, N: tron(t * .66, np.clip(t * 1.30, 0, 1), np.clip(.50 + .26 * soi_(P) + .34 * N[:, 2], 0, 1)); g = dict(mau=mt, lop=LONG_, bong=.6, vien=.9)
+    H = [bau((0, .030, .410), (.392, .372, .362), k=.02, **g), bau((0, -.345, .250), (.345, .300, .325), k=.02, tru=True)] + soi([ongcong([(.0, -.290, .600), (.150, -.288, .582), (.285, -.190, .510), (.362, -.040, .420), (.372, .06, .300)], [.034, .044, .046, .040, .020], k=.025, **g), bau((.372, .02, .285), (.050, .078, .100), k=.01, tru=True)]); M.append(dt(dung(H, .0120, 5200, gai=lambda P: .0055 * soi_(P) * ss(.0, .12, np.hypot(P[:, 0], P[:, 1] - .17)), lan=0), LONG_))
+    xo = lambda P: np.sin(np.arctan2(P[:, 0], -(P[:, 1] - .15)) * 2 + (P[:, 2] - .80) * 62 + np.hypot(P[:, 0], P[:, 1] - .15) * 20); g2 = {**g, "mau": lambda P, N: tron(t * .64, np.clip(t * 1.32, 0, 1), np.clip(.5 + .30 * xo(P) + .32 * N[:, 2], 0, 1))}; M.append(dt(dung([bau((0, .15, .815), (.155, .150, .122), k=.02, **g2)], .0110, 1600, gai=lambda P: .0080 * xo(P), lan=0), LONG_))
+    M.append(luoi([vanh((0, .15, .738), .118, .022, k=.004, mau=vai2((.80, .22, .20), 1, .7), lop=VAI_, bong=.4), ongcong([(-.25, .12, .870), (0, .14, .815), (.25, .16, .760)], [.008, .012, .010], k=.003, mau=(.46, .27, .16), lop=GO_, bong=.8), bau((-.262, .118, .873), (.022,) * 3, k=.003, mau=(.34, .78, .58), lop=MEN, bong=1)], .0085, 900)); M.append(sen_hoa((.115, .035, .815), .105, (.95, 0, .45)))
+    return khuat(gop(M), .25, .5)
+c.dat("basen.0", ba_than); c.dat("basen.1", ba_dau); c.dat("basen.12", ba_ngoi); c.dat("basen.13", ba_vat)
+c.dat("basen.2", lambda: luoi([bau((0, .004, 0), (.058, .026, .044), mau=(.40, .10, .11), lop=THIT, bong=.4, k=.004), bau((0, -.010, -.020), (.036, .018, .020), mau=(.94, .50, .50), lop=THIT, bong=.5, k=.004)], .0080, 360))
+vt = lambda P, N, u, w: vn(P, N)
+def ba_tay(s):
+    hat_ = [luoi([bau((cos(a) * .059, sin(a) * .057 - .004, -.318 + .006 * sin(a * 2)), (.0155,) * 3, mau=(.46, .24, .15) if i else SON, bong=.9, lop=GO_, k=.001) for i, a in enumerate(np.linspace(0, tau, 15)[:-1])], .0068, 900)] if s < 0 else []
+    return khuat(tay_rong(s, vt, DAB, (.94, .86, .74), .225, (.108, .116), (.97, .90, .78), .35, nep=7, them=hat_, k=.90), .25, .5)
+for s, b in ((1, 3), (-1, 7)):
+    c.dat(f"basen.{b}", lambda s=s: khuat(tt2(s, vn, .84), .25, .4)); c.dat(f"basen.{b + 1}", lambda s=s: ba_tay(s)); c.dat(f"basen.{b + 2}", lambda: dui2(vai2((.26, .20, .21), 2), .92)); c.dat(f"basen.{b + 3}", lambda: khuat(cang2(vai2((.26, .20, .21), 2), .92, "giay", DAB, (.34, .20, .17)), .25, .4))
 c.dat("basen.11", lambda: gop([luoi([ongcong([(0, 0, -.165), (0, 0, -.08), (0, 0, .03), (0, 0, .12), (0, 0, .205)], [.02, .092, .098, .050, .004], n=5, k=.01, mau=lambda P, N: tron(V3(1, .80, .36), V3(1, .99, .88), ss(-.16, .10, P[:, 2])), sang=(1., .74, .32), bong=1, lop=MEN)], .0125, 900)]))
 c.tu_dong("demvt", (0, .5)); c.xong()
