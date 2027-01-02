@@ -38,7 +38,7 @@
         // né thật kịp là để lại lớp da ngay chỗ đòn giáng tới
         if (m.chuan && !m.daChuan) A.lac = Math.max(A.lac, 4); m.daChuan = m.chuan;
         // lớp da làm mồi: đòn cận chiến sắp ra thì đớp nhầm
-        const o = A.moi; if (o && (o.t += dt) > o.L) A.moi = null; else if (o && A.mode === "danh" && A.D.can && A.D.can.includes(b.st) && !b.fired && b.k > .4 && hyp(b.x - o.x, b.y - o.y) < 12) { A.moi = null; A.h = A.h.filter(h => h.no || h.on); A.lac = 5; A.dem.moi = (A.dem.moi || 0) + 1; A.score += 600; A.themNo(8); K.ke(A, "canmoi", { x: o.x, y: o.y, z: .8 }); A.set("loang", 2.3); }
+        const o = A.moi; if (o && (o.t += dt) > o.L) A.moi = null; else if (o && A.mode === "danh" && A.D && A.D.can && A.D.can.includes(b.st) && !b.fired && b.k > .4 && hyp(b.x - o.x, b.y - o.y) < 12) { A.moi = null; A.h = A.h.filter(h => h.no || h.on); A.lac = 5; A.dem.moi = (A.dem.moi || 0) + 1; A.score += 600; A.themNo(8); K.ke(A, "canmoi", { x: o.x, y: o.y, z: .8 }); A.set("loang", 2.3); }
         // chặng 1: quẫy nhiều thì hở đuôi, đầy thì chợ nháo
         if (A.quai === "rantre" && !A.giai) {
           if (A.sapHo) { A.sapHo = false; if (m.st === "cao" && m.t < .05) A.lo += .105; } if (m.st === "ne" && m.t < dt * 1.5) A.lo += .07; A.lo = Math.max(0, A.lo - (m.spd < 1.2 && m.st === "di" ? .42 : .085) * dt); if (A.lo > .68 && !A.baoLo) { A.baoLo = 1; K.ke(A, "saplo"); } if (A.lo < .4) A.baoLo = 0;

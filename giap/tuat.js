@@ -29,7 +29,7 @@
         can(A, m, dt) { m.vx *= .8; m.vy *= .8; if (m.t >= m.d) H.xong(A); } },
       sau(A, m, dt) {
         const b = A.b; if (m.keoT > 0 && m.st !== "dada") { m.keoT -= dt; const l = xa(m) || 1; m.x += (m.x - CX) / l * 6.5 * dt; m.y += (m.y - CY) / l * 6.5 * dt; }
-        if (b.keoT > 0 && /^(nghi|met|loang)$/.test(b.st) && A.D.day) { b.keoT -= dt; const l = hyp(m.x - b.x, m.y - b.y) || 1; if (l > A.D.day + 1) { b.x += (m.x - b.x) / l * 8 * dt; b.y += (m.y - b.y) / l * 8 * dt; } }
+        if (b.keoT > 0 && /^(nghi|met|loang)$/.test(b.st) && A.D?.day) { b.keoT -= dt; const l = hyp(m.x - b.x, m.y - b.y) || 1; if (l > A.D.day + 1) { b.x += (m.x - b.x) / l * 8 * dt; b.y += (m.y - b.y) / l * 8 * dt; } }
         if (m.ngam > 0) { m.ngam -= dt; if (b.st === "nghi") b.t = Math.max(0, b.t - dt * .8); }
       },
       /** cắn trúng nhát thứ ba thì ngoạm luôn, đối thủ khựng lại; đang đánh hơi thì cắn đâu trúng chỗ hiểm */

@@ -25,13 +25,13 @@
         /** cụm sương quấn lấy hòn đá gần nhất, nhấc lên rồi hất về phía đối thủ */
         muon(A, m, dt) {
           const f = Math.exp(-dt * 9), o = m.hon; m.vx *= f; m.vy *= f; m.x += m.vx * dt; m.y += m.vy * dt; const F = A.focus; m.a = G.K.turn(m.a, G.K.ang(F.x - m.x, F.y - m.y), 12 * dt);
-          if (m.t > .20 && !m.daNem) { m.daNem = true; o.cho = 5.5; o.t = 0; const [x, y] = G.K.dir(m.a); H.nem(A, { kieu: "da", big: true, dmg: 56, the: 9, v: 25, z: 1.5, x: o.x + (m.x - o.x) * .6 + x, y: o.y + (m.y - o.y) * .6 + y, trung: (A) => { if (A.D.trungDa) A.D.trungDa(A); } }); A.dem.da = (A.dem.da || 0) + 1; A.emit("vaichieu", "nemda"); }
+          if (m.t > .20 && !m.daNem) { m.daNem = true; o.cho = 5.5; o.t = 0; const [x, y] = G.K.dir(m.a); H.nem(A, { kieu: "da", big: true, dmg: 56, the: 9, v: 25, z: 1.5, x: o.x + (m.x - o.x) * .6 + x, y: o.y + (m.y - o.y) * .6 + y, trung: (A) => { if (A.D?.trungDa) A.D.trungDa(A); } }); A.dem.da = (A.dem.da || 0) + 1; A.emit("vaichieu", "nemda"); }
           if (m.t >= m.d) H.xong(A);
         },
         /** kéo mây che cả vịnh: đòn nào chưa ra thì hụt, mưa trút xuống đầu đối thủ một lúc */
         may(A, m, dt) {
           const f = Math.exp(-dt * 7), b = A.b; m.vx *= f; m.vy *= f; m.x += m.vx * dt; m.y += m.vy * dt; m.iv = Math.max(m.iv, .1);
-          if (m.t > .24 && !m.daKeo) { m.daKeo = true; A.che = 2.9; A.moc = 0; A.emit("vaichieu", "keomay"); if (A.quai === "manmay" && b.st !== "loang") { b.lopM = Math.min(1, (b.lopM || 0) + .3); G.K.ke(A, "daythem"); } else if (A.D.don[b.st] && b.st !== "nghi" && !b.fired) { A.h = A.h.filter(h => h.no || h.on); G.K.nghi(A, 1.3); G.K.ke(A, "matdau"); A.dem.matdau = (A.dem.matdau || 0) + 1; } }
+          if (m.t > .24 && !m.daKeo) { m.daKeo = true; A.che = 2.9; A.moc = 0; A.emit("vaichieu", "keomay"); if (A.quai === "manmay" && b.st !== "loang") { b.lopM = Math.min(1, (b.lopM || 0) + .3); G.K.ke(A, "daythem"); } else if (A.D?.don[b.st] && b.st !== "nghi" && !b.fired) { A.h = A.h.filter(h => h.no || h.on); G.K.nghi(A, 1.3); G.K.ke(A, "matdau"); A.dem.matdau = (A.dem.matdau || 0) + 1; } }
           if (m.t >= m.d) H.xong(A);
         },
       },

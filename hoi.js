@@ -9,7 +9,7 @@
   const { quat, duong, doc } = typeof module !== "undefined" ? require("./anh.js") : root.HAnh, CHUOT = typeof module !== "undefined" ? require("./chuot.js") : root.HChuot, GIAP = typeof module !== "undefined" ? require("./giap.js") : root.HGiap;
   const TAU = Math.PI * 2, clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, u) => a + (b - a) * u, hyp = Math.hypot, wrap = a => { a = (a + Math.PI) % TAU; return (a < 0 ? a + TAU : a) - Math.PI; }, dir = a => [Math.sin(a), -Math.cos(a)], ang = (x, y) => Math.atan2(x, -y), turn = (a, b, m) => a + clamp(wrap(b - a), -m, m);
   const RA = 21, vong4 = w => 4 * w * (1 - w);
-  const ke = (A, k, d = {}) => A.emit("hoi", { k, x: A.b.x, y: A.b.y, z: A.b.z + A.D.than, a: A.b.a, ...d });
+  const ke = (A, k, d = {}) => A.emit("hoi", { k, x: A.b.x, y: A.b.y, z: A.b.z + (A.D?.than || 1.6), a: A.b.a, ...d });
   const giu = (o, R = RA - 1.5) => { const r = hyp(o.x, o.y); if (r > R) { o.x *= R / r; o.y *= R / r; } return o; };
   const di = (b, a, l) => { const [x, y] = dir(a); b.x += x * l; b.y += y * l; }, nghi = (A, k = .7) => A.set("nghi", k * A.L.nghi), met = (A, s) => A.set("met", s);
   /** một viên đạn: tra: cào trả được; duoi: độ bám theo mèo; ve: sau bấy nhiêu giây thì quay về tay người ném */

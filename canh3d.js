@@ -504,7 +504,7 @@ root.HCanh = function (THREE, canvas, MODELS, mucDau = "cao", chinh = null) {
       m.x = 0; m.y = 0; m.z = 0; m.a = .35; m.spd = 0; m.iv = 0; b.th = t * .55; b.st = "yen"; const x = cos(b.th) * 7.2, y = 3 + sin(b.th) * 5.4; b.ha = b.a = ang(x - b.x || .01, y - b.y); b.x = x; b.y = y; b.z = 3.3 + 1.1 * sin(t * .9); A.follow(); catPose(m, dt, { st: "ngoi" }); rongPose(b, A.seg, dt, 1, { jaw: .25 + .2 * sin(t) }); shot = "nen"; lay(11, .35); const P = W < Hh; menuCam(P, dt, t, arena);
     } else if (mode === "truyen") { winT = 0; cg.visible = rong.visible = AM.mg.visible = false; HN.an(); shot = mode; MODAU.ve(dt, A, arena.phimT || 0); }
     else if (mode === "noi") { if (!winT) RN = null; winT += dt; noiScene(dt); }
-    else if (mode === "thang" || (A.mode === "win" && mode !== "phuc")) { lay(5.6, .3); if (!winT) { KL = null; } winT += dt; winScene(dt); }
+    else if (mode === "thang" || (A.mode === "win" && mode !== "phuc")) { A.may = null; /* bỏ máy riêng của trận vừa xong, không thì cảnh thắng vẫn nhìn vào chỗ cũ */ lay(5.6, .3); if (!winT) { KL = null; } winT += dt; winScene(dt); }
     else if (mode === "phuc") { winT = 0; cg.visible = rong.visible = AM.mg.visible = false; HN.an(); PH.chonPhuc(dt, A, arena.chon, cut); }
     else if (A.mode === "kiet" && A.tat) (isA ? AN : PH).haGuc(dt, A, cut, K.be);
     else if (A.mode === "tuyet") { DA_.tat(); tuyetScene(dt); TG.trongTuyet(dt, A); }

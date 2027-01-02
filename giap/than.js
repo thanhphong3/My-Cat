@@ -20,7 +20,7 @@
         }
         if (k === "L" && h.L) {
           if (m.cdNe > 0 || !(free || m.st === "cao")) return false; const a = il > .2 ? ang(inp.x, inp.y) : m.a + Math.PI, [x, y] = dir(a);
-          if (h.L === "bien") { const [p, r] = dir(b.a + Math.PI), R = (A.D.r || 1.6) + 2.2, q = giu({ x: b.x + p * R, y: b.y + r * R }, 19), xa = il > .2 ? giu({ x: m.x + x * 6.5, y: m.y + y * 6.5 }, 20) : q; H.ne(A, "lbien", .32, .36, .55, { x0: m.x, y0: m.y, x1: xa.x, y1: xa.y }); } else H.ne(A, h.L === "nhay" ? "lnhay" : "lluot", h.L === "nhay" ? .52 : .32, h.L === "nhay" ? .40 : .34, .5, { z0: m.z }); const v = h.L === "nhay" ? 14 : 33; m.vx = x * v; m.vy = y * v; m.vz = 0; return true;
+          if (h.L === "bien") { const [p, r] = dir(b.a + Math.PI), R = (A.D?.r || 1.6) + 2.2, q = giu({ x: b.x + p * R, y: b.y + r * R }, 19), xa = il > .2 ? giu({ x: m.x + x * 6.5, y: m.y + y * 6.5 }, 20) : q; H.ne(A, "lbien", .32, .36, .55, { x0: m.x, y0: m.y, x1: xa.x, y1: xa.y }); } else H.ne(A, h.L === "nhay" ? "lnhay" : "lluot", h.L === "nhay" ? .52 : .32, h.L === "nhay" ? .40 : .34, .5, { z0: m.z }); const v = h.L === "nhay" ? 14 : 33; m.vx = x * v; m.vy = y * v; m.vz = 0; return true;
         }
         if (k === "K2" && free && m.cdBan <= 0) { m.sen -= A.giaSen; m.a = a0; H.vao(A, A.giai ? "het" : "nhai", A.giai ? .8 : .6, { iv: Math.max(m.iv, .3), cdBan: .9, vz: 0 }); A.emit("ban", true); return true; }
         return false;
@@ -30,7 +30,7 @@
         /** nhại đòn gần: vung cả vòng tay */
         jquat(A, m, dt) { m.vx *= Math.exp(-8 * dt); m.vy *= Math.exp(-8 * dt); if (!m.daCao && m.t > .15) { m.daCao = true; H.quanh(A, 4.4, 34, 7, { k: "cao", loai: "cao3" }); G.K.ke(A, "vungk", { x: m.x, y: m.y }); } if (m.t >= m.d) H.xong(A); },
         /** nhại cú nhảy bổ */
-        jdam(A, m) { const u = Math.min(1, m.t / m.d), f = A.focus, l = hyp(f.x - m.x0, f.y - m.y0) || 1, k = Math.min(9, Math.max(0, l - (A.D.r || 1.6) - .8)) / l; m.x = m.x0 + (f.x - m.x0) * k * u; m.y = m.y0 + (f.y - m.y0) * k * u; m.z = 2.6 * 4 * u * (1 - u); if (u >= 1) { m.z = 0; m.vx = m.vy = m.vz = 0; H.quanh(A, 3.4, 42, 9, { k: "bo", loai: "cao3" }); G.K.ke(A, "damk", { x: m.x, y: m.y }); H.xong(A); } },
+        jdam(A, m) { const u = Math.min(1, m.t / m.d), f = A.focus, l = hyp(f.x - m.x0, f.y - m.y0) || 1, k = Math.min(9, Math.max(0, l - (A.D?.r || 1.6) - .8)) / l; m.x = m.x0 + (f.x - m.x0) * k * u; m.y = m.y0 + (f.y - m.y0) * k * u; m.z = 2.6 * 4 * u * (1 - u); if (u >= 1) { m.z = 0; m.vx = m.vy = m.vz = 0; H.quanh(A, 3.4, 42, 9, { k: "bo", loai: "cao3" }); G.K.ke(A, "damk", { x: m.x, y: m.y }); H.xong(A); } },
         ksong(A, m) { m.vx = m.vy = 0; if (!m.daCao && m.t > .14) { m.daCao = true; G.K.ke(A, "songk", { x: m.x, y: m.y }); H.quanh(A, 8.5, 21, 4, { nang: false, k: "songk", loai: "sen" }); } if (m.t >= m.d) H.xong(A); },
         /** thoắt biến: hiện ra sau lưng đối thủ, hay chỗ đang kéo cần tới */
         lbien(A, m) { if (!m.qua && m.t > .13) { m.qua = true; m.x = m.x1; m.y = m.y1; m.z = 0; m.a = G.K.ang(A.focus.x - m.x, A.focus.y - m.y); } if (m.t >= m.d) { m.qua = false; m.vx = m.vy = 0; H.xong(A); } },
