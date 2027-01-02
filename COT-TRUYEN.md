@@ -22,21 +22,28 @@
 
 Mặt trời vốn là một hạt sao, mười hai con giáp chuyền tay nhau ủ qua đêm. Một đêm Trung Thu, mèo không nỡ thả hạt sao ra, vì trời sáng thì bà Sen, người nuôi nó từ nhỏ, sẽ mất. Mười người bạn mỗi người giúp nó một chút. Mèo dặn ai cũng đừng kể, nên ai cũng tưởng chỉ có mình giúp. Mười cái giúp nhỏ cộng lại thì bánh xe trời kẹt cứng. Hạt sao rơi xuống hồ, vỡ, và thời gian vỡ theo.
 
-Truyện nói về một điều: thương ai thì cũng có lúc phải buông tay. Trong truyện không có kẻ ác, chỉ có những người giữ một thứ quá lâu.
+Truyện nói về một điều: thương ai thì cũng có lúc phải buông tay. Mười hai con giáp, Thỏ Ngọc, Thiên Lôi, không ai là kẻ ác, chỉ là những người giữ một thứ quá lâu.
+
+Kẻ ác là người đã giữ lâu tới mức quên mất mình giữ vì ai. Hắn tên **Vô Canh**, người gác hạt sao đầu tiên, chủ của **Nhà Tối**. Người chơi gặp hắn ngay từ chương 1 mà không biết: một ông già gõ mõ cầm canh, hiền, hay bảo người ta "ngủ đi, để ta gác cho". Ai nghe lời thì ngủ luôn. Hắn là chính con mèo, nếu con mèo không bao giờ buông tay.
+
+**Âm mưu của hắn.** Đêm đó chính hắn thì thầm vào tai mèo: giữ hạt sao lại thì bà Sen không mất. Mèo tưởng đó là cách cứu bà. Với hắn, bà Sen chỉ là cái cớ. Mặt trời không mọc thì Tối mạnh lên từng giờ, đủ mạnh thì phá được phong ấn dưới đáy hồ, lên đánh Thiên Đình trả thù, và chiếm **Bánh Xe Ngày Đêm**. Ai nắm bánh xe thì người đó quyết định trời có sáng hay không.
+
+Mười hai con giáp kéo nhau lên kiện Trời thì biết được sự thật: không phải tại riêng ai, tất cả đã bị lợi dụng. Từ chỗ đi kiện Trời, họ quay lại đứng giữ Trời. Trận đầu họ thua. Trận sau cả mười hai vùng đất cùng lên đánh: [Trận Rạng Đông](#trận-rạng-đông).
 
 **Vòng đồng hồ.** Chương 1 là Tý, lúc nửa đêm. Đi hết mười hai chương thì tới Hợi, chín giờ tối tới mười một giờ đêm, và chương 12 kết đúng vào khoảnh khắc chương 1 bắt đầu. Ba chương đầu cho thấy chuyện đã hỏng ra sao. Từ chương 5, truyện quay lại buổi sáng hôm đó và đi dần tới tối, cho thấy vì sao nó hỏng. Chương 4 là mèo, người ở giữa mọi chuyện và cũng là người duy nhất không nhớ gì.
 
-Năm câu hỏi kéo người chơi đi hết mười năm:
+Sáu câu hỏi kéo người chơi đi hết mười năm:
 
 | Câu hỏi | Người chơi sẽ tưởng | Sự thật | Lộ ra |
 | --- | --- | --- | --- |
 | Ai giữ trời lại? | Một bóng đen to như núi | Con mèo bé tí mình vừa chơi ở chương 4 | Chương 5 |
 | Ai báo Trời? | Tý, con chuột | Tỵ, con rắn. Hai tên chỉ khác nhau cái dấu | Nghe ra được từ chương 1, chắc chắn ở chương 6 |
-| Vì sao mèo không chịu thả? | Vì tham, vì nghịch | Vì trời sáng thì bà Sen mất | Chương 10 và 11 |
+| Vì sao mèo không chịu thả? | Vì tham, vì nghịch | Vì trời sáng thì bà Sen mất. Và vì có kẻ bảo nó rằng giữ lại là cứu được | Chương 10 và 11, rồi kết truyện |
 | Ghế thứ tư của ai? | Của Thỏ Ngọc | Của Mặc Liên. Thỏ nhận thay | Chương 12 |
 | Ai nhờ rắn đi báo? | Không ai cả, rắn ghét mèo | Chính bà Sen | Kết truyện |
+| Ông già gõ mõ là ai? | Người tốt bụng duy nhất còn thức | Vô Canh, người giữ hạt sao trước mười hai con giáp | Lộ mặt cuối chương 12, lộ hết ở Trận Rạng Đông |
 
-Hai điều đã chốt: mỗi chương người chơi nhập vai đúng con giáp của chương đó, và bà Sen mất ở cuối truyện.
+Ba điều đã chốt: mỗi chương người chơi nhập vai đúng con giáp của chương đó, bà Sen mất ở cuối truyện, và Vô Canh là kẻ xúi, nhưng mèo vẫn là người giữ. Hắn không điều khiển được ai. Hắn chỉ nói đúng điều mèo đang muốn nghe, và giấu phần còn lại. Nhờ vậy mèo vẫn có lỗi để nhận, và vẫn có một lựa chọn để làm lại.
 
 ## 2. Luật của thế giới
 
@@ -50,10 +57,19 @@ Hai điều đã chốt: mỗi chương người chơi nhập vai đúng con gi�
 - **Án phạt hợp với việc đã làm.** Ai nín gáy thì mất tiếng gáy, ai giả vờ ngủ thì không ngủ được nữa. Sửa đúng chỗ đó thì hết án.
 - **Sửa xong chưa về trời ngay.** Bánh xe cần đủ mười hai, nên ai xong thì dọn về ở quanh hồ. Màn hình chính của game đông thêm một người sau mỗi chương.
 - **Rồng đi vắng thì mưa không ở lại. Thỏ Ngọc giữ thì trăng cứ tròn mãi.** Hai chuyện này người chơi thấy từ chương 4 mà chưa hiểu.
+- **Vì sao phải chuyền tay mười hai người.** Ngày xưa chỉ có một người gác, ôm hạt sao từ tối tới sáng. Một đêm người đó không thả. Trời giành lại được hạt sao, rồi chia đêm cho nhiều người, để không ai ôm nó đủ lâu mà sinh lòng giữ. Trang đầu của sổ Trời dán dính lại, không ai được đọc.
+- **Bánh Xe Ngày Đêm** nằm giữa Thiên Đình, hạt sao là cái trục. Hạt sao được thả đúng giờ thì bánh xe quay, hết đêm tới ngày. Gắn hạt sao vào mà không bao giờ thả thì bánh xe đứng lại ở đêm, mãi mãi.
+- **Phong ấn dưới đáy hồ sống nhờ bình minh.** Mỗi buổi sáng, nắng đóng nó lại một lần. Trời không sáng thì nó mòn dần. Giáp Uyên là cái chốt cuối cùng.
+- **Đêm khác với Tối.** Đêm có trăng, có đèn, có bóng, có người ngủ rồi dậy. Tối thì ngủ mà không dậy. Cái bóng cần ánh sáng mới có, nên Nguyệt Ảnh không thuộc về Nhà Tối.
+- **Ai bị Nhà Tối lấy thì mất bóng, và ngủ.** Họ không chết. Họ đi lại, đánh nhau, mắt vẫn nhắm. Muốn gọi dậy thì phải gọi đúng tên và nói một câu thật lòng.
+- **Hoá thần là nhớ lại mình từng là ai.** Thần tướng là dáng thật của con giáp hồi còn ở trên trời. Bị đày thì mất, chỉ mượn lại được một lúc rồi tắt, vì trong lòng ai cũng còn nghĩ mình có lỗi. Muốn giữ được lâu thì phải có người tin và gọi đúng tên mình.
+- **Đêm có năm canh, Vô Canh chỉ gõ tới bốn.** Bốn tiếng mõ, rồi im. Hết canh năm là trời sáng, nên hắn không bao giờ gõ tiếng thứ năm. Hắn cũng không bao giờ nói chữ "mai".
 
 ## 3. Đêm mất bình minh, theo từng canh
 
-Mèo xin rồng trước tiên. Rồng gật liền. Rồi nó xin rắn, kể hết mọi chuyện, và bị từ chối. Từ đó nó sợ, nên với những người còn lại nó chỉ xin **mỗi người một việc nhỏ và dặn đừng kể ai**. Vì vậy ai cũng tưởng chỉ có mình giúp.
+Sáng rằm, mèo nghe Tý kể xong thì chạy ra bờ hồ khóc. Cái bóng dưới nước nhìn lên, và có tiếng nói, dịu như tiếng người nhà: **"Giữ lại một đêm thôi. Trời chưa sáng thì bà chưa đi. Thêm một chút nữa thôi, có hại ai đâu."** Mèo tưởng đó là bụng mình nghĩ. Đó là Vô Canh. Bị nhốt dưới đáy hồ, hắn chỉ với tới được ai cúi xuống nước mà đang đau lòng.
+
+Mèo xin rồng trước tiên. Rồng gật liền. Rồi nó xin rắn, kể hết mọi chuyện, và bị từ chối. Từ đó nó sợ. Tiếng nói dưới nước bày cho nó: "Xin mỗi người một chút thôi. Đừng kể ai, họ lo." Nên với những người còn lại nó chỉ xin **mỗi người một việc nhỏ và dặn đừng kể ai**. Vì vậy ai cũng tưởng chỉ có mình giúp.
 
 | Canh | Con giáp | Chuyện xảy ra | Người chơi thấy ở |
 | --- | --- | --- | --- |
@@ -74,6 +90,17 @@ Mèo xin rồng trước tiên. Rồng gật liền. Rồi nó xin rắn, kể h
 Rồi chuông chùa đánh **một tiếng**. Đó là tiếng chuông bà Sen vẫn dùng để gọi mèo về ăn cơm. Mèo ngoảnh đầu lại. Hạt sao tuột khỏi tay, rơi xuống hồ, vỡ làm tám. Mèo rơi theo, trúng lưng Giáp Uyên, quên sạch mọi chuyện. Phần trí nhớ rơi ra ngoài thành Nguyệt Ảnh.
 
 **Vì sao có tiếng chuông.** Tối đó rắn xuống gặp bà Sen và nói thật. Bà nghe xong im một lúc, rồi bảo: "Ngoài kia còn bao nhiêu người đợi trời sáng. Con đi báo Trời giùm bà. Còn con mèo để bà gọi nó về." Bà đánh chuông cho mèo buông tay. Bà không ngờ nó buông tay theo kiểu đó. Bà xin rắn đừng kể cho mèo nghe, và rắn giữ lời tới cuối truyện.
+
+**Kế của Vô Canh, từng bước.**
+
+1. **Xúi.** Hắn thì thầm cho mèo giữ hạt sao. Hắn bảo giữ kín, vì mười một người mà ngồi kể nhau nghe thì lộ hết.
+2. **Chờ.** Trời không sáng. Phong ấn mòn. Hạt sao rơi vỡ làm đáy hồ nứt một đường mảnh, đủ cho một cái dáng người lách ra. Đó là Bác Mõ.
+3. **Gom.** Bác Mõ đi khắp mười hai vùng, ru người ta ngủ, lấy bóng của họ. Mỗi cái bóng mất đi là một phần sức của hắn.
+4. **Phá.** Giáp Uyên đứng dậy thì chốt cuối cùng bật ra. Thân thật của hắn và cả Nhà Tối thoát lên.
+5. **Trả thù.** Đánh Thiên Đình, nơi đã nhốt hắn.
+6. **Chiếm.** Gắn hạt sao vào Bánh Xe Ngày Đêm và không bao giờ thả. Từ đó chỉ còn Tối.
+
+Chuyện duy nhất nằm ngoài kế là tiếng chuông của bà Sen. Nếu mèo không buông tay, hắn đã có hạt sao nguyên vẹn ngay đêm đó. Một tiếng chuông gọi mèo về ăn cơm đã phá hỏng cả kế của hắn, mà bà không hề hay biết.
 
 **Phiên xử.** Ai cũng tưởng một mình mình gây ra chuyện, nên ai cũng nhận lỗi, và nhận cái lỗi nghe tầm thường nhất: ngủ quên, đi lạc, làm oai. Không ai nhắc tới mèo. Trời hỏi ghế thứ tư của ai. Cả sân im lặng. Thỏ Ngọc trên trăng bước xuống: "Chỗ đó của tôi." Trời nhìn con thỏ một lúc lâu rồi cho qua.
 
@@ -329,17 +356,206 @@ Làng gốm, lò nung cháy suốt đêm. Heo nặn hình nhân đất để có
 - **Khép vòng:** trước khi ngủ, heo nặn nốt một con chuột bằng đất cầm quyển sổ. Khung hình cuối của chương 12 là khung hình đầu của chương 1.
 - **Bóng mèo:** ngồi ở hàng ghế khán giả, đúng ghế thứ tư.
 
+### Mười hai lần gặp Bác Mõ
+
+*Đã có trong game.* Mỗi chương thêm một cảnh chừng mười giây: một ông già khoác áo tơi, đội nón sụp, tay cầm mõ, tay xách cái đèn không có lửa. Bác hỏi thăm, hồi cho người chơi chút máu, gõ bốn tiếng rồi đi. Người chơi phải thấy quý bác trước khi thấy sợ. Bác đi khỏi đâu thì ở đó có người ngủ không dậy, và quanh hồ sen trên màn hình chính có thêm một người nằm ngủ.
+
+| Chương | Bác Mõ làm gì | Ai ngủ không dậy |
+| --- | --- | --- |
+| 1. Tý | Con chuột nghe trước được mọi thứ sắp tới. Nhìn bác thì trên đầu nó không hiện chữ nào: "Ủa. Sao trống trơn?" | Ông gác cống phố chuột |
+| 2. Sửu | Bác chỉ đường cho trâu. Đi theo thì lại về đúng chỗ cũ. Nước ruộng soi mặt trâu, không soi mặt bác | Một bà đi cấy |
+| 3. Dần | Cả làng sợ cọp mà mở cửa mời bác vào. Lát sau Ma Trành xách đúng cái đèn của bác | Cả một nhà, chiêng đánh bên tai cũng không dậy |
+| 4. Mặc Liên | Bác ngồi cạnh mèo ở bến: "Canh mấy rồi con?" Mèo không biết. Bác cười: "Không biết là tốt." | Người chèo đò |
+| 5. Thìn | Trời mưa mà áo tơi của bác khô. Bác khen: "Mây che kín vậy là thương người ta lắm đó." | Một xóm chài, thuyền trôi lềnh bềnh |
+| 6. Tỵ | Bác hỏi mua bùa. Rắn chạm vào tay bác, thấy lạnh hơn tay mình. Dì Sáu chưa từng chê khách nào: "Ta không bán." | Nửa chợ. Bác nhặt lớp da rắn bỏ lại, gấp cất vào áo |
+| 7. Ngọ | Trưa đứng bóng. Bác đứng ngoài mép nắng, không bước vào: "Nghỉ chân đi con. Chạy chi cho mệt." Ngựa không dừng được nên không nghe. Cái án cứu nó | Không ai. Vùng duy nhất |
+| 8. Mùi | Dê hỏi bác đúng câu từng hỏi mèo: "Việc này có hại ai không?" Mèo đã im. Bác đáp liền: "Không. Không ai đau hết." Dê rùng mình | Nàng Bân, tay còn cầm kim |
+| 9. Thân | Khỉ nhái ai cũng ra giọng người đó. Nhái bác thì ra tiếng một bé gái: **"Ông ơi, sáng chưa?"** Bác Mõ làm rơi cái dùi. Lần đầu tiên bác bỏ đi mà không chào | Đào hát chính của gánh |
+| 10. Dậu | Bác xoa đầu gà: "Nín vậy là ngoan." Từ hôm đó gà biết mình sẽ phải gáy | Nguyên một dãy phố đèn lồng |
+| 11. Tuất | Con chó chưa từng sủa ai bỗng dựng lông. Nó đánh hơi, bác không có mùi gì. Bác đứng ngoài cổng làng: "Con mệt rồi. Để ta gác cho." "Không." "Vậy ta ghé lúc khác." | Lũ trẻ Ông Ba Bị gửi lại, nếu chó rời cổng. Chó không rời |
+| 12. Hợi | Heo vừa ngủ gục bên lò. Bác cởi áo tơi đắp cho nó. Dưới lớp áo không có người, chỉ có một khoảng tối và một vầng trăng khuyết nằm ngang ngực. Bác gõ bốn tiếng. Cả làng gốm tắt lửa | Cả làng. Heo tỉnh lại được vì Tuất chạy tới, cắn cái áo lôi đi |
+
+Cảnh cuối chương 12 là lúc mặt nạ rơi. Người chơi nhớ lại mười một lần trước, và nhớ là lần nào mình cũng nhận chút máu bác cho.
+
 ## 6. Kết truyện
 
 Mười một cánh sen đã nở. Cánh thứ tư vẫn khép.
 
 **Đi kiện Trời.** Cóc Tía rủ mọi người lên hỏi cho ra lẽ: đêm gì mà dài thế. Kim Quy đưa gươm rẽ hồ mở lối. Người chơi đi qua lại đủ mười một vai, mỗi vai một đoạn đường ngắn, và mở đường bằng đúng cái nó vừa sửa được. Tý báo trước chỗ sập, lần này ai cũng tin. Trâu cõng cả nhóm đi thẳng. Cọp đứng chắn mà không dùng vuốt. Ngựa dừng lại đợi người đi sau. Dê nhường đường. Tới trước cổng, chó mở cổng, và người bước qua là Mặc Liên. Từ đây người chơi là mèo.
 
-**Cung trăng.** Cuội ngồi gốc đa chỉ đường, dặn trước là mình hay nói dối. Nguyệt Ảnh trốn ở đây, vì nó nhớ hết và không muốn Mặc Liên xem đoạn cuối. Thỏ Ngọc giữ trăng đứng yên giữa trời để có thêm giờ giã thuốc cứu bà Sen, giã mãi chưa xong. Trận với Thỏ là trận buồn nhất: nó không muốn thắng, nó chỉ xin thêm giờ. Rồi Thỏ thả tay, trăng bắt đầu lặn. Bóng nhập lại với mèo, và Mặc Liên nhớ hết. Phim của mèo chiếu ở đây.
+Giáp Uyên cũng đứng dậy đi kiện. Cụ vừa nhấc mình khỏi đáy hồ thì từ dưới đó vọng lên bốn tiếng mõ. Cụ khựng lại: "Ta quên mất ta nằm đó để làm gì rồi."
 
-**Trận cuối: Đêm Vô Tận.** Câu "thêm một chút nữa thôi" của mèo lớn lên thành một con mèo khổng lồ bằng trời đêm, ôm lấy ngôi chùa. Nó không đánh để thắng, nó đánh để kéo dài. Máu nó cạn thì đồng hồ quay lại một chút, và nó lại đầy. Muốn qua thì phải thôi đánh.
+**Trang đầu sổ Trời.** Trong lúc mèo đi vào cung trăng, mười một người bạn đứng ngoài cổng đòi Trời trả lời. Trời không cãi. Ông đưa ra cuốn sổ. Tý cắn một miếng, gỡ được trang đầu bị dán dính, và đọc to lên: người gác đầu tiên, tên Vô Canh, giữ hạt sao không thả, bị nhốt dưới đáy hồ. Kèm một câu hắn nói lúc bị nhốt: "Thêm một chút nữa thôi."
 
-**Cửa chùa mở.** Bên trong là buổi tối đó. Đèn còn sáng, trà còn ấm. Bà Sen ngẩng lên: "Về rồi đấy à." Bánh cắt tám mà trên đĩa còn bảy miếng, bà bảo: "Có khách ghé."
+Cả bọn lặng đi. Câu đó ai cũng từng nghe, từ miệng mèo. Lần đầu tiên họ đem chuyện đêm đó ra kể cho nhau. Ngựa: "Nó xin tui một quãng." Gà: "Nó xin tôi khoan gáy." Mỗi người một mảnh, ghép lại thì ra cả cái bẫy. Dê nói: "Nó khóc thiệt. Nhưng mấy câu nó nói là có người dạy." Dần đứng dậy trước: "Vậy thì không kiện nữa. Giữ cổng."
+
+**Cung trăng.** Cuội ngồi gốc đa chỉ đường, dặn trước là mình hay nói dối. Nguyệt Ảnh trốn ở đây, vì nó nhớ hết và không muốn Mặc Liên xem đoạn cuối. Thỏ Ngọc giữ trăng đứng yên giữa trời để có thêm giờ giã thuốc cứu bà Sen, giã mãi chưa xong. Trận với Thỏ là trận buồn nhất: nó không muốn thắng, nó chỉ xin thêm giờ. Rồi Thỏ thả tay, trăng bắt đầu lặn. Bóng nhập lại với mèo, và Mặc Liên nhớ hết. Phim của mèo chiếu ở đây. Nguyệt Ảnh bấy lâu mấp máy miệng mà không ra tiếng, giờ mèo mới nghe được nó cố nói gì: "Hôm đó dưới nước, người nói không phải tớ."
+
+### Trận Canh Tư
+
+*Đã có trong game.* Trận này người chơi thua, và phải thua. Mèo còn ở trên cung trăng, mười một người bạn vừa biết sự thật thì Nhà Tối tới. Phong ấn đã vỡ. Từ cổng Trời nhìn xuống, mặt hồ đen sôi lên, và cái đen đó đang leo lên trời. Bốn tiếng mõ. Đèn đuốc nhà Trời tắt từng dãy, lính gác gục xuống ngủ, Thiên Lôi vung búa được một nhát rồi buông tay. Bác Mõ đi lên bậc thang, không vội.
+
+"Ta không giận tụi con. Tụi con giúp ta nhiều lắm, mười một người, mỗi người một chút. Ta chỉ tới tìm người đã nhốt ta. Ngủ đi. Để ta gác cho."
+
+Trên cung trăng, mèo sắp nhớ lại mọi chuyện. Hắn muốn lấy Nguyệt Ảnh trước lúc đó: một con mèo không nhớ mình giữ vì ai thì sẽ giữ mãi, y như hắn. Mười một người đứng chắn cổng, lần này biết rõ mình đang giữ cái gì. Người chơi nhập vai từng con, mỗi con giữ được chừng hai mươi giây bằng đúng cái nó đã sửa được ở chương mình, rồi ngủ. Vào trận là con nào cũng đầy thần khí, bấm F là hoá thần ngay. Đây là thứ mạnh nhất người chơi có, và nó không đủ: bốn tiếng mõ vang lên thì giáp tắt từng món, mũ trước, vai, tay, ngực, rồi con giáp trở lại bé như cũ và ngủ. Con sau bước lên đứng trước con vừa ngã. Mỗi con ngã, một cánh sen khép lại ngay trên màn hình.
+
+| Ngã thứ | Con giáp | Câu cuối trước khi ngủ |
+| --- | --- | --- |
+| 1 | Tý | "Nó sắp... Trống trơn. Tao không thấy gì hết. Chạy đi!" |
+| 2 | Ngọ | "Tui dừng lại được rồi mà. Dừng ở đây, không lùi nữa." |
+| 3 | Thìn | "Vì sao ông làm vậy? ... Ông cũng không nhớ hả?" |
+| 4 | Thân | Nó nhái giọng bé gái. Vô Canh đứng sững đúng ba nhịp. Đó là lần duy nhất hắn bị chặn lại |
+| 5 | Mùi | "Già nhường ai cũng được. Trừ ông." |
+| 6 | Hợi | "Em thức nè. Em không ngủ. Em không..." |
+| 7 | Dậu | Nó vươn cổ định gáy, rồi ngậm lại: "Chưa. Phải để dành cho bạn." |
+| 8 | Tỵ | "Ta nhận ra ông từ lúc bắt tay. Ta không nói. Lại là ta không nói." |
+| 9 | Sửu | Nó ngủ mà vẫn đứng, chắn hết lối đi. Hắn phải đi vòng |
+| 10 | Dần | "Đứng sau lưng tao." Sau lưng nó chỉ còn một mình con chó |
+| 11 | Tuất | Kê vai vào cổng, giữ tới khi mèo về |
+
+Mèo từ cung trăng chạy ra, vừa nhớ lại hết mọi chuyện, vừa kịp thấy con chó còn mở một mắt. Lần ở cổng làng nó đã mừng rỡ hỏi sao cậu về trễ vậy. Lần này nó chỉ vẫy đuôi được một cái: **"Cậu về rồi. Vậy là tớ giữ được."** Nó ngủ. Cánh sen cuối cùng khép lại.
+
+Vô Canh không đuổi theo. Hắn nhìn mèo, gần như thương: "Con làm tốt lắm. Không có con thì ta còn nằm dưới đó." Hắn gõ mõ. Mười một người bạn đứng dậy, mắt nhắm, không có bóng, và đi theo hắn. Cổng Trời đổ. Nhà Tối tràn vào Thiên Đình, chiếm Bánh Xe Ngày Đêm. Bánh xe còn thiếu cái trục: hạt sao.
+
+### Đêm Vô Tận
+
+Mèo chạy về hồ một mình. Câu "thêm một chút nữa thôi" của mèo lớn lên thành một con mèo khổng lồ bằng trời đêm, ôm lấy ngôi chùa. Nó không đánh để thắng, nó đánh để kéo dài. Máu nó cạn thì đồng hồ quay lại một chút, và nó lại đầy. Muốn qua thì phải thôi đánh.
+
+Mèo thôi đánh. Con mèo trời đêm cuộn lại, nhỏ dần, còn bằng một hạt sao nằm trong tay Mặc Liên. Cửa chùa hé ra một vệt đèn vàng.
+
+**Nhìn qua khe cửa.** *Đã có trong game.* Chừng hai mươi giây, không nhạc, không lời kể. Mèo bước lên thềm, ghé mắt vào khe cửa. Bà Sen ngồi bên ngọn đèn, lưng hơi còng, đang vá cái vòng cổ cũ của nó. Bánh đã cắt sẵn. Hai chén trà, một chén đặt ở chỗ trống bên cạnh. Bóng bà in trên vách, lay theo ngọn đèn. Bà hát nho nhỏ một mình, chốc chốc ngẩng lên nhìn ra cửa, rồi lại cúi xuống vá.
+
+Mèo giơ tay định đẩy cửa. Sau lưng có bốn tiếng mõ.
+
+Tay nó dừng lại trên cánh cửa. Nó nhìn bà thêm một lúc. Rồi nó khép cửa thật khẽ, không cài then, để bà khỏi nghe thấy gì. Vệt đèn vàng trên mặt nó hẹp dần rồi tắt. Nó quay lưng lại, và người chơi cầm lại được điều khiển.
+
+### Trận Rạng Đông
+
+*Đã có trong game.* Trận lớn nhất truyện. Năm hồi, chừng mười lăm phút, mỗi hồi lật lại hồi trước.
+
+**Hồi 1. Mất hết.** Trên cầu chùa là mười một người bạn. Họ đánh mèo bằng đúng những chiêu người chơi đã tự tay dùng suốt mười hai chương. Mèo đánh trả thì bạn đau, nên chỉ né được thôi. Vô Canh đứng sau lưng họ, dùng lại giọng nói dưới nước năm nào:
+
+"Thêm một chút nữa thôi. Đưa đây, ta gắn nó vào bánh xe, rồi bà con ngồi đó hoài, trà không nguội. Con muốn vậy mà."
+
+Mèo muốn vậy thật. Nhưng giờ nó đã biết giọng đó của ai. Nó hỏi: "Ông nói cứu bà. Vậy còn ông, ông giữ vì ai?" Vô Canh mở miệng. Không có tiếng nào. Trong một nhịp, người chơi thấy hắn sợ. Rồi hắn nổi giận lần đầu tiên trong truyện: "Ta cần gì bà già đó." Hắn giật hạt sao, nuốt vào bụng, bay lên Thiên Đình. Trăng tắt. Ngọn đèn trên chùa tắt. Mèo rơi xuống hồ.
+
+**Hồi 2. "Tại tớ."** Màn hình đen. Một tiếng "cốc". Mèo lại rơi trúng lưng Giáp Uyên, y như đêm đó. Cụ hỏi: "Lại là con hả. Lần trước ta không kịp hỏi: trời sáng chưa?" Mèo đáp: "Chưa. Có người xúi con. Mà tay giữ là tay con." Suốt truyện người chơi đã nghe mười một câu "tại mình", chỉ thiếu đúng một câu. Giờ mới nghe.
+
+Vô Canh bỏ mười một người bạn lại canh hồ. Cụ cua đội mèo lên khỏi mặt nước. Mèo đi tới từng người bạn đang đánh mình, né hết chiêu của họ, lại thật gần, gọi tên và trả lại câu nói họ đã mang mười năm:
+
+| Gọi | Mèo nói |
+| --- | --- |
+| "Tý!" | "Không phải tại cậu gặm sổ. Tại tớ. Cậu chỉ giấu tên tớ thôi." |
+| "Sửu!" | "Tớ cầm dây mũi cậu đi vòng. Cậu biết đường mà." |
+| "Dần!" | "Hôm đó tớ lùi một bước. Tớ xin lỗi. Tớ không sợ cậu đâu." |
+| "Thìn!" | "Cậu hỏi sao tớ khóc. Giờ tớ kể nè." |
+| "Tỵ!" | "Cậu nói đúng. Tớ biết từ lúc đó rồi." |
+| "Ngọ!" | "Thôi. Một quãng là đủ rồi." Câu nó đợi mà không ai nói |
+| "Mùi!" | "Có. Có hại. Tớ biết mà tớ im." |
+| "Thân!" | "Bữa nay khỏi điểm danh giùm. Tớ tới rồi." |
+| "Dậu!" | "Chút nữa cậu gáy nha. Gáy thật to." |
+| "Tuất!" | "Tớ về rồi. Cậu khỏi đợi nữa." |
+| "Hợi!" | "Cậu thấy hết phải không. Cảm ơn cậu đã thức." |
+
+Mỗi câu một người mở mắt, một cái bóng trở lại dưới chân, một cánh sen bật sáng. Con vừa dậy quay lưng về phía mèo, che cho nó đi gọi con kế tiếp. Vòng người quanh mèo dày lên từng lớp. Đủ mười một, khỉ hỏi bằng giọng thật của nó: "Còn người thứ tư đâu?" Cả bọn cùng gọi: "Mặc Liên!" Mèo đáp hai chữ mà đêm đó khỉ phải kêu giùm: **"Có mặt."**
+
+Cánh thứ tư vẫn khép. Chưa tới lúc.
+
+**Hồi 3. Lên giữ Trời.** Trên cao, bánh xe bắt đầu kẹt dần về phía đêm. Mỗi con giáp quay về phía vùng của mình mà gọi, và người ngủ của vùng đó dậy. Phố chuột dậy. Làng dưới núi dậy, lần này đứng sát bên cọp mà không run. Đàn trâu, xóm chài, chợ bến đá, gánh hát, phố đèn lồng, hình nhân đất. Kim Quy rẽ nước lần nữa, và cái hồ dựng lên thành một con đường. Mười hai đoàn người, mười hai màu đèn, chạy ngược lên trời.
+
+Cổng Trời đổ, quân Trời còn ngủ la liệt. Dần đánh thức Thiên Lôi bằng một tiếng gầm. Ông nhặt búa, nhìn con mèo bé tí với cái đuôi búp sen: "Ra là mi. Chuyện đó tính sau." Rồi ông quay lưng lại, đứng chắn trước mặt nó. Cóc Tía nghiến răng, sấm nổ, hai bên lao vào nhau.
+
+Trước mặt là ma nhà Tối. Đám này không bị ai bắt, chúng bị nhốt cùng Vô Canh và cũng lên đây trả thù. Đánh thẳng tay được. Người chơi chọn mũi nào trước cũng được, mỗi mũi đổi vai ngay giữa trận, bấm U là con kế tiếp nhảy vào:
+
+| Mũi | Tướng | Vai | Trận đánh |
+| --- | --- | --- | --- |
+| Sông Ngân Hà | **Ma Da**, kéo người xuống nước thế chỗ mình | Tý, Sửu, Thìn | Tý báo trước chỗ tay sắp thò lên. Sửu ghì chân kéo người. Thìn hút cạn một khúc sông sao, nó hết chỗ trốn |
+| Vườn sao | **Ma Trơi**, kẻ đưa đèn cho Ma Trành | Ngọ, Thân, Dậu, Hợi | Sao giả lẫn sao thật, đi theo sao giả là bước hụt khỏi trời. Ngọ kéo nắng soi, Thân gọi người lạc, Dậu giữ nhịp, Hợi dựng hình nhân chắn. Dạ Điệp uống cạn sao giả |
+| Sân chầu | **Quỷ Nhập Tràng**, mặc lớp da Dì Sáu mà Vô Canh nhặt ở chương 6 | Dần, Tỵ, Mùi, Tuất | Hai Dì Sáu đứng giữa sân chầu. Người có bóng mới là thật. Bị lộ, nó đổi sang dáng bà Sen |
+
+Bằng giọng bà, nó gọi: "Mặc Liên ơi, giữ bà lại đi con." Mèo vừa thấy bà qua khe cửa, có cái bóng lay trên vách. Người này thì dưới chân không có gì. Mèo đáp bằng đúng câu rắn từng nói với mình: **"Vậy là giữ, không phải là thương."** Dì Sáu đứng cạnh, lần đầu tiên chớp mắt.
+
+**Hồi 4. Gấu Ăn Trời.** Vô Canh đứng bên Bánh Xe Ngày Đêm, cởi áo tơi. Thân thật của hắn trồi lên: một con gấu to bằng trời, hai chân sau còn ngập trong hồ sen, hai tay đã ôm trọn bánh xe, vầng trăng khuyết trên ngực là chút sáng cuối cùng còn kẹt lại. Đòn nào đánh vào cũng lọt qua, vì không có bóng thì không có thân. Hắn gõ bốn tiếng. Cả chiến trường chậm lại, mí mắt ai cũng sụp. Hắn vặn bánh xe về phía đêm, và mọi thứ bên dưới bị hút lên miệng hắn, ngôi chùa trước tiên. Trận đánh giờ có hai tầng: trên trời giành bánh xe, dưới hồ giữ ngôi chùa.
+
+Hai người đứng ra.
+
+- **Giáp Uyên** ở dưới hồ, chui xuống nền chùa, cõng cả ngôi chùa lên lưng mà ghì lại, không cho nó bay vào miệng gấu. Mai cụ nứt từng đường. "Ta nằm một chỗ mấy trăm năm rồi. Đứng một lúc có sao đâu."
+- **Đăng Long** ngày xưa chỉ xin đừng ai bỏ nó lại. Giờ nó bay thẳng lên trước mặt gấu, châm lửa cháy hết mọi chiếc đèn trên mình: "Lần này ta ở lại. Mọi người đi đi." Nó cháy sáng như ban ngày, và sau lưng con gấu hiện ra một cái bóng.
+
+**Mười hai thần tướng.** Có bóng là đánh được, nhưng ai cũng đã kiệt sức. Dưới chân cổng Trời, đứa chuột con từng nói "Con tin" gọi lên một tiếng: "Tý!" Một món giáp bay về vai con chuột. Rồi cả phố chuột gọi. Rồi vùng nào gọi con giáp vùng đó, mỗi tiếng gọi một món giáp, hết vòng này tới vòng khác. Lần này không phải sức đi mượn, nên không có đồng hồ đếm và không tắt.
+
+Các con giáp hoá thần nối nhau, mỗi con một hai giây, theo vòng kim đồng hồ quanh Bánh Xe Ngày Đêm: Thử Vương, Ngưu Ma, Sơn Quân, rồi bỏ trống một chỗ, Thanh Long, Bạch Xà, Xích Thố, Nguyệt Dương, Hầu Vương, Kim Kê, Thạch Khuyển, Thiên Bồng. Mèo đứng ở chỗ trống. Nó không có vùng đất nào để gọi tên nó. Mười một người bạn quay lại nhìn, rồi gọi. Người chơi bấm F. **Mặc Liên Kiếm Tôn** đứng dậy, sen mực nở kín dưới chân.
+
+Đây là đoạn để người chơi bung hết sức: Nguyệt Ảnh ghì cái bóng, mười hai tuyệt chiêu thần tướng nối nhau theo vòng đồng hồ, mỗi lần bấm U là một con giáp, không phải chờ hồi. Kim Lý nhảy qua cả con gấu. Ngựa Sắt phun lửa, trên lưng là đứa bé trong làng từng đứng cạnh chân cọp. Đèn của Đăng Long tắt dần từng chiếc. Chiếc cuối cùng tắt đúng lúc vầng trăng trên ngực gấu nứt ra.
+
+Khe nứt nhỏ xíu, thần tướng không chui lọt. Mèo nhìn bộ giáp trên người, rồi cởi ra từng món: kiếm, mũ, vai, ngực. Còn lại một con mèo mực bé tí, cổ đeo vòng cánh sen. Nó nhảy vào.
+
+**Hồi 5. Canh năm.** Mọi tiếng động dứt. Trong bụng con gấu là một căn nhà nhỏ. Chiếu còn trải, cơm còn nóng, trên vách có bóng bàn tay ai làm hình con gấu. Một bé gái ngồi quay lưng. Nó quay lại, và nó không có mặt. Vô Canh ngồi cạnh, lại là một ông già. *Phim Vô Canh chiếu ở đây.*
+
+Mèo hỏi: "Em ấy tên gì?"
+
+Hắn không nhớ. Hắn đã giữ được căn nhà, bữa cơm, cái đêm, và mất đúng người mà hắn giữ cho. Lúc này hắn buông được. Hắn hiểu hết, và hắn chọn không: "Vậy thì đừng ai nhớ ai nữa." Căn nhà sập tối. Đó là chỗ hắn thành kẻ ác thật sự.
+
+Hắn đuổi theo trong bóng tối, mèo không thấy đường. Từ bên ngoài vọng vào mười một thứ tiếng: bẫy sập, tiếng mẹ gọi, chiêng, sấm, nhịp tim, lục lạc, mõ, tiếng khỉ trả lời, tiếng gáy nghẹn, tiếng đuôi chó đập, tiếng gõ máng. Đó là tiếng chuông đêm đó, mỗi con nghe ra một kiểu, giờ gõ lại cho mèo lần đường về. Người chơi đi theo tiếng. Cuối đường, bé gái không mặt đứng đợi, chìa hạt sao ra, tay kia đưa cái mõ.
+
+Bên ngoài, cả trời lẫn hồ cùng gõ: một, hai, ba, bốn. Màn hình im. Người chơi bấm U. **Tiếng thứ năm.**
+
+Bánh Xe Ngày Đêm nhích một nấc, khỏi chỗ kẹt.
+
+Con gấu vỡ ra thành hàng vạn cái bóng, cái nào bay về chân người nấy. Trăng rơi lại xuống mép trời. Còn một vệt tối bò về khe nứt, nói một câu chỉ mèo nghe được: "Rồi con cũng giữ thôi. Ta đợi được."
+
+**Sau trận.** Thiên Đình còn đứng. Bánh xe chạy lại được, chỉ thiếu cái trục. Không ai reo. Cả đoàn theo mèo xuống lại bờ hồ. Đăng Long còn lại đúng một chiếc đèn, chiếc bà Sen vẽ mèo mực, đã tắt. Giáp Uyên vẫn đội ngôi chùa, không nhúc nhích nữa. Cụ hỏi lần cuối: "Trời sáng chưa?" Mèo nói: "Sắp rồi, cụ." Mười một người bạn nhìn hạt sao trong tay mèo, rồi nhìn vệt đèn vàng vừa sáng lại ở cửa chùa. Không ai bảo mèo phải làm gì. Tuất nói: "Cậu vào đi. Bọn tớ đợi."
+
+#### Trên trời cũng đang đánh
+
+Từ hồi 3 tới hết hồi 4, người chơi chỉ là một góc của chiến trường. Ngẩng lên lúc nào cũng thấy có trận khác đang diễn ra, to hơn mình nhiều. **Con giáp nào không nằm trong tay người chơi thì đang đánh ở đâu đó phía sau.** Chọn mũi khác thì thấy cảnh khác.
+
+Trận lớn nhất chạy suốt từ đầu tới cuối là **Năm con cọp và bàn tay gấu**. Con gấu còn đang leo lên, mới thò được một bàn tay qua tầng mây, to hơn cả sân chầu. Dần tách ra thành năm con cọp năm màu như trong tranh, mỗi con ghì một ngón tay.
+
+| Lúc nào | Nhìn lên thấy |
+| --- | --- |
+| Đầu hồi 3 | Mây rách ra, bàn tay giáng xuống. Năm vệt màu lao lên đón |
+| Giữa hồi 3 | Từng con cọp bị hất văng. Một con rơi sượt qua chỗ người chơi, lăn mấy vòng, đứng dậy nhảy lên lại |
+| Cuối hồi 3 | Còn một con cọp vàng giữ ngón cái. Bốn con kia quay về kịp |
+| Hồi 4 | Năm con cùng kéo, ghim bàn tay xuống vành bánh xe, rồi nhập lại thành Sơn Quân, chân vẫn đè lên bàn tay đó. Nhờ vậy bánh xe đứng lại cho mười hai tuyệt chiêu |
+
+Lúc người chơi vào vai Dần ở sân chầu thì chỉ còn bốn con trên trời: con thứ năm đang ở trong tay mình.
+
+Những trận nhỏ hơn, mỗi lần chỉ hiện vài giây:
+
+- **Thiên Lôi và đàn quạ đêm.** Quạ xé ra từ áo tơi của Vô Canh, bay kín trời. Mỗi nhát búa sáng lên mới thấy chúng đông cỡ nào.
+- **Thìn và Kim Lý** lôi ngược dòng Ngân Hà, cuốn cả một khúc sông sao quất vào quân Tối.
+- **Ngọ và Ngựa Sắt** chạy đua trên vành bánh xe, chạy ngược chiều gấu đang vặn, để ghìm nó lại từng chút.
+- **Cậu Bé Thả Diều và Thần Cụt Đầu**, hai cha con lần đầu đánh chung: cha quạt gió, con thả diều chở người qua chỗ trời thủng.
+- **Nàng Bân** khâu lại những đường rách trên nền trời, đường kim chạy theo sau lưng người chơi.
+- **Hình nhân khổng lồ của Hợi**, cả làng gốm nặn chung, vật nhau với một cái bóng cũng to bằng nó. Nó vỡ một tay thì người dưới đất ném đất lên đắp lại.
+
+**Trời đánh thì đất rung.** Cảnh trên cao phải chạm tới người chơi, không chỉ để ngắm:
+
+- Mảnh mây, sao vỡ, lông quạ rơi xuống sân đấu, có bóng báo trước chỗ rơi để né.
+- Sét của Thiên Lôi rọi một cái là lộ hết kẻ không có bóng trong vài giây.
+- Người chơi đầy thanh thì có lúc hiện dấu báo trên cao. Bấm U lúc đó là chiêu bay lên giúp trận trên trời, và một lát sau người được giúp đáp xuống đánh cùng một đòn.
+- Thỉnh thoảng có tiếng gọi vọng xuống: "Dưới đó sao rồi?" "Còn đứng! Trên đó sao?" "Cũng vậy!"
+
+**Giữ cho đúng trận này:**
+
+- Cảnh trên trời không bao giờ diễn lúc boss sắp ra đòn nặng. Nó nằm ở quãng nghỉ giữa hai đợt, hoặc đúng hướng máy quay đang nhìn.
+- Không dừng trận để chiếu. Người chơi bỏ lỡ cũng không sao, vì trận lớn nhất còn hiện lại nhiều lần.
+- Cả trời lẫn đất cùng một kết cục: mọi trận trên cao dồn về bánh xe ở cuối hồi 4.
+- Các con giáp giữ Trời vì mọi người dưới kia cần buổi sáng, không phải vì sợ hay vì nịnh Trời. Đánh xong, Trời phải xin lỗi họ: ông đã dán trang đầu lại thay vì kể cho ai biết.
+- Đánh thắng Vô Canh chỉ lấy lại được quyền chọn. Chọn hay không là ở cảnh giữ phím K, và cảnh đó không có ai đánh giùm.
+- Trận Canh Tư không được cho người chơi thắng, cũng không được hiện chữ "Thua". Ngã hết mười một người là truyện đi tiếp.
+- Hoá thần ở trận cuối chỉ một hai giây mỗi con, nối liền thành một cảnh. Không chiếu lại cảnh biến hình dài tám giây của trận thường.
+- Từ lúc cởi giáp tới hết truyện, mèo không hoá thần nữa. Về với bà Sen là con mèo bà nuôi, không phải một vị thần. Trong hồi 5 và trong chùa, phím F không có tác dụng.
+- Ở mười hai chương, hoá thần giữ nguyên như đang có, không thêm phim. Nó phải quen tay thì lúc tắt ở Trận Canh Tư mới đau.
+- Gà không gáy trong trận. Tiếng gáy để dành cho lúc mèo thả tay.
+- Trong hồi 5 không dùng phím K.
+- Vô Canh không bao giờ quát, trừ đúng một lần ở hồi 1. Hắn đáng sợ vì hắn dịu dàng.
+- Không tha thứ giùm hắn. Hắn đáng thương và vẫn là kẻ ác, vì tới lúc hiểu ra rồi hắn vẫn chọn lấy của mọi người.
+
+### Trong chùa
+
+**Cửa chùa mở.** Vẫn cánh cửa mèo đã khép lại trước trận, vẫn không cài then. Lần này nó đẩy vào. Bên trong là buổi tối đó. Đèn còn sáng, trà còn ấm, cái vòng cổ đã vá xong. Bà Sen ngẩng lên: "Về rồi đấy à." Bánh cắt tám mà trên đĩa còn bảy miếng, bà bảo: "Có khách ghé."
 
 **Giữ phím K.** Suốt mười năm, giữ K rồi thả là tung chiêu mạnh nhất, vai nào cũng vậy. Lần này màn hình chỉ hiện chữ K. Người chơi giữ, và Mặc Liên cuộn vào lòng bà, hạt sao nằm giữa hai tay. Bà vuốt đầu nó, hát ru. Bài hát là giai điệu đã giấu trong nhạc của từng chương.
 
@@ -350,20 +566,22 @@ Mười một cánh sen đã nở. Cánh thứ tư vẫn khép.
 
 **Thả tay.** Hạt sao trôi khỏi tay mèo, qua cửa sổ, xuống mặt hồ. Gà hít một hơi rồi gáy, lần này gáy hết cổ. Hạt sao nở. Ánh sáng đi qua sàn nhà, qua chén trà, lên tay bà, và bàn tay đang vuốt dừng lại.
 
-**Buổi sáng.** Không nhạc. Nguyệt Ảnh tưởng mình sẽ tan. Nó không tan, nó dài ra trên mặt nước, nằm cạnh mèo, rồi tự vẫy đuôi. Cuối cùng nó cũng được đứng ở chỗ sáng. Dạ Điệp ngủ gục trên tai mèo. Mặt trời chiếu lên từng vùng đất đã đi qua, theo đúng thứ tự các chương.
+**Dưới khe nứt.** Vô Canh đợi con mèo giữ, và nghe tiếng gà gáy. Nắng rọi xuống đáy hồ. Đã bao lâu rồi hắn mới thấy lại một buổi sáng. Hắn nhìn một lúc, rồi nhớ ra, nói rất khẽ: "Mai." Ai nghe cũng tưởng hắn nói về ngày mai. Đó là tên con bé. Nắng tới, và hắn không còn ở đó nữa.
+
+**Buổi sáng.** Không nhạc. Nắng chạm lên lưng Giáp Uyên, giờ đã thành hòn đảo đá đỡ ngôi chùa. Mèo áp tai xuống mai cụ, nói nhỏ: "Sáng rồi, cụ ơi." Trên vết nứt của mai có một cây mai vàng vừa nhú nụ. Nguyệt Ảnh tưởng mình sẽ tan. Nó không tan, nó dài ra trên mặt nước, nằm cạnh mèo, rồi tự vẫy đuôi. Cuối cùng nó cũng được đứng ở chỗ sáng. Dạ Điệp ngủ gục trên tai mèo. Mặt trời chiếu lên từng vùng đất đã đi qua, theo đúng thứ tự các chương.
 
 **Đoạn dì không cho xem.** Cánh sen thứ tư nở, và đoạn phim bị cắt ở chương 6 chiếu nốt. Dì Sáu tháo khăn, ngồi xuống cạnh mèo: "Bà dặn dì đừng nói. Dì giữ được tới giờ, dì mỏi rồi." Dì mở gói giấy, đưa cho mèo miếng bánh thứ tám.
 
 **Sổ Trời** ghi lại dòng thứ tư, hai cái tên nằm cạnh nhau: Mèo, Thỏ. Tuỳ nơi đọc tới tên nào trước. Trên màn hình chọn chương, ô số 4 đổi tên từ "Mặc Liên" thành "Mão".
 
-**Khép lại.** Đủ mười hai, con giáp về trời. Mỗi sáng Mặc Liên thả mặt trời, rồi mỗi chiều lại xuống hồ. Nó leo lên gác chuông, đánh một tiếng. Chưa ai biết nó gọi ai về.
+**Khép lại.** Đủ mười hai, con giáp về trời. Mỗi sáng Mặc Liên thả mặt trời, rồi mỗi chiều lại xuống hồ. Nó leo lên gác chuông, đánh một tiếng. Chưa ai biết nó gọi ai về. Đêm đêm mười hai con giáp thay phiên gõ mõ quanh hồ, đủ năm tiếng. Mỗi Tết, chiếc đèn của Đăng Long được thắp lại đầu tiên.
 
 ## 7. Kịch bản phim
 
 Mỗi chương có hai loại phim:
 
 - **Phim kết trong game, khoảng 30 giây.** Dựng ngay bằng cảnh 3D của game: con giáp nhận lỗi, cánh sen nở, cái bóng đi ngang. Chương 1 đã có.
-- **Phim kể lại đêm đó, 2 đến 4 phút.** Đây là loại phim cuối chương như bên Black Myth: Wukong. Kịch bản ở dưới. Cả mười bốn phim đã dựng trong game bằng cảnh 3D phủ lên một lớp kiểu tranh, chạy ngay sau phim kết của chương, mỗi phim chừng 30 giây (phim 4 mười giây, hai phim kết 40 tới 55 giây). Lời và mốc cảnh ở `phimke.js`, hình ở `phimke3d.js`, kiểu tranh ở `hau3d.js`.
+- **Phim kể lại đêm đó, 2 đến 4 phút.** Đây là loại phim cuối chương như bên Black Myth: Wukong. Kịch bản ở dưới. Cả mười lăm phim đã dựng trong game bằng cảnh 3D phủ lên một lớp kiểu tranh, chạy ngay sau phim kết của chương, mỗi phim chừng 30 giây (phim 4 mười giây, hai phim kết 40 tới 55 giây). Lời và mốc cảnh ở `phimke.js`, hình ở `phimke3d.js`, kiểu tranh ở `hau3d.js`.
 
 Luật chung của phim kể lại:
 
@@ -389,6 +607,7 @@ Luật chung của phim kể lại:
 | 11. Chó | Chạm gỗ đình làng | Tiếng bạn về |
 | 12. Heo | Đất nung | Tiếng gõ máng gọi ăn |
 | Kết 1. Mèo | Mực tàu | Tiếng bà Sen gọi về |
+| Vô Canh (chưa dựng) | Bóng tay trên vách | Không nghe thấy. Hắn chỉ nghe tiếng mõ của mình |
 | Kết 2. Rắn, đoạn bị cắt | 3D của game, buổi sáng | Một nhịp tim |
 
 ### Phim 1. Chuột: "Tao nói rồi mà"
@@ -499,12 +718,23 @@ Bóng đã nhập lại với mèo, nên người chơi đứng ngay trong phim.
 
 1. Giấy trắng. Một giọt mực. Mèo con ướt sũng giẫm vào nghiên, đi khắp bức tranh. Bà Sen không la, bà ngắm: "Thành hoa rồi này."
 2. Những bữa cơm. Mỗi chiều bà đánh chuông một tiếng, mèo chạy về. Tóc bà bạc dần theo từng tiếng chuông.
-3. Nửa sau của câu chuột nói dở ở phim 1. "Sổ Trời ghi rồi. Mặt trời mọc là bà Sen đi." Mèo đáp: "Vậy thì đừng cho trời sáng nữa." Đây là chỗ duy nhất trong game nói thẳng vì sao mèo giữ hạt sao.
+3. Nửa sau của câu chuột nói dở ở phim 1. "Sổ Trời ghi rồi. Mặt trời mọc là bà Sen đi." Mèo đáp: "Vậy thì đừng cho trời sáng nữa." Đây là chỗ duy nhất trong game nói thẳng vì sao mèo giữ hạt sao. Ngay trước câu đáp, mèo cúi xuống hồ, cái bóng dưới nước mấp máy lệch miệng nó, và có tiếng: "Giữ lại một đêm thôi."
 4. Mười một khuôn mặt bạn bè đi qua, mỗi người một câu đã nghe trong phim trước. Giờ ta nghe được nửa còn lại, giọng mèo, lần nào cũng câu đó: "Thêm một chút nữa thôi."
 5. Tối cuối cùng. Bánh trung thu cắt tám. Mèo nuốt không nổi miếng nào. "Để mai con ăn." Nó gục đầu lên gối bà.
 6. Rạng sáng, trên cao. Hạt sao nóng rực trong tay, bên dưới cả thế giới đợi. Mèo ôm chặt hơn.
 7. **Chuông.** Lần này không ai nghe thành thứ gì khác. Tiếng bà gọi: "Mặc Liên ơi, về thôi con." Nó ngoảnh đầu lại, mừng rỡ như mọi chiều. Hai tay mở ra.
 8. Mực đổ tràn khung hình. Trong màn đen có tám chấm sáng. Đúng khung hình của phim 4.
+
+### Phim Vô Canh: "Để ta gác cho"
+
+*Đã có trong game.* Chiếu trong bụng con gấu, hồi 5 của Trận Rạng Đông, chừng 50 giây. Cả phim là bóng bàn tay in trên vách nhà, dưới một ngọn đèn. Trong truyện, hắn là kẻ không có bóng. Chỉ phim này hắn có.
+
+1. Hai bàn tay nhỏ làm bóng con gấu. Hai bàn tay già làm bóng con chim đậu lên mũi gấu. Tiếng bé gái cười. Ngoài cửa sổ có ánh sáng ấm: hạt sao, hắn ôm một mình, gác một mình, đêm nào cũng vậy.
+2. Bàn tay nhỏ yếu dần, làm con gấu không nên hình nữa. "Ông ơi, sáng chưa?" "Chưa. Ngủ đi. Để ta gác cho."
+3. Hắn biết sáng ra thì con bé không dậy. Hắn đứng bên cửa sổ, tay đã mở một nửa. Hắn khép tay lại. Mõ gõ bốn tiếng. Hắn cầm dùi, không gõ tiếng thứ năm.
+4. Đêm dài. Ngoài kia ruộng đóng băng, đèn tắt từng nhà. Bàn tay nhỏ kéo áo hắn: "Ông ơi, con muốn coi hoa mai nở." Hoa chỉ nở khi trời sáng. Hắn không trả lời.
+5. Trời tới đòi. Hắn nuốt hạt sao để khỏi phải đưa. Quân Trời lôi hắn xuống đáy hồ. Hắn nhìn lên: "Ta sẽ lấy lại." Ngọn đèn tắt. Không còn đèn thì không còn bóng: bóng bàn tay hắn mất trước, bóng bàn tay nhỏ mất sau.
+6. Trong tối, giọng bé gái: "Ông ơi, con tên gì?" Im rất lâu. Khung cuối: bức vách trống trơn.
 
 ### Phim kết 2. Rắn, đoạn bị cắt
 
@@ -544,17 +774,41 @@ Giã thuốc trên cung trăng. Nhận tội thay mèo, rồi giữ trăng đứ
 
 Thần sét, tay búa, nóng tính, thẳng như ruột ngựa. Đi tìm "cái bóng đen đuôi búp sen" mà mình suýt bắt được đêm đó. Không ác, chỉ làm đúng việc. Mỗi lần ghé hồ ông đi ngang Mặc Liên mà không nhận ra, vì trong đầu ông con đó to như núi.
 
+### Vô Canh, còn gọi là Bác Mõ
+
+Người đầu tiên gác hạt sao, một mình, từ trước khi có mười hai con giáp. Hắn ôm nó không thả vì một đứa cháu tên Mai. Giờ hắn không còn nhớ vì sao mình ôm, chỉ còn nhớ là phải ôm.
+
+- **Dáng người:** ông già cao gầy, áo tơi lá, nón sụp kín mặt, mõ tre, đèn không lửa. Không có bóng. Nước không soi thấy.
+- **Dáng thật:** Gấu Ăn Trời, con gấu ngựa to bằng trời, ngực có vầng trăng khuyết.
+- **Muốn:** trả thù Thiên Đình và chiếm Bánh Xe Ngày Đêm, để không bao giờ có buổi sáng nữa. Trời không sáng thì Tối mạnh, và không ai nhốt được hắn lần thứ hai.
+- **Nói ra miệng:** "Để không ai phải mất ai nữa." Ngày xưa câu này là thật. Giờ hắn dùng nó làm mồi.
+- **Đáng sợ ở chỗ:** hắn tử tế, và hắn không nói dối, chỉ nói thiếu. Hắn bảo mèo giữ hạt sao thì bà chưa đi. Hắn không bảo là bà sẽ kẹt mãi trong một buổi tối. Hắn chưa từng giục, chưa từng doạ. Nghe hắn nói thì thấy có lý, nhất là lúc đang mệt.
+- **Câu cửa miệng:** "Ngủ đi. Để ta gác cho."
+- **Sợ:** tiếng mõ thứ năm, chữ "mai", và câu hỏi "ông giữ vì ai".
+- **Soi vào Mặc Liên:** hai người cùng ôm một hạt sao vì thương một người. Một người nhớ tên người mình thương, nên thả được.
+
+### Nhà Tối
+
+Những thứ sống nhờ đêm không dứt. Theo Vô Canh đánh Trời từ lần đầu, bị nhốt chung, nên cùng mối thù.
+
+| Ai | Là gì | Gặp trước ở | Kết cục |
+| --- | --- | --- | --- |
+| **Ma Da** | Kéo người xuống nước để có kẻ thế chỗ mình | Xóm chài ngủ ở chương 5 | Nước cạn, khô thành một vệt bùn |
+| **Ma Trơi** | Đốm lửa xanh dụ người lạc. Chính nó đưa đèn cho Ma Trành | Cái đèn ở chương 3 | Dạ Điệp uống cạn |
+| **Quỷ Nhập Tràng** | Mặc dáng của người khác, bên trong rỗng | Lớp da Dì Sáu bị nhặt ở chương 6 | Hết lớp để mượn thì không còn gì |
+| **Người ngủ** | Dân mười hai vùng bị lấy mất bóng. Không phải kẻ thù | Mỗi chương một người hoặc nhiều hơn | Dậy hết |
+
 ### Tám đối thủ của chương 4
 
 | Đối thủ | Dính với chuyện lớn | Trở lại |
 | --- | --- | --- |
 | Cóc Tía | Gọi được mưa mà mưa không ở lại, vì rồng đi vắng. Từng dẫn cọp và cua đi kiện Trời. | Kết truyện, đi kiện lần hai |
 | Kim Lý | Muốn hoá rồng bằng lối tắt. | Chương 5, tự nhảy qua vũ môn |
-| Dạ Điệp | Bướm đêm chỉ ngủ khi trời sáng, nên nó đói vì thiếu ngủ. | Kết truyện, ngủ gục trên tai mèo |
+| Dạ Điệp | Bướm đêm chỉ ngủ khi trời sáng, nên nó đói vì thiếu ngủ. | Kết truyện: uống cạn Ma Trơi, rồi ngủ gục trên tai mèo |
 | Chú Tễu | Con rối nước, đầu gỗ nên không mất trí nhớ. Diễn vở mười hai người bạn, mỗi chương thêm một hồi. | Dẫn chuyện phim 2 |
 | Kim Quy | Giữ thanh gươm rẽ được hồ, mở lối lên cổng Trời. | Kết truyện, trao gươm |
-| Đăng Long | Kết từ đèn rước đúng đêm Trung Thu đó. Có một chiếc bà Sen vẽ tay. | Chương 5, gặp rồng thật |
-| Giáp Uyên | Chính là con cua trong chuyện Cóc kiện Trời. Nằm đè lên vết nứt dưới đáy hồ. Cụ mà nhúc nhích thì thời gian chảy đi mất. Mèo rơi trúng lưng cụ. | Kết truyện: cụ đứng dậy đi kiện, vết nứt hở ra |
+| Đăng Long | Kết từ đèn rước đúng đêm Trung Thu đó. Có một chiếc bà Sen vẽ tay. | Chương 5, gặp rồng thật. Trận Rạng Đông: đốt hết mình để con gấu hiện bóng |
+| Giáp Uyên | Chính là con cua trong chuyện Cóc kiện Trời. Nằm đè lên vết nứt dưới đáy hồ, làm cái khoá nhốt Vô Canh, lâu quá nên quên mất việc đó. Mèo rơi trúng lưng cụ. | Kết truyện: cụ đứng dậy đi kiện thì Vô Canh thoát. Trận Rạng Đông: đội ngôi chùa trên lưng rồi hoá đá |
 | Nguyệt Ảnh | Trí nhớ của Mặc Liên. | Chương nào cũng đi ngang |
 
 ## 9. Bảng manh mối
@@ -583,15 +837,41 @@ Những dòng ghi "Mèo" là lời kể tám chặng của chương 4, đã có 
 | Bóng mấp máy miệng mà không ra tiếng | Mèo chặng 8 | Phim 6, kết truyện |
 | "Đoạn này ta không cho xem" | Chương 6 | Phim kết 2 |
 | Vạt khăn ở góc khung hình | Phim 7 tới phim 12 | Chương 12, phim kết 2 |
-| Tiếng meo trong thân Mộc Tinh | Chương 9 | Kết truyện |
+| Tiếng meo trong thân Mộc Tinh | Chương 9 | Trận Rạng Đông, mèo tự đáp "Có mặt" |
+| Mười một câu "tại mình", thiếu một | Chương 1 tới 12 | Trận Rạng Đông, mèo nói câu thứ mười hai |
+| "Trời sáng chưa?" | Mèo chặng 7, đã có trong game | Buổi sáng ở kết truyện |
+| "Đừng bỏ bọn ta lại" | Mèo chặng 6, đã có trong game | Trận Rạng Đông, Đăng Long ở lại |
 | "Gáy là bà ấy đi mất" | Chương 10 | Chương 11, kết truyện |
 | Hai người qua cổng | Chương 12 | Phim kết 2 |
 | Bài hát ru giấu trong nhạc từng chương | Từ chương 2 | Kết truyện |
 | Bánh cắt tám, đĩa còn bảy, "có khách ghé" | Kết truyện | Phim kết 2, miếng thứ tám |
 
+### Manh mối về Vô Canh
+
+Dòng nào ghi "đã có" là lời đang có trong game, không phải sửa chữ nào, chỉ có thêm nghĩa. Các dòng còn lại nằm trong [Mười hai lần gặp Bác Mõ](#mười-hai-lần-gặp-bác-mõ), chưa có trong game.
+
+| Manh mối | Gieo | Trả |
+| --- | --- | --- |
+| "Đứa nào gõ cửa nhà ta?" Ngoài mảnh sao còn một tiếng gõ nữa, từ bên dưới | Mèo chặng 7, đã có | Kết truyện, cụ cua đứng dậy |
+| Ma Trành hỏi có phải cọp sai nó không. Cọp không sai | Chương 3 chặng 2, đã có | Trận Rạng Đông, Ma Trơi |
+| Kẻ không có bóng là ma | Chương 3 chặng 2, đã có | Chương 12, rồi cả Trận Rạng Đông |
+| "Đóng lại thì khỏi đợi nữa. Ngủ được rồi." Nghe như lời của ai đó rủ chó | Chương 11 chặng 3, đã có | Trận Canh Tư |
+| Bốn tiếng mõ, không bao giờ có tiếng thứ năm | Mọi chương | Hồi 5 |
+| Bác Mõ không bao giờ nói chữ "mai" | Mọi chương | Kết truyện |
+| Trang đầu sổ Trời dán dính | Chương 1 | Kết truyện, trước Trận Canh Tư |
+| "Thêm một chút nữa thôi" là câu của người khác | Lời Con Mèo Trời Đêm, đã có | Trang đầu sổ Trời, hồi 1 |
+| Cái bóng mấp máy miệng mà không ra tiếng. Nó đang cố báo có người khác nói dưới nước | Mèo chặng 8, đã có | Cung trăng |
+| Mèo im lúc dê hỏi có hại ai không, rồi liếc xuống vũng nước | Chương 8, đã có | Cung trăng |
+| Rắn nói: "Câu đó nghe không giống giọng cậu." | Chương 6, đã có | Trang đầu sổ Trời |
+| Năm chấm sáng trên trán mèo | Mèo chặng 2, đã có | Hồi 5: hết canh năm là tới giờ của mèo |
+| "Ông ơi, sáng chưa?" | Chương 9 | Trận Canh Tư, phim Vô Canh |
+| Lớp da Dì Sáu bị nhặt mất | Chương 6 | Hồi 3 |
+| Hoá thần chỉ được một lúc rồi tắt | Mọi chương, đã có | Trận Canh Tư, rồi hồi 4 |
+| "Con tin." | Chương 1 chặng 3, đã có | Hồi 4, tiếng gọi đầu tiên |
+
 ### Trang Manh mối trong game
 
-Nằm trong Hành trang. Trang gom các manh mối chính theo sáu câu hỏi: ai giữ trời lại, ai báo Trời, vì sao hạt sao không được thả ra, chỗ thứ tư là của ai, ai đánh tiếng chuông, người trùm khăn đi đâu. Câu hỏi chỉ hiện ra khi đã có manh mối đầu tiên, và câu trả lời chỉ hiện ra sau đúng chặng mà truyện nói ra, nên trang không kể trước điều gì. Nội dung nằm ở `manhmoi.js`; đổi lời của chặng nào thì xem lại manh mối của chặng đó, rồi chạy `node thu_manhmoi.js`.
+Nằm trong Hành trang. Trang gom các manh mối chính theo bảy câu hỏi: bác Mõ là ai, ai giữ trời lại, ai báo Trời, vì sao hạt sao không được thả ra, chỗ thứ tư là của ai, ai đánh tiếng chuông, người trùm khăn đi đâu. Câu hỏi chỉ hiện ra khi đã có manh mối đầu tiên, và câu trả lời chỉ hiện ra sau đúng chặng mà truyện nói ra, nên trang không kể trước điều gì. Nội dung nằm ở `manhmoi.js`; đổi lời của chặng nào thì xem lại manh mối của chặng đó, rồi chạy `node thu_manhmoi.js`. Câu hỏi về ông già gõ mõ chưa có trong trang này, thêm vào khi dựng Bác Mõ.
 
 ## 10. Lịch ra mắt mười năm
 
@@ -610,7 +890,7 @@ Cả truyện xảy ra trong một đêm rằm tháng Tám, nên mỗi chương 
 | 2034 | 26/9/2034 | Chương 10, Dậu |
 | 2035 | 16/9/2035 | Chương 11, Tuất |
 | 2036 | 4/10/2036 | Chương 12, Hợi |
-| 2037 | 15/2/2037, mùng một Tết Đinh Tỵ | Kết truyện |
+| 2037 | 15/2/2037, mùng một Tết Đinh Tỵ | Kết truyện, có Trận Canh Tư và Trận Rạng Đông |
 
 Làm nhanh hơn thì cứ ra sớm hơn. Thứ tự chương quan trọng hơn ngày tháng: chương 5 phải ra sau chương 4, và chương 12 phải ra sau cùng.
 
@@ -631,6 +911,16 @@ Giữa hai chương, mỗi dịp Tết con giáp của năm đó ghé hồ chơi
 | Hạt sao | star seed |
 | Canh giờ | watch |
 | Đêm Vô Tận | Endless Night |
+| Vô Canh | Hourless |
+| Bác Mõ | the Old Watchman |
+| Gấu Ăn Trời | the Sky-Eating Bear |
+| Nhà Tối | the House of Dark |
+| Hoá thần, thần tướng | divine form. Tên từng thần tướng đã có hai thứ tiếng trong `hoathan.js` |
+| Thiên Đình, Bánh Xe Ngày Đêm | Heaven's Court, the Wheel of Day and Night |
+| Ma Da, Ma Trơi, Quỷ Nhập Tràng | the Drowner, the False Lantern, the Borrowed Shape |
+| Người ngủ | the Sleepers |
+| Mai, tên cháu Vô Canh | Mai. Giữ nguyên, và cho một nhân vật nói trước đó rằng chữ này nghĩa là ngày mai |
+| Trận Canh Tư, Trận Rạng Đông | the Fourth Watch, the Battle of First Light |
 | Chương, chặng | chapter, stage |
 | Tý và Tỵ | Ty. Bỏ dấu thì giống hệt nhau, nên trò nghe nhầm còn rõ hơn trong tiếng Anh |
 
@@ -644,12 +934,27 @@ Tên các con giáp khác trong tiếng Anh cũng bỏ dấu: Suu, Dan, Thin, Ng
 - Người chơi biết nhiều hơn nhân vật. Nhân vật không bao giờ nói ra điều người chơi vừa ghép được.
 - Quanh hồ không ai nói "hôm qua", "sáng hôm sau". Trước kết truyện không có cảnh nào trời sáng ở hồ sen.
 - Trước chương 12 không gọi mèo là Mão. Ô số 4 ghi "Mặc Liên". Nếu ai đó sắp nói, để người khác cắt ngang.
-- Không gọi ai là kẻ ác. Kể cả Thiên Lôi.
+- Không gọi ai là kẻ ác, kể cả Thiên Lôi. Riêng Vô Canh và ma nhà Tối thì được, và chỉ từ cuối chương 12.
+- Trước cuối chương 12, lời kể gọi hắn là Bác Mõ và luôn tử tế với hắn. Không nhân vật nào nói "bác đó lạ lắm". Dì Sáu chỉ nói "Ta không bán", Tuất chỉ dựng lông.
+- Bác Mõ không nói "mai". Viết "lúc khác", "lần sau".
+- Gọi phe hắn là "Tối", không gọi "bóng tối", vì cái bóng trong truyện này là bạn.
 - Không gọi "Cô Sáu", vì trùng tên một nữ anh hùng có thật. Không dùng cụm "con giáp thứ mười ba", vì trong tiếng lóng nó có nghĩa khác.
 
 ## 12. Dựng một chương trong game
 
-Hồi kết ở mục 6 cũng đã chơi được, bốn chặng: đi kiện Trời, cung trăng, Đêm Vô Tận, trong chùa. Luật ở `ket.js`, hình ở `ket3d.js`, bài thử ở `thu_ket.js`.
+Hồi kết ở mục 6 chơi được cả sáu chặng: đi kiện Trời, cung trăng, Trận Canh Tư, Đêm Vô Tận, Trận Rạng Đông, trong chùa. Chặng nào cũng có **Tự do** và **Tự chạy**.
+
+| Phần | Luật (không đụng hình) | Hình | Bài thử |
+| --- | --- | --- | --- |
+| Đi kiện Trời, cung trăng, Đêm Vô Tận, trong chùa | `ket.js` | `ket3d.js` | `thu_ket.js` |
+| Trận Canh Tư, Trận Rạng Đông, trận trên trời | `ketchien.js` | `ketchien3d.js` | `thu_ketchien.js` |
+| Tự chạy của hồi kết | `tulai.js` | | `thu_ketchien.js` |
+| Phim quanh hai trận lớn, khe cửa, phim Vô Canh | `ketchien.js`, `phimke.js` | `ketphim3d.js` | `thu_ket.js` |
+| Mười hai lần gặp bác Mõ, người ngủ quanh hồ | `bacmo.js` | `bacmo3d.js`, `bacgap3d.js` | `thu_bacmo.js` |
+
+- Trận Rạng Đông lưu lại từng hồi ở khoá `ket.rd`, vào lại thì đánh tiếp từ hồi đang dở.
+- Hồi kết từng có bốn chặng. Người chơi cũ được đổi số chặng đã lưu một lần lúc mở game (khoá `ket.ban` trong `game.js`).
+- Bác Mõ hồi cho chút máu ở trận kế tiếp, không hồi ngay trong phim.
 
 Rút ra từ lúc làm chương Tý. Một chương mới cần:
 
@@ -680,4 +985,5 @@ Phần lớn là bài báo hoặc trang kể lại truyện, không phải bản
 - Chương 11: [Tục thờ chó đá](https://vnexpress.net/nguoi-viet-xua-da-tho-cho-da-3035161.html), [Ông Ba Bị](https://thesmartlocal.com/vietnam/vietnamese-ghosts-demons/)
 - Chương 12: [Ông Công ông Táo lên trời báo việc](https://vtcnews.vn/nguon-goc-y-nghia-ngay-tet-ong-cong-ong-tao-ar849276.html)
 - Kết truyện: [Cóc kiện Trời](https://luatminhkhue.vn/tom-tat-truyen-coc-kien-troi.aspx), [Chú Cuội cung trăng](https://quantrimang.com/cuoc-song/su-tich-chu-cuoi-tren-cung-trang-126274)
+- Nhà Tối: [Ma da kéo chân](https://tuoitre.vn/viet-huong-thanh-loc-lam-lu-trong-phim-ve-ma-da-keo-chan-20240611102050193.htm), [Ma trơi](https://voh.com.vn/kham-pha/ma-troi-450344.html), [Quỷ nhập tràng](https://thesmartlocal.com/vietnam/vietnamese-ghosts-demons/). Vô Canh và bé Mai là nhân vật tự nghĩ ra, dựa trên người gõ mõ cầm canh và lối nói "gấu ăn mặt trời" khi có nhật thực. Hai điều sau **chưa tìm được nguồn trên mạng**, phải đối chiếu sách trước khi dựng
 - Phim cuối chương của [Black Myth: Wukong](https://kbizoom.com/cinematic-feast-of-black-myth-wukong-each-chapter-end-cutscene/), mỗi chương một kiểu hình

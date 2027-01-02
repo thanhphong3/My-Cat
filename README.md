@@ -30,7 +30,7 @@ Esc, or a click on the scene, closes an open panel. If the 3D scene cannot start
 
 The other ten chapters have three stages each. Every animal starts under a curse that changes the controls, and the curse lifts when the chapter ends. Each chapter has its own land, three opponents, an ultimate, an intro and an ending for every fight, a closing film of about 30 seconds, and then a longer film retelling that night through the animal's eyes. Each long film is drawn in a different Vietnamese folk style, such as Dong Ho prints, water puppets, broken-china mosaic and lacquer. Every film can be skipped, and you can watch any of them again from the Journey stage box. Before and during a fight the game shows the current curse and a tip for that opponent; both are also on the pause and defeat screens. Talismans work only in the Cat chapter and the ending.
 
-Finish all twelve chapters and the ending opens: four last stages, playable, and two more long films.
+Finish all twelve chapters and the ending opens: six last stages, playable, and three more long films. Two of them are large battles in several acts, with the other animals fighting around you and in the sky above. Both can be played in free roam or Auto-run, and the second saves your progress after each act. Once in every chapter an old night watchman stops by between stages and heals you a little in your next fight.
 
 | Chapter | You play | Where | What the curse does | Opponents |
 | --- | --- | --- | --- | --- |
@@ -190,8 +190,11 @@ Open `index.html` in a browser. There is no build step. The 3D fights load three
 - `img/thu_*.webp`, `img/san_*.webp`: Versus icons for the animals and stages, captured from the game's own 3D models and scenes
 - `doikhang.js`, `choivs.js`: Versus: match rules, boss controls and bots (no DOM), then the select screen, match HUD and results
 - `hanhtrinh.js`: Journey chapters and stages, story, film captions and unlocks, and the Boss Rush line-ups, no DOM
-- `ket.js`, `ket3d.js`: the four stages of the ending: rules (no DOM), then models, lands and films
-- `phimke.js`, `phimke3d.js`: the fourteen long films: captions, shot times and the second the bell rings (no DOM), then the staging of every shot
+- `ket.js`, `ket3d.js`: the stages of the ending: rules (no DOM), then models, lands and films
+- `ketchien.js`, `ketchien3d.js`, `ketphim3d.js`: the two large battles of the ending: acts, waves and fights in the sky (no DOM), then how they look, then their films
+- `tulai.js`: Auto-run for the fights of the ending: moves the hero and asks for the right key, no DOM
+- `bacmo.js`, `bacmo3d.js`, `bacgap3d.js`: the night watchman: where he visits and what he says (no DOM), his model, and the twelve short films
+- `phimke.js`, `phimke3d.js`: the fifteen long films: captions, shot times and the second the bell rings (no DOM), then the staging of every shot
 - `daychieu.js`: the move lesson on the first stage of each chapter, no DOM
 - `modau.js`, `data/modau.mp4`: first launch: tap to begin, then the opening film (rendered by `blender3d/mo_dau2.py` with `su_thi.py`, graded by `mo_dau2_hau.py`, sound by `am_mo_dau2.py`, all outside this folder)
 - `chuot.js`: rules of the rat chapter's three fights, no DOM
@@ -272,7 +275,7 @@ Lần đầu vào game có màn **Chạm để bắt đầu**, phim mở đầu 
 
 Mười chương còn lại, mỗi chương ba chặng. Con nào cũng mang một cái án làm đổi cách điều khiển, hết chương thì được gỡ. Mỗi chương có vùng đất, ba đối thủ và tuyệt chiêu riêng, trận nào cũng có phim mở và phim kết, cuối chương có một đoạn phim chừng 30 giây, rồi tới một phim dài kể lại đêm đó qua mắt con giáp ấy. Mỗi phim dài vẽ theo một lối dân gian khác nhau: tranh Đông Hồ, rối nước, khảm sành, sơn mài...
 
-Xong đủ mười hai chương thì hồi kết mở ra: bốn chặng cuối chơi được và hai phim dài nữa.
+Xong đủ mười hai chương thì hồi kết mở ra: sáu chặng cuối chơi được và ba phim dài nữa. Hai chặng trong đó là trận lớn nhiều hồi, các con giáp khác đánh quanh bạn và cả trên trời; chơi được bằng **Tự do** lẫn **Tự chạy**, trận sau có lưu lại từng hồi. Mỗi chương còn có một lần bác Mõ ghé thăm giữa hai chặng, gặp bác thì trận kế được hồi chút máu.
 
 | Chương | Nhập vai | Ở đâu | Án | Đối thủ |
 | --- | --- | --- | --- | --- |

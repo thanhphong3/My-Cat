@@ -374,7 +374,7 @@
       const d = this.dem, xet = (v, B) => { const i = B.findIndex(x => v >= x); return i < 0 ? 3 : i; }, ne = d.bidanh / this.he, hn = [...BAC_NE, 1 / 0].findIndex(x => ne <= x), nh = d.tg ? d.chuan / d.tg : 0, hh = xet(nh, BAC_NHANH), dp = d.td ? d.pdS / d.td : 0, hd = xet(dp, BAC_DEP);
       return { ne: { h: hn, them: hn ? Math.max(1, d.bidanh - Math.floor(BAC_NE[hn - 1] * this.he)) : 0 }, nhanh: { h: hh, them: hh ? Math.max(1, Math.ceil(d.tg - d.chuan / BAC_NHANH[hh - 1])) : 0 }, dep: { h: hd, them: hd ? BAC_DEP[hd - 1] - dp : 0 } };
     }
-    get rank() { if (this.tu && !this.tdo) return this.tu.rank; if (this.dem.hoisinh) return "C"; const b = this.hangBa, t = 9 - b.ne.h - b.nhanh.h - b.dep.h, i = TONG.findIndex(x => t >= x); return CHUH[i < 0 ? 3 : i]; }
+    get rank() { if (this.tu && !this.tdo) return this.tu.rank; if (this.lai) return this.lai.rank; if (this.dem.hoisinh) return "C"; const b = this.hangBa, t = 9 - b.ne.h - b.nhanh.h - b.dep.h, i = TONG.findIndex(x => t >= x); return CHUH[i < 0 ? 3 : i]; }
   }
   const api = { Arena, Kich, VAO, HANG, KO, BO, MUC, QUAI, MOC, KIET, TUYET, NAC, TPHAN, HOI_NE, HOISINH, RA, CS, NSEG, SEGD, /** thêm một đối thủ ngoài Hành trình (hình nhân của doikhang.js) */ themQuai(q, D) { QUAI[q] = D; CHUAN[q] = [115, 2.2]; }, dir, ang, wrap, turn, clamp, lerp };
   if (typeof module !== "undefined") module.exports = api; else root.HTudo = api;

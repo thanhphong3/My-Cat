@@ -1,4 +1,4 @@
-/* Trang Manh mối: sáu câu hỏi lớn của truyện. Mỗi manh mối mở ra sau khi thắng đúng chặng có nó, nên trang không kể trước điều gì.
+/* Trang Manh mối: bảy câu hỏi lớn của truyện. Mỗi manh mối mở ra sau khi thắng đúng chặng có nó, nên trang không kể trước điều gì.
    o: [chương, chặng đếm từ 1] theo DUONG trong hanhtrinh.js. giai: câu trả lời, mở ở chặng mà truyện nói ra. */
 (function (root) {
   const CHU = typeof module !== "undefined" ? require("./chu.js") : root.HChu, EN = {};
@@ -26,7 +26,7 @@
       m("mao", 8, "Tám mảnh sao đã về nụ sen, mà cánh thứ tư vẫn khép.", "All eight shards are back in the lotus bud, yet the fourth petal stays shut."),
       m("than", 3, "Lúc điểm danh, tới tên thứ tư thì Thân kêu giùm một tiếng. Cả sân cười.", "At roll call Than answered for the fourth name. The whole yard laughed."),
       m("hoi", 3, "Giữa phiên xử, Trời hỏi chỗ thứ tư của ai. Thỏ Ngọc bước ra: chỗ đó của tôi.", "At the trial, Heaven asked whose the fourth seat was. Jade Rabbit stepped up: mine.")],
-      giai: m("ket", 4, "Của mèo. Thỏ Ngọc nhận thay, nên sổ Trời giờ ghi hai cái tên nằm cạnh nhau: Mèo, Thỏ.", "The cat's. Jade Rabbit took the blame, so the Ledger now holds two names side by side: Cat, Rabbit.") },
+      giai: m("ket", 6, "Của mèo. Thỏ Ngọc nhận thay, nên sổ Trời giờ ghi hai cái tên nằm cạnh nhau: Mèo, Thỏ.", "The cat's. Jade Rabbit took the blame, so the Ledger now holds two names side by side: Cat, Rabbit.") },
     { id: "chuong", hoi: _("Ai đánh tiếng chuông đêm đó?", "Who rang the bell that night?"), manh: [
       m("suu", 3, "Ngôi chùa giữa hồ đánh một tiếng chuông. Trong chùa có người thắp đèn.", "The temple on the lake rings once. Someone in there keeps a lamp lit."),
       m("mao", 3, "Đèn quanh hồ tắt hết, trừ ngọn đèn của bà Sen trên chùa.", "Every lamp around the lake went out except Granny Lotus's, up in the temple."),
@@ -36,7 +36,12 @@
       m("ti", 2, "Chằn Tinh nói với rắn: chị thay bao nhiêu lớp da, lớp nào cũng ngó về phía cái chùa.", "The Great Python tells the snake: however many skins you shed, every one of them looks toward the temple."),
       m("ti", 3, "Tối đó rắn tới một ngôi chùa, có người mở cửa. Đoạn sau rắn không cho xem.", "That evening the snake went to a temple and someone opened the door. It won't show the rest."),
       m("hoi", 3, "Sau khi mèo về, một người trùm khăn đi qua cổng, đặt ngón tay lên môi.", "After the cat came back, someone in a scarf passed the gate with a finger to their lips.")],
-      giai: m("ket", 4, "Rắn tới kể hết cho bà Sen. Chính bà nhờ rắn đi báo Trời, rồi dặn đừng kể cho mèo nghe.", "The snake told Granny Lotus everything. She was the one who sent it to tell Heaven, and asked it never to tell the cat.") }];
+      giai: m("ket", 6, "Rắn tới kể hết cho bà Sen. Chính bà nhờ rắn đi báo Trời, rồi dặn đừng kể cho mèo nghe.", "The snake told Granny Lotus everything. She was the one who sent it to tell Heaven, and asked it never to tell the cat.") },
+    { id: "bacmo", hoi: _("Bác Mõ là ai?", "Who is the old watchman?"), manh: [
+      m("ty", 2, "Bác gõ bốn tiếng mõ rồi đi. Ông gác cống tựa tường ngủ, gọi hoài không dậy.", "He knocked four times and left. The drain keeper fell asleep against the wall, and no one can wake him."),
+      m("tuat", 2, "Con chó chưa từng sủa ai bỗng dựng lông. Bác Mõ không có mùi gì hết.", "The dog has never barked at anyone, yet its fur stood up. The old watchman has no smell at all."),
+      m("hoi", 3, "Dưới lớp áo tơi của bác không có người. Chỉ có một khoảng tối và một vầng trăng nằm ngang ngực.", "There is no one under his straw cloak. Only a patch of dark, and a moon lying across its chest.")],
+      giai: m("ket", 1, "Vô Canh, người gác hạt sao đầu tiên. Hắn giữ hạt sao không thả nên bị nhốt dưới đáy hồ.", "Hourless, the first keeper of the star seed. He would not let it go, so he was locked under the lake.") }];
   _("Manh mối", "Clues"); _("Sự thật", "The truth"); _("Manh mối mới", "New clue");
   _("Đi Hành trình để tìm manh mối.", "Play the Journey to find clues.");
   const khoa = o => o.o[0] + "." + o.o[1], tat = DS.flatMap(q => [...q.manh, q.giai]);
