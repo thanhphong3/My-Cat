@@ -2,7 +2,7 @@
    HBacMo(K) nặn hình một lần rồi dùng chung: cảnh ghé thăm ở mười hai chương (bacmo.js, ghép vào phim kết), hai trận cuối (ketchien3d.js), và phim bóng tay trên vách (phimke3d.js). */
 (function (root) {
 root.HBacMo = K => {
-  if (K.bacmo_) return K.bacmo_; const { THREE, nan, tru, cau, hop, vanh, ong, tam, bi, non, loft, nguoi, tr, n2, h2, sin, cos, PI, TAU, abs, max, min, clamp, lerp, ease } = K; K.datTen("bacmo");
+  if (K.bacmo_) return K.bacmo_; const { THREE, nan, tru, cau, hop, vanh, ong, tam, bi, non, loft, nguoi, tr, n2, h2, sin, cos, PI, TAU, abs, max, min, clamp, lerp, ease } = K; K.datTen("bacmo"); if (root.HLuoi) root.HLuoi.nap("bacmo");
   const ROM = [.44, .34, .20], ROM2 = [.25, .19, .13], TOI = [.10, .09, .12], TRE = [.60, .46, .24];
   const e = nguoi({
     ten: "bacmo", cao: 1.28, da: [.58, .50, .45], ao: TOI, quan: TOI, giay: [.12, .10, .11], toc: [.62, .62, .66], beo: .84, dangTay: [.35, .75], bong: .1, mat: [.05, .05, .07],
